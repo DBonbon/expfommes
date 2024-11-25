@@ -57,7 +57,7 @@ push new branch to remote:
 
     git push origin main
 
-Set the upstream tracking branch:
+Set the upstream tracking branch, i.e. change the remote ref's name
 
     git branch --set-upstream-to=origin/main main
 
@@ -65,6 +65,20 @@ Verify the New Setup
 
     git status
     git branch -vv
+
+delte remote branch:
+
+    git push origin --delete version2022
+
+delete remote branch:
+
+    git branch -D version2022
+
+
+Create a New Branch version2022 Based on Remote main: Create a new branch locally based on the remote main branch:
+
+    git checkout -b version2022 origin/main
+
 
 
 
