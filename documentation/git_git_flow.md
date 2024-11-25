@@ -40,6 +40,34 @@ Initialize Git Flow in the Project: Navigate to your project folder and initiali
             develop (integration branch for development)
             feature/*, release/*, hotfix/* for specific types of work.
 
+
+## renhame branch:
+
+    git branch -m master main
+
+-m move
+
+update the remote:
+
+delete old master:
+    
+    git push origin --delete master
+
+push new branch to remote:
+
+    git push origin main
+
+Set the upstream tracking branch:
+
+    git branch --set-upstream-to=origin/main main
+
+Verify the New Setup
+
+    git status
+    git branch -vv
+
+
+
 ## 3. Using Git Flow
 
     Start a Feature Branch: To create a new feature branch:
