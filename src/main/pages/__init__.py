@@ -14,3 +14,5 @@ from .fictionary_index import *  # NOQA
 from .fictionary_index_serializer import *  # NOQA
 from .contact import *  # NOQA
 from .contact_serializer import *  # NOQA
+from .categories import *  # NOQA
+from .categories_serializer import *  # NOQA
