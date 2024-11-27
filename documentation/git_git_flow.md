@@ -72,8 +72,47 @@ delte remote branch:
 
 delete remote branch:
 
-    git branch -D version2022
+    git branch -D master
 
+
+to create an orphan branch:
+
+
+    git checkout --orphan orphan-branch
+
+this basically is similar to a checkout, so we need to delete all before we continue, it might take a while:
+
+    git clean -fdx
+
+verify you are in the new branch
+
+    git status
+
+Very important commit before as else it'll delete the previous branch:
+
+    git add .
+    git commit --allow-empty -m "Initial commit on PAWversion"
+    git push origin <orphan branch name>
+
+check the remote branch was created:
+    
+    git branch -r
+
+
+
+Forcing changing the head:
+
+curl -X PATCH -H "Authorization: token ghp_REMOVED>" \
+-d '{"default_branch":"main"}' \
+https://api.github.com/DBonbon/fommes.git
+
+curl -X PATCH -H "Authorization: token <your-token>" \
+-d '{"default_branch":"main"}' \
+https://api.github.com/repos/<your-username>/<repository>
+
+curl -X PATCH -H "Authorization: token ghp_4cWtB$-....>" \
+-d '{"default_branch":"main"}' \
+https://api.github.com/DBonbon/fommes.git
 
 Create a New Branch version2022 Based on Remote main: Create a new branch locally based on the remote main branch:
 
