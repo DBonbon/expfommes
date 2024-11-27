@@ -20,6 +20,9 @@ from django.conf import settings
 from .base import BasePage
 
 class CategoriesPage(HeadlessPreviewMixin, RoutablePageMixin, BasePage):
+    parent_page_types = ['HomePage']
+    subpage_types = []
+
     intro = RichTextField(blank=True, help_text="Describe the page, briefly")
     post_date = models.DateTimeField(
         verbose_name="Article date", default=datetime.datetime.today)

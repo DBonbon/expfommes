@@ -6,6 +6,9 @@ from .base import BasePage
 
 
 class AuthorPage(HeadlessPreviewMixin, BasePage):
+    parent_page_types = ['AuthorsPage']
+    subpage_types = ["ArticlePage"]
+
     extra_panels = BasePage.extra_panels
     serializer_class = "main.pages.AuthorPageSerializer"
 

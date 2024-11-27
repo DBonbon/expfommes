@@ -6,6 +6,9 @@ from .base import BasePage
 
 
 class ArticleIndexPage(HeadlessPreviewMixin, BasePage):
+    parent_page_types = ['HomePage']
+    subpage_types = []
+
     extra_panels = BasePage.extra_panels
     serializer_class = "main.pages.ArticleIndexPageSerializer"
 
