@@ -6,6 +6,9 @@ from .base import BasePage
 
 
 class AboutPage(HeadlessPreviewMixin, BasePage):
+    parent_page_types = ['HomePage']
+    subpage_types = []
+
     extra_panels = BasePage.extra_panels
     serializer_class = "main.pages.AboutPageSerializer"
 

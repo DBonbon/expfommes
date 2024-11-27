@@ -21,44 +21,16 @@ class CustomRichTextField(Field):
         return expand_db_html(value).replace("/api", "")
 
 #category
-class BlogCategoryField(Field):
+class CategoryField(Field):
     def to_representation(self, categories):
         try:
             return [
                 {
-                    "name": category.blog_category.name,
-                    "slug": category.blog_category.slug,
-                    "id": category.blog_category.id,
+                    "name": category.category.name,
+                    "slug": category.category.slug,
+                    "id": category.category.id,
                 }
             for category in categories.all()
-            ]
-        except Exception:
-            return []
-
-class GameCategoryField(Field):
-    def to_representation(self, categories):
-        try:
-            return [
-                {
-                    "name": category.game_category.name,
-                    "slug": category.game_category.slug,
-                    "id": category.game_category.id,
-                }
-            for category in categories.all()
-            ]
-        except Exception:
-            return []
-
-class MenuField(Field):
-    def to_representation(self, menu):
-        try:
-            return [
-                {
-                    "link_title": menu.menu_item.link_title,
-                    "link_url": menu.menu_item.link_url,
-                    "id": menu.menu_item.id,
-                }
-            for m in menu.all()
             ]
         except Exception:
             return []

@@ -16,3 +16,7 @@ from .contact import *  # NOQA
 from .contact_serializer import *  # NOQA
 from .categories import *  # NOQA
 from .categories_serializer import *  # NOQA
+from .authors import *  # NOQA
+from .authors_serializer import *  # NOQA
+from .author import *  # NOQA
+from .author_serializer import *  # NOQA
