@@ -7,10 +7,51 @@ from main.pages.base import BasePage
 from wagtail.images.api.fields import ImageRenditionField
 from wagtail.images.blocks import ImageChooserBlock
 from wagtail.snippets.blocks import SnippetChooserBlock
+###test block for blog page
+from wagtail.blocks import (
+    BooleanBlock,
+    CharBlock,
+    ChoiceBlock,
+    DateTimeBlock,
+    FieldBlock,
+    IntegerBlock,
+    ListBlock,
+    PageChooserBlock,
+    RawHTMLBlock,
+    RichTextBlock,
+    StreamBlock,
+    StructBlock,
+    StructValue,
+    TextBlock,
+    URLBlock,
+)
 
-class CustomRichTextBlock(blocks.RichTextBlock):
+class FootnoteBlock(blocks.StructBlock):
+    icon = "footnote"  # Custom icon or use a Wagtail icon
+    url = blocks.URLBlock(required=False, help_text="Link URL for the footnote")
+    author_name = blocks.CharBlock(required=False, max_length=255, help_text="Author's name")
+    note_text = blocks.TextBlock(required=True, help_text="Text of the footnote")
+
+    class Meta:
+        label = "Footnote"
+        icon = "link"  # Replace with a custom icon if needed
+
+class CustomRichTextBlock(RichTextBlock):
+    """
+    A custom RichTextBlock that can be further extended.
+    Currently behaves like the default RichTextBlock but provides flexibility for future features.
+    """
     def get_api_representation(self, value, context=None):
+        # Ensure the value is returned as expanded HTML for serialization
         return expand_db_html(value.source)
+
+    class Meta:
+        icon = "doc-full"  # Use an icon that represents rich text
+        label = "Custom Rich Text"
+
+"""class CustomRichTextBlock(blocks.RichTextBlock):
+    def get_api_representation(self, value, context=None):
+        return expand_db_html(value.source)"""
 
 class CustomImageChooserBlock(ImageChooserBlock):
     def get_api_representation(self, value, context=None):
@@ -66,38 +107,6 @@ class CardBlock(blocks.StructBlock):
         min_num = 4
         max_num = 4
 
-
-
-###test block for blog page
-from wagtail.blocks import (
-    BooleanBlock,
-    CharBlock,
-    ChoiceBlock,
-    DateTimeBlock,
-    FieldBlock,
-    IntegerBlock,
-    ListBlock,
-    PageChooserBlock,
-    RawHTMLBlock,
-    RichTextBlock,
-    StreamBlock,
-    StructBlock,
-    StructValue,
-    TextBlock,
-    URLBlock,
-)
-
-from wagtail.models import Orderable, Page
-from wagtail.embeds.blocks import EmbedBlock
-from wagtail.images.api.fields import ImageRenditionField
-from wagtail.images.blocks import ImageChooserBlock
-from wagtail.snippets.blocks import SnippetChooserBlock
-"""class CustomImageChooserBlock(ImageChooserBlock):
-    pass"""
-
-from wagtail.images.blocks import ImageChooserBlock #as DefaultImageChooserBlock
-
-
 class ImageText(StructBlock):
     reverse = BooleanBlock(required=False)
     text = RichTextBlock()
@@ -106,7 +115,8 @@ class ImageText(StructBlock):
 class BodyBlock(StreamBlock):
     h1 = CharBlock()
     h2 = CharBlock()
-    paragraph = RichTextBlock()
+    paragraph = CustomRichTextBlock()
     image_text = ImageText()
     image_carousel = ListBlock(CustomImageChooserBlock())
     thumbnail_gallery = ListBlock(CustomImageChooserBlock())
+
