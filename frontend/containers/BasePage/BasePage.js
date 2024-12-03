@@ -69,9 +69,7 @@ const BasePage = ({ children, seo, shouldRenderSeo, wagtailUserbar }) => {
                             content={seoTwitterImage}
                         />
                     )}
-                    {!!seoMetaRobots && (
-                        <meta name="robots" content={seoMetaRobots.value} />
-                    )}
+                    <meta name="robots" content={seoMetaRobots.value} />
                     {!!canonicalLink && (
                         <link rel="canonical" href={canonicalLink} />
                     )}
