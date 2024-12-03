@@ -28,6 +28,15 @@ class ArticlePage(HeadlessPreviewMixin, BasePage):
 
     intro = RichTextField(blank=True, null=True, verbose_name=_("Intro"))
     body = StreamField(BodyBlock(), use_json_field=True, default=list)
+    body1 = RichTextField(
+        features=[
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "footnotes",  # Make sure this line is part of the features
+        ],
+    )
     tags = ClusterTaggableManager(through="ArticlePageTag", blank=True)
     language = models.CharField(max_length=10,
                                 choices=settings.LANGUAGES,
@@ -38,9 +47,11 @@ class ArticlePage(HeadlessPreviewMixin, BasePage):
     content_panels = BasePage.content_panels + [
         FieldPanel("intro"),
         FieldPanel('body'),
+        FieldPanel('body1'),
         FieldPanel('language', help_text='original language of the article'),
         InlinePanel("categories", label="Select from Fommes predefined categories"),
         FieldPanel("tags"),
+        InlinePanel('footnotes', label='Footnotes'),
     ]
 
     settings_panels = Page.settings_panels + [

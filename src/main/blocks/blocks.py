@@ -26,15 +26,15 @@ from wagtail.blocks import (
     URLBlock,
 )
 
-class FootnoteBlock(blocks.StructBlock):
-    icon = "footnote"  # Custom icon or use a Wagtail icon
-    url = blocks.URLBlock(required=False, help_text="Link URL for the footnote")
-    author_name = blocks.CharBlock(required=False, max_length=255, help_text="Author's name")
-    note_text = blocks.TextBlock(required=True, help_text="Text of the footnote")
+# to extend richtextblock
+import wagtail.admin.rich_text.editors.draftail.features as draftail_features
+from wagtail.admin.rich_text.converters.html_to_contentstate import InlineStyleElementHandler
+from wagtail import hooks
 
-    class Meta:
-        label = "Footnote"
-        icon = "link"  # Replace with a custom icon if needed
+from wagtail_footnotes.blocks import RichTextBlockWithFootnotes
+#from wagtail_footnotes.blocks import FootnoteBlock
+
+# 1. Use the register_rich_text_features hook.
 
 class CustomRichTextBlock(RichTextBlock):
     """
@@ -115,8 +115,7 @@ class ImageText(StructBlock):
 class BodyBlock(StreamBlock):
     h1 = CharBlock()
     h2 = CharBlock()
-    paragraph = CustomRichTextBlock()
+    #paragraph = RichTextBlockWithFootnotes(features=['h1', 'h2', 'h3', 'h4', 'bold', 'italic', 'link', 'footnotes'])
     image_text = ImageText()
     image_carousel = ListBlock(CustomImageChooserBlock())
     thumbnail_gallery = ListBlock(CustomImageChooserBlock())
-
