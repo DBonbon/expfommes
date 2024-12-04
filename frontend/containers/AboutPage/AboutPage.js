@@ -1,7 +1,7 @@
 import React, { PureComponent } from 'react';
 import PropTypes from 'prop-types';
 import { basePageWrap } from '../BasePage';
-import Layout from '../../components/Layout';
+import PageContent from '../../components/PageContent';
 import s from './AboutPage.module.css';
 
 
@@ -29,11 +29,10 @@ class AboutPage extends PureComponent {
     render() {
         const { companyName, image, seo, title, intro } = this.props;
         return (
-            <Layout title={title} intro={intro}>
-                <div className={s.Root}>
-                    <p>Company name: {companyName}</p>
-                </div>
-            </Layout>
+            <PageContent title={title} intro={intro}> {/* Pass title to PageContent */}
+            <p>Company name: {companyName}</p>
+            </PageContent>
+
         );
     }
 }

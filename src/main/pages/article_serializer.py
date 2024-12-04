@@ -6,6 +6,7 @@ from .base_serializer import BasePageSerializer
 from . import ArticlePage
 from wagtail.models import Page
 from wagtail_footnotes.models import Footnote
+from wagtail.rich_text import expand_db_html
 
 class FootnoteSerializer(serializers.ModelSerializer):
     class Meta:
@@ -44,3 +45,8 @@ class ArticlePageSerializer(BasePageSerializer):
         """ Returns the footnotes associated with the article page """
         footnotes = obj.footnotes.all()  # Query all related footnotes
         return FootnoteSerializer(footnotes, many=True).data
+
+    def get_children(self, obj):
+        """ Returns the child pages of the authors page """
+        children = obj.get_children().live().in_menu()  # Get only live pages that are in the menu
+        return ChildPageSerializer(children, many=True).data
