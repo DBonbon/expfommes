@@ -3,6 +3,14 @@ from .base_serializer import BasePageSerializer
 from . import CategoriesPage, CategorySerializer, ArticlePage
 from rest_framework import serializers
 from django.apps import apps  # Import to dynamically get ArticlePage model
+from wagtail.models import Page
+from wagtail.rich_text import expand_db_html
+
+class ChildPageSerializer(serializers.ModelSerializer):
+    """ Serializer for child pages """
+    class Meta:
+        model = Page
+        fields = ['id', 'title', 'url', 'full_url']  # Add any other fields you need
 
 class ArticleSerializer(serializers.ModelSerializer):
     full_path = serializers.SerializerMethodField()

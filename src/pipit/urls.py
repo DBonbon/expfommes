@@ -14,6 +14,7 @@ from main.views.error_500 import error_500_view
 from main.views.page_not_found import PageNotFoundView
 from nextjs.api import api_router
 from django.conf.urls.i18n import i18n_patterns
+from wagtail_footnotes import urls as footnotes_urls
 
 handler404 = PageNotFoundView.as_view()
 handler500 = error_500_view
@@ -67,6 +68,7 @@ urlpatterns += [
     path("wt/documents/", include(wagtaildocs_urls)),
     path("wt/sitemap.xml", sitemap, name="sitemap"),
     path("wt/health-check/", health_check, name="health_check"),
+    path("footnotes/", include(footnotes_urls)),
 ]
 
 urlpatterns += i18n_patterns(

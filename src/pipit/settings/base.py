@@ -62,7 +62,8 @@ INSTALLED_APPS = [
     "nextjs",
     "fields",
     "wagtail_localize",
-    "wagtail_localize.locales"
+    "wagtail_localize.locales",
+    'wagtail_footnotes',
 ]
 
 MIDDLEWARE = [
@@ -220,3 +221,28 @@ WAGTAIL_HEADLESS_PREVIEW = {
 # Sentry
 SENTRY_DSN: Optional[str] = None
 SENTRY_ENVIRONMENT: Optional[str] = None
+
+# Add detailed logging
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+        },
+    },
+
+    'loggers': {
+        'wagtail_footnotes': {
+            'handlers': ['console'],
+            'level': 'DEBUG',
+            'propagate': True,
+        },
+        'django.request': {
+            'handlers': ['console'],
+            'level': 'DEBUG',
+            'propagate': True,
+        },
+    },
+}
+

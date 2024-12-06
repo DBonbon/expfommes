@@ -133,3 +133,13 @@ Set Up NextUI in Your Project, add to _app.js:
 // pages/_app.js
 import { NextUIProvider } from '@nextui-org/react';
 import '../styles/global.css'; // Your global styles if needed
+
+
+close all ports on 3000 on power shell:
+
+Get-NetTCPConnection -LocalPort 3000 | ForEach-Object {
+    Stop-Process -Id (Get-Process -Id $_.OwningProcess).Id -Force
+}
+
+
+npm install react-world-flags
