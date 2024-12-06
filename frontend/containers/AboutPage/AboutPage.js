@@ -1,7 +1,7 @@
 import React, { PureComponent } from 'react';
 import PropTypes from 'prop-types';
 import { basePageWrap } from '../BasePage';
-import PageContent from '../../components/PageContent';
+import PageContent from '../../components/PageContent'
 import s from './AboutPage.module.css';
 
 

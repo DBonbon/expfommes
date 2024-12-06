@@ -20,3 +20,5 @@ from .authors import *  # NOQA
 from .authors_serializer import *  # NOQA
 from .author import *  # NOQA
 from .author_serializer import *  # NOQA
+from .utility import *  # NOQA
+from .utility_serializer import *  # NOQA
