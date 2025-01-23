@@ -7,6 +7,7 @@ from main.pages.base import BasePage
 from wagtail.images.api.fields import ImageRenditionField
 from wagtail.images.blocks import ImageChooserBlock
 from wagtail.snippets.blocks import SnippetChooserBlock
+from wagtail.fields import RichTextField
 ###test block for blog page
 from wagtail.blocks import (
     BooleanBlock,
@@ -25,6 +26,7 @@ from wagtail.blocks import (
     TextBlock,
     URLBlock,
 )
+
 
 # to extend richtextblock
 import wagtail.admin.rich_text.editors.draftail.features as draftail_features
@@ -115,7 +117,7 @@ class ImageText(StructBlock):
 class BodyBlock(StreamBlock):
     h1 = CharBlock()
     h2 = CharBlock()
-    #paragraph = RichTextBlockWithFootnotes(features=['h1', 'h2', 'h3', 'h4', 'bold', 'italic', 'link', 'footnotes'])
+    paragraph = RichTextBlockWithFootnotes(features=['h1', 'h2', 'h3', 'h4', 'bold', 'underscore', 'italic', 'link', 'footnotes'])
     image_text = ImageText()
     image_carousel = ListBlock(CustomImageChooserBlock())
     thumbnail_gallery = ListBlock(CustomImageChooserBlock())
