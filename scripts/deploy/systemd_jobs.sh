@@ -79,7 +79,7 @@ EOL
 echo "Creating PM2 systemd service for deploy user..."
 sudo tee \${SERVICE_DIR}/pm2-deploy.service > /dev/null <<EOL
 [Unit]
-Description=PM2 process manager for quartetsblog (deploy user)
+Description=PM2 process manager for $APP_NAME (deploy user)
 Documentation=https://pm2.keymetrics.io/
 After=network.target
 

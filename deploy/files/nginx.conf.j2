@@ -1,47 +1,73 @@
-# Uncomment this to rewrite other sites to your actual web URL:
-#server {
-#  listen 80;
-#  listen [::]:80;
-#  server_name {{ domain }};
-#  return 301 https://{{ domain }}$request_uri;
-#}
-
+# nginx.conf.j2:
 server {
   listen 80;
   listen [::]:80;
-  # Uncomment below to enable https:
-  #listen 443 ssl http2;
-  #listen [::]:443 ssl http2;
-  #ssl_certificate /etc/ssl/cloudnet/chain.crt;
-  #ssl_certificate_key /etc/ssl/cloudnet/cert.key;
-  #include /etc/nginx/ssl_config.conf;
-  #include /etc/nginx/acme-challenges.conf;
+  server_name {{ domain }};
+  #return 301 https://{{ domain }}$request_uri;
+}
+
+server {
+  listen 443 ssl http2;
+  listen [::]:443 ssl http2;
+
+  # SSL Settings
+  #ssl_protocols TLSv1.2 TLSv1.3;  # Use only modern and secure protocols
+  #ssl_prefer_server_ciphers on;
+  #ssl_ciphers 'ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384';
+  #ssl_session_cache shared:SSL:10m;
+  #ssl_session_timeout 1d;
+  #ssl_session_tickets off;
+  #ssl_stapling on;
+  #ssl_stapling_verify on;
+  #resolver 8.8.8.8 8.8.4.4 valid=300s;
+  #resolver_timeout 5s;
+  #ssl_dhparam /etc/ssl/certs/dhparam.pem;
+  #add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+
+  #ssl_certificate /etc/letsencrypt/live/{{ domain }}/fullchain.pem;
+  #ssl_certificate_key /etc/letsencrypt/live/{{ domain }}/privkey.pem;
+  #include /etc/nginx/snippets/acme-challenges.conf;
 
   server_name {{ domain }};
 
   root /mnt/persist/www/{{ project_slug }}/current/src;
 
-  #include /mnt/persist/nginx/frojd-protection.conf;
+  # Uncomment the following if frojd-protection is needed for restricted sections
+  # include /mnt/persist/nginx/frojd-protection.conf;
 
+  # Uncomment to serve Storybook (example setup)
   # location /storybook/ {
   #   auth_basic "Restricted";
   #   auth_basic_user_file /mnt/persist/nginx/conf.d/.htpasswd;
   #   alias {{ ansistrano_deploy_to }}/current/src/frontend/storybook-static/;
   # }
 
-  # Add this location block for footnotes
-  location /footnotes/ {
-    proxy_set_header Host $host:8081;
-    proxy_set_header X-Real-IP $remote_addr;
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    proxy_pass ${PYTHON_HOST}:8000/footnotes/;
-  }
-
   location /_next/static/ {
     expires 30d;
     access_log off;
     alias {{ ansistrano_deploy_to }}/current/src/frontend/.next/static/;
   }
+
+# Add this location block for footnotes
+ # location /footnotes/ {
+ #   proxy_set_header Host $host:8081;
+ #   proxy_set_header X-Real-IP $remote_addr;
+ #   proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+ #   proxy_pass ${PYTHON_HOST}:8000/footnotes/;
+ # }
+
+  location /footnotes/ {
+    include uwsgi_params;
+    uwsgi_pass unix:///run/uwsgi/app/{{ project_slug }}/socket;
+    add_header Cache-Control "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0";
+  }
+
+  location ^~ /.well-known/acme-challenge/ {
+    alias /var/www/letsencrypt/.well-known/acme-challenge/;
+    allow all;
+    default_type "text/plain";
+    }
+
 
   location /wt/static/ {
     expires 30d;
@@ -67,9 +93,9 @@ server {
     proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
     proxy_set_header REMOTE_USER $remote_user;
     proxy_set_header AUTH_TYPE Basic;
-    uwsgi_pass  unix:///run/uwsgi/app/{{ project_slug }}/socket;
+    uwsgi_pass unix:///run/uwsgi/app/{{ project_slug }}/socket;
     uwsgi_param UWSGI_SETENV ENVIRONMENT=production;
-    include     uwsgi_params;
+    include uwsgi_params;
   }
 
   location /_util/ {
@@ -80,9 +106,9 @@ server {
     proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
     proxy_set_header REMOTE_USER $remote_user;
     proxy_set_header AUTH_TYPE Basic;
-    uwsgi_pass  unix:///run/uwsgi/app/{{ project_slug }}/socket;
+    uwsgi_pass unix:///run/uwsgi/app/{{ project_slug }}/socket;
     uwsgi_param UWSGI_SETENV ENVIRONMENT=production;
-    include     uwsgi_params;
+    include uwsgi_params;
   }
 
   location ^~ /sitemap.xml {
@@ -93,9 +119,9 @@ server {
     proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
     proxy_set_header REMOTE_USER $remote_user;
     proxy_set_header AUTH_TYPE Basic;
-    uwsgi_pass  unix:///run/uwsgi/app/{{ project_slug }}/socket;
+    uwsgi_pass unix:///run/uwsgi/app/{{ project_slug }}/socket;
     uwsgi_param UWSGI_SETENV ENVIRONMENT=production;
-    include     uwsgi_params;
+    include uwsgi_params;
   }
 
   location / {
@@ -107,11 +133,16 @@ server {
     proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
     proxy_ignore_headers Cache-Control Set-Cookie Expires Vary;
     add_header X-Proxy-Cache $upstream_cache_status;
-    proxy_pass http://localhost:{{ pm2_application_count.stdout }};
+    proxy_pass http://localhost:{{ 3000+(pm2_application_count.stdout|int) }};
   }
 
-  # what to serve if upstream is not available or crashes
+  # What to serve if upstream is not available or crashes
   error_page 500 502 503 504 /static/50x.html;
+  location = /static/50x.html {
+    root /mnt/persist/www/{{ project_slug }}/current/src;
+  }
 }
 # Don't forget to restart nginx: "service nginx restart" if you change this file.
+
+
 

@@ -33,18 +33,18 @@ BASE_DIR="/mnt/persist"
 # Create directories
 sudo mkdir -p \${BASE_DIR}/nginx/conf.d
 sudo mkdir -p \${BASE_DIR}/nodejs
-sudo mkdir -p \${BASE_DIR}/www/quartetsblog/shared
-sudo mkdir -p \${BASE_DIR}/www/quartetsblog/releases
-sudo mkdir -p \${BASE_DIR}/www/quartetsblog/shared/media
-sudo mkdir -p \${BASE_DIR}/www/quartetsblog/shared/pm2
-sudo mkdir -p \${BASE_DIR}/www/quartetsblog/current/src
+sudo mkdir -p \${BASE_DIR}/www/$APP_NAME/shared
+sudo mkdir -p \${BASE_DIR}/www/$APP_NAME/releases
+sudo mkdir -p \${BASE_DIR}/www/$APP_NAME/shared/media
+sudo mkdir -p \${BASE_DIR}/www/$APP_NAME/shared/pm2
+sudo mkdir -p \${BASE_DIR}/www/$APP_NAME/current/src
 sudo mkdir -p \${BASE_DIR}/uwsgi/conf.d
 sudo mkdir -p \${BASE_DIR}/etc/
 sudo mkdir -p /run/uwsgi/app
 
 # Set permissions for deploy user
-sudo chown -R deploy:www-data \${BASE_DIR}/www/quartetsblog/shared
-sudo chmod -R 775 \${BASE_DIR}/www/quartetsblog/shared
+sudo chown -R deploy:www-data \${BASE_DIR}/www/$APP_NAME/shared
+sudo chmod -R 775 \${BASE_DIR}/www/$APP_NAME/shared
 sudo mkdir -p /run/uwsgi/app
 sudo chown deploy:www-data /run/uwsgi/app
 sudo chmod 775 /run/uwsgi/app
@@ -53,4 +53,5 @@ echo "Folder setup complete."
 EOF
 
 # Trigger systemd jobs setup remotely
-./systemd_jobs.sh "$LINODE_IP"
+echo "Passing Linode IP to install_packages.sh: $LINODE_IP"
+./install_packages.sh "$LINODE_IP"

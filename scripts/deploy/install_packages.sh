@@ -2,111 +2,58 @@
 
 # Load values from .env file
 if [ -f .env ]; then
-  source .env
+  export $(grep -v '^#' .env | xargs)
 else
   echo "Error: .env file not found."
   exit 1
 fi
 
-# Check if required environment variables are set
+# Check required variables
 if [ -z "$DEPLOY_USER" ] || [ -z "$SSH_KEY" ]; then
   echo "Error: Please set DEPLOY_USER and SSH_KEY in the .env file."
   exit 1
 fi
 
 if [ -z "$1" ]; then
-  echo "Error: Please provide the Linode IP as an argument."
+  echo "Error: Please provide the server IP as an argument."
   exit 1
 fi
 
-LINODE_IP="${1}"
+LINODE_IP="$1"
+echo "Installing packages on $LINODE_IP using SSH key $SSH_KEY..."
 
-echo "Using SSH key at $SSH_KEY to connect to $LINODE_IP as deploy user..."
+# Install packages remotely
+ssh -i "$SSH_KEY" -o StrictHostKeyChecking=no root@"$LINODE_IP" <<'EOF'
+  echo "Updating and installing required packages..."
+  apt-get update -y
+  apt-get upgrade -y
 
-# Use SSH to run systemd setup remotely on the Linode server
-ssh -i $SSH_KEY -o StrictHostKeyChecking=no deploy@$LINODE_IP /bin/bash <<EOF
-# Variables for the service files and directories
-SERVICE_DIR="/etc/systemd/system"
+  # Install required packages
+  apt install -y nginx uwsgi uwsgi-plugin-python3 python3 python3-pip python3-venv python3-apt postgresql postgresql-contrib postgis gdal-bin nodejs npm
 
-# Nginx systemd job
-echo "Creating Nginx systemd service..."
+  # Set up Node.js 20.x repository
+  curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+  apt install -y nodejs
 
-sudo tee \${SERVICE_DIR}/nginx.service > /dev/null <<EOL
-[Unit]
-Description=A high performance web server and a reverse proxy server
-After=network.target
+  # Install PM2 globally
+  npm install -g pm2
 
-[Service]
-Type=forking
-ExecStart=/usr/sbin/nginx -c /mnt/persist/nginx/conf.d/quartetsblog.conf
-ExecReload=/usr/sbin/nginx -s reload
-ExecStop=/usr/sbin/nginx -s stop
-PIDFile=/run/nginx.pid
+  # Install Git
+  apt install -y git
 
-[Install]
-WantedBy=multi-user.target
-EOL
-
-# uWSGI Emperor systemd job (Emperor Mode)
-echo "Creating uWSGI Emperor systemd service..."
-
-sudo tee \${SERVICE_DIR}/uwsgi.service > /dev/null <<EOL
-[Unit]
-Description=uWSGI Emperor service
-After=network.target
-
-[Service]
-ExecStart=/usr/bin/uwsgi --emperor /etc/uwsgi/apps-enabled
-Restart=always
-KillSignal=SIGQUIT
-Type=notify
-StandardError=syslog
-NotifyAccess=all
-
-[Install]
-WantedBy=multi-user.target
-EOL
-
-# PM2 systemd job
-echo "Creating PM2 systemd service..."
-
-sudo tee \${SERVICE_DIR}/pm2-deploy.service > /dev/null <<EOL
-[Unit]
-Description=PM2 process manager for Node.js
-After=network.target
-
-[Service]
-User=deploy
-Restart=always
-ExecStart=/usr/local/bin/pm2 resurrect
-ExecReload=/usr/local/bin/pm2 reload all
-ExecStop=/usr/local/bin/pm2 kill
-
-[Install]
-WantedBy=multi-user.target
-EOL
-
-# Ensure the apps-available and apps-enabled directories exist for uWSGI
-echo "Creating uWSGI directories for apps-available and apps-enabled..."
-sudo mkdir -p /etc/uwsgi/apps-available /etc/uwsgi/apps-enabled
-
-# Reload systemd to apply the changes
-echo "Reloading systemd daemon to apply the new jobs..."
-sudo systemctl daemon-reload
-
-# Enable services so they start on boot
-echo "Enabling Nginx, uWSGI, and PM2 services to start on boot..."
-sudo systemctl enable nginx
-sudo systemctl enable uwsgi
-sudo systemctl enable pm2-deploy
-
-# Start the services
-echo "Starting Nginx, uWSGI, and PM2 services..."
-sudo systemctl start nginx
-sudo systemctl start uwsgi
-sudo systemctl start pm2-deploy
-
-echo "Systemd jobs setup complete."
+  # Confirm installations
+  echo "Verifying installations..."
+  nginx -v
+  uwsgi --version
+  python3 --version
+  pip3 --version
+  psql --version
+  node -v
+  npm -v
+  pm2 -v
+  git --version
+  echo "Package installation completed."
 EOF
 
-./folders_setup.sh "$linode_ip"
+echo "Debug: LINODE_IP before calling systemd_jobs.sh: $LINODE_IP"
+./systemd_jobs.sh "$LINODE_IP"

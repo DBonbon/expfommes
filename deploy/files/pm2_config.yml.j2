@@ -5,8 +5,8 @@ apps:
     exec_mode: cluster
     instances: 0
     max_memory_restart: "350M"
-    uid: 'deploy'
-    gid: 'www-data'
+    #uid: 'deploy'
+    #gid: 'www-data'
     env:
       PORT: {{ 3000+(pm2_application_count.stdout|int) }}
       NODE_ENV: production

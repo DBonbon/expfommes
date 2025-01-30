@@ -162,7 +162,7 @@ Testing from local machine:
 
       ssh -L 3001:localhost:3001 deploy@your-linode-ip
 
-
+c
 /mnt/persist/nodejs/quartetsblog.yml
 
 ##

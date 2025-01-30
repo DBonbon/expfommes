@@ -6,7 +6,7 @@ if [ -z "$1" ]; then
   exit 1
 fi
 
-linode_ip=$1
+LINODE_IP="$1"  # Standardized variable name
 
 # Load values from .env file
 if [ -f .env ]; then
@@ -17,10 +17,10 @@ else
 fi
 
 # Copy SSH Key to Linode and create deploy user
-scp -o StrictHostKeyChecking=no -i $SSH_KEY $SSH_KEY.pub root@$linode_ip:/tmp
+scp -o StrictHostKeyChecking=no -i "$SSH_KEY" "$SSH_KEY.pub" root@$LINODE_IP:/tmp
 
 # SSH into the Linode to create the deploy user and set up SSH keys
-ssh -o StrictHostKeyChecking=no -i $SSH_KEY root@$linode_ip /bin/bash <<EOF
+ssh -o StrictHostKeyChecking=no -i "$SSH_KEY" root@$LINODE_IP /bin/bash <<EOF
 echo "Root user logged in."
 
 # Create deploy user if it doesn't exist
@@ -44,12 +44,11 @@ rm /tmp/$(basename $SSH_KEY).pub
 echo "deploy ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/deploy
 chmod 440 /etc/sudoers.d/deploy
 
-# Confirmation message
 echo "SSH key and sudo setup completed for deploy user."
 EOF
 
 # Confirm SSH Connection for deploy user
-ssh -o StrictHostKeyChecking=no -i $SSH_KEY deploy@$linode_ip "echo 'SSH connection successful for deploy user.'"
+ssh -o StrictHostKeyChecking=no -i "$SSH_KEY" deploy@$LINODE_IP "echo 'SSH connection successful for deploy user.'"
 
 if [ $? -eq 0 ]; then
   echo "SSH connection confirmed for deploy user."
@@ -60,5 +59,6 @@ fi
 
 echo "Deploy user setup completed."
 
-# Trigger install_packages.sh and pass Linode IP
-./install_packages.sh "$linode_ip"
+# Trigger authorized_keys.sh and pass Linode IP
+echo "Passing Linode IP to authorized_keys.sh: $LINODE_IP"
+./authorized_keys.sh "$LINODE_IP"
