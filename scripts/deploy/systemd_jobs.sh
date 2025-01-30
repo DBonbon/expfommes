@@ -30,23 +30,11 @@ UWSGI_CONF_DIR="/etc/uwsgi"
 UWSGI_APPS_AVAILABLE="\$UWSGI_CONF_DIR/apps-available"
 UWSGI_APPS_ENABLED="\$UWSGI_CONF_DIR/apps-enabled"
 
-# Nginx systemd job
-echo "Creating Nginx systemd service..."
-sudo tee \${SERVICE_DIR}/nginx.service > /dev/null <<EOL
-[Unit]
-Description=A high performance web server and a reverse proxy server
-After=network.target
-
-[Service]
-Type=forking
-ExecStart=/usr/sbin/nginx -c /etc/nginx/nginx.conf
-ExecReload=/usr/sbin/nginx -s reload
-ExecStop=/usr/sbin/nginx -s stop
-PIDFile=/run/nginx.pid
-
-[Install]
-WantedBy=multi-user.target
-EOL
+# Ensure the default systemd job is used for NGINX
+echo "Ensuring default NGINX systemd job is in place..."
+sudo systemctl disable nginx --now
+sudo rm -f \${SERVICE_DIR}/nginx.service
+sudo systemctl enable nginx --now
 
 # Ensure directories for uWSGI apps-available and apps-enabled exist
 echo "Ensuring uWSGI apps-available and apps-enabled directories exist..."
@@ -54,7 +42,7 @@ sudo mkdir -p \$UWSGI_APPS_AVAILABLE \$UWSGI_APPS_ENABLED
 
 # Create a symlink from apps-available to apps-enabled
 echo "Creating a symlink from apps-available to apps-enabled..."
-sudo ln -s \$UWSGI_APPS_AVAILABLE \$UWSGI_APPS_ENABLED
+sudo ln -sf \$UWSGI_APPS_AVAILABLE \$UWSGI_APPS_ENABLED
 
 # uWSGI systemd job with Emperor mode
 echo "Creating uWSGI systemd service with Emperor mode..."
@@ -109,16 +97,16 @@ echo "Reloading systemd daemon to apply the new jobs..."
 sudo systemctl daemon-reload
 
 # Enable services so they start on boot
-echo "Enabling Nginx, uWSGI, and PM2 services to start on boot..."
+echo "Enabling NGINX, uWSGI, and PM2 services to start on boot..."
 sudo systemctl enable nginx
 sudo systemctl enable uwsgi
 sudo systemctl enable pm2-deploy
 
 # Start the services
-echo "Starting Nginx, uWSGI, and PM2 services..."
-sudo systemctl start nginx
-sudo systemctl start uwsgi
-sudo systemctl start pm2-deploy
+echo "Starting NGINX, uWSGI, and PM2 services..."
+sudo systemctl restart nginx
+sudo systemctl restart uwsgi
+sudo systemctl restart pm2-deploy
 
 echo "Systemd jobs setup complete."
 EOF
