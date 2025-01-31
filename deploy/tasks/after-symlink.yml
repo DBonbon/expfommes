@@ -14,14 +14,14 @@
 - name: Run npm install for Next.js
   shell: "npm install"
   args:
-    chdir: "{{ ansistrano_release_path.stdout }}/src/frontend"
+    chdir: "{{ ansistrano_release_path.stdout }}/frontend"
   become: yes
   become_user: deploy
 
 - name: Run npm audit fix for Next.js
   shell: "npm audit fix"
   args:
-    chdir: "{{ ansistrano_release_path.stdout }}/src/frontend"
+    chdir: "{{ ansistrano_release_path.stdout }}/frontend"
   become: yes
   become_user: deploy
   ignore_errors: yes  # Ignore non-zero return codes

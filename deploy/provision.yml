@@ -76,66 +76,95 @@
       register: pm2_application_count
 
     # PostgreSQL Configuration
-    - name: Configure PostgreSQL authentication (pg_hba.conf)
+    - name: PostgreSQL Configuration
       block:
-        # Ensure root can access PostgreSQL without a password
-        - name: Allow root user to access PostgreSQL without a password
-          lineinfile:
-            path: /etc/postgresql/{{ postgresql_version }}/main/pg_hba.conf
-            insertafter: '^# "local" is for Unix domain socket connections only'
-            line: 'local   all   all   peer'
+        # 1️⃣ Install PostgreSQL and PostGIS
+        - name: Install PostgreSQL and PostGIS
+          apt:
+            name:
+              - postgresql
+              - postgresql-contrib
+              - postgis
+            state: present
+            update_cache: yes
 
-        # Ensure postgres user can authenticate without a password
-        - name: Allow postgres user to authenticate without a password
-          lineinfile:
-            path: /etc/postgresql/{{ postgresql_version }}/main/pg_hba.conf
-            regexp: '^local\s+all\s+postgres\s+\w+'
-            line: 'local   all   postgres   peer'
-            owner: postgres
-            group: postgres
-            mode: '0644'
-      notify: Restart PostgreSQL
+        # 2️⃣ Ensure PostgreSQL is running
+        - name: Ensure PostgreSQL service is started and enabled
+          service:
+            name: postgresql
+            state: started
+            enabled: yes
 
-    - name: Restart PostgreSQL to apply authentication changes
-      service:
-        name: postgresql
-        state: restarted
+        # 3️⃣ Modify `pg_hba.conf` to Enable Password Authentication
+        - name: Configure PostgreSQL authentication (pg_hba.conf)
+          block:
+            - name: Ensure PostgreSQL allows password authentication
+              lineinfile:
+                path: /etc/postgresql/{{ postgresql_version }}/main/pg_hba.conf
+                regexp: '^local\s+all\s+all\s+peer'
+                line: 'local   all   all   md5'
+                owner: postgres
+                group: postgres
+                mode: '0644'
 
-    - name: Verify PostgreSQL authentication
-      command: sudo -u postgres psql -c "SELECT 'Authentication successful' AS status;"
-      register: pg_auth_test
-      changed_when: false
-      ignore_errors: true
+            - name: Allow deploy user to authenticate with password
+              lineinfile:
+                path: /etc/postgresql/{{ postgresql_version }}/main/pg_hba.conf
+                insertafter: '^# IPv4 local connections:'
+                line: 'host all {{ database_user }} 0.0.0.0/0 md5'
 
-    - name: Fail if PostgreSQL authentication test fails
-      fail:
-        msg: "PostgreSQL authentication failed! The 'postgres' user could not log in without a password."
-      when: pg_auth_test.rc != 0
+          notify: Restart PostgreSQL
 
-    # Create PostgreSQL database
-    - name: Create PostgreSQL database
-      postgresql_db:
-        name: "{{ database_name }}"
-        lc_collate: en_US.utf8
-        lc_ctype: en_US.utf8
-        template: template0
-      become_user: postgres
+        # 4️⃣ Restart PostgreSQL to Apply Changes
+        - name: Restart PostgreSQL
+          service:
+            name: postgresql
+            state: restarted
 
-    # Create PostgreSQL user
-    - name: Create PostgreSQL user
-      postgresql_user:
-        name: "{{ database_user }}"
-        password: "{{ database_password }}"
-        db: "{{ database_name }}"
-      become_user: postgres
+        # 5️⃣ Verify PostgreSQL Authentication
+        - name: Verify PostgreSQL authentication
+          command: sudo -u postgres psql -c "SELECT 'Authentication successful' AS status;"
+          register: pg_auth_test
+          changed_when: false
+          ignore_errors: true
 
-    - name: Grant privileges to PostgreSQL user
-      postgresql_privs:
-        db: "{{ database_name }}"
-        role: "{{ database_user }}"
-        privs: ALL
-        type: database
-      become_user: postgres
+        - name: Fail if PostgreSQL authentication test fails
+          fail:
+            msg: "PostgreSQL authentication failed! The 'postgres' user could not log in without a password."
+          when: pg_auth_test.rc != 0
+
+        # 6️⃣ Create PostgreSQL Database
+        - name: Create PostgreSQL database
+          postgresql_db:
+            name: "{{ database_name }}"
+            lc_collate: en_US.utf8
+            lc_ctype: en_US.utf8
+            template: template0
+          become_user: postgres
+
+        # 7️⃣ Create PostgreSQL User
+        - name: Create PostgreSQL user
+          postgresql_user:
+            name: "{{ database_user }}"
+            password: "{{ database_password }}"
+            db: "{{ database_name }}"
+          become_user: postgres
+
+        # 8️⃣ Grant Superuser Privileges to the Deploy User
+        - name: Grant deploy user superuser privileges
+          postgresql_user:
+            name: "{{ database_user }}"
+            role_attr_flags: SUPERUSER
+          become_user: postgres
+
+        # 9️⃣ Enable PostGIS Extension
+        - name: Enable PostGIS extension
+          postgresql_ext:
+            name: postgis
+            db: "{{ database_name }}"
+          become_user: postgres
+
+      tags: postgres
 
     # uWSGI Configuration
     - name: Configure uWSGI
@@ -192,7 +221,14 @@
         - "/etc/nginx/sites-available/{{ project_slug }}.conf"
         - "/etc/nginx/sites-enabled/{{ project_slug }}.conf"
 
-# COMMENT OUT ACME & SSL CONFIGURATION
+    # pm2 template
+    - name: Copies pm2 config
+      template:
+        src: "files/pm2_config.yml.j2"
+        dest: "/mnt/persist/nodejs/{{ project_slug }}.yml"
+        mode: 0664
+
+    # COMMENT OUT ACME & SSL CONFIGURATION
 # - name: Create directory for ACME challenges
 #   file:
 #     path: /var/www/letsencrypt/.well-known/acme-challenge

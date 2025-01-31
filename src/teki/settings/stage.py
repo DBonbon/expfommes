@@ -1,11 +1,11 @@
 """
-Write prod settings here, or override base settings
+Write stage settings here, or override base settings
 """
 import sentry_sdk
 from sentry_sdk import configure_scope
 from sentry_sdk.integrations.django import DjangoIntegration
 
-from pipit.settings.base import *  # NOQA
+from teki.settings.base import *  # NOQA
 
 
 DEBUG = False
@@ -74,18 +74,19 @@ SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
 
 # Email notification url
-WAGTAILADMIN_BASE_URL = "https://fommes.org"
+WAGTAILADMIN_BASE_URL = "https://stage.fommes.org"
 
 # Sentry
 SENTRY_DSN = get_env("SENTRY_DSN", required=True)
-SENTRY_ENVIRONMENT = "prod"
+SENTRY_ENVIRONMENT = "stage"
 
 sentry_sdk.init(
     dsn=SENTRY_DSN,
     release=APP_VERSION,
     environment=SENTRY_ENVIRONMENT,
+    debug=True,
     integrations=[DjangoIntegration()],
-    traces_sample_rate=0.1,
+    traces_sample_rate=1.0,
 )
 
 # Add sentry to logging

@@ -9,7 +9,7 @@ from wagtail.rich_text import LinkHandler
 def insert_global_admin_css():
     return format_html(
         '<link rel="stylesheet" type="text/css" href="{}">',
-        static("pipit/admin-overrides.css"),
+        static("teki/admin-overrides.css"),
     )
 
 @hooks.register('register_rich_text_features')
