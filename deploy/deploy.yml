@@ -1,9 +1,10 @@
 ---
 - name: Deploy Django and Next.js application
   hosts: all
+  become: true
 
   vars:
-    ansistrano_deploy_from: "{{ playbook_dir }}/../src"
+    ansistrano_deploy_from: "{{ playbook_dir }}/../src"  # Only deploy backend from src
     ansistrano_keep_releases: 3
     ansistrano_deploy_via: rsync
     ansistrano_after_setup_tasks_file: "tasks/after-setup.yml"
@@ -11,6 +12,17 @@
     ansistrano_after_symlink_tasks_file: "tasks/after-symlink.yml"
 
     ansistrano_allow_anonymous_stats: no
+
+  pre_tasks:
+    - name: Sync frontend separately
+      synchronize:
+        src: "{{ playbook_dir }}/../frontend/"
+        dest: "{{ ansistrano_deploy_to }}/shared/frontend"
+        rsync_opts:
+          - "--delete"
+          - "--exclude=.env"
+          - "--exclude=.next/"
+          - "--exclude=node_modules/"
+
   roles:
     - { role: ansistrano.deploy }
-

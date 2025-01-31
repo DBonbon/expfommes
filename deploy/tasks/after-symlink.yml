@@ -29,7 +29,7 @@
 - name: Run npm build for Next.js
   shell: "npm run build"
   args:
-    chdir: "{{ ansistrano_release_path.stdout }}/src/frontend"
+    chdir: "{{ ansistrano_release_path.stdout }}/frontend"
   become: yes
   become_user: deploy
 

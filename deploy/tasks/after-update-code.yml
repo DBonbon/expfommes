@@ -12,6 +12,18 @@
     dest: "{{ ansistrano_release_path.stdout }}/src/.env"
     state: link
 
+- name: Ensure frontend directory exists in release
+  file:
+    src: "{{ ansistrano_shared_path }}/frontend"
+    dest: "{{ ansistrano_release_path.stdout }}/frontend"
+    state: link
+
+- name: Symlink frontend directory into current release
+  file:
+    src: "{{ ansistrano_shared_path }}/frontend"
+    dest: "{{ ansistrano_release_path.stdout }}/frontend"
+    state: link
+
 - name: Symlink Next.js .env (Fix frontend path)
   file:
     src: "{{ ansistrano_shared_path }}/.env.next"
@@ -34,8 +46,13 @@
     path="{{ ansistrano_release_path.stdout }}/frontend/"
     production=yes
 
+#- name: Run Migrations
+#  shell: "{{ ansistrano_shared_path }}/venv/bin/python {{ ansistrano_release_path.stdout }}/src/manage.py migrate --noinput"
+
 - name: Run Migrations
   shell: "{{ ansistrano_shared_path }}/venv/bin/python {{ ansistrano_release_path.stdout }}/src/manage.py migrate --noinput"
+  become: yes
+  become_user: deploy
 
 - name: Update wagtail search index
   shell: "{{ ansistrano_shared_path }}/venv/bin/python {{ ansistrano_release_path.stdout }}/src/manage.py update_index"
