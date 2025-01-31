@@ -11,10 +11,37 @@
     name: uwsgi
     state: restarted
 
-- name: Restart PM2 app
+- name: Run npm install for Next.js
+  shell: "npm install"
+  args:
+    chdir: "{{ ansistrano_release_path.stdout }}/src/frontend"
   become: yes
-  become_user: root
-  shell: "pm2 restart {{ project_slug }}"
+  become_user: deploy
+
+- name: Run npm audit fix for Next.js
+  shell: "npm audit fix"
+  args:
+    chdir: "{{ ansistrano_release_path.stdout }}/src/frontend"
+  become: yes
+  become_user: deploy
+  ignore_errors: yes  # Ignore non-zero return codes
+
+- name: Run npm build for Next.js
+  shell: "npm run build"
+  args:
+    chdir: "{{ ansistrano_release_path.stdout }}/src/frontend"
+  become: yes
+  become_user: deploy
+
+- name: Reload PM2 app
+  become: yes
+  become_user: deploy
+  shell: "pm2 reload /mnt/persist/nodejs/{{ project_slug }}.yml"
+
+- name: Save PM2 process list
+  become: yes
+  become_user: deploy
+  shell: "pm2 save"
 
 - name: Restart Nginx
   become: yes

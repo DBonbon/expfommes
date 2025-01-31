@@ -1,19 +1,27 @@
+- name: Ensure deploy user owns all files under /mnt/persist/www/
+  become: true
+  file:
+    path: /mnt/persist/www/
+    owner: deploy
+    group: www-data
+    recurse: yes
+
 - name: Symlink Django .env
   file:
     src: "{{ ansistrano_shared_path }}/.env"
     dest: "{{ ansistrano_release_path.stdout }}/src/.env"
     state: link
 
-- name: Symlink Next .env
+- name: Symlink Next.js .env (Fix frontend path)
   file:
     src: "{{ ansistrano_shared_path }}/.env.next"
-    dest: "{{ ansistrano_release_path.stdout }}/src/frontend/.env.local"
+    dest: "{{ ansistrano_release_path.stdout }}/frontend/.env.local"
     state: link
 
 - name: Symlink media
   file:
     src: "{{ ansistrano_shared_path }}/media"
-    dest: "{{ ansistrano_release_path.stdout }}/src/media"
+    dest: "{{ ansistrano_release_path.stdout }}/media"
     state: link
 
 - name: Install dependencies in virtualenv
@@ -23,7 +31,7 @@
 
 - name: Install node modules
   npm:
-    path="{{ ansistrano_release_path.stdout }}/src/frontend/"
+    path="{{ ansistrano_release_path.stdout }}/frontend/"
     production=yes
 
 - name: Run Migrations
@@ -32,3 +40,13 @@
 - name: Update wagtail search index
   shell: "{{ ansistrano_shared_path }}/venv/bin/python {{ ansistrano_release_path.stdout }}/src/manage.py update_index"
 
+# Create a superuser after migrations
+- name: Create Django superuser
+  shell: |
+    echo "from django.contrib.auth import get_user_model; \
+    User = get_user_model(); \
+    User.objects.filter(username='admin').exists() or \
+    User.objects.create_superuser('admin', '', 'password')" | \
+    {{ ansistrano_shared_path }}/venv/bin/python {{ ansistrano_release_path.stdout }}/src/manage.py shell
+  become: yes
+  become_user: deploy
