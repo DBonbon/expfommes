@@ -140,7 +140,7 @@ just updated :
 - src/main/templates/500.html
 - src/main/templates/email/test_send.txt
 - src/main/templates/partials/sentry.html
-- src/pipit/templates/commands/new-page/
+- src/teki/templates/commands/new-page/
 
 # Exclude specific deploy files
 - deploy/files/uwsgi.ini.j2
