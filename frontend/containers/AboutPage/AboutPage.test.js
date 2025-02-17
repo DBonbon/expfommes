@@ -1,14 +1,11 @@
 import { render, /* screen */ } from '@testing-library/react';
 import AboutPage from './';
 // import data from './AboutPage.data';
+// containers/AboutPage/AboutPage.test.js
+import { renderWithContext, defaultMockData } from '../../test-utils/test-wrapper';
 
 describe('<AboutPage />', () => {
-    it('Renders an empty AboutPage', () => {
-        render(<AboutPage />);
+    it('renders AboutPage', () => {
+        renderWithContext(<AboutPage {...defaultMockData} />);
     });
-
-    // it('Renders AboutPage with data', () => {
-    //     const { container } = render(<AboutPage {...data} />);
-    //     expect(container).toMatchSnapshot();
-    // });
 });
