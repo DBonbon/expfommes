@@ -6,7 +6,7 @@ import ImageText from "../ImageText";
 import BaseImage from '../BaseImage';
 import ImageCarousel from '../ImageCarousel'; // Import ImageCarousel
 
-const StreamField = ({ streamField }) => {
+const StreamField = ({ streamField = [] }) => {
     //console.log("StreamField Render:", { streamField });
 
     if (!streamField || streamField.length === 0) {
@@ -45,10 +45,6 @@ const StreamField = ({ streamField }) => {
 
 StreamField.propTypes = {
     streamField: PropTypes.array.isRequired,
-};
-
-StreamField.defaultProps = {
-    streamField: [],
 };
 
 export default StreamField;

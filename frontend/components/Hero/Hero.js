@@ -1,21 +1,21 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import s from './Hero.module.css';
-import logo from '../../public/img/logo.svg';
+import logo from '../../public/image/logo.svg';
 
 import i18n from '../../i18n';
 
-const Hero = ({ title }) => (
+const Hero = ({ title = '' }) => (
     <div className={s.Container}>
-        <img
+        <image
             className={s.Logo}
             src={logo.src}
             width={logo.width}
             heigh={logo.height}
         />
         <h1 className={s.Title}>
-            <img
-                src={'/img/white_circle.png'}
+            <image
+                src={'/image/white_circle.png'}
                 alt="Logo"
                 className={s.TitleIcon}
             />
@@ -27,10 +27,6 @@ const Hero = ({ title }) => (
 
 Hero.propTypes = {
     title: PropTypes.string.isRequired,
-};
-
-Hero.defaultProps = {
-    title: '',
 };
 
 export default Hero;

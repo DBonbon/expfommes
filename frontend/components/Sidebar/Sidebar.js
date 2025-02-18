@@ -21,7 +21,17 @@ SidebarItem.propTypes = {
 };
 
 // Main Sidebar component
-const Sidebar = ({ items, title, baseRoute }) => {
+const Sidebar = ({ items = [], title = 'Browse Items', baseRoute = '' }) => {
+    // Early return with fallback UI when items array is empty or missing
+    if (!items || items.length === 0) {
+        return (
+            <aside className={s.Sidebar}>
+                <h2 className={s.Title}>{title}</h2>
+                <p className={s.EmptyMessage}>No menu items available</p>
+            </aside>
+        );
+    }
+
     return (
         <aside className={s.Sidebar}>
             <h2 className={s.Title}>{title}</h2>
@@ -37,18 +47,13 @@ const Sidebar = ({ items, title, baseRoute }) => {
 Sidebar.propTypes = {
     items: PropTypes.arrayOf(
         PropTypes.shape({
-            name: PropTypes.string.isRequired, // Display name of the item
-            slug: PropTypes.string.isRequired, // URL slug for linking to the detail page
-            type: PropTypes.string, // Optional type to construct URL (e.g., "products", "categories")
+            name: PropTypes.string.isRequired,
+            slug: PropTypes.string.isRequired,
+            type: PropTypes.string,
         })
-    ).isRequired,
+    ),
     title: PropTypes.string,
-    baseRoute: PropTypes.string, // Base route for consistent routing if `type` is not provided
-};
-
-Sidebar.defaultProps = {
-    title: 'Browse Items',
-    baseRoute: '', // No default base route so it falls back on item.type if available
+    baseRoute: PropTypes.string,
 };
 
 export default Sidebar;

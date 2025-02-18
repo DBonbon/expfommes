@@ -1,14 +1,16 @@
-import { render, /* screen */ } from '@testing-library/react';
+// components/Sidebar/Sidebar.test.js
+import { render /* screen */ } from '@testing-library/react';
 import SideBar from './';
-// import data from './SideBar.data';
+import { mockSidebarItems } from '../../__mocks__/components/sidebar/sidebarData';
 
 describe('<SideBar />', () => {
     it('Renders an empty SideBar', () => {
-        render(<SideBar />);
+        const { container } = render(<SideBar />);
+        // No assertions - just checking if it renders without errors
     });
 
-    // it('Renders SideBar with data', () => {
-    //     const { container } = render(<SideBar {...data} />);
-    //     expect(container).toMatchSnapshot();
-    // });
+    it('Renders SideBar with data', () => {
+        const { container } = render(<SideBar items={mockSidebarItems} />);
+        // No assertions - just checking if it renders without errors
+    });
 });

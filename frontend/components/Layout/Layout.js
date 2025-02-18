@@ -6,7 +6,7 @@ import Header from '../header';
 import Footer from '../footer';
 import PageContent from '../PageContent';
 
-const Layout = ({ title, intro, authorImage, children, primaryPages, locales }) => {
+const Layout = ({ title = '', intro = '', authorImage = null, children, primaryPages = [], locales = [] }) => {
   return (
     <div className={`${s.Root} flex flex-col min-h-screen`}>
       {/* Pass primaryPages and locales to Header */}
@@ -33,14 +33,6 @@ Layout.propTypes = {
   children: PropTypes.node,
   primaryPages: PropTypes.arrayOf(PropTypes.object),
   locales: PropTypes.arrayOf(PropTypes.object),
-};
-
-Layout.defaultProps = {
-  title: '',
-  intro: '',
-  authorImage: null,
-  primaryPages: [],
-  locales: [],
 };
 
 export default Layout;

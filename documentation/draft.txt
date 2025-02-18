@@ -1,0 +1,15 @@
+/components
+    /images
+      imageData.js
+    /navigation
+      menuData.js
+    /forms
+      formData.js
+  /api
+    apiResponses.js
+  index.js  (exports everything)
+
+mkdir -p components/images && mkdir -p components/navigation && mkdir -p components/forms
+
+  mkdir api && components/images/ && componenets/navigation && componenets/forms
+  touch index.js && touch components/images/menueData.js && touch api/apiResponses.js && touch components/navigation/menuData.js && touch componenets/forms/formData.js

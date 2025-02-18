@@ -4,7 +4,7 @@ import PageTitle from '../PageTitle/PageTitle';
 import PageIntro from '../PageIntro/PageIntro';
 import s from './PageHeader.module.css';
 
-const PageHeader = ({ title, intro }) => {
+const PageHeader = ({ title = '', intro = '' }) => {
     return (
         <div className={s.HeaderContainer}>
             <PageTitle title={title} />
@@ -16,11 +16,6 @@ const PageHeader = ({ title, intro }) => {
 PageHeader.propTypes = {
     title: PropTypes.string,
     intro: PropTypes.string,
-};
-
-PageHeader.defaultProps = {
-    title: '',
-    intro: '',
 };
 
 export default PageHeader;
