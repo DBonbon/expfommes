@@ -1,12 +1,14 @@
-// components/PageTitle/PageTitle.test.js
-import { render } from '@testing-library/react';
+import { render, /* screen */ } from '@testing-library/react';
 import PageTitle from './';
-const simpleMock = require('../../utils/simple-mock');
+// import data from './PageTitle.data';
 
 describe('<PageTitle />', () => {
-  it('Renders with mock data', () => {
-    const mockProps = simpleMock.createPageTitleProps();
-    render(<PageTitle {...mockProps} />);
-    // If it renders without crashing, the test passes
-  });
+    it('Renders an empty PageTitle', () => {
+        render(<PageTitle />);
+    });
+
+    // it('Renders PageTitle with data', () => {
+    //     const { container } = render(<PageTitle {...data} />);
+    //     expect(container).toMatchSnapshot();
+    // });
 });

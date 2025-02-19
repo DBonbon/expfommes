@@ -1,6 +1,6 @@
 // __mocks__/containers/enhancedMockDataGenerator.js
-import { mockDataByType } from './mockDataByType';
-import { mockRegistry, complexTypeDefinitions } from '../mocksRegistry';
+import { mockDataByType } from '../__mocks__/containers/mockDataByType';
+import { mockRegistry, complexTypeDefinitions } from './mocksRegistry';
 /**
  * Enhanced mock data generator that supports complex types
  * and component-specific schemas
