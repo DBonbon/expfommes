@@ -1,14 +1,17 @@
-import { render /* screen */ } from '@testing-library/react';
-import NotFoundPage from './';
-// import data from './NotFoundPage.data';
+// NotFoundPagePage.test.js
+import React from 'react';
+import { renderWithContext } from '../../test-utils/test-wrapper';
+import NotFoundPagePage from './NotFoundPagePage';
+import { getComponentProps } from '../../utils/testUtils';
 
-describe('<NotFoundPage />', () => {
-    it('Renders an empty NotFoundPage', () => {
-        render(<NotFoundPage />);
+describe('<NotFoundPagePage />', () => {
+  it('renders NotFoundPagePage', () => {
+    const mockProps = getComponentProps(NotFoundPagePage);
+    
+    const { container } = renderWithContext(<NotFoundPagePage />, {
+      pageContextProps: mockProps
     });
-
-    // it('Renders NotFoundPage with data', () => {
-    //     const { container } = render(<NotFoundPage {...data} />);
-    //     expect(container).toMatchSnapshot();
-    // });
+    
+    expect(container.firstChild).not.toBeNull();
+  });
 });

@@ -1,6 +1,7 @@
 // test-utils/test-wrapper.js
 import { render } from '@testing-library/react';
 import { PageContextProvider } from '../api/PageContext';
+import { defaultMockData } from '../__mocks__/globalMockData';
 
 // Mock router setup
 const mockRouter = {
@@ -28,23 +29,6 @@ jest.mock('next/router', () => ({
     useRouter: () => mockRouter
 }));
 
-// Base mock data that any page might need
-export const defaultMockData = {
-    // SEO related props
-    seoMetaRobots: { value: 'index,follow' },
-    seoMetaTitle: { value: 'Test Page' },
-    seoMetaDescription: { value: 'Test Description' },
-    canonicalLink: 'https://test.com',
-    
-    // Locale related props
-    available_locales: [
-        { languageCode: 'en', languageName: 'English' },
-        { languageCode: 'fr', languageName: 'French' }
-    ],
-    current_locale: { languageCode: 'en', languageName: 'English' },
-    translations: []
-};
-
 // Global fetch mock
 if (typeof global.fetch === 'undefined') {
     global.fetch = jest.fn(() =>
@@ -60,7 +44,6 @@ export function renderWithContext(ui, {
     ...renderOptions
 } = {}) {
     const pageContext = { ...defaultMockData, ...pageContextProps };
-
     function Wrapper({ children }) {
         return (
             <PageContextProvider value={pageContext}>
@@ -68,6 +51,5 @@ export function renderWithContext(ui, {
             </PageContextProvider>
         );
     }
-
     return render(ui, { wrapper: Wrapper, ...renderOptions });
 }

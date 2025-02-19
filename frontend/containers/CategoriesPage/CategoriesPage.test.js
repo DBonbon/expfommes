@@ -1,14 +1,17 @@
-import { render, /* screen */ } from '@testing-library/react';
-import CategoriesPage from './';
-// import data from './CategoriesPage.data';
+// CategoriesPage.test.js
+import React from 'react';
+import { renderWithContext } from '../../test-utils/test-wrapper';
+import CategoriesPage from './CategoriesPage';
+import { getComponentProps } from '../../utils/testUtils';
 
 describe('<CategoriesPage />', () => {
-    it('Renders an empty CategoriesPage', () => {
-        render(<CategoriesPage />);
+  it('renders CategoriesPage', () => {
+    const mockProps = getComponentProps(CategoriesPage);
+    
+    const { container } = renderWithContext(<CategoriesPage />, {
+      pageContextProps: mockProps
     });
-
-    // it('Renders CategoriesPage with data', () => {
-    //     const { container } = render(<CategoriesPage {...data} />);
-    //     expect(container).toMatchSnapshot();
-    // });
+    
+    expect(container.firstChild).not.toBeNull();
+  });
 });
