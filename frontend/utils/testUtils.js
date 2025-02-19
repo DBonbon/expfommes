@@ -22,7 +22,7 @@ export function getComponentProps(Component) {
     } else {
       // Generic prop type handling
       const propTypeName = propTypes[propName].name || '';
-      
+     
       switch (propTypeName) {
         case 'string':
           mockProps[propName] = mockDataByType.string;
@@ -86,7 +86,7 @@ export function getComponentProps(Component) {
 function determineArrayItemType(arrayPropType, propName) {
   // Try to extract item type from PropType definition
   // This is a simplified implementation
-  
+ 
   if (propName.includes('article')) {
     return {
       title: 'string',
@@ -94,7 +94,7 @@ function determineArrayItemType(arrayPropType, propName) {
       excerpt: 'string'
     };
   }
-  
+ 
   // Default to simple object
   return { id: 'number', name: 'string' };
 }
@@ -103,7 +103,7 @@ function determineArrayItemType(arrayPropType, propName) {
 function extractPropTypeShape(shapePropType) {
   // In real implementation, you would parse the PropType structure
   // This is a simplified version
-  
+ 
   // Default to empty object
   return {};
 }

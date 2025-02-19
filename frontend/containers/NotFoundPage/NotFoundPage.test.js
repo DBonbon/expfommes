@@ -1,14 +1,14 @@
-// NotFoundPagePage.test.js
+// NotFoundPage.test.js
 import React from 'react';
 import { renderWithContext } from '../../test-utils/test-wrapper';
-import NotFoundPagePage from './NotFoundPagePage';
+import NotFoundPage from './NotFoundPage';
 import { getComponentProps } from '../../utils/testUtils';
 
-describe('<NotFoundPagePage />', () => {
-  it('renders NotFoundPagePage', () => {
-    const mockProps = getComponentProps(NotFoundPagePage);
+describe('<NotFoundPage />', () => {
+  it('renders NotFoundPage', () => {
+    const mockProps = getComponentProps(NotFoundPage);
     
-    const { container } = renderWithContext(<NotFoundPagePage />, {
+    const { container } = renderWithContext(<NotFoundPage />, {
       pageContextProps: mockProps
     });
     

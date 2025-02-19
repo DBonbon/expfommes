@@ -1,14 +1,14 @@
-// CategoriesPage.test.js
+// Categories.test.js
 import React from 'react';
 import { renderWithContext } from '../../test-utils/test-wrapper';
-import CategoriesPage from './CategoriesPage';
+import Categories from './Categories';
 import { getComponentProps } from '../../utils/testUtils';
 
-describe('<CategoriesPage />', () => {
-  it('renders CategoriesPage', () => {
-    const mockProps = getComponentProps(CategoriesPage);
+describe('<Categories />', () => {
+  it('renders Categories', () => {
+    const mockProps = getComponentProps(Categories);
     
-    const { container } = renderWithContext(<CategoriesPage />, {
+    const { container } = renderWithContext(<Categories />, {
       pageContextProps: mockProps
     });
     

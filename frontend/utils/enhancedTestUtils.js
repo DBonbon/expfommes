@@ -5,7 +5,7 @@ import {
   generateEnhancedMockData,
   getComplexTypeDefinition
 } from '../__mocks__/containers/enhancedMockDataGenerator';
-import { mockRegistry } from '../__mocks__/mockRegistry';
+import { mockRegistry } from '../__mocks__/mocksRegistry';
 
 /**
  * Enhanced component props generator that leverages the registry system
