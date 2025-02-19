@@ -1,6 +1,7 @@
 import { render, /* screen */ } from '@testing-library/react';
 import Navbar from './';
 // import data from './Navbar.data';
+import nextRouterMock from 'next-router-mock'; // Use global mock
 
 describe('<Navbar />', () => {
     it('Renders an empty Navbar', () => {

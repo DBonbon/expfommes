@@ -1,6 +1,7 @@
 // utils/testUtils.js
 import * as React from 'react';
 import { mockDataByType, generateMockData } from '../__mocks__/containers/mockDataByType';
+import { categoriesPageMockData } from '../__mocks__/containers/categoriesMockData';
 
 export function getComponentNameFromTestPath(testPath) {
   const match = testPath.match(/\/([^/]+)\/\1\.test\.js$/);
@@ -8,6 +9,20 @@ export function getComponentNameFromTestPath(testPath) {
 }
 
 export function getComponentProps(Component) {
+  // Get component name
+  const componentName = Component.displayName || Component.name;
+  
+  // Handle basePageWrap components (which might have modified the displayName)
+  // This is for basePageWrap(CategoriesPage) case
+  const unwrappedName = componentName.replace(/^Base\((.+)\)$/, '$1');
+  
+  // Special handling for CategoriesPage component
+  if (componentName === 'CategoriesPage' || 
+      unwrappedName === 'CategoriesPage' ||
+      componentName.includes('CategoriesPage')) {
+    return categoriesPageMockData;
+  }
+  
   // Check for prop types
   const propTypes = Component.propTypes || {};
   const mockProps = {};
