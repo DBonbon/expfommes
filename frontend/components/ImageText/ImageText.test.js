@@ -1,7 +1,7 @@
 // components/ImageText/ImageText.test.js
 import { render } from '@testing-library/react';
 import ImageText from './';
-import { mockImageText } from '../../__mocks__/components/images/imageData';
+import { mockImageText } from '../../utils/testUtils';
 
 // Mock next/image
 jest.mock('next/image', () => ({

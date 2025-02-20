@@ -1,7 +1,7 @@
 // components/Sidebar/Sidebar.test.js
 import { render /* screen */ } from '@testing-library/react';
 import SideBar from './';
-import { mockSidebarItems } from '../../__mocks__/components/sidebar/sidebarData';
+import { mockSidebarItems } from '../../utils/testUtils';
 
 describe('<SideBar />', () => {
     it('Renders an empty SideBar', () => {

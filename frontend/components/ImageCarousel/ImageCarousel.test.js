@@ -1,7 +1,7 @@
 // components/ImageCarousel/ImageCarousel.test.js
 import { render } from '@testing-library/react';
 import ImageCarousel from './';
-import { mockCarouselImages } from '../../__mocks__/components/images/imageData';
+import { mockCarouselImages } from '../../utils/testUtils';
 
 // Mock next/image
 jest.mock('next/image', () => ({

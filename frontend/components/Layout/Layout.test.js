@@ -1,7 +1,7 @@
 import { render } from '@testing-library/react';
 import Layout from './';
 import { PageContextProvider } from '../../api/PageContext';
-import { mockLanguageData } from '../../__mocks__/languageMockData';
+import { mockLanguageData } from '../../utils/testUtils';
 import nextRouterMock from 'next-router-mock'; // Use global mock
 
 describe('<Layout />', () => {

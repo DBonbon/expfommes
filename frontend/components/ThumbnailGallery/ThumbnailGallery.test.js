@@ -1,7 +1,7 @@
 // components/ThumbnailGallery/ThumbnailGallery.test.js
 import { render /* screen */ } from '@testing-library/react';
 import ThumbnailGallery from './';
-import { mockCarouselImages } from '../../__mocks__/components/images/imageData';
+import { mockCarouselImages } from '../../utils/testUtils';
 
 describe('<ThumbnailGallery />', () => {
     it('Renders an empty ThumbnailGallery', () => {
