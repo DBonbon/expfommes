@@ -1,6 +1,6 @@
 // __mocks__/globalMockData.js
 import { mockSeoData } from './seoMockData';
-import { mockLanguageData } from './components/languageSwitcher1/languageMockData';
+import { mockLanguageData } from './languageMockData';
 
 export const defaultMockData = {
   seo: mockSeoData.default,
