@@ -2,7 +2,7 @@
 import { render } from '@testing-library/react';
 import LanguageSwitcher from './';
 import { PageContextProvider } from '../../api/PageContext';
-import { mockLocales, mockCurrentLocale, mockCountryMapping } from '../../__mocks__/components/languageSwitcher/languageData';
+import { mockLocales, mockCurrentLocale, mockCountryMapping } from '../../__mocks__/components/languageSwitcher/languageMockData';
 
 // Mock the Next.js router
 jest.mock('next/router', () => ({
