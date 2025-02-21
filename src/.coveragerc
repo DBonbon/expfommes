@@ -1,3 +1,4 @@
+# src/.converagerc
 [run]
 branch = true
 omit =

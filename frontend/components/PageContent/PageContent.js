@@ -5,7 +5,7 @@ import PageHeader from '../PageHeader';
 import BaseImage from '../BaseImage';
 import s from './PageContent.module.css';
 
-const PageContent = ({ title, intro, authorImage, body, children }) => {
+const PageContent = ({ title = '', intro = '', authorImage = null, body = [], children }) => {
     return (
         <div className={`${s.ContentWrapper} container mx-auto px-4 sm:px-8 lg:px-16 xl:px-20`}>
             {/* Apply the container to all elements inside PageContent */}
@@ -16,7 +16,7 @@ const PageContent = ({ title, intro, authorImage, body, children }) => {
             {authorImage && (
                 <div className={`datablock`}>
                     <BaseImage
-                        img={{
+                        image={{
                             original: {
                                 src: authorImage.url,
                                 alt: authorImage.alt,
@@ -54,13 +54,6 @@ PageContent.propTypes = {
     }),
     body: PropTypes.array,
     children: PropTypes.node,
-};
-
-PageContent.defaultProps = {
-    title: '',
-    intro: '',
-    authorImage: null,
-    body: [],
 };
 
 export default PageContent;

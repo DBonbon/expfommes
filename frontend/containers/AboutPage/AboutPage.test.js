@@ -1,14 +1,17 @@
-import { render, /* screen */ } from '@testing-library/react';
-import AboutPage from './';
-// import data from './AboutPage.data';
+// AboutPage.test.js
+import React from 'react';
+import { renderWithContext } from '../../test-utils/test-wrapper';
+import AboutPage from './AboutPage';
+import { getComponentProps } from '../../utils/testUtils';
 
 describe('<AboutPage />', () => {
-    it('Renders an empty AboutPage', () => {
-        render(<AboutPage />);
+  it('renders AboutPage', () => {
+    const mockProps = getComponentProps(AboutPage);
+    
+    const { container } = renderWithContext(<AboutPage />, {
+      pageContextProps: mockProps
     });
-
-    // it('Renders AboutPage with data', () => {
-    //     const { container } = render(<AboutPage {...data} />);
-    //     expect(container).toMatchSnapshot();
-    // });
+    
+    expect(container.firstChild).not.toBeNull();
+  });
 });

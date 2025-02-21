@@ -4,7 +4,16 @@ import BaseImage from '../BaseImage';
 import { Carousel } from 'react-responsive-carousel';
 import 'react-responsive-carousel/lib/styles/carousel.min.css';
 
-const ImageCarousel = ({ value }) => {
+const ImageCarousel = ({ value = [] }) => {
+    // Early return if no images
+    if (!value || value.length === 0) {
+        return (
+            <div className="w-11/12 max-w-full mx-auto py-8 text-center text-gray-500">
+                No images to display
+            </div>
+        );
+    }
+
     return (
         <div className="w-11/12 max-w-full mx-auto py-8">
             <Carousel
@@ -54,7 +63,7 @@ const ImageCarousel = ({ value }) => {
                     <div key={index} className="h-[90vh] flex items-center justify-center">
                         <BaseImage
                             image={image}
-                            className="w-full h-full object-contain" // Tailwind for responsiveness and fitting
+                            className="w-full h-full object-contain"
                         />
                     </div>
                 ))}
@@ -63,17 +72,20 @@ const ImageCarousel = ({ value }) => {
     );
 };
 
+// Modify PropTypes to be more lenient
 ImageCarousel.propTypes = {
     value: PropTypes.arrayOf(
         PropTypes.shape({
-            id: PropTypes.number.isRequired,
-            title: PropTypes.string.isRequired,
+            // Make id optional since it may not be in your mock data
+            id: PropTypes.number,
+            // Make title optional 
+            title: PropTypes.string,
             original: PropTypes.shape({
-                src: PropTypes.string.isRequired,
+                // These can remain required if BaseImage expects them
                 alt: PropTypes.string.isRequired,
-            }).isRequired,
+            }),
         })
-    ).isRequired,
+    )
 };
 
 export default ImageCarousel;

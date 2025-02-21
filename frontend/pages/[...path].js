@@ -1,25 +1,47 @@
 // ./pages/[...path].js
 import querystring from 'querystring';
 import { getPage, getRedirect, getPrimaryPages, getSecondaryPages, getLocales, WagtailApiResponseError } from '../api/wagtail';
+import { PageContextProvider } from '../api/PageContext';
 import LazyContainers from '../containers/LazyContainers';
 import Header from '../components/header';
 import Layout from '../components/Layout';
 
+
 const isProd = process.env.NODE_ENV === 'production';
 
-export default function CatchAllPage({ componentName, componentProps, primaryPages, locales }) {
+export default function CatchAllPage({ 
+    componentName, 
+    componentProps,
+    primaryPages,
+    locales 
+}) {
     const Component = LazyContainers[componentName];
+    
+    // Use the correct data structure
+    const localeData = {
+        available_locales: locales || [],
+        current_locale: componentProps.currentLocale || null,  // Use currentLocale from componentProps
+        translations: componentProps.translations || []
+    };
+
+    console.log('Locale Data:', localeData);  // For debugging
+
     if (!Component) {
         return <h1>Component {componentName} not found</h1>;
     }
+
     return (
-        <Layout primaryPages={primaryPages} locales={locales}>
-            <Component {...componentProps} />
-        </Layout>
+        <PageContextProvider value={localeData}>
+            <Layout 
+                primaryPages={primaryPages} 
+                locales={locales}
+            >
+                <Component {...componentProps} />
+            </Layout>
+        </PageContextProvider>
     );
 }
 
-// For SSR
 // For SSR
 export async function getServerSideProps({ req, params, res }) {
     let path = params?.path || [];
@@ -105,6 +127,13 @@ export async function getServerSideProps({ req, params, res }) {
             };
         }
 
+        // Add the console.log here, just before the return
+        console.log('Server Props:', { 
+            componentName, 
+            componentProps, 
+            primaryPages, 
+            locales 
+        });
         // Pass both primaryPages and locales as props
         return { props: { componentName, componentProps, primaryPages, locales } };
     } catch (err) {

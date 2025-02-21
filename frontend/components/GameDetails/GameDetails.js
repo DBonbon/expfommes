@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import s from './GameDetails.module.css';
 
-const GameDetails = ({ language, minRecommendedAge, maxRecommendedAge, POS }) => {
+const GameDetails = ({ language = '', minRecommendedAge = 0, maxRecommendedAge = 0, POS = '' }) => {
     return (
         <div className={s.DetailsContainer}>
             <p>Language: {language}</p>
@@ -18,13 +18,6 @@ GameDetails.propTypes = {
     minRecommendedAge: PropTypes.number,
     maxRecommendedAge: PropTypes.number,
     POS: PropTypes.string,
-};
-
-GameDetails.defaultProps = {
-    language: '',
-    minRecommendedAge: 0,
-    maxRecommendedAge: 0,
-    POS: '',
 };
 
 export default GameDetails;

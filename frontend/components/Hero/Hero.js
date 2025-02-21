@@ -5,7 +5,7 @@ import logo from '../../public/img/logo.svg';
 
 import i18n from '../../i18n';
 
-const Hero = ({ title }) => (
+const Hero = ({ title = '' }) => (
     <div className={s.Container}>
         <img
             className={s.Logo}
@@ -15,7 +15,7 @@ const Hero = ({ title }) => (
         />
         <h1 className={s.Title}>
             <img
-                src={'/img/white_circle.png'}
+                src={'/image/white_circle.png'}
                 alt="Logo"
                 className={s.TitleIcon}
             />
@@ -27,10 +27,6 @@ const Hero = ({ title }) => (
 
 Hero.propTypes = {
     title: PropTypes.string.isRequired,
-};
-
-Hero.defaultProps = {
-    title: '',
 };
 
 export default Hero;

@@ -1,14 +1,17 @@
-import { render, /* screen */ } from '@testing-library/react';
-import ContactPage from './';
-// import data from './ContactPage.data';
+// ContactPage.test.js
+import React from 'react';
+import { renderWithContext } from '../../test-utils/test-wrapper';
+import ContactPage from './ContactPage';
+import { getComponentProps } from '../../utils/testUtils';
 
 describe('<ContactPage />', () => {
-    it('Renders an empty ContactPage', () => {
-        render(<ContactPage />);
+  it('renders ContactPage', () => {
+    const mockProps = getComponentProps(ContactPage);
+    
+    const { container } = renderWithContext(<ContactPage />, {
+      pageContextProps: mockProps
     });
-
-    // it('Renders ContactPage with data', () => {
-    //     const { container } = render(<ContactPage {...data} />);
-    //     expect(container).toMatchSnapshot();
-    // });
+    
+    expect(container.firstChild).not.toBeNull();
+  });
 });

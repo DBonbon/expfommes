@@ -1,5 +1,5 @@
 from .base_page import BasePageFactory
-from ..pages. import TextPage
+from ..pages import TextPage
 
 
 class TextPageFactory(BasePageFactory):

@@ -1,14 +1,17 @@
-import { render, /* screen */ } from '@testing-library/react';
-import FictionaryPage from './';
-// import data from './FictionaryPage.data';
+// FictionaryPage.test.js
+import React from 'react';
+import { renderWithContext } from '../../test-utils/test-wrapper';
+import FictionaryPage from './FictionaryPage';
+import { getComponentProps } from '../../utils/testUtils';
 
 describe('<FictionaryPage />', () => {
-    it('Renders an empty FictionaryPage', () => {
-        render(<FictionaryPage />);
+  it('renders FictionaryPage', () => {
+    const mockProps = getComponentProps(FictionaryPage);
+    
+    const { container } = renderWithContext(<FictionaryPage />, {
+      pageContextProps: mockProps
     });
-
-    // it('Renders FictionaryPage with data', () => {
-    //     const { container } = render(<FictionaryPage {...data} />);
-    //     expect(container).toMatchSnapshot();
-    // });
+    
+    expect(container.firstChild).not.toBeNull();
+  });
 });
