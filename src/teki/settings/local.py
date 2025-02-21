@@ -1,6 +1,7 @@
 """
 Write local settings here, or override base settings
 """
+import sys
 from teki.settings.base import *  # NOQA
 
 
@@ -35,4 +36,7 @@ if get_env_bool("DEBUG_TOOLBAR", default=False):
 
 # Allow django-debug-bar under docker
 def show_toolbar(request):
+    # Don't show toolbar in tests
+    if 'pytest' in sys.modules:
+        return False
     return True

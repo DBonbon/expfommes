@@ -11,7 +11,7 @@ from utils.env import if_exists_load_env
 
 
 def main():
-    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "pipit.settings.prod")
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "teki.settings.prod")
 
     # Load the production .env file if it exists
     dotenv_path = '/mnt/persist/www/quartetsblog/shared/.env'  # Adjust the path as needed
