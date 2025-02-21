@@ -1,5 +1,5 @@
 from .base_page import BasePageFactory
-from ..pages. import CategoriesPage
+from ..pages import CategoriesPage
 
 
 class CategoriesPageFactory(BasePageFactory):

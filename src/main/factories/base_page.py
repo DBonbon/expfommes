@@ -1,6 +1,6 @@
 from wagtail_factories import PageFactory
 
-from ..pages.base import BasePage
+from ..pagesbase import BasePage
 
 
 class BasePageFactory(PageFactory):

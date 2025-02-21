@@ -10,3 +10,6 @@ pytest-env
 wagtail-factories==4.1.0
 wagtail_localize==1.10
 django-extensions
+
+factory-boy==3.3.0
+pytest-cov==4.1.0
