@@ -5,7 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:13
+        # Use a PostGIS-enabled image instead of plain Postgres
+        image: postgis/postgis:13-3.1
         env:
           POSTGRES_USER: ubuntu
           POSTGRES_PASSWORD: postgres
@@ -20,13 +21,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       
-      - name: Install GDAL dependencies
+      - name: Install GDAL and spatial dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y gdal-bin libgdal-dev
-          export CPLUS_INCLUDE_PATH=/usr/include/gdal
-          export C_INCLUDE_PATH=/usr/include/gdal
-     
+          sudo apt-get install -y gdal-bin libgdal-dev python3-gdal binutils libproj-dev libgeos-dev
+      
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
@@ -37,7 +36,7 @@ jobs:
         working-directory: ./src
         run: |
           python -m pip install --upgrade pip
-          pip install GDAL==$(gdal-config --version) 
+          pip install GDAL==$(gdal-config --version)
           pip install -r requirements/test.txt
          
       - name: Run backend tests with coverage
