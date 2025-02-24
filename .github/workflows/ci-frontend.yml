@@ -23,6 +23,17 @@ jobs:
           echo "Content of Sidebar/index.js:"
           cat components/Sidebar/index.js
       
+      - name: Debug File Structure
+        working-directory: ./frontend
+        run: |
+          echo "Project structure:"
+          find . -type d -name "[Ss]idebar" -o -name "[Ss]ideBar"
+          echo "\nMock files:"
+          find . -type f -name "sidebarData.js"
+          echo "\nTest files:"
+          find . -type f -name "*.test.js"
+          echo "\nUtils content:"
+      
       - name: Install Dependencies
         working-directory: ./frontend
         run: npm ci
