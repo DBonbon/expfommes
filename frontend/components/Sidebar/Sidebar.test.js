@@ -13,6 +13,6 @@ describe('<SideBar />', () => {
 
     it('Renders SideBar with data', () => {
         const { container } = render(<SideBar items={mockSidebarItems} />);
-        // No assertions - just checking if it renders without errors
+        // No assertions - just checking if it renders without errors hjh
     });
 });
