@@ -44,6 +44,15 @@ jobs:
           echo "TestUtils content:"
           cat utils/testUtils.js
       
+      - name: Debug File Structure
+        run: |
+          echo "Mock files location:"
+          find . -name "sidebarData.js"
+          echo "Index.js content:"
+          cat components/Sidebar/index.js
+          echo "Module resolution:"
+          node -e "console.log(require.resolve('./components/Sidebar'))"  
+      
       - name: Install Dependencies
         working-directory: ./frontend
         run: npm ci
