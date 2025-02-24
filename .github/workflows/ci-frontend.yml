@@ -33,6 +33,16 @@ jobs:
           echo "\nTest files:"
           find . -type f -name "*.test.js"
           echo "\nUtils content:"
+
+      - name: Debug Paths
+        working-directory: ./frontend
+        run: |
+          echo "Mock directory:"
+          ls -R __mocks__/components/
+          echo "Component directory:"
+          ls -R components/Sidebar/
+          echo "TestUtils content:"
+          cat utils/testUtils.js
       
       - name: Install Dependencies
         working-directory: ./frontend
