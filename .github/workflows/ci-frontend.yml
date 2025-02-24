@@ -1,0 +1,59 @@
+name: Frontend CI
+
+on: [push, pull_request]
+
+jobs:
+  frontend-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: './frontend/package-lock.json'
+      
+      - name: Install Dependencies
+        working-directory: ./frontend
+        run: npm ci
+      
+      - name: Run Tests
+        working-directory: ./frontend
+        run: npm run test:ci
+        env:
+          CI: true
+          NODE_ENV: test
+      
+      # Optional: Separate Storybook build into its own job
+      - name: Build Frontend
+        if: success()
+        working-directory: ./frontend
+        run: |
+          npm run build
+        env:
+          CI: true
+          IGNORE_SENTRY: 1
+
+  storybook:
+    needs: frontend-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: './frontend/package-lock.json'
+      
+      - name: Install Dependencies
+        working-directory: ./frontend
+        run: npm ci
+      
+      - name: Build Storybook
+        working-directory: ./frontend
+        run: npm run build-storybook
+        continue-on-error: true  # Make Storybook build optional

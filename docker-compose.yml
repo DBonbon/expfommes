@@ -23,14 +23,20 @@ services:
       context: ./src
       args:
         - ENVIRONMENT=local
+    # Modify command to allow overriding via docker-compose run
+    entrypoint: ["./docker-entrypoint.sh"]
     command: "runserver"
     volumes:
       - "./src:/home/app/web"
       - "./src/media:/home/app/media"
       - "./src/static:/home/app/static"
+      - "./src/coverage:/home/app/coverage"  # Add coverage volume
     depends_on:
       - db
     env_file: ./docker/config/python.env
+    environment:
+      - PYTHONPATH=/home/app/web
+      - DJANGO_SETTINGS_MODULE=teki.settings.test  # For testing
 
   db:
     image: postgis/postgis:12-2.5-alpine
@@ -40,6 +46,7 @@ services:
       - "./docker/files/db-dumps/:/docker-entrypoint-initdb.d/"
       - "./docker/files/shared:/shared:rw"
       - "fommes_db_data:/var/lib/postgresql/data"
+
     environment:
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=postgres
