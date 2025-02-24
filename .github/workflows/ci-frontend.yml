@@ -14,6 +14,12 @@ jobs:
           node-version: '18'
           cache: 'npm'
           cache-dependency-path: './frontend/package-lock.json'
+         
+      - name: Set up correct mock directory
+        working-directory: ./frontend
+        run: |
+          mkdir -p __mocks__/components/sidebar
+          cp __mocks__/components/Sidebar/sidebarData.js __mocks__/components/sidebar/
       
       - name: Debug Pre-Install
         working-directory: ./frontend
