@@ -15,16 +15,25 @@ jobs:
           cache: 'npm'
           cache-dependency-path: './frontend/package-lock.json'
       
+      - name: Debug Pre-Install
+        working-directory: ./frontend
+        run: |
+          echo "Contents of components/Sidebar:"
+          ls -la components/Sidebar/
+          echo "Content of Sidebar/index.js:"
+          cat components/Sidebar/index.js
+      
       - name: Install Dependencies
         working-directory: ./frontend
         run: npm ci
       
-      - name: Run Tests
+      - name: Run Tests with Detailed Debug
         working-directory: ./frontend
-        run: npm run test:ci
+        run: npm run test:ci -- --verbose --detectOpenHandles
         env:
           CI: true
           NODE_ENV: test
+          DEBUG: '*'
       
       - name: Build Frontend
         if: success()
@@ -34,21 +43,3 @@ jobs:
         env:
           CI: true
           IGNORE_SENTRY: 1
-
-      - name: Debug environment
-        working-directory: ./frontend
-        run: |
-          echo "Node version: $(node -v)"
-          echo "NPM version: $(npm -v)"
-          echo "Directory contents:"
-          ls -la
-          echo "Package.json content:"
-          cat package.json
-        
-      - name: Run Tests with Debug
-        working-directory: ./frontend
-        run: npm run test:ci -- --verbose
-        env:
-            CI: true
-            NODE_ENV: test
-            DEBUG: '*'
