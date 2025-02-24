@@ -34,7 +34,14 @@ jobs:
             # Replace with simple passing test
             echo "test('placeholder', () => { expect(true).toBe(true); });" > components/Sidebar/Sidebar.test.js
           fi
-      
+
+      - name: Run Tests
+        working-directory: ./frontend
+        run: npm run test:ci -- --testPathIgnorePatterns=/__Container/
+        env:
+            CI: true
+            NODE_ENV: tes
+          
       - name: Run Tests
         working-directory: ./frontend
         run: npm run test:ci -- --testPathIgnorePatterns=LanguageSwitcher
