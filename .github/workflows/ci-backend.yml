@@ -19,9 +19,8 @@ jobs:
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
-
     steps:
-      - uses: actions/upload-artifact@v4
+      - uses: actions/checkout@v4  # This should be checkout, not upload-artifact
      
       - name: Set up Python
         uses: actions/setup-python@v4
@@ -49,7 +48,7 @@ jobs:
           DATABASE_HOST: localhost
         run: |
           pytest main/tests/ -v --cov=main --cov-report=xml --cov-report=html --junitxml=test-results/junit.xml
-
+      
       - name: Upload coverage reports
         if: success()
         uses: actions/upload-artifact@v4
