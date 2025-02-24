@@ -8,6 +8,8 @@ module.exports = {
     extends: [
       'eslint:recommended',
       'plugin:react/recommended',
+      'plugin:jsx-a11y/recommended',
+      'next'
     ],
     parserOptions: {
       ecmaFeatures: {
@@ -16,7 +18,10 @@ module.exports = {
       ecmaVersion: 12,
       sourceType: 'module',
     },
-    plugins: ['react'],
+    plugins: [
+      'react',
+      'jsx-a11y' 
+    ],
     settings: {
       react: {
         version: 'detect',
