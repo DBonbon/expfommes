@@ -2,7 +2,7 @@ import * as React from 'react';
 
 // Direct imports from mock files - no centralized index
 export { mockBaseImage, mockCarouselImages, mockImageText } from '../__mocks__/components/images/imageData';
-export { mockSidebarItems, mockEmptySidebarItems, mockNestedSidebarItems } from '../__mocks__/components/sidebar/sidebarData';
+export { mockSidebarItems, mockEmptySidebarItems, mockNestedSidebarItems } from '../__mocks__/components/Sidebar/sidebarData';
 export { defaultMockData } from '../__mocks__/globalMockData';
 export { mockSeoData } from '../__mocks__/seoMockData';
 export { 

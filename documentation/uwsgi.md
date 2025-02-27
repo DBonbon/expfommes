@@ -65,4 +65,15 @@ sudo mkdir -p /run/uwsgi/app/{{ project_slug }}
 sudo chown www-data:www-data /run/uwsgi/app/{{ project_slug }}
 sudo chmod 775 /run/uwsgi/app/{{ project_slug }}
 
-
+cat > test.ini << EOF
+[uwsgi]
+http-socket = :4000
+chdir = /mnt/persist/www/fommes-stage/current/src
+module = tekistage.wsgi:application
+virtualenv = /mnt/persist/www/fommes-stage/shared/venv
+pythonpath = /mnt/persist/www/fommes-stage/current/src
+master = true
+processes = 1
+env = DJANGO_SETTINGS_MODULE=tekistage.settings.dev
+logto = /tmp/uwsgi-test.log
+EOF

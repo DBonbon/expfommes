@@ -10,3 +10,4 @@ wagtail_headless_preview==0.8.0
 whitenoise==6.7.0
 django-extensions
 wagtail_localize==1.10
+wagtail_footnotes

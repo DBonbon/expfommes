@@ -1,6 +1,6 @@
-// import PropTypes from 'prop-types';
-import s from './footer.module.css';
 // components/Footer.js
+import PropTypes from 'prop-types';
+import s from './footer.module.css';
 
 const footer = () => {
   return (

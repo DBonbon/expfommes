@@ -3,7 +3,7 @@ import { render } from '@testing-library/react';
 import { PageContextProvider } from '../api/PageContext';
 import { defaultMockData } from '../__mocks__/globalMockData';
 
-// Mock router setup
+// Mock router setup for Next.js
 const mockRouter = {
     route: '/',
     pathname: '/',
