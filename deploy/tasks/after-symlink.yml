@@ -1,52 +1,23 @@
-- name: Create cache table
-  shell: "{{ ansistrano_shared_path }}/venv/bin/python {{ ansistrano_release_path.stdout }}/src/manage.py createcachetable"
+---
+# Tasks to run after symlink creation (for backend)
+# after-symlink.yml
 
-- name: Collect static
-  shell: "{{ ansistrano_shared_path }}/venv/bin/python {{ ansistrano_release_path.stdout }}/src/manage.py collectstatic --noinput"
-
-- name: Restart uWSGI
-  become: yes
-  become_user: root
-  service:
+- name: Restart uWSGI service
+  systemd:
     name: uwsgi
     state: restarted
-
-- name: Run npm install for Next.js
-  shell: "npm install"
-  args:
-    chdir: "{{ ansistrano_release_path.stdout }}/frontend"
   become: yes
-  become_user: deploy
 
-- name: Run npm audit fix for Next.js
-  shell: "npm audit fix"
-  args:
-    chdir: "{{ ansistrano_release_path.stdout }}/frontend"
+- name: Check if nginx config is valid
+  shell: nginx -t
+  register: nginx_config_check
+  check_mode: no
+  changed_when: false
   become: yes
-  become_user: deploy
-  ignore_errors: yes  # Ignore non-zero return codes
 
-- name: Run npm build for Next.js
-  shell: "npm run build"
-  args:
-    chdir: "{{ ansistrano_release_path.stdout }}/frontend"
-  become: yes
-  become_user: deploy
-
-- name: Reload PM2 app
-  become: yes
-  become_user: deploy
-  shell: "pm2 reload /mnt/persist/nodejs/{{ project_slug }}.yml"
-
-- name: Save PM2 process list
-  become: yes
-  become_user: deploy
-  shell: "pm2 save"
-
-- name: Restart Nginx
-  become: yes
-  become_user: root
-  service:
+- name: Reload Nginx if backend config changed
+  systemd:
     name: nginx
-    state: restarted
-
+    state: reloaded
+  become: yes
+  when: nginx_config_check.rc == 0

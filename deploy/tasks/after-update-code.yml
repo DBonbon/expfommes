@@ -1,69 +1,55 @@
-- name: Ensure deploy user owns all files under /mnt/persist/www/
-  become: true
-  file:
-    path: /mnt/persist/www/
-    owner: deploy
-    group: www-data
-    recurse: yes
+# Backend tasks to run after code update
+# after-update-code.yml
+
+- name: Debug release path
+  debug:
+    msg: "Release path: {{ ansistrano_release_path }}"
+
+- name: Get actual release path
+  shell: "echo {{ ansistrano_deploy_to }}/releases/$(ls -1t {{ ansistrano_deploy_to }}/releases | head -n1)"
+  register: actual_release_path
+  changed_when: false
+
+- name: Show actual release path
+  debug:
+    var: actual_release_path.stdout
+
+- name: Setup virtualenv if it doesn't exist
+  pip:
+    virtualenv: "{{ ansistrano_deploy_to }}/shared/venv"
+    virtualenv_command: /usr/bin/python3 -m venv
+    name: pip
+    state: latest
+
+- name: Install Python dependencies
+  pip:
+    requirements: "{{ actual_release_path.stdout }}/src/requirements/prod.txt"
+    virtualenv: "{{ ansistrano_deploy_to }}/shared/venv"
 
 - name: Symlink Django .env
   file:
     src: "{{ ansistrano_shared_path }}/.env"
-    dest: "{{ ansistrano_release_path.stdout }}/src/.env"
+    dest: "{{ actual_release_path.stdout }}/src/.env"
     state: link
 
-- name: Ensure frontend directory exists in release
+- name: Collect static files
+  command: "{{ ansistrano_deploy_to }}/shared/venv/bin/python {{ actual_release_path.stdout }}/src/manage.py collectstatic --noinput"
+
+- name: Run database migrations
+  command: "{{ ansistrano_deploy_to }}/shared/venv/bin/python {{ actual_release_path.stdout }}/src/manage.py migrate --noinput"
+
+- name: Set proper ownership for release
   file:
-    src: "{{ ansistrano_shared_path }}/frontend"
-    dest: "{{ ansistrano_release_path.stdout }}/frontend"
-    state: link
+    path: "{{ actual_release_path.stdout }}"
+    owner: deploy
+    group: www-data
+    mode: "u=rwX,g=rX,o=rX"
+    recurse: yes
 
-- name: Symlink frontend directory into current release
+- name: Ensure media directory has correct permissions
   file:
-    src: "{{ ansistrano_shared_path }}/frontend"
-    dest: "{{ ansistrano_release_path.stdout }}/frontend"
-    state: link
-
-- name: Symlink Next.js .env (Fix frontend path)
-  file:
-    src: "{{ ansistrano_shared_path }}/.env.next"
-    dest: "{{ ansistrano_release_path.stdout }}/frontend/.env.local"
-    state: link
-
-- name: Symlink media
-  file:
-    src: "{{ ansistrano_shared_path }}/media"
-    dest: "{{ ansistrano_release_path.stdout }}/media"
-    state: link
-
-- name: Install dependencies in virtualenv
-  pip: virtualenv="{{ ansistrano_shared_path}}/venv"
-       requirements={{ ansistrano_release_path.stdout }}/src/requirements/{{ stage_name }}.txt
-       virtualenv_python={{ python_version }}
-
-- name: Install node modules
-  npm:
-    path="{{ ansistrano_release_path.stdout }}/frontend/"
-    production=yes
-
-#- name: Run Migrations
-#  shell: "{{ ansistrano_shared_path }}/venv/bin/python {{ ansistrano_release_path.stdout }}/src/manage.py migrate --noinput"
-
-- name: Run Migrations
-  shell: "{{ ansistrano_shared_path }}/venv/bin/python {{ ansistrano_release_path.stdout }}/src/manage.py migrate --noinput"
+    path: "/mnt/persist/www/fommes-stage/shared/media"
+    owner: "deploy"
+    group: "www-data"
+    mode: "0775"
   become: yes
-  become_user: deploy
-
-- name: Update wagtail search index
-  shell: "{{ ansistrano_shared_path }}/venv/bin/python {{ ansistrano_release_path.stdout }}/src/manage.py update_index"
-
-# Create a superuser after migrations
-- name: Create Django superuser
-  shell: |
-    echo "from django.contrib.auth import get_user_model; \
-    User = get_user_model(); \
-    User.objects.filter(username='admin').exists() or \
-    User.objects.create_superuser('admin', '', 'password')" | \
-    {{ ansistrano_shared_path }}/venv/bin/python {{ ansistrano_release_path.stdout }}/src/manage.py shell
-  become: yes
-  become_user: deploy

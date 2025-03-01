@@ -1,33 +1,41 @@
-
 [uwsgi]
-vhost = true
-plugins = python3
+# Process Settings
 master = true
+processes = 4
 enable-threads = true
-processes = 1
-threads = 2
-wsgi-file = {{ ansistrano_deploy_to }}/current/src/teki/wsgi.py
-virtualenv = {{ ansistrano_deploy_to }}/shared/venv
-chdir = {{ ansistrano_deploy_to }}/current/src
-touch-reload = {{ ansistrano_deploy_to }}/reload
-memory-report = true
-stats = 127.0.0.1:{{ 9190+(uwsgi_application_count.stdout|int) }}
+py-call-uwsgi-fork-hooks = true  # Added for Sentry compatibility
 
+# Socket Settings
 socket = /run/uwsgi/app/{{ project_slug }}/socket
-chmod-socket = 664
-chown-socket = deploy:www-data
-vacuum = true  # Remove the socket when the service stops
+chmod-socket = 666
+vacuum = true
 
+# Application settings
+chdir = {{ ansistrano_deploy_to }}/current/src/teki
+virtualenv = {{ ansistrano_deploy_to }}/shared/venv
+module = teki.wsgi:application
+pythonpath = {{ ansistrano_deploy_to }}/current/src
+
+# User settings
+uid = www-data
+gid = www-data
+
+# Logging
+logto = /var/log/uwsgi/{{ project_slug }}.log
+
+# Plugin
+plugins = python3
+
+# Clean up and pid management
+pidfile = /run/uwsgi/%(name).pid
+vacuum = true
+die-on-term = true
+
+# Environment file
+env = DJANGO_SETTINGS_MODULE=teki.settings.{{ stage_name }}
 for-readline = {{ ansistrano_deploy_to }}/shared/.env
   env = %(_)
 endfor =
 
-# HTTPS Settings
-https-socket = :8000,/etc/letsencrypt/live/{{ domain }}/fullchain.pem,/etc/letsencrypt/live/{{ domain }}/privkey.pem
-
-# Ignore common noisy errors
-ignore-sigpipe = true
-ignore-write-errors = true
-disable-write-exception = true
-
-py-call-uwsgi-fork-hooks = true
+# Buffer size for handling large requests
+buffer-size = 32768

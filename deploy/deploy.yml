@@ -1,28 +1,71 @@
----
-- name: Deploy Django and Next.js application
-  hosts: all
-  become: true
-
+# deploy.yml
+- name: Deploy application (backend and frontend)
+  hosts: webservers
   vars:
-    ansistrano_deploy_from: "{{ playbook_dir }}/../src"  # Only deploy backend from src
-    ansistrano_keep_releases: 3
-    ansistrano_deploy_via: rsync
-    ansistrano_after_setup_tasks_file: "tasks/after-setup.yml"
-    ansistrano_after_update_code_tasks_file: "tasks/after-update-code.yml"
-    ansistrano_after_symlink_tasks_file: "tasks/after-symlink.yml"
-
-    ansistrano_allow_anonymous_stats: no
-
-  pre_tasks:
-    - name: Sync frontend separately
-      synchronize:
-        src: "{{ playbook_dir }}/../frontend/"
-        dest: "{{ ansistrano_deploy_to }}/shared/frontend"
-        rsync_opts:
-          - "--delete"
-          - "--exclude=.env"
-          - "--exclude=.next/"
-          - "--exclude=node_modules/"
-
+    release_version: "{{ lookup('pipe', 'date +%Y%m%d%H%M%SZ') }}"
+   
   roles:
-    - { role: ansistrano.deploy }
+    # Backend deployment using Ansistrano
+    - role: ansistrano.deploy
+      vars:
+        ansistrano_deploy_from: "{{ playbook_dir }}/../src"
+        ansistrano_release_version: "{{ release_version }}"
+        ansistrano_keep_releases: 3
+        ansistrano_deploy_via: "rsync"
+        ansistrano_no_symlink: yes  # Skip symlink step
+        ansistrano_shared_paths:
+          - "media"
+          - "venv"
+        ansistrano_shared_files:
+          - ".env"
+        #ansistrano_after_setuptasks_file: "{{ playbook_dir }}/tasks/after-setup.yml"
+        ansistrano_after_update_code_tasks_file: "{{ playbook_dir }}/tasks/after-update-code.yml"
+       
+    # Frontend deployment using Ansistrano
+    - role: ansistrano.deploy
+      vars:
+        ansistrano_deploy_from: "{{ playbook_dir }}/../frontend"
+        ansistrano_release_version: "{{ release_version }}"
+        ansistrano_keep_releases: 3
+        ansistrano_deploy_via: "rsync"
+        ansistrano_no_symlink: yes  # Skip symlink step
+        ansistrano_release_path_suffix: "/frontend"
+        ansistrano_shared_paths: []
+        ansistrano_shared_files:
+          - ".env.next"
+        ansistrano_after_update_code_tasks_file: "{{ playbook_dir }}/tasks/frontend-after-update-code.yml"
+ 
+  # Final tasks after both deployments are complete
+  tasks:
+    # Create a single symlink to the latest release
+    - name: Create current symlink
+      file:
+        src: "{{ ansistrano_deploy_to }}/releases/{{ release_version }}"
+        dest: "{{ ansistrano_deploy_to }}/current"
+        state: link
+        force: yes
+      become: yes
+      
+    - name: Ensure proper permissions for symlink
+      file:
+        path: "{{ ansistrano_deploy_to }}/current"
+        owner: deploy
+        group: www-data
+        recurse: no
+      become: yes
+    
+    - name: Restart services
+      become: yes
+      systemd:
+        name: "{{ item }}"
+        state: restarted
+      with_items:
+        - uwsgi
+        - pm2-deploy
+        - nginx
+     
+    - name: Check application status
+      command: "curl -s -I https://{{ domain }}"
+      register: health_check
+      failed_when: "'200 OK' not in health_check.stdout"
+      changed_when: false

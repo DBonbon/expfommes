@@ -6,3 +6,7 @@ webservers:
       ansible_host: stage.fommes.org
       domain: stage.fommes.org
       stage_name: stage
+      ansistrano_deploy_to: /mnt/persist/www/fommes-stage
+      database_name: fommes_stage
+      database_user: fommes_stage
+      project_slug: fommes-stage

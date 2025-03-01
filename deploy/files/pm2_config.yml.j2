@@ -1,13 +1,12 @@
 apps:
   - name: {{ project_slug }}
-    script: npm
-    args: start
-    cwd: {{ ansistrano_deploy_to }}/current/src/frontend/
+    script: {{ ansistrano_deploy_to }}/current/frontend/.next/standalone/server.js
+    cwd: {{ ansistrano_deploy_to }}/current/frontend
     exec_mode: fork
-    instances: 0
+    instances: 1
     max_memory_restart: "350M"
-    #uid: deploy
-    #gid: www-data
     env:
-      PORT: {{ 3000+(pm2_application_count.stdout|int) }}
-      NODE_ENV: production
+      PORT: {{ next_port | default(3001) }}
+      NODE_ENV: {{ node_env | default('production') }}
+      WAGTAIL_API_URL: "{{ protocol | default('https') }}://{{ domain }}/wt/api/nextjs"
+      WAGTAIL_PUBLIC_WAGTAIL_API_URL: "/wt/api/nextjs"

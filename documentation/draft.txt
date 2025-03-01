@@ -36,3 +36,16 @@ def if_exists_load_env(name: str) -> None:
     if os.path.exists(env_file):
         dotenv.load_dotenv(env_file, override=True)
 deploy@localhost:~$
+
+
+
+
+- name: Collect static files
+  become: true
+  become_user: deploy  # Replace 'deploy' with the correct user running the application
+  shell: |
+    set -a
+    source {{ ansistrano_shared_path }}/.env
+    {{ ansistrano_shared_path }}/venv/bin/python {{ actual_release_path.stdout }}/src/manage.py collectstatic --noinput
+  args:
+    executable: /bin/bash

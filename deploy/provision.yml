@@ -1,327 +1,291 @@
 ---
-- name: Setup Python virtual environment and deploy environment
+- name: Provision server for application (secret gen, db setup, nginx, uwsgi and pm2 config)
   hosts: all
-  become: true
-
   vars:
-    ansistrano_deploy_to: /mnt/persist/www/{{ project_slug }}
+    ansistrano_deploy_from: "{{ playbook_dir }}/../src"
     ansible_user: root
-    # Default system Python interpreter for the initial steps
-    system_python_interpreter: /usr/bin/python3
-    # Virtual environment paths
-    venv_path: "{{ ansistrano_deploy_to }}/shared/venv"
-    venv_python_interpreter: "{{ venv_path }}/bin/python"
-    venv_pip: "{{ venv_path }}/bin/pip"
     postgresql_version: "16"
-
+  
+  handlers:
+    - name: Restart PostgreSQL
+      service:
+        name: postgresql
+        state: restarted
+      become: yes
+  
   tasks:
-    # Use system Python interpreter for initial setup
-    - name: Set default Python interpreter for initial tasks
-      set_fact:
-        ansible_python_interpreter: "{{ system_python_interpreter }}"
-
-    - name: Create necessary directories
-      file:
-        path: "{{ item.path }}"
-        state: directory
-        owner: "{{ item.owner | default('deploy') }}"
-        group: "{{ item.group | default('www-data') }}"
-        mode: "{{ item.mode | default('0775') }}"
-        recurse: yes
-      loop:
-        - { path: "{{ ansistrano_deploy_to }}/shared" }
-        - { path: "{{ ansistrano_deploy_to }}/reload" }
-        - { path: "/mnt/persist/logs" }
-        - { path: "/run/uwsgi/app/{{ project_slug }}", owner: "www-data", group: "www-data" }
-        - { path: "/etc/cron.d", mode: "0755" }
-        - { path: "/mnt/persist/etc" }
-        #- { path: "/var/www/letsencrypt/.well-known/acme-challenge", owner: "www-data", group: "www-data", mode: "0755" }  # Directory for ACME challenges
-
-    # Create the virtual environment
-    - name: Create Python virtual environment
-      command: python3 -m venv {{ venv_path }}
-      args:
-        creates: "{{ venv_python_interpreter }}"
-
-    # Switch to using the virtual environment's Python interpreter
-    - name: Use virtual environment Python interpreter
-      set_fact:
-        ansible_python_interpreter: "{{ venv_python_interpreter }}"
-
-    # Upgrade pip, setuptools, and wheel in the virtual environment
-    - name: Upgrade pip, setuptools, and wheel
-      command: "{{ venv_pip }} install --upgrade pip setuptools wheel packaging"
-      args:
-        creates: "{{ venv_path }}/lib/python*/site-packages/packaging"
-
-    # Install required Python libraries in the virtual environment
-    - name: Install required Python libraries
-      pip:
-        name:
-          - psycopg2-binary
-        executable: "{{ venv_pip }}"
-
-    # Secret Management
-    - name: Generate secrets/passwords
+    # =======================================================
+    # 1. Setup directory structure and generate secrets
+    # =======================================================
+    - name: Generates secrets/passwords
       set_fact:
         secret_key: "{{ lookup('password', '/dev/null chars=ascii_letters length=80') }}"
         database_password: "{{ lookup('password', '/dev/null chars=ascii_letters length=40') }}"
-    # Counts uwsgi and pm2 apps
-    - name: Counts previous uwsgi apps
-      shell: ls -1 /mnt/persist/uwsgi/conf.d/ | wc -l
-      register: uwsgi_application_count
 
-    - name: Counts previous pm2 apps
-      shell: ls -1 /mnt/persist/nodejs/ | wc -l
-      register: pm2_application_count
+    - name: Creates directory for shared files
+      file:
+        path: "{{ ansistrano_deploy_to }}/shared"
+        state: directory
+        owner: deploy
+        group: www-data
+        mode: 0775
+        recurse: yes
+        
+    - name: Creates directory for pm2 config
+      file:
+        path: "{{ ansistrano_deploy_to }}/shared/pm2"
+        state: directory
+        owner: deploy
+        group: www-data
+        mode: 0775
+        recurse: yes
+        
+    # Create media directory
+    - name: Creates directory for media files
+      file:
+        path: "{{ ansistrano_deploy_to }}/shared/media"
+        state: directory
+        owner: deploy
+        group: www-data
+        mode: 0775
+        recurse: yes
+
+    # =======================================================
+    # 2. Database configuration
+    # =======================================================
+    - name: Install system PostgreSQL client library for Ansible
+      apt:
+        name: python3-psycopg2
+        state: present
+      become: yes
 
     # PostgreSQL Configuration
     - name: PostgreSQL Configuration
       block:
-        # 1️⃣ Install PostgreSQL and PostGIS
+        # Ensure PostgreSQL is installed
         - name: Install PostgreSQL and PostGIS
           apt:
             name:
               - postgresql
               - postgresql-contrib
               - postgis
+              - python3-psycopg2
             state: present
             update_cache: yes
-
-        # 2️⃣ Ensure PostgreSQL is running
-        - name: Ensure PostgreSQL service is started and enabled
-          service:
-            name: postgresql
-            state: started
-            enabled: yes
-
-        # 3️⃣ Modify `pg_hba.conf` to Enable Password Authentication
-        - name: Configure PostgreSQL authentication (pg_hba.conf)
-          block:
-            - name: Ensure PostgreSQL allows password authentication
-              lineinfile:
-                path: /etc/postgresql/{{ postgresql_version }}/main/pg_hba.conf
-                regexp: '^local\s+all\s+all\s+peer'
-                line: 'local   all   all   md5'
-                owner: postgres
-                group: postgres
-                mode: '0644'
-
-            - name: Allow deploy user to authenticate with password
-              lineinfile:
-                path: /etc/postgresql/{{ postgresql_version }}/main/pg_hba.conf
-                insertafter: '^# IPv4 local connections:'
-                line: 'host all {{ database_user }} 0.0.0.0/0 md5'
-
+          
+        # Configure authentication
+        - name: Modify pg_hba.conf for local connections
+          lineinfile:
+            path: "/etc/postgresql/{{ postgresql_version }}/main/pg_hba.conf"
+            regexp: '^local\s+all\s+postgres\s+peer'
+            line: 'local   all   postgres   trust'
+            backrefs: yes
+          become: yes
           notify: Restart PostgreSQL
+        
+        # Create a .pgpass file for passwordless authentication
+        - name: Create .pgpass file for root user
+          copy:
+            content: "*:*:*:postgres:postgres"
+            dest: /root/.pgpass
+            mode: '0600'
+          become: yes
 
-        # 4️⃣ Restart PostgreSQL to Apply Changes
-        - name: Restart PostgreSQL
-          service:
-            name: postgresql
-            state: restarted
+    - name: Creates postgres database
+      postgresql_db:
+        name: "{{ database_name }}"
+        template: template0
+      become: yes
+      become_user: postgres
+      
+    - name: Creates postgres user
+      postgresql_user:
+        db: "{{ database_name }}"
+        name: "{{ database_user }}"
+        password: "{{ database_password }}"
+      become: yes
+      become_user: postgres
+      
+    - name: Associate postgres user to database
+      postgresql_privs:
+        db: "{{ database_name }}"
+        privs: ALL
+        type: database
+        role: "{{ database_user }}"
+      become: yes
+      become_user: postgres
+    
+    - name: Grant schema privileges
+      postgresql_query:
+        db: "{{ database_name }}"
+        query: |
+          GRANT ALL ON SCHEMA public TO {{ database_user }};
+          ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO {{ database_user }};
+          ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO {{ database_user }};
+      become: yes
+      become_user: postgres
 
-        # 5️⃣ Verify PostgreSQL Authentication
-        - name: Verify PostgreSQL authentication
-          command: sudo -u postgres psql -c "SELECT 'Authentication successful' AS status;"
-          register: pg_auth_test
-          changed_when: false
-          ignore_errors: true
+    - name: Adds postgis extension
+      postgresql_ext:
+        name: postgis
+        db: "{{ database_name }}"
+      become: yes
+      become_user: postgres
 
-        - name: Fail if PostgreSQL authentication test fails
-          fail:
-            msg: "PostgreSQL authentication failed! The 'postgres' user could not log in without a password."
-          when: pg_auth_test.rc != 0
-
-        # 6️⃣ Create PostgreSQL Database
-        - name: Create PostgreSQL database
-          postgresql_db:
-            name: "{{ database_name }}"
-            lc_collate: en_US.utf8
-            lc_ctype: en_US.utf8
-            template: template0
-          become_user: postgres
-
-        # 7️⃣ Create PostgreSQL User
-        - name: Create PostgreSQL user
-          postgresql_user:
-            name: "{{ database_user }}"
-            password: "{{ database_password }}"
-            db: "{{ database_name }}"
-          become_user: postgres
-
-        # 8️⃣ Grant Superuser Privileges to the Deploy User
-        - name: Grant deploy user superuser privileges
-          postgresql_user:
-            name: "{{ database_user }}"
-            role_attr_flags: SUPERUSER
-          become_user: postgres
-
-        # 9️⃣ Enable PostGIS Extension
-        - name: Enable PostGIS extension
-          postgresql_ext:
-            name: postgis
-            db: "{{ database_name }}"
-          become_user: postgres
-
-      tags: postgres
-
-    # uWSGI Configuration
-    - name: Configure uWSGI
-      block:
-        - name: Create uWSGI config file
-          template:
-            src: files/uwsgi.ini.j2
-            dest: "/mnt/persist/uwsgi/conf.d/{{ project_slug }}.ini"
-            mode: 0664
-
-    - name: Symlink uWSGI config to apps-available and apps-enabled
-      file:
-        src: "/mnt/persist/uwsgi/conf.d/{{ project_slug }}.ini"
-        dest: "{{ item }}"
-        state: link
-      loop:
-        - "/etc/uwsgi/apps-available/{{ project_slug }}.ini"
-        - "/etc/uwsgi/apps-enabled/{{ project_slug }}.ini"
-
-    - name: Create uWSGI reload file
-      file:
-        path: "{{ ansistrano_deploy_to }}/reload"
-        state: touch
+    # Remaining tasks...
+    # =======================================================
+    # 3. Environment files
+    # =======================================================
+    - name: Creates .env file for Django
+      template:
+        src: files/.env.j2
+        dest: "{{ ansistrano_deploy_to }}/shared/.env"
         owner: deploy
         group: www-data
         mode: 0664
 
-    # NGINX Configuration
-    - name: Configure NGINX and SSL
-      block:
-        # Remove default NGINX configurations
-        - name: Remove default NGINX configs
-          file:
-            path: "{{ item }}"
-            state: absent
-          loop:
-            - "/etc/nginx/sites-available/default"
-            - "/etc/nginx/sites-enabled/default"
-
-    # Deploy custom NGINX configuration
-    - name: Deploy custom NGINX config
+    - name: Creates .env.next file for Next.js
       template:
-        src: files/nginx.conf.j2
-        dest: "/mnt/persist/nginx/conf.d/{{ project_slug }}.conf"
-        mode: '0664'
-
-    # Symlink NGINX configuration to sites-available and sites-enabled
-    - name: Symlink NGINX config
-      file:
-        src: "/mnt/persist/nginx/conf.d/{{ project_slug }}.conf"
-        dest: "{{ item }}"
-        state: link
-      loop:
-        - "/etc/nginx/sites-available/{{ project_slug }}.conf"
-        - "/etc/nginx/sites-enabled/{{ project_slug }}.conf"
-
-    # pm2 template
-    - name: Copies pm2 config
-      template:
-        src: "files/pm2_config.yml.j2"
-        dest: "/mnt/persist/nodejs/{{ project_slug }}.yml"
+        src: files/.env.next.j2
+        dest: "{{ ansistrano_deploy_to }}/shared/.env.next"
+        owner: deploy
+        group: www-data
+        mode: 0664
+        
+    - name: Copies robots.txt
+      copy:
+        src: "files/robots.txt"
+        dest: "{{ ansistrano_deploy_to }}/shared/robots.txt"
+        owner: deploy
+        group: www-data
         mode: 0664
 
-    # COMMENT OUT ACME & SSL CONFIGURATION
-# - name: Create directory for ACME challenges
-#   file:
-#     path: /var/www/letsencrypt/.well-known/acme-challenge
-#     state: directory
-#     owner: www-data
-#     group: www-data
-#     mode: '0755'
+    # =======================================================
+    # 4. uWSGI Configuration
+    # =======================================================
+    - name: Counts previous uwsgi apps
+      shell: ls -1 /mnt/persist/uwsgi/conf.d/ | wc -l
+      register: uwsgi_application_count
+      
+    - name: Creates uWSGI config
+      template:
+        src: files/uwsgi.ini.j2
+        dest: "/mnt/persist/uwsgi/conf.d/{{ project_slug }}.ini"
+        mode: 0664
+        
+    - name: Replaces default uwsgi conf with empty
+      file:
+        path: "/mnt/persist/uwsgi/conf.d/django.ini"
+        state: absent
+        
+    - name: Creates empty default uwsgi conf
+      shell: echo "" > /mnt/persist/uwsgi/conf.d/django.ini
 
-# - name: Install Certbot and NGINX plugin
-#   apt:
-#     name:
-#       - certbot
-#       - python3-certbot-nginx
-#     state: present
-#     update_cache: yes
+    # =======================================================
+    # 5. Nginx Configuration
+    # =======================================================
+    - name: Copies nginx config
+      template:
+        src: "files/nginx.conf.j2"
+        dest: "/mnt/persist/nginx/conf.d/{{ project_slug }}.conf"
+        mode: 0664
 
-# - name: Create ACME challenges configuration
-#   copy:
-#     dest: /etc/nginx/snippets/acme-challenges.conf
-#     content: |
-#       location ^~ /.well-known/acme-challenge/ {
-#           alias /var/www/letsencrypt/.well-known/acme-challenge/;
-#           try_files $uri =404;
-#       }
-#     owner: root
-#     group: root
-#     mode: '0644'
+    # =======================================================
+    # 6. PM2 Configuration
+    # =======================================================
+    - name: Counts previous pm2 apps
+      shell: ls -1 /mnt/persist/nodejs/ | wc -l
+      register: pm2_application_count
+      
+    - name: Creates pm2 .yml file for next.js
+      template:
+        src: files/pm2_config.yml.j2
+        dest: "/mnt/persist/nodejs/{{ project_slug }}.yml"
+        group: www-data
+        mode: 0664
 
-# - name: Check if SSL certificate exists
-#   stat:
-#     path: "/etc/letsencrypt/live/{{ domain }}/fullchain.pem"
-#   register: cert_status
+    # =======================================================
+    # 7. Scheduled Tasks
+    # =======================================================
+    # Add this right before your crontab task
+    - name: Ensure crontab directory exists
+      file:
+        path: /mnt/persist/etc
+        state: directory
+        owner: root
+        group: root
+        mode: '0755'
+      become: yes
 
-# - name: Obtain SSL certificate for {{ domain }}
-#   command: >
-#     certbot certonly --webroot -w /var/www/letsencrypt
-#     -d {{ domain }}
-#     --non-interactive --agree-tos --email {{ email }}
-#   when: not cert_status.stat.exists
+    # Then create the crontab file if it doesn't exist
+    - name: Ensure crontab file exists
+      copy:
+        content: "# System crontab file for {{ project_slug }}\n"
+        dest: /mnt/persist/etc/crontab
+        force: no  # Only create if it doesn't exist
+        owner: root
+        group: root
+        mode: '0644'
+      become: yes
 
-# - name: Reload NGINX
-#   service:
-#     name: nginx
-#     state: reloaded
+    - name: Add wagtail cronjobs
+      lineinfile:
+        path: /mnt/persist/etc/crontab
+        line: "0 *  * * * www-data {{ ansistrano_deploy_to }}/shared/venv/bin/python {{ ansistrano_deploy_to }}/current/src/manage.py publish_scheduled_pages"
 
-    # Environment Files
-    - name: Fetch Linode public IP
-      command: "curl -s ifconfig.me"
-      register: linode_public_ip
-      changed_when: false
+    # =======================================================
+# 8. Logging Configuration 
+# =======================================================
+    - name: Create log directories
+      file:
+        path: "{{ item }}"
+        state: directory
+        owner: www-data
+        group: www-data
+        mode: 0755
+      with_items:
+        - /var/log/uwsgi
+        - /var/log/{{ project_slug }}
 
-    - name: Set Linode IP as a fact
-      set_fact:
-        linode_ip: "{{ linode_public_ip.stdout }}"
+    - name: Configure log rotation
+      template:
+        src: files/logrotate.conf.j2
+        dest: /etc/logrotate.d/{{ project_slug }}
+        mode: 0644
 
-    - name: Generate environment files
-      block:
-        - name: Create Django .env file
-          template:
-            src: files/.env.j2
-            dest: "{{ ansistrano_deploy_to }}/shared/.env"
-            owner: deploy
-            group: www-data
-            mode: 0664
+    # =======================================================
+    # 9. Service Management (Only enable, not start)
+    # =======================================================
+    - name: Enable uwsgi service
+      systemd:
+        name: uwsgi
+        enabled: yes
+        state: stopped
+      
+    - name: Enable pm2-deploy service
+      systemd:
+        name: pm2-deploy
+        enabled: yes
+        state: stopped
 
-        - name: Create Next.js .env.next file
-          template:
-            src: files/.env.next.j2
-            dest: "{{ ansistrano_deploy_to }}/shared/.env.next"
-            owner: deploy
-            group: www-data
-            mode: 0664
+    - name: Enable nginx
+      systemd:
+        name: nginx
+        enabled: yes
+        state: stopped
 
-    # Cron Jobs
-    - name: Configure cron jobs
-      block:
-        - name: Add Wagtail cron job
-          lineinfile:
-            path: /mnt/persist/etc/crontab
-            line: "0 * * * * www-data {{ ansistrano_deploy_to }}/shared/venv/bin/python {{ ansistrano_deploy_to }}/current/src/manage.py publish_scheduled_pages"
-            create: yes
-            mode: 0644
-
-        - name: Add Certbot renewal cron job
-          cron:
-            name: "Renew Let's Encrypt certificates"
-            job: "certbot renew --quiet"
-            minute: "0"
-            hour: "*/12"
-            user: root
-  handlers:
-    - name: Restart PostgreSQL
-      become: true
-      service:
-        name: postgresql
-        state: restarted
+# =======================================================
+# 10. Verify Permissions
+# =======================================================
+    - name: Verify and fix permissions
+      file:
+        path: "{{ item.path }}"
+        owner: "{{ item.owner }}"
+        group: "{{ item.group }}"
+        mode: "{{ item.mode }}"
+        recurse: "{{ item.recurse | default(false) }}"
+      with_items:
+        - { path: "{{ ansistrano_deploy_to }}/shared", owner: "deploy", group: "www-data", mode: "0775", recurse: true }
+        - { path: "/mnt/persist/uwsgi/conf.d", owner: "root", group: "root", mode: "0755", recurse: false }
+        - { path: "/mnt/persist/nginx/conf.d", owner: "root", group: "root", mode: "0755", recurse: false }
+        - { path: "/mnt/persist/nodejs", owner: "deploy", group: "www-data", mode: "0775", recurse: false }
