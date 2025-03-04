@@ -1,51 +1,9 @@
-deploy@localhost:~$ cat /mnt/persist/www/fommes-stage/current/src/utils/env.py
-import inspect
-import os
+remove stage and restart:
 
-import dotenv
-from django.core.exceptions import ImproperlyConfigured
+sudo rm -rf fommes-stage
+sudo mkdir -p /mnt/persist/www/fommes-stage
+sudo chown -R www-data:www-data /mnt/persist/www/fommes-stage
+sudo chmod -R g+w /mnt/persist/www/fommes-stage
+sudo chown -R deploy:www-data /mnt/persist/www/fommes-stage
+sudo chmod -R g+w /mnt/persist/www/fommes-stage
 
-
-def get_env(name: str, default: str = "", required: bool = False) -> str:
-    if name in os.environ:
-        return os.environ[name]
-
-    if required:
-        raise ImproperlyConfigured(f"Set the {name} env variable")
-
-    return default
-
-
-def get_env_bool(name: str, default: bool) -> bool:
-    if name in os.environ:
-        value = os.environ[name]
-        return value == "True"
-
-    return default
-
-
-def if_exists_load_env(name: str) -> None:
-    current_frame = inspect.currentframe()
-    if not current_frame:
-        return
-
-    inspect_file = inspect.getfile(current_frame)
-    env_path = os.path.dirname(os.path.dirname(os.path.abspath(inspect_file)))
-    env_file = "{env_path}/{name}".format(env_path=env_path, name=name)
-
-    if os.path.exists(env_file):
-        dotenv.load_dotenv(env_file, override=True)
-deploy@localhost:~$
-
-
-
-
-- name: Collect static files
-  become: true
-  become_user: deploy  # Replace 'deploy' with the correct user running the application
-  shell: |
-    set -a
-    source {{ ansistrano_shared_path }}/.env
-    {{ ansistrano_shared_path }}/venv/bin/python {{ actual_release_path.stdout }}/src/manage.py collectstatic --noinput
-  args:
-    executable: /bin/bash

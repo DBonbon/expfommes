@@ -1,4 +1,3 @@
-# after-setup.yml
 - name: Create Django .env file
   file:
     path: "{{ ansistrano_shared_path }}/.env"
@@ -18,4 +17,3 @@
     group: www-data
     state: directory
     mode: 0775
-

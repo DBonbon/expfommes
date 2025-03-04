@@ -1,0 +1,22 @@
+ansible_: test_ansible_
+ansible_host: stage.fommes.org
+ansible_port: 22
+ansible_user: deploy
+ansistrano_deploy_to: /mnt/persist/www/fommes-stage
+database_name: fommes_stage
+database_password: test_database_password
+database_user: fommes_stage
+domain: stage.fommes.org
+domain_prod: fommes.org
+domain_stage: stage.fommes.org
+email: info@fommes.org
+lookup('password', '/dev/null chars=ascii_letters,digits length=16'): test_lookup('password',
+  '/dev/null chars=ascii_letters,digits length=16')
+next_port: test_next_port
+node_env: test_node_env
+project_slug: fommes-stage
+protocol: test_protocol
+python_version: python3
+secret_key: test_secret_key
+stage_name: stage
+uwsgi_port: test_uwsgi_port

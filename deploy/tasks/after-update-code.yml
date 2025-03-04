@@ -1,55 +1,49 @@
-# Backend tasks to run after code update
-# after-update-code.yml
-
-- name: Debug release path
-  debug:
-    msg: "Release path: {{ ansistrano_release_path }}"
-
-- name: Get actual release path
-  shell: "echo {{ ansistrano_deploy_to }}/releases/$(ls -1t {{ ansistrano_deploy_to }}/releases | head -n1)"
-  register: actual_release_path
-  changed_when: false
-
-- name: Show actual release path
-  debug:
-    var: actual_release_path.stdout
-
-- name: Setup virtualenv if it doesn't exist
-  pip:
-    virtualenv: "{{ ansistrano_deploy_to }}/shared/venv"
-    virtualenv_command: /usr/bin/python3 -m venv
-    name: pip
-    state: latest
-
-- name: Install Python dependencies
-  pip:
-    requirements: "{{ actual_release_path.stdout }}/src/requirements/prod.txt"
-    virtualenv: "{{ ansistrano_deploy_to }}/shared/venv"
+- name: Ensure deploy user owns all files under /mnt/persist/www/
+  become: true
+  file:
+    path: /mnt/persist/www/
+    owner: deploy
+    group: www-data
+    recurse: yes
 
 - name: Symlink Django .env
   file:
     src: "{{ ansistrano_shared_path }}/.env"
-    dest: "{{ actual_release_path.stdout }}/src/.env"
+    dest: "{{ ansistrano_release_path.stdout }}/src/.env"
     state: link
 
-- name: Collect static files
-  command: "{{ ansistrano_deploy_to }}/shared/venv/bin/python {{ actual_release_path.stdout }}/src/manage.py collectstatic --noinput"
-
-- name: Run database migrations
-  command: "{{ ansistrano_deploy_to }}/shared/venv/bin/python {{ actual_release_path.stdout }}/src/manage.py migrate --noinput"
-
-- name: Set proper ownership for release
+- name: Symlink media
   file:
-    path: "{{ actual_release_path.stdout }}"
-    owner: deploy
-    group: www-data
-    mode: "u=rwX,g=rX,o=rX"
-    recurse: yes
+    src: "{{ ansistrano_shared_path }}/media"
+    dest: "{{ ansistrano_release_path.stdout }}/media"
+    state: link
 
-- name: Ensure media directory has correct permissions
-  file:
-    path: "/mnt/persist/www/fommes-stage/shared/media"
-    owner: "deploy"
-    group: "www-data"
-    mode: "0775"
+- name: Install dependencies in Python venv (instead of virtualenv)
+  pip:
+    virtualenv: "{{ ansistrano_shared_path }}/venv"
+    virtualenv_command: "/usr/bin/python3 -m venv"
+    requirements: "{{ ansistrano_release_path.stdout }}/src/requirements/{{ stage_name }}.txt"
+
+- name: Run Migrations
+  shell: "{{ ansistrano_shared_path }}/venv/bin/python {{ ansistrano_release_path.stdout }}/src/manage.py migrate --noinput"
   become: yes
+  become_user: deploy
+
+- name: Update wagtail search index
+  shell: "{{ ansistrano_shared_path }}/venv/bin/python {{ ansistrano_release_path.stdout }}/src/manage.py update_index"
+
+# Create a superuser after migrations
+- name: Create Django superuser with password from environment
+  shell: |
+    DECODED_PASSWORD=$(echo $DJANGO_ADMIN_PASSWORD | base64 -d)
+    {{ ansistrano_shared_path }}/venv/bin/python {{ ansistrano_release_path.stdout }}/src/manage.py create_superuser_if_none_exists --user=admin --password="$DECODED_PASSWORD" --email="admin@{{ domain }}"
+  become: yes
+  become_user: deploy
+  environment:
+    DJANGO_ADMIN_PASSWORD: "{{ lookup('env', 'DJANGO_ADMIN_PASSWORD') }}"
+
+# Add the custom homepage setup command
+- name: Set up custom homepage
+  shell: "{{ ansistrano_shared_path }}/venv/bin/python {{ ansistrano_release_path.stdout }}/src/manage.py wagtail_replace_default_site_root_page"
+  become: yes
+  become_user: deploy

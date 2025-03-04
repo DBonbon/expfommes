@@ -1,23 +1,15 @@
----
-# Tasks to run after symlink creation (for backend)
-# after-symlink.yml
+- name: Create cache table
+  shell: "{{ ansistrano_shared_path }}/venv/bin/python {{ ansistrano_release_path.stdout }}/src/manage.py createcachetable"
 
-- name: Restart uWSGI service
-  systemd:
-    name: uwsgi
+
+- name: Collect static
+  shell: "{{ ansistrano_shared_path }}/venv/bin/python {{ ansistrano_release_path.stdout }}/src/manage.py collectstatic --noinput"
+  become: yes
+  become_user: deploy
+
+- name: Restart uWSGI
+  become: yes
+  become_user: root
+  service:
+    name: "uwsgi{% if stage_name == 'stage' %}-{{ stage_name }}{% endif %}"
     state: restarted
-  become: yes
-
-- name: Check if nginx config is valid
-  shell: nginx -t
-  register: nginx_config_check
-  check_mode: no
-  changed_when: false
-  become: yes
-
-- name: Reload Nginx if backend config changed
-  systemd:
-    name: nginx
-    state: reloaded
-  become: yes
-  when: nginx_config_check.rc == 0

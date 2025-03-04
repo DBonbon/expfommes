@@ -1,9 +1,10 @@
 [uwsgi]
-# Process Settings
+# Process Settings # uwsgi.ini.j2
 master = true
 processes = 4
 enable-threads = true
 py-call-uwsgi-fork-hooks = true  # Added for Sentry compatibility
+stats = 127.0.0.1:{{ uwsgi_port }}
 
 # Socket Settings
 socket = /run/uwsgi/app/{{ project_slug }}/socket

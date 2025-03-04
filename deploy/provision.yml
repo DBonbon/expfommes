@@ -1,4 +1,5 @@
 ---
+# ansible-playbook provision.yml
 - name: Provision server for application (secret gen, db setup, nginx, uwsgi and pm2 config)
   hosts: all
   vars:
@@ -163,9 +164,29 @@
     # =======================================================
     # 4. uWSGI Configuration
     # =======================================================
+    - name: Create systemd service file for uWSGI
+      template:
+        src: files/uwsgi-service.j2
+        dest: /etc/systemd/system/uwsgi{% if stage_name == "stage" %}-{{ stage_name }}{% endif %}.service
+        owner: root
+        group: root
+        mode: '0644'
+      become: yes
+      register: uwsgi_service_updated
+
+    - name: Reload systemd configuration for uWSGI service
+      systemd:
+        daemon_reload: yes
+      become: yes
+      when: uwsgi_service_updated.changed
+    
     - name: Counts previous uwsgi apps
       shell: ls -1 /mnt/persist/uwsgi/conf.d/ | wc -l
       register: uwsgi_application_count
+
+    - name: Set dynamic uWSGI port
+      set_fact:
+        uwsgi_port: "{{ 9190 + uwsgi_application_count.stdout | int }}"
       
     - name: Creates uWSGI config
       template:
@@ -182,20 +203,31 @@
       shell: echo "" > /mnt/persist/uwsgi/conf.d/django.ini
 
     # =======================================================
-    # 5. Nginx Configuration
+    # 5. PM2 Configuration
     # =======================================================
-    - name: Copies nginx config
+    - name: Create systemd service file for PM2
       template:
-        src: "files/nginx.conf.j2"
-        dest: "/mnt/persist/nginx/conf.d/{{ project_slug }}.conf"
-        mode: 0664
+        src: files/pm2-service.j2
+        dest: /etc/systemd/system/pm2-{{ project_slug }}.service
+        owner: root
+        group: root
+        mode: '0644'
+      become: yes
+      register: pm2_service_updated
 
-    # =======================================================
-    # 6. PM2 Configuration
-    # =======================================================
+    - name: Reload systemd configuration for PM2 service
+      systemd:
+        daemon_reload: yes
+      become: yes
+      when: pm2_service_updated.changed
+      
     - name: Counts previous pm2 apps
       shell: ls -1 /mnt/persist/nodejs/ | wc -l
       register: pm2_application_count
+    
+    - name: Set dynamic PM2 port
+      set_fact:
+        next_port: "{{ 3000 + pm2_application_count.stdout | int }}"
       
     - name: Creates pm2 .yml file for next.js
       template:
@@ -203,6 +235,17 @@
         dest: "/mnt/persist/nodejs/{{ project_slug }}.yml"
         group: www-data
         mode: 0664
+
+    # =======================================================
+    # 6. Nginx Configuration
+    # =======================================================
+    - name: Copies nginx config
+      template:
+        src: "files/nginx.conf.j2"
+        dest: "/mnt/persist/nginx/conf.d/{{ project_slug }}.conf"
+        mode: 0664
+
+    
 
     # =======================================================
     # 7. Scheduled Tasks
@@ -258,21 +301,19 @@
     # =======================================================
     - name: Enable uwsgi service
       systemd:
-        name: uwsgi
+        name: "uwsgi{% if stage_name == 'stage' %}-{{ stage_name }}{% endif %}"
         enabled: yes
-        state: stopped
       
-    - name: Enable pm2-deploy service
+    - name: Enable pm2 service
       systemd:
-        name: pm2-deploy
+        name: "pm2-{{ project_slug }}"
         enabled: yes
-        state: stopped
 
-    - name: Enable nginx
+    - name: Reload nginx configuration
       systemd:
         name: nginx
-        enabled: yes
-        state: stopped
+        state: reloaded
+      become: yes
 
 # =======================================================
 # 10. Verify Permissions
