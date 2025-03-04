@@ -1,3 +1,4 @@
+# stages/prod.yml
 webservers:
   hosts:
     prod1:

@@ -17,4 +17,3 @@
     group: www-data
     state: directory
     mode: 0775
-

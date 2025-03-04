@@ -1,3 +1,4 @@
+# ansible-vault(1) encrypted file
 ---
 python_version: python3
 ansistrano_deploy_to: /mnt/persist/www/fommes
