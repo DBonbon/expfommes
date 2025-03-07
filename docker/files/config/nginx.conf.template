@@ -46,10 +46,10 @@ server {
 
     # Uncomment if you do not wish to serve statics with whitenoise
     #
-    # location /wt/static/ {
-    #     expires 30d;
-    #     alias /app/static/;
-    # }
+    location /wt/static/ {
+        expires 30d;
+        alias /app/static/;
+    }
     # Add this location block for footnotes
     location /footnotes/ {
         proxy_set_header Host $host:8081;

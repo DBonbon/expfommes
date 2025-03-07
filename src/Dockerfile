@@ -27,7 +27,7 @@ RUN pip3 install --no-cache-dir -r $ENVIRONMENT.txt
 ###########
 
 FROM ubuntu:22.04 AS runner-image
-ARG ENVIRONMENT=prod
+ARG ENVIRONMENT=local
 RUN apt-get update && apt-get install --no-install-recommends -y netcat vim gettext curl python3.11 python3-venv tzdata gdal-bin && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 
