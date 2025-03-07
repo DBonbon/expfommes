@@ -114,6 +114,59 @@ class ImageText(StructBlock):
     text = RichTextBlock()
     image = CustomImageChooserBlock()
 
+class FeatureBlock(StructBlock):
+    title = CharBlock(required=True, help_text="Title of the feature section")
+    description = TextBlock(required=False, help_text="Short description")
+    image = CustomImageChooserBlock(required=False, help_text="Feature image")
+    
+    # Button settings
+    button_text = CharBlock(required=False, help_text="Text for the button")
+    button_url = URLBlock(required=False, help_text="Link for the button")
+
+    # Design customization options
+    background_color = ChoiceBlock(
+        choices=[
+            ("white", "White"),
+            ("gray", "Gray"),
+            ("blue", "Blue"),
+            ("custom", "Custom"),
+        ],
+        default="white",
+        help_text="Choose a background color",
+        required=False,
+    )
+    custom_bg_color = CharBlock(
+        required=False, 
+        help_text="Enter a custom hex color (e.g., #ff5733) if 'Custom' is selected"
+    )
+    
+    text_alignment = ChoiceBlock(
+        choices=[
+            ("left", "Left"),
+            ("center", "Center"),
+            ("right", "Right"),
+        ],
+        default="left",
+        required=False,
+        help_text="Choose text alignment"
+    )
+
+    button_position = ChoiceBlock(
+        choices=[
+            ("inline", "Inline with text"),
+            ("below", "Below text"),
+        ],
+        default="inline",
+        required=False,
+        help_text="Choose button placement"
+    )
+
+    class Meta:
+        template = "blocks/feature_block.html"
+        icon = "placeholder"
+        label = "Feature Block"
+
+
 class BodyBlock(StreamBlock):
     h1 = CharBlock()
     h2 = CharBlock()
@@ -121,3 +174,4 @@ class BodyBlock(StreamBlock):
     image_text = ImageText()
     image_carousel = ListBlock(CustomImageChooserBlock())
     thumbnail_gallery = ListBlock(CustomImageChooserBlock())
+    feature_section = FeatureBlock()
