@@ -20,11 +20,12 @@ export default function CatchAllPage({
     // Use the correct data structure
     const localeData = {
         available_locales: locales || [],
-        current_locale: componentProps.currentLocale || null,  // Use currentLocale from componentProps
-        translations: componentProps.translations || []
+        current_locale: componentProps?.currentLocale || {
+            language_code: "en", 
+            language_name: "English"
+        },  // Add optional chaining and default
+        translations: componentProps?.translations || []  // Add optional chaining
     };
-
-    console.log('Locale Data:', localeData);  // For debugging
 
     if (!Component) {
         return <h1>Component {componentName} not found</h1>;
@@ -60,9 +61,7 @@ export async function getServerSideProps({ req, params, res }) {
 
     // Fetch primary pages first
     try {
-        //console.log('Fetching primary pages...');
         primaryPages = await getPrimaryPages();
-        //console.log('Fetched primary pages:');
 
         // Fetch secondary pages for each primary page
         for (const primaryPage of primaryPages) {
@@ -81,9 +80,7 @@ export async function getServerSideProps({ req, params, res }) {
 
     // Fetch locales after primary pages are fetched
     try {
-        //console.log('Fetching locales...');
         locales = await getLocales();  // Fetch locales
-        //console.log('Fetched locales:', locales);  // Log the fetched locales
     } catch (err) {
         console.error('Error fetching locales:', err);
     }
@@ -127,13 +124,6 @@ export async function getServerSideProps({ req, params, res }) {
             };
         }
 
-        // Add the console.log here, just before the return
-        console.log('Server Props:', { 
-            componentName, 
-            componentProps, 
-            primaryPages, 
-            locales 
-        });
         // Pass both primaryPages and locales as props
         return { props: { componentName, componentProps, primaryPages, locales } };
     } catch (err) {

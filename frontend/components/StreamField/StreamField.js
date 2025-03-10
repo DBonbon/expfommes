@@ -5,6 +5,7 @@ import ThumbnailGallery from "../ThumbnailGallery";
 import ImageText from "../ImageText";
 import BaseImage from '../BaseImage';
 import ImageCarousel from '../ImageCarousel'; // Import ImageCarousel
+import FeatureBlock from '../FeatureBlock';
 
 const StreamField = ({ streamField = [] }) => {
     //console.log("StreamField Render:", { streamField });
@@ -35,6 +36,8 @@ const StreamField = ({ streamField = [] }) => {
                 } else if (field.type === "image_carousel") {
                     // Pass the image carousel data to ImageCarousel component
                     return <ImageCarousel key={index} value={field.value} className={s.blockMargin} />;
+                } else if (field.type === "feature_block") {
+                    return <FeatureBlock key={index} value={field.value} className={s.blockMargin} />;
                 } else {
                     return <div key={index} className={s.blockMargin} />;
                 }

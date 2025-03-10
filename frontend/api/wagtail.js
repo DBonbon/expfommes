@@ -7,7 +7,7 @@ import {
 
 const API_URL = process.env.WAGTAIL_API_URL;
 const NEXT_PUBLIC_API_URL = process.env.NEXT_PUBLIC_WAGTAIL_API_URL;
-//console.log("API_URL is:", API_URL);
+
 export async function getPage(path, params, options) {
     params = params || {};
     params = {
@@ -51,11 +51,6 @@ export async function getPrimaryPages() {
     const homepageUrl = `${API_URL}/v1/page_by_path/`;
     const homepageRes = await getRequest(homepageUrl, { htmlPath: '/' }, { cache: 'force-cache' });
 
-     // Log the raw response and the specific componentProps
-    console.log('Homepage response:', homepageRes);
-    console.log('Component Props:', homepageRes.json.componentProps);
-    console.log('Children:', homepageRes.json.componentProps.children);
-
     return homepageRes.json.componentProps.children || [];
 }
 
@@ -64,11 +59,6 @@ export async function getSecondaryPages(primaryPageUrl) {
     // Fetch secondary pages for a given primary page
     const secondaryPagesUrl = `${API_URL}/v1/page_by_path/`;
     const secondaryPagesRes = await getRequest(secondaryPagesUrl, { htmlPath: primaryPageUrl });
-
-    // Log the raw response and the specific componentProps
-    console.log(`Secondary pages response for ${primaryPageUrl}:`, secondaryPagesRes);
-    console.log('Component Props:', secondaryPagesRes.json.componentProps);
-    console.log('Children:', secondaryPagesRes.json.componentProps.children);
 
     // Correctly access children
     return secondaryPagesRes.json.componentProps.children || [];
@@ -187,4 +177,3 @@ export class WagtailApiResponseError extends Error {
         this.name = 'WagtailApiResponseError';
     }
 }
-

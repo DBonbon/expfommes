@@ -174,4 +174,4 @@ class BodyBlock(StreamBlock):
     image_text = ImageText()
     image_carousel = ListBlock(CustomImageChooserBlock())
     thumbnail_gallery = ListBlock(CustomImageChooserBlock())
-    feature_section = FeatureBlock()
+    feature_block = FeatureBlock()

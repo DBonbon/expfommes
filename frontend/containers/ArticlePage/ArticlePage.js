@@ -4,15 +4,13 @@ import { basePageWrap } from '../BasePage';
 import PageContent from '../../components/PageContent'
 import RawHtml from '../../components/RawHtml';
 import s from './ArticlePage.module.css';
+import StreamField from '../../components/StreamField';
 
 const ArticlePage = ({ title, intro, body }) => {
-    // Combine intro and body content for the richText
-    const richText = `${intro || ''}${body?.map(item => item.value).join('') || ''}`;
-    
     return (
         <div className={s.Container}>
-            <PageContent title={title} intro={intro}> {/* Pass title to PageContent */}
-                <RawHtml html={richText} />
+            <PageContent title={title} intro={intro}>
+                <StreamField streamField={body} />
             </PageContent>
         </div>
     );
