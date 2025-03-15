@@ -1,3 +1,4 @@
+# src/main/blocks/blocks.py
 from django import forms
 from wagtail import blocks
 from wagtail.rich_text import expand_db_html
@@ -114,6 +115,118 @@ class ImageText(StructBlock):
     text = RichTextBlock()
     image = CustomImageChooserBlock()
 
+class HeadlineBlock(blocks.StructBlock):
+    heading = blocks.CharBlock(max_length=255)
+    sub_heading = blocks.TextBlock(required=False)
+    intro = blocks.TextBlock(required=False)
+    #cta = OptionalCTABlock()
+    #icon = blocks.ChoiceBlock(required=False, choices=SVGIcon.choices)
+    dark_background = blocks.BooleanBlock(required=False, default=False)
+
+    class Meta:
+        icon = "title"
+        label = "Headline"
+
+class HighlightBlock(blocks.StructBlock):
+    """Block for highlighted sections with a heading and description."""
+    heading = blocks.CharBlock(required=True, help_text="Heading of the highlighted section")
+    description = blocks.TextBlock(required=True, help_text="Short descriptive text")
+
+    class Meta:
+        icon = "pick"
+        label = "Highlight"
+
+class TeaserBlock(blocks.StructBlock):
+    """Block for teaser content with a title, subtitle, and optional image."""
+    title = blocks.CharBlock(required=True, help_text="Teaser title")
+    subtitle = blocks.CharBlock(required=False, help_text="Teaser subtitle")
+    image = CustomImageChooserBlock(required=False, help_text="Optional teaser image")
+    link = blocks.URLBlock(required=False, help_text="Optional link for more details")
+
+    class Meta:
+        icon = "placeholder"
+        label = "Teaser"
+
+class StandaloneCTABlock(blocks.StructBlock):
+    """Block for a standalone Call-to-Action with customizable text and link."""
+    text = blocks.CharBlock(required=True, help_text="Call-to-Action text")
+    url = blocks.URLBlock(required=True, help_text="Call-to-Action link")
+    button_style = blocks.ChoiceBlock(
+        choices=[
+            ("primary", "Primary Button"),
+            ("secondary", "Secondary Button"),
+            ("outline", "Outline Button"),
+        ],
+        default="primary",
+        required=True,
+        help_text="Style of the CTA button"
+    )
+
+    class Meta:
+        icon = "link"
+        label = "Standalone CTA"
+
+class LogoBlock(blocks.StructBlock):
+    """Block to display logos in a grid layout."""
+    logos = blocks.ListBlock(
+        CustomImageChooserBlock(),
+        help_text="List of logos to display"
+    )
+
+    class Meta:
+        icon = "image"
+        label = "Logo Block"
+
+class IconBlock(blocks.StructBlock):
+    """Block to store icon data for frontend rendering."""
+    icon_name = blocks.CharBlock(required=True, help_text="Enter icon name (e.g., rocket, home, star)")
+    library = blocks.ChoiceBlock(
+        choices=[
+            ("fa", "FontAwesome"),
+            ("hero", "Heroicons"),
+            ("material", "Material Icons"),
+        ],
+        required=True,
+        help_text="Select the icon library"
+    )
+
+    class Meta:
+        icon = "pick"
+        label = "Icon Block"
+
+class IconBulletBlock(blocks.StructBlock):
+    icon = IconBlock()
+    heading = blocks.CharBlock(max_length=255)
+    description = blocks.RichTextBlock(
+        required=False,
+        features=["bold", "italic", "link"],
+    )
+    #cta = OptionalCTABlock()
+
+    class Meta:
+        icon = "tick-inverse"
+        label = "Icon bullet"
+
+class IconBulletsBlock(blocks.StructBlock):
+    icon_bullets = blocks.ListBlock(IconBulletBlock())
+
+    class Meta:
+        label = "Icon bullets"
+
+class MultipleQuoteBlock(blocks.StructBlock):
+    """Block to display multiple testimonials or quotes."""
+    quotes = blocks.ListBlock(
+        blocks.StructBlock([
+            ("quote", blocks.TextBlock(required=True, help_text="The quote text")),
+            ("author", blocks.CharBlock(required=False, help_text="Author of the quote")),
+            ("image", CustomImageChooserBlock(required=False, help_text="Optional author image")),
+        ])
+    )
+
+    class Meta:
+        icon = "openquote"
+        label = "Multiple Quotes"
+
 class FeatureBlock(StructBlock):
     title = CharBlock(required=True, help_text="Title of the feature section")
     description = TextBlock(required=False, help_text="Short description")
@@ -175,3 +288,16 @@ class BodyBlock(StreamBlock):
     image_carousel = ListBlock(CustomImageChooserBlock())
     thumbnail_gallery = ListBlock(CustomImageChooserBlock())
     feature_block = FeatureBlock()
+
+
+# ✅ Special HomePage StreamBlock (Includes Wagtail.io Blocks)
+class HomePageStoryBlock(StreamBlock):
+    """StreamBlock for the homepage, including various featured sections."""
+    headline = HeadlineBlock()
+    highlight = HighlightBlock()
+    teaser = TeaserBlock()
+    standalone_cta = StandaloneCTABlock()
+    icon_bullets = IconBulletsBlock(icon="rectangle-list")
+    logos = LogoBlock()
+    # MultipleQuoteBlock is included but commented out for later use
+    # multiple_quotes = MultipleQuoteBlock()

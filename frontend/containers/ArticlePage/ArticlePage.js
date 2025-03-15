@@ -11,6 +11,7 @@ const ArticlePage = ({ title, intro, body }) => {
         <div className={s.Container}>
             <PageContent title={title} intro={intro}>
                 <StreamField streamField={body} />
+                {/* Other content components can go here */}
             </PageContent>
         </div>
     );
