@@ -26,9 +26,8 @@ from wagtail.blocks import (
     StructValue,
     TextBlock,
     URLBlock,
-    BlockCounts,
 )
-
+#from wagtailmedia.blocks import VideoChooserBlock
 
 # to extend richtextblock
 import wagtail.admin.rich_text.editors.draftail.features as draftail_features
@@ -88,6 +87,91 @@ class CustomImageChooserBlock(ImageChooserBlock):
 
 
 ##Blocks
+class CTALinkStructValue(blocks.StructValue):
+    def url(self):
+        if cta_url := self.get("cta_url"):
+            return cta_url
+
+        if cta_page := self.get("cta_page"):
+            return cta_page.url
+
+        return ""
+
+
+class CTALinkMixin(blocks.StructBlock):
+    class Meta:
+        value_class = CTALinkStructValue
+
+    def clean(self, value):
+        struct_value = super().clean(value)
+
+        errors = {}
+        url = value.get("cta_url")
+        page = value.get("cta_page")
+        if self.required and not page and not url:
+            error = ErrorList(
+                [ValidationError("You must specify CTA page or CTA URL.")]
+            )
+            errors["cta_url"] = errors["cta_page"] = error
+
+        if page and url:
+            error = ErrorList(
+                [
+                    ValidationError(
+                        "You must specify CTA page or CTA URL. You can't use both."
+                    )
+                ]
+            )
+            errors["cta_url"] = errors["cta_page"] = error
+
+        if not value.get("text") and (page or url):
+            error = ErrorList([ValidationError("You must specify CTA text.")])
+            errors["text"] = error
+
+        if errors:
+            raise StructBlockValidationError(errors)
+        return struct_value
+
+    def get_context(self, value, parent_context=None):
+        context = super().get_context(value, parent_context=parent_context)
+        if value["cta_url"]:
+            context["value"]["url"] = value["cta_url"]
+        if value["cta_page"]:
+            context["value"]["url"] = value["cta_page"].get_url
+        return context
+
+
+class CTABlock(CTALinkMixin):
+    text = blocks.CharBlock(label="CTA text", max_length=255, required=False)
+    cta_page = blocks.PageChooserBlock(label="CTA page", required=False)
+    cta_url = blocks.URLBlock(label="CTA URL", required=False)
+
+    @property
+    def required(self):
+        return True
+
+    class Meta:
+        icon = "bullhorn"
+        label = "CTA"
+
+
+class OptionalCTABlock(CTABlock):
+    @property
+    def required(self):
+        return False
+
+class IconBlock(blocks.StructBlock):
+    """Block to store icon data for frontend rendering."""
+    icon_name = blocks.CharBlock(required=True, help_text="Enter icon name (e.g., rocket, home, star)")
+    library = blocks.ChoiceBlock(
+        choices=[
+            ("fa", "FontAwesome"),
+            ("hero", "Heroicons"),
+            ("material", "Material Icons"),
+        ],
+        required=True,
+        help_text="Select the icon library"
+    )
 
 SPEECH_TYPES = (
         ('verb', 'Verb'),
@@ -120,8 +204,8 @@ class HeadlineBlock(blocks.StructBlock):
     heading = blocks.CharBlock(max_length=255)
     sub_heading = blocks.TextBlock(required=False)
     intro = blocks.TextBlock(required=False)
-    #cta = OptionalCTABlock()
-    #icon = blocks.ChoiceBlock(required=False, choices=SVGIcon.choices)
+    cta = OptionalCTABlock()
+    icon = IconBlock(required=False)
     dark_background = blocks.BooleanBlock(required=False, default=False)
 
     class Meta:
@@ -132,9 +216,18 @@ class HighlightBlock(blocks.StructBlock):
     """Block for highlighted sections with a heading and description."""
     heading = blocks.CharBlock(required=True, help_text="Heading of the highlighted section")
     description = blocks.TextBlock(required=True, help_text="Short descriptive text")
+    image = CustomImageChooserBlock(required=False, help_text="Optional teaser image")
+    image_on_right = blocks.BooleanBlock(required=False, default=False)
+    cta = OptionalCTABlock(required=False)
+
+    def get_context(self, value, parent_context=None):
+        context = super().get_context(value, parent_context=parent_context)
+        if value["image_on_right"]:
+            context["image_on_right"] = value["image_on_right"]
+        return context
 
     class Meta:
-        icon = "pick"
+        icon = "newspaper"
         label = "Highlight"
 
 class TeaserBlock(blocks.StructBlock):
@@ -156,12 +249,13 @@ class HeroBlock(blocks.StructBlock):
         required=False,
         features=["bold", "italic", "link"],
     )
-    icon = blocks.IconBlock(verbose_name="Icon", required=False)
+    icon = IconBlock(verbose_name="Icon", required=False)
 
 class StandaloneCTABlock(blocks.StructBlock):
-    """Block for a standalone Call-to-Action with customizable text and link."""
-    text = blocks.CharBlock(required=True, help_text="Call-to-Action text")
-    url = blocks.URLBlock(required=True, help_text="Call-to-Action link")
+    cta = CTABlock()
+    description = blocks.TextBlock(
+        label="Short description", required=False, max_length=100
+    )
     button_style = blocks.ChoiceBlock(
         choices=[
             ("primary", "Primary Button"),
@@ -170,12 +264,57 @@ class StandaloneCTABlock(blocks.StructBlock):
         ],
         default="primary",
         required=True,
-        help_text="Style of the CTA button"
+        help_text="Style of the CTA button")
+
+    class Meta:
+        icon = "bullhorn"
+        label = "Standalone CTA"
+
+class VideoBlock(blocks.StructBlock):
+    # setting autoplay to True adds 'autoplay', 'loop' & 'muted' attrs to video element
+    heading = blocks.CharBlock(required=False)
+    #video = VideoChooserBlock(required=False)
+    #embed = EmbedBlock(required=False)
+
+    def clean(self, value):
+        errors = {}
+        struct_value = super().clean(value)
+
+        if not value.get("video") and not value.get("embed"):
+            error = ErrorList(
+                [ValidationError("You must specify a video or embedded video.")]
+            )
+            errors["video"] = errors["embed"] = error
+
+        if value.get("embed") and value.get("video"):
+            error = ErrorList(
+                [
+                    ValidationError(
+                        "You must specify a self-hosted video or embedded video. You can't use both."
+                    )
+                ]
+            )
+            errors["video"] = errors["embed"] = error
+
+        if errors:
+            raise StructBlockValidationError(errors)
+
+        return struct_value
+
+    class Meta:
+        icon = "media"
+        template = "patterns/components/streamfields/video_block/video_block.html"
+
+
+class LogoBlock(blocks.StructBlock):
+    heading = blocks.CharBlock(required=False)
+    logos = blocks.ListBlock(
+        ImageChooserBlock(),
     )
 
     class Meta:
-        icon = "link"
-        label = "Standalone CTA"
+        icon = "images"
+    
 
 class LogoBlock(blocks.StructBlock):
     """Block to display logos in a grid layout."""
@@ -188,19 +327,6 @@ class LogoBlock(blocks.StructBlock):
         icon = "image"
         label = "Logo Block"
 
-class IconBlock(blocks.StructBlock):
-    """Block to store icon data for frontend rendering."""
-    icon_name = blocks.CharBlock(required=True, help_text="Enter icon name (e.g., rocket, home, star)")
-    library = blocks.ChoiceBlock(
-        choices=[
-            ("fa", "FontAwesome"),
-            ("hero", "Heroicons"),
-            ("material", "Material Icons"),
-        ],
-        required=True,
-        help_text="Select the icon library"
-    )
-
     class Meta:
         icon = "pick"
         label = "Icon Block"
@@ -212,7 +338,7 @@ class IconBulletBlock(blocks.StructBlock):
         required=False,
         features=["bold", "italic", "link"],
     )
-    #cta = OptionalCTABlock()
+    cta = OptionalCTABlock()
 
     class Meta:
         icon = "tick-inverse"
@@ -300,11 +426,37 @@ class BodyBlock(StreamBlock):
     thumbnail_gallery = ListBlock(CustomImageChooserBlock())
     feature_block = FeatureBlock()
 
+class ContentStoryBlock(blocks.StreamBlock):
+    rich_text = RichTextBlock()
+    #text_and_media = TextAndMediaBlock()
+    headline = HeadlineBlock()
+    highlight = HighlightBlock()
+    teaser = TeaserBlock()
+    icon_bullets = IconBulletsBlock(icon="rectangle-list")
+    #cards = CardsBlock(icon="table-list", group="Cards")
+    #logo_cards = LogoCardsBlock(icon="images", group="Cards")
+    cta = CTABlock(group="Call to action")
+    standalone_cta = StandaloneCTABlock(group="Call to action")
+    #standalone_quote = StandaloneQuoteBlock(group="Quotes")
+    #multiple_quotes = MultipleQuoteBlock(group="Quotes")
+    #video = VideoBlock()
+    """get_started_block = SnippetChooserBlock(
+        "core.GetStartedSnippet",
+        icon="table-list",
+        template="patterns/components/streamfields/get_started_block/get_started_block.html",
+    )
+    sign_up_form = SnippetChooserBlock(
+        "core.SignupFormSnippet",
+        icon="envelope-open-text",
+        template="patterns/components/streamfields/sign_up_form_block/sign_up_form_block.html",
+    )"""
+    #comparison_table = ComparisonTableBlock()
+    #logos = LogoBlock(group="Logos")
 
 # ✅ Special HomePage StreamBlock (Includes Wagtail.io Blocks)
 class HomePageStoryBlock(StreamBlock):
     """StreamBlock for the homepage, including various featured sections."""
-    hero = HeroBlock(max=1)
+    hero = HeroBlock()
     headline = HeadlineBlock()
     highlight = HighlightBlock()
     teaser = TeaserBlock()
@@ -315,8 +467,7 @@ class HomePageStoryBlock(StreamBlock):
     # multiple_quotes = MultipleQuoteBlock()
 
     class Meta:
-        block_counts = BlockCounts(
-            hero=1,  # Max 1 hero block
-            teaser=3,  # Max 3 teaser blocks
-            #logos=(1, 5),  # Min 1, Max 5 logos
-        )
+        block_counts={
+            'hero': {'max_num': 1},
+            'teaser': {'max_num': 3},
+        },
