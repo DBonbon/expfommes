@@ -26,6 +26,7 @@ from wagtail.blocks import (
     StructValue,
     TextBlock,
     URLBlock,
+    BlockCounts,
 )
 
 
@@ -146,6 +147,16 @@ class TeaserBlock(blocks.StructBlock):
     class Meta:
         icon = "placeholder"
         label = "Teaser"
+
+class HeroBlock(blocks.StructBlock):
+    heading = blocks.CharBlock(verbose_name="Heading", required=False)
+    sub_heading = blocks.CharBlock(verbose_name="Sub heading", required=False)
+    intro = RichTextBlock(
+        verbose_name="Intro",
+        required=False,
+        features=["bold", "italic", "link"],
+    )
+    icon = blocks.IconBlock(verbose_name="Icon", required=False)
 
 class StandaloneCTABlock(blocks.StructBlock):
     """Block for a standalone Call-to-Action with customizable text and link."""
@@ -293,6 +304,7 @@ class BodyBlock(StreamBlock):
 # ✅ Special HomePage StreamBlock (Includes Wagtail.io Blocks)
 class HomePageStoryBlock(StreamBlock):
     """StreamBlock for the homepage, including various featured sections."""
+    hero = HeroBlock(max=1)
     headline = HeadlineBlock()
     highlight = HighlightBlock()
     teaser = TeaserBlock()
@@ -301,3 +313,10 @@ class HomePageStoryBlock(StreamBlock):
     logos = LogoBlock()
     # MultipleQuoteBlock is included but commented out for later use
     # multiple_quotes = MultipleQuoteBlock()
+
+    class Meta:
+        block_counts = BlockCounts(
+            hero=1,  # Max 1 hero block
+            teaser=3,  # Max 3 teaser blocks
+            #logos=(1, 5),  # Min 1, Max 5 logos
+        )
