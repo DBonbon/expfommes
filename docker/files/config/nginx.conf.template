@@ -32,6 +32,7 @@ server {
 
     location /wt/media  {
         alias /app/media;
+        
     }
 
     # If you instead want to use images from a remote domain - uncomment this

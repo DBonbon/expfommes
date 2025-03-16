@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     "wagtail.documents",
     "wagtail.images",
     "wagtail.admin",
+    "wagtailmedia",
     "wagtail.search",
     "wagtail",
     "wagtail.contrib.forms",

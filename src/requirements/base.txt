@@ -11,3 +11,6 @@ whitenoise==6.7.0
 django-extensions
 wagtail_localize==1.10
 wagtail_footnotes
+markdown 
+pygments
+wagtailmedia

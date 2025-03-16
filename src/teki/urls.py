@@ -9,6 +9,7 @@ from wagtail import urls as wagtail_urls
 from wagtail.admin import urls as wagtailadmin_urls
 from wagtail.contrib.sitemaps.views import sitemap
 from wagtail.documents import urls as wagtaildocs_urls
+#from wagtailmedia import urls as wagtailmedia_urls
 
 from main.views.error_500 import error_500_view
 from main.views.page_not_found import PageNotFoundView
@@ -69,6 +70,7 @@ urlpatterns += [
     path("wt/sitemap.xml", sitemap, name="sitemap"),
     path("wt/health-check/", health_check, name="health_check"),
     path("footnotes/", include(footnotes_urls)),
+    #path("wt/media-library/", include(wagtailmedia_urls)),
 ]
 
 urlpatterns += i18n_patterns(

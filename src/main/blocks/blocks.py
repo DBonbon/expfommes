@@ -27,8 +27,14 @@ from wagtail.blocks import (
     TextBlock,
     URLBlock,
 )
-#from wagtailmedia.blocks import VideoChooserBlock
+from wagtailmedia.blocks import VideoChooserBlock
+from wagtail.embeds.blocks import EmbedBlock
+from django.utils.safestring import mark_safe
 
+from markdown import markdown
+from pygments import highlight
+from pygments.formatters import get_formatter_by_name
+from pygments.lexers import get_lexer_by_name
 # to extend richtextblock
 import wagtail.admin.rich_text.editors.draftail.features as draftail_features
 from wagtail.admin.rich_text.converters.html_to_contentstate import InlineStyleElementHandler
@@ -263,18 +269,78 @@ class StandaloneCTABlock(blocks.StructBlock):
             ("outline", "Outline Button"),
         ],
         default="primary",
-        required=True,
+        required=False,
         help_text="Style of the CTA button")
 
     class Meta:
         icon = "bullhorn"
         label = "Standalone CTA"
 
+
+class CodeBlock(StructBlock):
+    """
+    Code Highlighting Block
+    """
+
+    LANGUAGE_CHOICES = (
+        ("bash", "Bash/Shell"),
+        ("css", "CSS"),
+        ("django", "Django templating language"),
+        ("html", "HTML"),
+        ("javascript", "Javascript"),
+        ("python", "Python"),
+        ("scss", "SCSS"),
+    )
+
+    language = ChoiceBlock(choices=LANGUAGE_CHOICES)
+    code = TextBlock()
+
+    class Meta:
+        icon = "code"
+        template = None
+
+    def render_markup(self, value, context=None):
+        src = value["code"].strip("\n")
+        lang = value["language"]
+
+        lexer = get_lexer_by_name(lang)
+        formatter = get_formatter_by_name(
+            "html",
+            linenos=None,
+            cssclass="codehilite",
+            style="default",
+            noclasses=False,
+        )
+        return mark_safe(highlight(src, lexer, formatter))  # noqa: S308
+
+    def get_context(self, value, parent_context=None):
+        context = super().get_context(value, parent_context=parent_context)
+        context["code"] = self.render_markup(context["value"])
+        return context
+
+
+class MarkDownBlock(TextBlock):
+    """MarkDown Block"""
+
+    class Meta:
+        icon = "code"
+
+    def render_markup(self, value, context=None):
+        md = markdown(
+            value, extensions=["markdown.extensions.fenced_code", "codehilite"]
+        )
+        return mark_safe(md)  # noqa: S308
+
+    def get_context(self, value, parent_context=None):
+        context = super().get_context(value, parent_context=parent_context)
+        context["code"] = self.render_markup(context["value"])
+        return context
+
 class VideoBlock(blocks.StructBlock):
     # setting autoplay to True adds 'autoplay', 'loop' & 'muted' attrs to video element
     heading = blocks.CharBlock(required=False)
-    #video = VideoChooserBlock(required=False)
-    #embed = EmbedBlock(required=False)
+    video = VideoChooserBlock(required=False)
+    embed = EmbedBlock(required=False)
 
     def clean(self, value):
         errors = {}
@@ -303,7 +369,6 @@ class VideoBlock(blocks.StructBlock):
 
     class Meta:
         icon = "media"
-        template = "patterns/components/streamfields/video_block/video_block.html"
 
 
 class LogoBlock(blocks.StructBlock):
@@ -439,7 +504,7 @@ class ContentStoryBlock(blocks.StreamBlock):
     standalone_cta = StandaloneCTABlock(group="Call to action")
     #standalone_quote = StandaloneQuoteBlock(group="Quotes")
     #multiple_quotes = MultipleQuoteBlock(group="Quotes")
-    #video = VideoBlock()
+    video = VideoBlock()
     """get_started_block = SnippetChooserBlock(
         "core.GetStartedSnippet",
         icon="table-list",
@@ -457,12 +522,15 @@ class ContentStoryBlock(blocks.StreamBlock):
 class HomePageStoryBlock(StreamBlock):
     """StreamBlock for the homepage, including various featured sections."""
     hero = HeroBlock()
-    headline = HeadlineBlock()
-    highlight = HighlightBlock()
-    teaser = TeaserBlock()
-    standalone_cta = StandaloneCTABlock()
+    headline = HeadlineBlock(required=False)
+    highlight = HighlightBlock(required=False)
+    teaser = TeaserBlock(required=False)
+    standalone_cta = StandaloneCTABlock(required=False)
     icon_bullets = IconBulletsBlock(icon="rectangle-list")
-    logos = LogoBlock()
+    logos = LogoBlock(required=False)
+    video = VideoBlock(required=False)
+    code = CodeBlock(required=False)
+    markdown = MarkDownBlock(required=False)
     # MultipleQuoteBlock is included but commented out for later use
     # multiple_quotes = MultipleQuoteBlock()
 
