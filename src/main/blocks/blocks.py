@@ -319,7 +319,7 @@ class CodeBlock(StructBlock):
         return context
 
 
-class MarkDownBlock(TextBlock):
+class MarkDown(TextBlock):
     """MarkDown Block"""
 
     class Meta:
@@ -529,8 +529,6 @@ class HomePageStoryBlock(StreamBlock):
     icon_bullets = IconBulletsBlock(icon="rectangle-list")
     logos = LogoBlock(required=False)
     video = VideoBlock(required=False)
-    code = CodeBlock(required=False)
-    markdown = MarkDownBlock(required=False)
     # MultipleQuoteBlock is included but commented out for later use
     # multiple_quotes = MultipleQuoteBlock()
 
