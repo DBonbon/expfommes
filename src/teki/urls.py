@@ -69,6 +69,7 @@ urlpatterns += [
     path("wt/sitemap.xml", sitemap, name="sitemap"),
     path("wt/health-check/", health_check, name="health_check"),
     path("footnotes/", include(footnotes_urls)),
+    path("wt/api/auth/", include("customuser.urls")),
 ]
 
 urlpatterns += i18n_patterns(

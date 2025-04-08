@@ -21,7 +21,10 @@
     "dependencies": {
         "@sentry/nextjs": "^8.19.0",
         "autoprefixer": "^10.4.20",
+        "axios": "^1.8.4",
         "i18next": "^23.12.2",
+        "js-cookie": "^3.0.5",
+        "js-cookies": "^1.0.4",
         "next": "^14.2.18",
         "next-i18next": "^15.3.0",
         "postcss": "^8.4.49",
