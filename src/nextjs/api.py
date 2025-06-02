@@ -14,6 +14,7 @@ from django.views.decorators.csrf import csrf_protect
 from rest_framework import serializers, status
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
+from rest_framework.permissions import AllowAny
 from wagtail.api.v2.router import WagtailAPIRouter
 from wagtail.api.v2.views import BaseAPIViewSet, PagesAPIViewSet
 from wagtail.contrib.redirects.middleware import get_redirect
@@ -358,3 +359,37 @@ class LocaleListAPIViewSet(BaseAPIViewSet):
 
 # Register the endpoint
 api_router.register_endpoint("locales", LocaleListAPIViewSet)
+
+
+class AuthPageAPIViewSet(BaseAPIViewSet):
+    """API endpoint for serving auth-related pages"""
+    permission_classes = [AllowAny]
+    
+    def detail_view(self, request, route=None):
+        """Serve the appropriate auth page based on the requested route"""
+        if route == 'login':
+            return Response({
+                'componentName': 'LoginPage',
+                'componentProps': {}
+            })
+        elif route == 'register':
+            return Response({
+                'componentName': 'RegisterPage',
+                'componentProps': {}
+            })
+        elif route == 'profile':
+            return Response({
+                'componentName': 'ProfilePage',
+                'componentProps': {}
+            })
+        else:
+            raise Http404("Auth page not found")
+    
+    @classmethod
+    def get_urlpatterns(cls):
+        return [
+            path("<str:route>/", cls.as_view({"get": "detail_view"}), name="detail"),
+        ]
+
+# Add this to register the endpoint (near the other api_router.register_endpoint calls)
+api_router.register_endpoint("auth_page", AuthPageAPIViewSet)

@@ -1,0 +1,9 @@
+remove stage and restart:
+
+sudo rm -rf fommes-stage
+sudo mkdir -p /mnt/persist/www/fommes-stage
+sudo chown -R www-data:www-data /mnt/persist/www/fommes-stage
+sudo chmod -R g+w /mnt/persist/www/fommes-stage
+sudo chown -R deploy:www-data /mnt/persist/www/fommes-stage
+sudo chmod -R g+w /mnt/persist/www/fommes-stage
+

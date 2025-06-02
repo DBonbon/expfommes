@@ -1,0 +1,61 @@
+# SETUP
+name="new blocks, wagtailmedia, authpages"
+version="0.1"
+
+# Use version 0.1.0 for your first release
+git flow release start 0.1.0
+
+# If you want to add version tracking, create a simple version file
+echo "0.1.0" > VERSION
+
+# Add and commit the version file
+git add VERSION
+git commit -m "$name"
+
+# Finish the release
+git flow release finish 0.1.0 -m "Release 0.1.0"
+
+# Push everything
+git push origin develop
+git push origin main
+git push --tags
+
+
+
+# Commit latest changes to develop
+git add .
+git commit -m "$name"
+git push origin develop
+
+# Start release (creates release/$version from develop)
+git flow release start $version
+
+# Run bump script (modifies version in relevant files)
+.githooks/bump.sh $version origin release/$version develop
+
+# Push the release branch if needed
+git push origin release/$version
+
+# Finish release (merges into main & develop, tags version, deletes release branch)
+EDITOR=true git flow release finish -m $version
+
+# Push merged branches & tags
+git push origin main
+git push origin develop
+git push origin --tags
+
+# Switch back to develop
+git checkout develop
+
+
+cd src &&
+python manage.py migrate &&
+python manage.py collectstatic --noinput &&
+python manage.py createcachetable cache_table &&
+python manage.py createcachetable cache_table_rendition &&
+python manage.py setup_postgis &&
+python manage.py wagtail_change_site_domain --site_id=1 --new_site_domain=teki-wagtail.onrender.com:443 &&
+python manage.py set_locales &&
+python manage.py create_superuser_if_none_exists &&
+gunicorn --bind 0.0.0.0:8000 teki.wsgi:application &&
+python manage.py wagtail_replace_default_site_root_page

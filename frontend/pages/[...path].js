@@ -1,125 +1,141 @@
+// ./pages/[...path].js - DIAGNOSTIC VERSION
 import querystring from 'querystring';
 import {
-    getPage,
-    getRedirect,
-    getAllPages,
-    WagtailApiResponseError,
+  getPage,
+  getRedirect,
+  getPrimaryPages,
+  getSecondaryPages,
+  getLocales,
+  WagtailApiResponseError
 } from '../api/wagtail';
+import { PageContextProvider } from '../api/PageContext';
 import LazyContainers from '../containers/LazyContainers';
+import Layout from '../components/Layout';
 
 const isProd = process.env.NODE_ENV === 'production';
 
-export default function CatchAllPage({ componentName, componentProps }) {
-    const Component = LazyContainers[componentName];
-    if (!Component) {
-        return <h1>Component {componentName} not found</h1>;
-    }
-    return <Component {...componentProps} />;
+export default function CatchAllPage({
+  componentName,
+  componentProps,
+  primaryPages,
+  locales
+}) {
+  const Component = LazyContainers[componentName];
+
+  const localeData = {
+    available_locales: locales || [],
+    current_locale: componentProps?.currentLocale || {
+      language_code: 'en',
+      language_name: 'English'
+    },
+    translations: componentProps?.translations || []
+  };
+
+  if (!Component) {
+    return <h1>Component "{componentName}" not found</h1>;
+  }
+
+  return (
+    <PageContextProvider value={localeData}>
+      <Layout primaryPages={primaryPages} locales={locales}>
+        <Component {...componentProps} />
+      </Layout>
+    </PageContextProvider>
+  );
 }
 
-// For SSR
 export async function getServerSideProps({ req, params, res }) {
-    let path = params?.path || [];
-    path = path.join('/');
+  let path = params?.path || [];
+  path = path.join('/');
 
-    const { host } = req.headers;
-    let queryParams = new URL(req.url, `https://${host}`).search;
-    if (queryParams.indexOf('?') === 0) {
-        queryParams = queryParams.substr(1);
+  const { host } = req.headers;
+  let queryParams = new URL(req.url, `https://${host}`).search;
+  if (queryParams.indexOf('?') === 0) {
+    queryParams = queryParams.substr(1);
+  }
+  queryParams = querystring.parse(queryParams);
+
+  let primaryPages = [];
+  let locales = [];
+
+  try {
+    primaryPages = await getPrimaryPages();
+
+    for (const primaryPage of primaryPages) {
+      if (primaryPage.url) {
+        try {
+          const secondaryPages = await getSecondaryPages(primaryPage.url);
+          primaryPage.secondaryPages = secondaryPages;
+        } catch (err) {
+          console.error(
+            `Error fetching secondary pages for ${primaryPage.url}:`,
+            err
+          );
+        }
+      }
     }
-    queryParams = querystring.parse(queryParams);
+  } catch (err) {
+    console.error('Error fetching primary pages:', err);
+  }
 
-    queryParams = {
-        ...queryParams,
-        host,
+  try {
+    locales = await getLocales();
+  } catch (err) {
+    console.error('Error fetching locales:', err);
+  }
+
+  try {
+    const {
+      json: { componentName, componentProps, redirect, customResponse },
+      headers
+    } = await getPage(path, queryParams, {
+      headers: {
+        cookie: req.headers.cookie,
+        host
+      }
+    });
+
+    const cookies = headers.get('set-cookie');
+    if (cookies) {
+      res.setHeader('Set-Cookie', cookies);
+    }
+
+    if (customResponse) {
+      const { body, body64, contentType } = customResponse;
+      res.setHeader('Content-Type', contentType);
+      res.statusCode = 200;
+      res.write(body64 ? Buffer.from(body64, 'base64') : body);
+      res.end();
+      return { props: {} };
+    }
+
+    if (redirect) {
+      const { destination, isPermanent } = redirect;
+      return {
+        redirect: {
+          destination,
+          permanent: isPermanent
+        }
+      };
+    }
+
+    return {
+      props: {
+        componentName,
+        componentProps,
+        primaryPages,
+        locales
+      }
     };
-
-    // Try to serve page
-    try {
-        const {
-            json: { componentName, componentProps, redirect, customResponse },
-            headers,
-        } = await getPage(path, queryParams, {
-            headers: {
-                cookie: req.headers.cookie,
-            },
-        });
-
-        // Forward any cookie we encounter
-        const cookies = headers.get('set-cookie');
-        if (cookies) {
-            res.setHeader('Set-Cookie', cookies);
-        }
-
-        if (customResponse) {
-            const { body, body64, contentType } = customResponse;
-            res.setHeader('Content-Type', contentType);
-            res.statusCode = 200;
-            res.write(body64 ? Buffer.from(body64, 'base64') : body);
-            res.end();
-
-            return { props: {} };
-        }
-
-        if (redirect) {
-            const { destination, isPermanent } = redirect;
-            return {
-                redirect: {
-                    destination: destination,
-                    permanent: isPermanent,
-                },
-            };
-        }
-
-        return { props: { componentName, componentProps } };
-    } catch (err) {
-        if (!(err instanceof WagtailApiResponseError)) {
-            throw err;
-        }
-
-        // When in development, show django error page on error
-        if (!isProd && err.response.status >= 500) {
-            const html = await err.response.text();
-            return {
-                props: {
-                    componentName: 'PureHtmlPage',
-                    componentProps: { html },
-                },
-            };
-        }
-
-        if (err.response.status >= 500) {
-            throw err;
-        }
+  } catch (err) {
+    if (!(err instanceof WagtailApiResponseError)) {
+      console.error('Error fetching page:', err);
+      throw err;
     }
-
-    // Try to serve redirect
-    try {
-        const { json: redirect } = await getRedirect(path, queryParams, {
-            headers: {
-                cookie: req.headers.cookie,
-            },
-        });
-        const { destination, isPermanent } = redirect;
-        return {
-            redirect: {
-                destination: destination,
-                permanent: isPermanent,
-            },
-        };
-    } catch (err) {
-        if (!(err instanceof WagtailApiResponseError)) {
-            throw err;
-        }
-
-        if (err.response.status >= 500) {
-            throw err;
-        }
-    }
-
-    // Serve 404 page
-    return { notFound: true };
+    return { props: {} };
+  }
 }
+
 
 // For SSG
 /*

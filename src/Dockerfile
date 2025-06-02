@@ -7,7 +7,7 @@ FROM ubuntu:22.04 AS builder-image
 
 # avoid stuck build due to user prompt
 ARG DEBIAN_FRONTEND=noninteractive
-ARG ENVIRONMENT=prod
+ARG ENVIRONMENT=local
 
 RUN apt-get update && apt-get install --no-install-recommends -y python3.11 python3.11-dev libpq-dev python3.11-venv python3-pip python3-wheel build-essential && \
 	apt-get clean && rm -rf /var/lib/apt/lists/*
@@ -27,7 +27,7 @@ RUN pip3 install --no-cache-dir -r $ENVIRONMENT.txt
 ###########
 
 FROM ubuntu:22.04 AS runner-image
-ARG ENVIRONMENT=prod
+ARG ENVIRONMENT=local
 RUN apt-get update && apt-get install --no-install-recommends -y netcat vim gettext curl python3.11 python3-venv tzdata gdal-bin && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 
@@ -51,7 +51,7 @@ RUN chown -R app:app /home/app/web && chown -R app:app /home/app/static
 
 # Required for collectstatic
 ENV PYTHONUNBUFFERED=1 \
-    DJANGO_SETTINGS_MODULE=pipit.settings.$ENVIRONMENT \
+    DJANGO_SETTINGS_MODULE=teki.settings.$ENVIRONMENT \
     ALLOWED_HOSTS=* \
     INTERNAL_IPS=0.0.0.0 \
     SECRET_KEY=generatesecretkeyhere \

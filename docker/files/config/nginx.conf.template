@@ -32,6 +32,7 @@ server {
 
     location /wt/media  {
         alias /app/media;
+        
     }
 
     # If you instead want to use images from a remote domain - uncomment this
@@ -46,10 +47,17 @@ server {
 
     # Uncomment if you do not wish to serve statics with whitenoise
     #
-    # location /wt/static/ {
-    #     expires 30d;
-    #     alias /app/static/;
-    # }
+    location /wt/static/ {
+        expires 30d;
+        alias /app/static/;
+    }
+    # Add this location block for footnotes
+    location /footnotes/ {
+        proxy_set_header Host $host:8081;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_pass ${PYTHON_HOST}:8000/footnotes/;
+    }
 
     location / {
         proxy_set_header Host $host:8081;

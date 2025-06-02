@@ -7,12 +7,12 @@ migrations:
     docker-compose exec python python manage.py migrate
 
     docker-compose exec <your_service_name> pip install django-extensions
-    docker-compose exec python pip install django-extensions
-
+    c pip install django-extensions
+    pip show wagtail-footnotes pip show wagtail-footnotes
     first: 
     login as root:
 
-     docker-compose exec --user root python bash
+    docker-compose exec --user root python bash
 
     then chqnge permissions:
     chown -R app:app /home/app/venv
@@ -25,7 +25,7 @@ migrations:
     or run it from with:
 
     sudo docker-compose exec python pip install wagtail_localize
-
+    sudo docker-compose exec python pip install wagtail-footnotes
 
     
     then 
@@ -49,7 +49,7 @@ migrations:
     
     logs:
 
-    docker-compose logs -f --tail=50
+    docker-compose logs 
 
 
 
@@ -89,3 +89,14 @@ then:
     exit()
 
 
+shell:
+docker-compose exec python python manage.py shell
+
+from wagtail_footnotes.models import Footnote
+from main.pages.article import ArticlePage
+from main.article import *
+
+footnote = Footnote.objects.first()
+print(footnote)
+page = ArticlePage.objects.first()
+print(page)

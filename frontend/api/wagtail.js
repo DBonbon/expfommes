@@ -1,3 +1,4 @@
+//api/wagtail.js
 import querystring from 'querystring';
 import {
     keysToCamelFromSnake,
@@ -7,14 +8,32 @@ import {
 const API_URL = process.env.WAGTAIL_API_URL;
 const NEXT_PUBLIC_API_URL = process.env.NEXT_PUBLIC_WAGTAIL_API_URL;
 
+/**
+ * Checks if a path is an authentication route
+ * @param {string} path - The path to check
+ * @returns {boolean} - Whether the path is an auth route
+ */
+
+function createTimeoutController(milliseconds = 15000) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), milliseconds);
+    
+    return {
+      signal: controller.signal,
+      clearTimeout: () => clearTimeout(timeoutId)
+    };
+  }
+  
+// Replace the getPag
 export async function getPage(path, params, options) {
     params = params || {};
+
     params = {
         htmlPath: path,
         ...params,
     };
 
-    return await getRequest(`${API_URL}/v1/page_by_path/`, params, options);
+    return await getRequest(`${API_URL}/page_by_path/`, params, options);
 }
 
 export async function getPasswordProtectedPage(
@@ -25,14 +44,14 @@ export async function getPasswordProtectedPage(
 ) {
     params = params || {};
     return await postRequest(
-        `${NEXT_PUBLIC_API_URL}/v1/password_protected_page/${restrictionId}/${pageId}/`,
+        `${NEXT_PUBLIC_API_URL}/password_protected_page/${restrictionId}/${pageId}/`,
         params,
         options
     );
 }
 
 export async function getAllPages() {
-    return await getRequest(`${API_URL}/v1/page_relative_urls/`);
+    return await getRequest(`${API_URL}/page_relative_urls/`);
 }
 
 export async function getPagePreview(contentType, token, params, options) {
@@ -43,12 +62,37 @@ export async function getPagePreview(contentType, token, params, options) {
         ...params,
     };
 
-    return await getRequest(`${API_URL}/v1/page_preview/`, params, options);
+    return await getRequest(`${API_URL}/page_preview/`, params, options);
 }
+
+export async function getPrimaryPages() {
+    const homepageUrl = `${API_URL}/page_by_path/`;
+    const homepageRes = await getRequest(homepageUrl, { htmlPath: '/' }, { cache: 'force-cache' });
+
+    return homepageRes.json.componentProps.children || [];
+}
+
+
+export async function getSecondaryPages(primaryPageUrl) {
+    // Fetch secondary pages for a given primary page
+    const secondaryPagesUrl = `${API_URL}/page_by_path/`;
+    const secondaryPagesRes = await getRequest(secondaryPagesUrl, { htmlPath: primaryPageUrl });
+
+    // Correctly access children
+    return secondaryPagesRes.json.componentProps.children || [];
+}
+
+// function to fetch locales:
+export async function getLocales() {
+    const url = `${API_URL}/locales/`;
+    const res = await getRequest(url, {}, { cache: 'force-cache' });
+    return res.json;
+}
+
 
 export async function getPublicViewData(slug, params, options) {
     return await getRequest(
-        `${NEXT_PUBLIC_API_URL}/v1/external_view_data/${slug}/`,
+        `${NEXT_PUBLIC_API_URL}/external_view_data/${slug}/`,
         params,
         options
     );
@@ -56,7 +100,7 @@ export async function getPublicViewData(slug, params, options) {
 
 export async function getViewData(slug, params, options) {
     return await getRequest(
-        `${API_URL}/v1/external_view_data/${slug}/`,
+        `${API_URL}/external_view_data/${slug}/`,
         params,
         options
     );

@@ -5,7 +5,7 @@ import dynamic from 'next/dynamic';
 
 const WagtailUserbar = dynamic(() => import('../../components/WagtailUserbar'));
 
-const BasePage = ({ children, seo, shouldRenderSeo, wagtailUserbar }) => {
+const BasePage = ({ children, seo = {}, shouldRenderSeo = true, wagtailUserbar }) => {
     const {
         seoHtmlTitle,
         seoMetaDescription,
@@ -69,9 +69,7 @@ const BasePage = ({ children, seo, shouldRenderSeo, wagtailUserbar }) => {
                             content={seoTwitterImage}
                         />
                     )}
-                    {!!seoMetaRobots && (
-                        <meta name="robots" content={seoMetaRobots.value} />
-                    )}
+                    <meta name="robots" content={seoMetaRobots?.value || 'noindex,follow'} />
                     {!!canonicalLink && (
                         <link rel="canonical" href={canonicalLink} />
                     )}
@@ -81,11 +79,6 @@ const BasePage = ({ children, seo, shouldRenderSeo, wagtailUserbar }) => {
             {!!wagtailUserbar && <WagtailUserbar {...wagtailUserbar} />}
         </>
     );
-};
-
-BasePage.defaultProps = {
-    seo: {},
-    shouldRenderSeo: true,
 };
 
 BasePage.propTypes = {

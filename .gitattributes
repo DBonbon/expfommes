@@ -15,3 +15,7 @@
 *.jpg binary
 *.gif binary
 *.ico binary
+
+docker-compose.yml merge=ours
+Dockerfile merge=ours
+docker/files/config/nginx.conf.template merge=ours

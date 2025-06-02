@@ -1,0 +1,21 @@
+[Unit]
+Description=uWSGI fommes-stage Instance
+After=network.target
+
+[Service]
+Type=notify
+User=www-data
+Group=www-data
+RuntimeDirectory=uwsgi-stage
+RuntimeDirectoryMode=755
+ExecStartPre=/bin/mkdir -p /run/uwsgi/app/fommes-stage
+ExecStartPre=/bin/chown www-data:www-data /run/uwsgi/app/fommes-stage
+ExecStartPre=/bin/chmod 755 /run/uwsgi/app/fommes-stage
+ExecStart=/usr/bin/uwsgi --ini /mnt/persist/uwsgi/conf.d/fommes-stage.ini
+Restart=on-failure
+KillSignal=SIGTERM
+StandardError=syslog
+NotifyAccess=all
+
+[Install]
+WantedBy=multi-user.target

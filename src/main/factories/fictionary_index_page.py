@@ -1,5 +1,5 @@
 from .base_page import BasePageFactory
-from ..pages. import FictionaryIndexPage
+from ..pages import FictionaryIndexPage
 
 
 class FictionaryIndexPageFactory(BasePageFactory):

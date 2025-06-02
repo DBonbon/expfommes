@@ -1,27 +1,32 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { basePageWrap } from '../BasePage';
-import Hero from '../../components/Hero';
+import PageContent from '../../components/PageContent'
 import RawHtml from '../../components/RawHtml';
 import s from './ArticlePage.module.css';
+import StreamField from '../../components/StreamField';
 
-const ArticlePage = ({ title, richText }) => {
+const ArticlePage = ({ title, intro, body }) => {
     return (
         <div className={s.Container}>
-            <Hero title={title} />
-            <RawHtml html={richText} />
+            <PageContent title={title} intro={intro}>
+                <StreamField streamField={body} />
+                {/* Other content components can go here */}
+            </PageContent>
         </div>
     );
 };
 
 ArticlePage.defaultProps = {
     title: '',
-    richText: '',
+    intro: '',
+    body: [],
 };
 
 ArticlePage.propTypes = {
     title: PropTypes.string.isRequired,
-    richText: PropTypes.string,
+    intro: PropTypes.string,
+    body: PropTypes.array,
 };
 
 export default basePageWrap(ArticlePage);
