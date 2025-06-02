@@ -2,6 +2,26 @@
 name="new blocks, wagtailmedia, authpages"
 version="0.1"
 
+# Use version 0.1.0 for your first release
+git flow release start 0.1.0
+
+# If you want to add version tracking, create a simple version file
+echo "0.1.0" > VERSION
+
+# Add and commit the version file
+git add VERSION
+git commit -m "$name"
+
+# Finish the release
+git flow release finish 0.1.0 -m "Release 0.1.0"
+
+# Push everything
+git push origin develop
+git push origin main
+git push --tags
+
+
+
 # Commit latest changes to develop
 git add .
 git commit -m "$name"
