@@ -76,6 +76,8 @@ CSRF_COOKIE_SECURE = True
 # Email notification url
 WAGTAILADMIN_BASE_URL = "https://fommes.org"
 
+#email
+
 # Sentry
 SENTRY_DSN = get_env("SENTRY_DSN", required=True)
 SENTRY_ENVIRONMENT = "prod"
@@ -91,3 +93,42 @@ sentry_sdk.init(
 # Add sentry to logging
 with configure_scope() as scope:
     scope.level = "error"
+
+#CORS
+if not FRONTEND_URL:
+    FRONTEND_URL = "http://localhost:8081"
+
+if not CORS_ALLOWED_ORIGINS or CORS_ALLOWED_ORIGINS == [""]:
+    CORS_ALLOWED_ORIGINS = ["http://localhost:8081", "http://localhost:3000"]
+
+if not CSRF_COOKIE_SAMESITE:
+    CSRF_COOKIE_SAMESITE = "Lax"
+
+if CSRF_COOKIE_HTTPONLY is None:
+    CSRF_COOKIE_HTTPONLY = False
+
+if not CSRF_TRUSTED_ORIGINS or CSRF_TRUSTED_ORIGINS == [""]:
+    CSRF_TRUSTED_ORIGINS = ["http://localhost:8081", "http://localhost:3000"]
+
+#email
+# Email config fallback logic — only override if base.py left them empty
+if not EMAIL_BACKEND:
+    EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+if not EMAIL_HOST:
+    EMAIL_HOST = 'smtp.example.com'
+
+if not EMAIL_PORT:
+    EMAIL_PORT = 587
+
+if EMAIL_USE_TLS is None:
+    EMAIL_USE_TLS = True
+
+if not EMAIL_HOST_USER:
+    EMAIL_HOST_USER = ''
+
+if not EMAIL_HOST_PASSWORD:
+    EMAIL_HOST_PASSWORD = ''
+
+if not DEFAULT_FROM_EMAIL:
+    DEFAULT_FROM_EMAIL = 'noreply@example.com'

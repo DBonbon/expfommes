@@ -14,7 +14,7 @@ APP_VERSION = "0.1.0"
 SECRET_KEY = get_env("SECRET_KEY", required=True)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 # This is when debug is off, else django wont allow you to visit the site
 ALLOWED_HOSTS = get_env("ALLOWED_HOSTS", required=True).split(",")
@@ -40,7 +40,6 @@ INSTALLED_APPS = [
     "wagtail.documents",
     "wagtail.images",
     "wagtail.admin",
-    "wagtailmedia",
     "wagtail.search",
     "wagtail",
     "wagtail.contrib.forms",
@@ -52,6 +51,8 @@ INSTALLED_APPS = [
     "wagtail_meta_preview",
     "wagtail_headless_preview",
     "rest_framework",
+    'rest_framework.authtoken',
+    'corsheaders',
 
     # Project specific apps
     "teki",
@@ -65,9 +66,11 @@ INSTALLED_APPS = [
     "wagtail_localize",
     "wagtail_localize.locales",
     'wagtail_footnotes',
+    "wagtailmedia",
 ]
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -83,7 +86,10 @@ APPEND_SLASH = True
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": ["templates"],
+        "DIRS": [
+            "templates",
+            os.path.join(BASE_DIR, 'customuser', 'templates'),
+            ],
         "OPTIONS": {
             "debug": DEBUG,
             "loaders": [
@@ -163,7 +169,13 @@ WAGTAIL_CONTENT_LANGUAGES = LANGUAGES = [
 ]
 
 # Email
-DEFAULT_FROM_EMAIL = get_env("DEFAULT_FROM_EMAIL", default="noreply@example.com")
+EMAIL_BACKEND = get_env("EMAIL_BACKEND", default='django.core.mail.backends.console.EmailBackend')
+EMAIL_HOST = get_env("EMAIL_HOST", default='smtp.example.com')
+EMAIL_PORT = int(get_env("EMAIL_PORT", default='587'))
+EMAIL_USE_TLS = get_env_bool("EMAIL_USE_TLS", default=True)
+EMAIL_HOST_USER = get_env("EMAIL_HOST_USER", default='')
+EMAIL_HOST_PASSWORD = get_env("EMAIL_HOST_PASSWORD", default='')
+DEFAULT_FROM_EMAIL = get_env("DEFAULT_FROM_EMAIL", default='noreply@example.com')
 
 # Auth
 AUTH_USER_MODEL = "customuser.User"
@@ -247,3 +259,31 @@ LOGGING = {
     },
 }
 
+# auth forms related settings
+# Frontend URL for email links
+FRONTEND_URL = get_env("FRONTEND_URL", default='http://localhost:8081')
+# Add these to your Django settings
+CORS_ALLOWED_ORIGINS = get_env("CORS_ALLOWED_ORIGINS", default="http://localhost:8081,http://localhost:3000").split(",")
+
+# CSRF settings
+CSRF_COOKIE_SAMESITE = get_env("CSRF_COOKIE_SAMESITE", default='Lax')
+CSRF_COOKIE_HTTPONLY = get_env_bool("CSRF_COOKIE_HTTPONLY", default=False)
+CSRF_TRUSTED_ORIGINS = get_env("CSRF_TRUSTED_ORIGINS", default="http://localhost:8081,http://localhost:3000").split(",")
+
+# Session settings
+SESSION_COOKIE_SAMESITE = get_env("SESSION_COOKIE_SAMESITE", default='Lax')
+
+# Security settings in production
+if not DEBUG:
+    CSRF_COOKIE_SECURE = True
+    SESSION_COOKIE_SECURE = True
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticatedOrReadOnly',  # Change to allow GET requests
+    ],
+}
