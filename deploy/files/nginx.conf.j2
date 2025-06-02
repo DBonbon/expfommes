@@ -54,7 +54,7 @@ server {
     location /wt/media/ {
         expires 30d;
         access_log off;
-        alias {{ ansistrano_deploy_to }}/current/src/media/;
+        alias {{ ansistrano_deploy_to }}/shared/media/; #/current/src/media/;
     }
 
     location /robots.txt {

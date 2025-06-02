@@ -1,43 +1,30 @@
-// components/PageContent.js
 import React from 'react';
 import PropTypes from 'prop-types';
 import PageHeader from '../PageHeader';
 import BaseImage from '../BaseImage';
 import s from './PageContent.module.css';
 
-const PageContent = ({ title = '', intro = '', authorImage = null, body = [], children }) => {
+const PageContent = ({ title = '', intro = '', image, children }) => {
     return (
         <div className={`${s.ContentWrapper} container mx-auto px-4 sm:px-8 lg:px-16 xl:px-20`}>
-            {/* Apply the container to all elements inside PageContent */}
+            {/* Page header section */}
             <div className={`${s.PageHeader} section`}>
                 <PageHeader title={title} intro={intro} />
             </div>
-
-            {authorImage && (
-                <div className={`datablock`}>
+           
+            {/* Featured image */}
+            {image && (
+                <div className={`datablock mb-8`}>
                     <BaseImage
-                        image={{
-                            original: {
-                                src: authorImage.url,
-                                alt: authorImage.alt,
-                                width: authorImage.width,
-                                height: authorImage.height,
-                            },
-                        }}
+                        image={image}
+                        className="w-full my-6"
                     />
                 </div>
             )}
-
-            {/* Render additional children (e.g., from the page) */}
-            <div className={`datablock`}>
-                {children}
-            </div>
-
-            {/* Render body content */}
+           
+            {/* Main content area */}
             <div className={s.BodyContent}>
-                {body.map((content, index) => (
-                    <div key={index} dangerouslySetInnerHTML={{ __html: content.richtext }} className="subheader" />
-                ))}
+                {children}
             </div>
         </div>
     );
@@ -46,14 +33,11 @@ const PageContent = ({ title = '', intro = '', authorImage = null, body = [], ch
 PageContent.propTypes = {
     title: PropTypes.string,
     intro: PropTypes.string,
-    authorImage: PropTypes.shape({
-        url: PropTypes.string,
-        alt: PropTypes.string,
-        width: PropTypes.number,
-        height: PropTypes.number,
-    }),
-    body: PropTypes.array,
-    children: PropTypes.node,
+    image: PropTypes.oneOfType([
+        PropTypes.string,
+        PropTypes.object
+    ]),
+    children: PropTypes.node
 };
 
 export default PageContent;

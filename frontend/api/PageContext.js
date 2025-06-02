@@ -21,4 +21,4 @@ export function usePageContext() {
         throw new Error('usePageContext must be used within PageContextProvider');
     }
     return context;
-}
+};

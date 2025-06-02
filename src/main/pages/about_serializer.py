@@ -3,6 +3,7 @@ from .base_serializer import BasePageSerializer
 from rest_framework import serializers
 from wagtail.models import Page
 from wagtail.rich_text import expand_db_html
+from wagtail.images.api.fields import ImageRenditionField
 
 class ChildPageSerializer(serializers.ModelSerializer):
     """ Serializer for child pages """
@@ -12,6 +13,7 @@ class ChildPageSerializer(serializers.ModelSerializer):
 
 class AboutPageSerializer(BasePageSerializer):
     children = serializers.SerializerMethodField()
+    image = ImageRenditionField("max-1000x800")
     #intro = serializers.SerializerMethodField()
 
     class Meta:

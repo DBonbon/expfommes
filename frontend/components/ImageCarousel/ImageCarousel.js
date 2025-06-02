@@ -62,8 +62,9 @@ const ImageCarousel = ({ value = [] }) => {
                 {value.map((image, index) => (
                     <div key={index} className="h-[90vh] flex items-center justify-center">
                         <BaseImage
-                            image={image}
-                            className="w-full h-full object-contain"
+                        image={image}
+                        fit="contain"
+                        className="w-full h-full"
                         />
                     </div>
                 ))}

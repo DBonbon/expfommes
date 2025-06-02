@@ -13,3 +13,6 @@ wagtail_localize==1.10
 wagtail_footnotes
 django_countries
 django-cors-headers==4.3.1
+markdown 
+pygments
+wagtailmedia
