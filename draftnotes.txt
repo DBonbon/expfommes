@@ -1,3 +1,33 @@
+# SETUP
+name="new blocks, wagtailmedia, authpages"
+version="0.1"
+
+# Commit latest changes to develop
+git add .
+git commit -m "$name"
+git push origin develop
+
+# Start release (creates release/$version from develop)
+git flow release start $version
+
+# Run bump script (modifies version in relevant files)
+.githooks/bump.sh $version origin release/$version develop
+
+# Push the release branch if needed
+git push origin release/$version
+
+# Finish release (merges into main & develop, tags version, deletes release branch)
+EDITOR=true git flow release finish -m $version
+
+# Push merged branches & tags
+git push origin main
+git push origin develop
+git push origin --tags
+
+# Switch back to develop
+git checkout develop
+
+
 cd src &&
 python manage.py migrate &&
 python manage.py collectstatic --noinput &&
