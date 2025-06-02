@@ -8,7 +8,7 @@ from utils.env import get_env, get_env_bool  # NOQA: F401
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 
 # Version, be sure to bump this with each release (please follow semver.org)
-APP_VERSION = "0.1.0"
+APP_VERSION = "0.2.0"
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = get_env("SECRET_KEY", required=True)
