@@ -1,3 +1,3 @@
-import Cta from './Cta';
+import CTA from './CTA';
 
-export default Cta;
+export default CTA;

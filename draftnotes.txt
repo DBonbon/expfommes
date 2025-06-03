@@ -1,26 +1,26 @@
 # SETUP
-name="new blocks, wagtailmedia, authpages"
-version="0.1"
+git add .
+git commit -m "add setup_postgis"
+name="frontend fixes eslint"
+version="0.2.0"
 
-# Use version 0.1.0 for your first release
-git flow release start 0.1.0
+# Start release with consistent version
+git flow release start $version
 
-# If you want to add version tracking, create a simple version file
-echo "0.1.0" > VERSION
+# Create version file
+echo "$version" > VERSION
 
 # Add and commit the version file
 git add VERSION
-git commit -m "$name"
+git commit -m "$name - v$version"
 
-# Finish the release
-git flow release finish 0.1.0 -m "Release 0.1.0"
+# Finish the release (use same version!)
+git flow release finish $version -m "Release $version: $name"
 
 # Push everything
 git push origin develop
-git push origin main
+git push origin main  
 git push --tags
-
-
 
 # Commit latest changes to develop
 git add .
@@ -49,13 +49,57 @@ git checkout develop
 
 
 cd src &&
+pip install -r requirements/prod.txt &&
 python manage.py migrate &&
 python manage.py collectstatic --noinput &&
 python manage.py createcachetable cache_table &&
 python manage.py createcachetable cache_table_rendition &&
 python manage.py setup_postgis &&
-python manage.py wagtail_change_site_domain --site_id=1 --new_site_domain=teki-wagtail.onrender.com:443 &&
+python manage.py wagtail_change_site_domain --site_id=1 --new_site_domain=$RENDER_EXTERNAL_HOSTNAME &&
 python manage.py set_locales &&
 python manage.py create_superuser_if_none_exists &&
-gunicorn --bind 0.0.0.0:8000 teki.wsgi:application &&
 python manage.py wagtail_replace_default_site_root_page
+
+start command:
+cd src && gunicorn --bind 0.0.0.0:$PORT teki.wsgi:application
+
+
+# Required Settings
+SECRET_KEY=s-t2feMkv+WgKVrXPO=OG(KlnMtAP!Wtf^)cFj-PD2XG7R^er%
+DJANGO_SETTINGS_MODULE=teki.settings.prod
+ALLOWED_HOSTS=teki-wagtail.onrender.com,localhost,127.0.0.1
+
+# Database
+DATABASE_NAME=fommes_db
+DATABASE_USER=fommes_user
+DATABASE_PASSWORD=YX1gZZE7pacBizIbrantLdtEadp7Z7Za
+DATABASE_HOST=dpg-d0uqmaje5dus73a4p210-a
+DATABASE_PORT=5432
+DATABASE_CONN_MAX_AGE=60
+
+# File Storage Paths
+MEDIA_PATH=/opt/render/project/src/media
+STATIC_PATH=/opt/render/project/src/staticfiles
+
+# Frontend & CORS
+FRONTEND_URL=https://fommes-frontend-dogs.vercel.app
+CORS_ALLOWED_ORIGINS=https://fommes-frontend-dogs.vercel.app,http://localhost:3000
+CSRF_TRUSTED_ORIGINS=https://teki-wagtail.onrender.com,https://fommes-frontend-dogs.vercel.app
+
+# Security Settings
+CSRF_COOKIE_SAMESITE=None
+CSRF_COOKIE_HTTPONLY=false
+SESSION_COOKIE_SAMESITE=None
+
+# Email Configuration
+EMAIL_BACKEND=django.core.mail.backends.console.EmailBackend
+EMAIL_HOST=smtp.example.com
+EMAIL_PORT=587
+EMAIL_USE_TLS=true
+EMAIL_HOST_USER=
+EMAIL_HOST_PASSWORD=
+DEFAULT_FROM_EMAIL=noreply@fommes.com
+
+# Sentry
+SENTRY_DSN=
+SENTRY_ENVIRONMENT=prod

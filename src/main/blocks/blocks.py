@@ -4,7 +4,9 @@ from wagtail import blocks
 from wagtail.rich_text import expand_db_html
 
 from main.pages.base import BasePage
-
+from django.forms.utils import ErrorList
+from django.core.exceptions import ValidationError
+from wagtail.blocks.struct_block import StructBlockValidationError
 from wagtail.images.api.fields import ImageRenditionField
 from wagtail.images.blocks import ImageChooserBlock
 from wagtail.snippets.blocks import SnippetChooserBlock
@@ -337,39 +339,12 @@ class MarkDown(TextBlock):
         return context
 
 class VideoBlock(blocks.StructBlock):
-    # setting autoplay to True adds 'autoplay', 'loop' & 'muted' attrs to video element
     heading = blocks.CharBlock(required=False)
     video = VideoChooserBlock(required=False)
-    embed = EmbedBlock(required=False)
-
-    def clean(self, value):
-        errors = {}
-        struct_value = super().clean(value)
-
-        if not value.get("video") and not value.get("embed"):
-            error = ErrorList(
-                [ValidationError("You must specify a video or embedded video.")]
-            )
-            errors["video"] = errors["embed"] = error
-
-        if value.get("embed") and value.get("video"):
-            error = ErrorList(
-                [
-                    ValidationError(
-                        "You must specify a self-hosted video or embedded video. You can't use both."
-                    )
-                ]
-            )
-            errors["video"] = errors["embed"] = error
-
-        if errors:
-            raise StructBlockValidationError(errors)
-
-        return struct_value
+    #embed = EmbedBlock(required=False) - this doesn't work properly with empty values and bugs
 
     class Meta:
         icon = "media"
-
 
 class LogoBlock(blocks.StructBlock):
     heading = blocks.CharBlock(required=False)
@@ -387,10 +362,6 @@ class LogoBlock(blocks.StructBlock):
         CustomImageChooserBlock(),
         help_text="List of logos to display"
     )
-
-    class Meta:
-        icon = "image"
-        label = "Logo Block"
 
     class Meta:
         icon = "pick"
@@ -528,12 +499,13 @@ class HomePageStoryBlock(StreamBlock):
     standalone_cta = StandaloneCTABlock(required=False)
     icon_bullets = IconBulletsBlock(icon="rectangle-list")
     logos = LogoBlock(required=False)
-    video = VideoBlock(required=False)
+    video = VideoBlock(required=False)      # Uploaded videos only
+    embed = EmbedBlock(required=False)       # Add this line for YouTube/Vimeo  
     # MultipleQuoteBlock is included but commented out for later use
     # multiple_quotes = MultipleQuoteBlock()
 
     class Meta:
         block_counts={
             'hero': {'max_num': 1},
-            'teaser': {'max_num': 3},
+            #'teaser': {'max_num': 3},
         },

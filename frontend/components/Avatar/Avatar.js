@@ -5,7 +5,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 
 // This is a fallback icon (can be replaced with an actual icon)
-const DefaultIcon = () => <span role="image" aria-label="default icon">👤</span>;
+const DefaultIcon = () => <span role="img" aria-label="default icon">👤</span>;
 
 const Avatar = ({ imageUrl = null, userName = null, size = 'md' }) => {
   // Function to get initials from username
@@ -22,7 +22,7 @@ const Avatar = ({ imageUrl = null, userName = null, size = 'md' }) => {
         ${size === 'lg' ? 'w-16 h-16' : ''}`}
     >
       {imageUrl ? (
-        <image src={imageUrl} alt={`${userName}'s avatar`} className="object-cover w-full h-full" />
+        <img src={imageUrl} alt={`${userName}'s avatar`} className="object-cover w-full h-full" />
       ) : userName ? (
         <span className="font-bold text-neutralDark text-2xl">
           {getInitials(userName)}

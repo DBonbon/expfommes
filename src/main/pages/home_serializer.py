@@ -1,3 +1,4 @@
+# src/main/pages/home_serializer.py
 from .base_serializer import BasePageSerializer
 from . import HomePage
 from wagtail.models import Page
@@ -17,7 +18,7 @@ class HomePageSerializer(BasePageSerializer):
         model = HomePage
         fields = BasePageSerializer.Meta.fields + [
             'intro',
-            'body',
+            #'body',
             'children',  # Add 'children' to fields
         ]
     def get_children(self, obj):

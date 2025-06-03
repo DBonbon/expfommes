@@ -1,14 +1,14 @@
 /* global module */
 
 import React from 'react';
-import Cta from './Cta';
-import data from './Cta.data';
+import CTA from './CTA';
+import data from './CTA.data';
 
-const CtaStory = {
-    title: 'Components/Cta',
-    component: Cta,
+const CTAStory = {
+    title: 'Components/CTA',
+    component: CTA,
 };
-export default CtaStory;
+export default CTAStory;
 
-export const CtaWithData = () => <Cta {...data} />;
-export const CtaWithoutData = () => <Cta />;
+export const CTAWithData = () => <CTA {...data} />;
+export const CTAWithoutData = () => <CTA />;

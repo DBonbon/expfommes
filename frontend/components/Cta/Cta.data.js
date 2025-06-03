@@ -1,2 +1,2 @@
-const CtaData = {}
-export default CtaData;
+const CTAData = {}
+export default CTAData;

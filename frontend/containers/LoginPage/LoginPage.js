@@ -1,101 +1,160 @@
-// containers/LoginPage/LoginPage.js
-import React, { useState, useEffect } from 'react';
-import { useRouter } from 'next/router';
-import { useAuth } from '../../contexts/AuthContext';
+// ./containers/LoginPage/LoginPage.js
+import React, { PureComponent } from 'react';
+import PropTypes from 'prop-types';
+import { basePageWrap } from '../BasePage';
 import Link from 'next/link';
 import styles from './LoginPage.module.css';
 
-const LoginPage = () => {
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
-  const { login, isAuthenticated, loading } = useAuth();
-  const router = useRouter();
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8081';
 
-  useEffect(() => {
-    // Redirect if already logged in
-    if (isAuthenticated) {
-      router.push('/profile');
-    }
-  }, [isAuthenticated, router]);
+class LoginPage extends PureComponent {
+  static defaultProps = {
+    title: 'Login',
+    csrfToken: '',
+  };
 
-  const handleSubmit = async (e) => {
+  static propTypes = {
+    title: PropTypes.string.isRequired,
+    csrfToken: PropTypes.string.isRequired,
+  };
+
+  state = {
+    username: '',
+    password: '',
+    localError: '',
+    loading: false,
+  };
+
+  handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
-    
+    e.stopPropagation();
+
+    const { csrfToken } = this.props;
+    const { username, password } = this.state;
+
+    console.log('🔍 Direct login attempt');
+    console.log('🔑 CSRF token from prop:', csrfToken ? 'Present' : 'Missing');
+
+    this.setState({ localError: '', loading: true });
+
     try {
-      await login(username, password);
-      // Redirect will happen in the useEffect above
+      const response = await fetch(`${API_BASE_URL}/wt/api/auth/login/`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': csrfToken,
+        },
+        credentials: 'include',
+        body: JSON.stringify({ username, password }),
+      });
+
+      if (response.ok) {
+        const responseText = await response.text();
+        try {
+          const data = JSON.parse(responseText);
+          console.log('✅ Login successful:', data);
+          
+          // Redirect to home or intended page
+          window.location.href = '/';
+        } catch (parseError) {
+          console.error('❌ JSON Parse failed. Response was:', responseText);
+          // Still redirect on successful response even if JSON parsing fails
+          window.location.href = '/';
+        }
+      } else {
+        const errorData = await response.json();
+        this.setState({
+          localError: errorData.detail || 'Login failed. Please check your credentials.',
+        });
+      }
     } catch (err) {
-      setError(err.response?.data?.detail || 'Login failed. Please check your credentials.');
+      console.error('❌ Network error:', err);
+      this.setState({ localError: 'Network error occurred. Please try again.' });
+    } finally {
+      this.setState({ loading: false });
     }
   };
 
-  return (
-    <div className={styles.container}>
-      <h1 className={styles.title}>Login</h1>
-      
-      {error && (
-        <div className={styles.error} role="alert">
-          <span>{error}</span>
-        </div>
-      )}
-      
-      <form onSubmit={handleSubmit} className={styles.form}>
-        <div className={styles.formGroup}>
-          <label htmlFor="username" className={styles.label}>
-            Username
-          </label>
-          <input
-            type="text"
-            id="username"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            className={styles.input}
-            required
-          />
-        </div>
-        
-        <div className={styles.formGroup}>
-          <label htmlFor="password" className={styles.label}>
-            Password
-          </label>
-          <input
-            type="password"
-            id="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className={styles.input}
-            required
-          />
-        </div>
-        
-        <div className={styles.actions}>
-          <button
-            type="submit"
-            disabled={loading}
-            className={styles.button}
-          >
-            {loading ? 'Logging in...' : 'Sign In'}
-          </button>
-        </div>
-      </form>
-      
-      <div className={styles.footer}>
-        <p>
-          Don't have an account?{' '}
-          <Link href="/register" className={styles.link}>
-          Register
-        </Link>
-        </p>
-      </div>
-      <div className={styles.links}>
-        <Link href="/password-reset" className={styles.link}>
-          Forgot Password?
-        </Link>
-      </div>
-    </div>   
-  );
-};
+  handleInputChange = (field) => (e) => {
+    this.setState({ [field]: e.target.value });
+  };
 
-export default LoginPage;
+  render() {
+    const { title, csrfToken } = this.props;
+    const { username, password, localError, loading } = this.state;
+
+    if (!csrfToken) {
+      return (
+        <div className={styles.container}>
+          <div className={styles.error}>
+            Login system not properly configured. Missing CSRF token from props.
+            <br />
+            DEBUG: csrfToken = {JSON.stringify(csrfToken)}
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <div className={styles.container}>
+        <h1 className={styles.title}>{title}</h1>
+
+        <div style={{ background: '#f0f0f0', padding: '10px', marginBottom: '20px', fontSize: '12px' }}>
+          <strong>Debug Info:</strong><br />
+          CSRF Token: {csrfToken ? '✅ Present' : '❌ Missing'}<br />
+          Token Preview: {csrfToken ? csrfToken.substring(0, 10) + '...' : 'None'}
+        </div>
+
+        {localError && (
+          <div className={styles.error} role="alert">
+            <span>{typeof localError === 'object' ? JSON.stringify(localError) : localError}</span>
+          </div>
+        )}
+
+        <form onSubmit={this.handleSubmit} className={styles.form}>
+          <div className={styles.formGroup}>
+            <label htmlFor="username" className={styles.label}>Username</label>
+            <input
+              type="text"
+              id="username"
+              value={username}
+              onChange={this.handleInputChange('username')}
+              className={styles.input}
+              required
+            />
+          </div>
+
+          <div className={styles.formGroup}>
+            <label htmlFor="password" className={styles.label}>Password</label>
+            <input
+              type="password"
+              id="password"
+              value={password}
+              onChange={this.handleInputChange('password')}
+              className={styles.input}
+              required
+            />
+          </div>
+
+          <div className={styles.actions}>
+            <button type="submit" disabled={loading} className={styles.button}>
+              {loading ? 'Logging in...' : 'Sign In'}
+            </button>
+          </div>
+        </form>
+
+        <div className={styles.footer}>
+          <p>
+            Don't have an account? <Link href="auth/register" className={styles.link}>Register</Link>
+          </p>
+        </div>
+
+        <div className={styles.links}>
+          <Link href="auth/password-reset" className={styles.link}>Forgot Password?</Link>
+        </div>
+      </div>
+    );
+  }
+}
+
+export default basePageWrap(LoginPage);
