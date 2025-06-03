@@ -1,14 +1,14 @@
 import { render, /* screen */ } from '@testing-library/react';
-import Cta from './';
-// import data from './Cta.data';
+import CTA from './';
+// import data from './CTA.data';
 
-describe('<Cta />', () => {
-    it('Renders an empty Cta', () => {
-        render(<Cta />);
+describe('<CTA />', () => {
+    it('Renders an empty CTA', () => {
+        render(<CTA />);
     });
 
-    // it('Renders Cta with data', () => {
-    //     const { container } = render(<Cta {...data} />);
+    // it('Renders CTA with data', () => {
+    //     const { container } = render(<CTA {...data} />);
     //     expect(container).toMatchSnapshot();
     // });
 });

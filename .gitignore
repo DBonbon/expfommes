@@ -58,3 +58,4 @@ htmlcov
 
 # Mypy
 .mypy_cache
+frontend/

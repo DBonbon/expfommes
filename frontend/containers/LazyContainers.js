@@ -12,6 +12,9 @@ export default {
     FictionaryPage: dynamic(() => import('./FictionaryPage')),
     FictionaryIndexPage: dynamic(() => import('./FictionaryIndexPage')),
     HomePage: dynamic(() => import('./HomePage')),
+    NotFoundPage: dynamic(() => import('./NotFoundPage')),
+    PasswordProtectedPage: dynamic(() => import('./PasswordProtectedPage')),
+    PureHtmlPage: dynamic(() => import('./PureHtmlPage')),
     LoginPage: dynamic(() => import('./LoginPage')),
     RegisterPage: dynamic(() => import('./RegisterPage')),
     ProfilePage: dynamic(() => import('./ProfilePage')),
@@ -19,7 +22,4 @@ export default {
     PasswordResetConfirmPage: dynamic(() => import('./PasswordResetConfirmPage')),
     EmailVerificationPage: dynamic(() => import('./EmailVerificationPage')),
     VerificationSentPage: dynamic(() => import('./VerificationSentPage')),
-    NotFoundPage: dynamic(() => import('./NotFoundPage')),
-    PasswordProtectedPage: dynamic(() => import('./PasswordProtectedPage')),
-    PureHtmlPage: dynamic(() => import('./PureHtmlPage')),
 };

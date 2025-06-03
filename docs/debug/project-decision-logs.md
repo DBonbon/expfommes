@@ -70,6 +70,46 @@
 
 **Key Learning**: Modern wagtailmedia versions (post-v0.5) automatically handle URL registration, eliminating the need for manual URL configuration that was required in older versions. Always check current package documentation for version-specific setup requirements.
 
+**## Decision #3 - wagtailmedia EmbedBlock Usage in StructBlocks**
+**Date**: 2025-06-03  
+**Context**: HomePage StreamField with VideoBlock containing both VideoChooserBlock and EmbedBlock was causing 500 errors during save operations. Error: `'str' object has no attribute 'url'` when trying to validate EmbedBlock within a StructBlock structure.  
+**Decision**: Separate video upload functionality from embed functionality by using EmbedBlock directly in StreamField rather than nesting it inside VideoBlock StructBlock  
+**Rationale**: EmbedBlock is designed to work directly in StreamFields, not nested within StructBlocks. The validation flow differs between these contexts, causing data processing conflicts. Wagtail documentation confirms EmbedBlock should be used as a direct StreamField block type.  
+**Impact**: Users now have two distinct content options in StreamField - "Video" block for uploaded files and "Embed" block for external URLs (YouTube, Vimeo, etc.). This follows Wagtail's intended design pattern and eliminates validation conflicts.  
+**Status**: Completed  
+**Implementation Details:**
+- Modified VideoBlock to only handle uploaded videos:
+  ```python
+  class VideoBlock(blocks.StructBlock):
+      heading = blocks.CharBlock(required=False)
+      video = VideoChooserBlock(required=True)  # Removed embed field
+      class Meta:
+          icon = "media"
+  ```
+- Added EmbedBlock directly to HomePageStoryBlock:
+  ```python
+  class HomePageStoryBlock(StreamBlock):
+      # ... other blocks
+      video = VideoBlock(required=False)       # Uploaded videos
+      embed = EmbedBlock(required=False)       # External embed URLs
+  ```
+- Imported EmbedBlock: `from wagtail.embeds.blocks import EmbedBlock`
+
+---
+
+**## Decision #4 - StreamField Migration Default Value Resolution**
+**Date**: 2025-06-03  
+**Context**: Adding non-nullable StreamField 'body' to existing HomePage model without default value caused Django migration error. Previous attempt used incorrect integer default instead of proper StreamField format.  
+**Decision**: Use empty list `[]` as one-off default value for StreamField during migration  
+**Rationale**: StreamField stores data as a list of block instances. Empty list `[]` represents a valid StreamField with no blocks, which is the appropriate starting state for existing records. This allows migration to complete while preserving existing data integrity.  
+**Impact**: All existing homepage records receive empty body StreamField that can be populated through admin interface. Migration completes successfully without data loss or corruption.  
+**Status**: Completed  
+**Implementation Details:**
+- Django migration prompt: "It is impossible to add a non-nullable field 'body' to homepage without specifying a default"
+- Selected option 1: "Provide a one-off default now"
+- Entered default value: `[]` (empty list)
+- Migration completed successfully
+- Verified admin interface can add/edit StreamField blocks post-migration
 
 
 ## Decision Template

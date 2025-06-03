@@ -287,3 +287,16 @@ REST_FRAMEWORK = {
         'rest_framework.permissions.IsAuthenticatedOrReadOnly',  # Change to allow GET requests
     ],
 }
+
+
+# settings.py
+WAGTAILMEDIA = {
+    "MEDIA_MODEL": "wagtailmedia.Media",
+    "MEDIA_FORM_BASE": "",
+    "AUDIO_EXTENSIONS": [
+        "aac", "aiff", "flac", "m4a", "m4b", "mp3", "ogg", "wav",
+    ],
+    "VIDEO_EXTENSIONS": [
+        "avi", "h264", "m4v", "mkv", "mov", "mp4", "mpeg", "mpg", "ogv", "webm",
+    ],
+}

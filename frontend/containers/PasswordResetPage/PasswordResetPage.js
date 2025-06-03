@@ -1,103 +1,185 @@
-// containers/PasswordResetPage/PasswordResetPage.js
-import React, { useState, useEffect } from 'react';
-import { useAuth } from '../../contexts/AuthContext';
+// ./containers/PasswordResetPage/PasswordResetPage.js
+import React, { PureComponent } from 'react';
+import PropTypes from 'prop-types';
+import { basePageWrap } from '../BasePage';
 import Link from 'next/link';
 import styles from './PasswordResetPage.module.css';
 
-const PasswordResetPage = () => {
-  const [email, setEmail] = useState('');
-  const [error, setError] = useState('');
-  const [success, setSuccess] = useState(false);
-  const { resetPassword, loading } = useAuth();
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8081';
 
-  // Log component mounting
-  useEffect(() => {
-    console.log('PasswordResetPage component mounted');
-    console.log('AuthContext loaded:', !!resetPassword);
-    return () => {
-      console.log('PasswordResetPage component unmounted');
-    };
-  }, [resetPassword]);
+class PasswordResetPage extends PureComponent {
+  static defaultProps = {
+    title: 'Reset Password',
+    csrfToken: '',
+  };
 
-  const handleSubmit = async (e) => {
+  static propTypes = {
+    title: PropTypes.string.isRequired,
+    csrfToken: PropTypes.string.isRequired,
+  };
+
+  state = {
+    email: '',
+    localError: '',
+    success: '',
+    loading: false,
+    emailSent: false,
+  };
+
+  handleSubmit = async (e) => {
     e.preventDefault();
-    console.log('Form submitted with email:', email);
-    setError('');
-    setSuccess(false);
-   
+    e.stopPropagation();
+
+    const { csrfToken } = this.props;
+    const { email } = this.state;
+
+    if (!email) {
+      this.setState({ localError: 'Please enter your email address' });
+      return;
+    }
+
+    console.log('🔍 Password reset request');
+    console.log('🔑 CSRF token from prop:', csrfToken ? 'Present' : 'Missing');
+
+    this.setState({ localError: '', success: '', loading: true });
+
     try {
-      console.log('Calling resetPassword function...');
-      await resetPassword(email);
-      console.log('resetPassword completed successfully');
-      setSuccess(true);
+      const response = await fetch(`${API_BASE_URL}/wt/api/auth/password/reset/`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': csrfToken,
+        },
+        credentials: 'include',
+        body: JSON.stringify({ email }),
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        console.log('✅ Password reset email sent:', data);
+        this.setState({ 
+          success: 'Password reset email has been sent! Please check your inbox.',
+          emailSent: true 
+        });
+      } else {
+        const errorData = await response.json();
+        
+        if (errorData.email) {
+          this.setState({ localError: `Email: ${errorData.email[0]}` });
+        } else {
+          this.setState({
+            localError: errorData.detail || 'Failed to send password reset email.',
+          });
+        }
+      }
     } catch (err) {
-      console.error('Error in resetPassword:', err);
-      console.error('Error response:', err.response?.data);
-      console.error('Error status:', err.response?.status);
-      setError('Failed to request password reset. Please try again.');
+      console.error('❌ Network error:', err);
+      this.setState({ localError: 'Network error occurred. Please try again.' });
+    } finally {
+      this.setState({ loading: false });
     }
   };
-  
-  console.log('Rendering PasswordResetPage component, success:', success, 'error:', error);
 
-  return (
-    <div className={styles.container}>
-      <h1 className={styles.title}>Reset Password</h1>
-     
-      {error && (
-        <div className={styles.error} role="alert">
-          <span>{error}</span>
+  handleInputChange = (field) => (e) => {
+    this.setState({ [field]: e.target.value });
+  };
+
+  handleResendEmail = () => {
+    this.setState({ emailSent: false, success: '', localError: '' });
+  };
+
+  render() {
+    const { title, csrfToken } = this.props;
+    const { email, localError, success, loading, emailSent } = this.state;
+
+    if (!csrfToken) {
+      return (
+        <div className={styles.container}>
+          <div className={styles.error}>
+            Password reset system not properly configured. Missing CSRF token from props.
+          </div>
         </div>
-      )}
-     
-      {success ? (
-        <div className={styles.success}>
-          <p>If an account exists with email {email}, you will receive an email with instructions to reset your password.</p>
+      );
+    }
+
+    return (
+      <div className={styles.container}>
+        <h1 className={styles.title}>{title}</h1>
+
+        {!emailSent ? (
+          <>
+            <p className={styles.description}>
+              Enter your email address and we'll send you a link to reset your password.
+            </p>
+
+            {localError && (
+              <div className={styles.error} role="alert">
+                <span>{localError}</span>
+              </div>
+            )}
+
+            <form onSubmit={this.handleSubmit} className={styles.form}>
+              <div className={styles.formGroup}>
+                <label htmlFor="email" className={styles.label}>Email Address</label>
+                <input
+                  type="email"
+                  id="email"
+                  value={email}
+                  onChange={this.handleInputChange('email')}
+                  className={styles.input}
+                  placeholder="Enter your email address"
+                  required
+                />
+              </div>
+
+              <div className={styles.actions}>
+                <button type="submit" disabled={loading} className={styles.button}>
+                  {loading ? 'Sending...' : 'Send Reset Link'}
+                </button>
+              </div>
+            </form>
+          </>
+        ) : (
+          <div className={styles.successContainer}>
+            {success && (
+              <div className={styles.success} role="alert">
+                <span>{success}</span>
+              </div>
+            )}
+            
+            <div className={styles.instructions}>
+              <h2>Check Your Email</h2>
+              <p>
+                We've sent a password reset link to <strong>{email}</strong>
+              </p>
+              <p>
+                Please check your email and click the link to reset your password. 
+                The link will expire in 24 hours.
+              </p>
+              
+              <div className={styles.emailActions}>
+                <button 
+                  onClick={this.handleResendEmail}
+                  className={styles.linkButton}
+                >
+                  Didn't receive the email? Try again
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        <div className={styles.footer}>
           <p>
-            <Link href="/login" className={styles.link}>
-              Return to login
-            </Link>
+            Remember your password? <Link href="/login" className={styles.link}>Sign In</Link>
+          </p>
+          <p>
+            Don't have an account? <Link href="/register" className={styles.link}>Register</Link>
           </p>
         </div>
-      ) : (
-        <form onSubmit={handleSubmit} className={styles.form}>
-          <div className={styles.formGroup}>
-            <label htmlFor="email" className={styles.label}>
-              Email Address
-            </label>
-            <input
-              type="email"
-              id="email"
-              value={email}
-              onChange={(e) => {
-                console.log('Email input changed:', e.target.value);
-                setEmail(e.target.value);
-              }}
-              className={styles.input}
-              required
-            />
-          </div>
-         
-          <div className={styles.actions}>
-            <button
-              type="submit"
-              disabled={loading}
-              className={styles.button}
-              onClick={() => console.log('Reset button clicked')}
-            >
-              {loading ? 'Sending...' : 'Reset Password'}
-            </button>
-          </div>
-         
-          <div className={styles.links}>
-            <Link href="/login" className={styles.link}>
-              Back to Login
-            </Link>
-          </div>
-        </form>
-      )}
-    </div>
-  );
-};
+      </div>
+    );
+  }
+}
 
-export default PasswordResetPage;
+export default basePageWrap(PasswordResetPage);

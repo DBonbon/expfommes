@@ -12,7 +12,7 @@ import Teaser from "../Teaser";
 import StandaloneCTA from "../StandaloneCTA";
 import Video from "../Video";
 import CodeBlock from "../CodeBlock";
-import MarkdownBlock from "../Markdown";
+import Markdown from "../Markdown";
 
 const StreamField = ({ streamField = [] }) => {
   console.log("📡 StreamField Data Received:", streamField); // Debugging

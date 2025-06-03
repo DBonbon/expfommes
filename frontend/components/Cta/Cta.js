@@ -1,12 +1,12 @@
 // import PropTypes from 'prop-types';
-import s from './Cta.module.css';
+import s from './CTA.module.css';
 
-const Cta = () => {
-    return <div className={s.Root}>Cta</div>;
+const CTA = () => {
+    return <div className={s.Root}>CTA</div>;
 };
 
-Cta.propTypes = {};
+CTA.propTypes = {};
 
-Cta.defaultProps = {};
+CTA.defaultProps = {};
 
-export default Cta;
+export default CTA;

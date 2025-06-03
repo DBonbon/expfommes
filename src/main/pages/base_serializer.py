@@ -4,6 +4,7 @@ from wagtail import fields
 from wagtail.admin.templatetags.wagtailuserbar import wagtailuserbar
 from wagtail.api.v2 import serializers as wagtail_serializers
 from wagtail.models import Locale
+from django.middleware import csrf as csrf_middleware
 from sitesettings.models import SiteSetting
 from sitesettings.serializers import SiteSettingSerializer
 from ..serializers import SeoSerializer
@@ -23,10 +24,12 @@ class BasePageSerializer(serializers.ModelSerializer):
     site_setting = serializers.SerializerMethodField()
     wagtail_userbar = serializers.SerializerMethodField()
     
-    # Replace language_code and translations with enhanced fields
     available_locales = serializers.SerializerMethodField()
     current_locale = serializers.SerializerMethodField()
     translations = serializers.SerializerMethodField()
+
+    # ✅ New CSRF field
+    csrf_token = serializers.SerializerMethodField()
 
     class Meta:
         model = BasePage
@@ -40,10 +43,10 @@ class BasePageSerializer(serializers.ModelSerializer):
             "wagtail_userbar",
             "available_locales",
             "current_locale",
-            "translations"
+            "translations",
+            "csrf_token",  # ✅ Included in fields
         ]
 
-    # Existing methods remain unchanged
     def get_seo(self, page):
         return SeoSerializer(page).data
 
@@ -67,17 +70,13 @@ class BasePageSerializer(serializers.ModelSerializer):
             "html": html,
         }
 
-    # New and updated locale-related methods
     def get_available_locales(self, page):
-        """Return all available locales for the site"""
         return LocaleSerializer(Locale.objects.all(), many=True).data
 
     def get_current_locale(self, page):
-        """Return the current page's locale"""
         return LocaleSerializer(page.locale).data
 
     def get_translations(self, page):
-        """Enhanced translations method with more metadata"""
         translations = page.get_translations(inclusive=False)
         return [{
             "title": translation.title,
@@ -85,3 +84,9 @@ class BasePageSerializer(serializers.ModelSerializer):
             "language_code": translation.locale.language_code,
             "is_live": translation.live
         } for translation in translations]
+
+    def get_csrf_token(self, _obj):
+        request = self.context.get("request")
+        # ✅ Return the cookie token instead of generating new one
+        return request.COOKIES.get('csrftoken') or csrf_middleware.get_token(request)
+    

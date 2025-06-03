@@ -14,34 +14,38 @@ import Layout from '../components/Layout';
 
 const isProd = process.env.NODE_ENV === 'production';
 
-export default function CatchAllPage({
-  componentName,
-  componentProps,
-  primaryPages,
-  locales
+export default function CatchAllPage({ 
+    componentName, 
+    componentProps,
+    primaryPages,
+    locales 
 }) {
-  const Component = LazyContainers[componentName];
+    const Component = LazyContainers[componentName];
+    
+    // Use the correct data structure
+    const localeData = {
+        available_locales: locales || [],
+        current_locale: componentProps?.currentLocale || {
+            language_code: "en", 
+            language_name: "English"
+        },  // Add optional chaining and default
+        translations: componentProps?.translations || []  // Add optional chaining
+    };
 
-  const localeData = {
-    available_locales: locales || [],
-    current_locale: componentProps?.currentLocale || {
-      language_code: 'en',
-      language_name: 'English'
-    },
-    translations: componentProps?.translations || []
-  };
+    if (!Component) {
+        return <h1>Component {componentName} not found</h1>;
+    }
 
-  if (!Component) {
-    return <h1>Component "{componentName}" not found</h1>;
-  }
-
-  return (
-    <PageContextProvider value={localeData}>
-      <Layout primaryPages={primaryPages} locales={locales}>
-        <Component {...componentProps} />
-      </Layout>
-    </PageContextProvider>
-  );
+    return (
+        <PageContextProvider value={localeData}>
+            <Layout 
+                primaryPages={primaryPages} 
+                locales={locales}
+            >
+                <Component {...componentProps} />
+            </Layout>
+        </PageContextProvider>
+    );
 }
 
 export async function getServerSideProps({ req, params, res }) {
@@ -135,7 +139,6 @@ export async function getServerSideProps({ req, params, res }) {
     return { props: {} };
   }
 }
-
 
 // For SSG
 /*
