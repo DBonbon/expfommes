@@ -1,0 +1,48 @@
+# CD workflow for production environment
+name: Deploy to Production
+
+on:
+  # Production deploys are manual only for safety
+  workflow_dispatch:
+  
+  # Optional: automatically trigger when develop is merged to main
+  # push:
+  #   branches:
+  #     - main
+
+jobs:
+  deploy-production:
+    runs-on: ubuntu-latest
+    # Optional: add manual approval
+    environment:
+      name: production
+      url: https://fommes.org
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+          
+      - name: Install Ansible
+        run: |
+          pip install ansible
+          
+      - name: Install required Ansible roles
+        run: |
+          ansible-galaxy install ansistrano.deploy
+          ansible-galaxy install ansistrano.rollback
+          
+      - name: Set up SSH key
+        uses: webfactory/ssh-agent@v0.7.0
+        with:
+          ssh-private-key: ${{ secrets.PRODUCTION_SSH_KEY }}
+    
+      - name: Deploy to Production
+        run: |
+          echo "Starting deployment to production..."
+          ansible-playbook -i ./deploy/stages/prod.yml ./deploy/deploy.yml -v
+        env:
+          ANSIBLE_HOST_KEY_CHECKING: false
