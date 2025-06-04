@@ -507,5 +507,5 @@ class HomePageStoryBlock(StreamBlock):
     class Meta:
         block_counts={
             'hero': {'max_num': 1},
-            #'teaser': {'max_num': 3},
-        },
+            'teaser': {'max_num': 3},
+        }
