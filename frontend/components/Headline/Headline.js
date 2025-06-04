@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Icon from '../Icon'; // Assuming you have an Icon component
-import Cta from '../Cta'; // Assuming you have a Cta component
+import CTA from '../CTA'; // Assuming you have a CTA component
 
 const Headline = ({ value }) => {
   if (!value) {
@@ -9,7 +9,7 @@ const Headline = ({ value }) => {
     return null;
   }
 
-  const { heading, sub_heading, intro, Cta, icon, dark_background } = value;
+  const { heading, sub_heading, intro, CTA, icon, dark_background } = value;
   
   return (
     <div className={`w-full py-12 px-4 md:px-8 ${dark_background ? 'bg-gray-900 text-white' : 'bg-white text-gray-800'}`}>
@@ -39,9 +39,9 @@ const Headline = ({ value }) => {
             </p>
           )}
           
-          {Cta && Cta.link && (
+          {CTA && CTA.link && (
             <div className="mt-4">
-              <Cta Cta={Cta} />
+              <CTA CTA={CTA} />
             </div>
           )}
         </div>
@@ -55,7 +55,7 @@ Headline.propTypes = {
     heading: PropTypes.string,
     sub_heading: PropTypes.string,
     intro: PropTypes.string,
-    Cta: PropTypes.object,
+    CTA: PropTypes.object,
     icon: PropTypes.object,
     dark_background: PropTypes.bool
   })
