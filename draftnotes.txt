@@ -1,4 +1,4 @@
-./.githooks/deploy-release.sh "ensure current project is properly deployed" "ensure current project is properly deployed"
+./.githooks/deploy-release.sh "fixing HomePageStoryBlock removing comma at its end" "comma at the end, made it tuple not a dict"
 
 cd src &&
 pip install -r requirements/prod.txt &&
@@ -62,3 +62,4 @@ SENTRY_DSN=
 SENTRY_ENVIRONMENT=prod
 
 
+docker-compose exec python python manage.py makemigrations && docker-compose exec python python manage.py migrate && docker-compose restart && docker-compose up -d
