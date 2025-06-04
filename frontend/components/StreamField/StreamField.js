@@ -9,7 +9,7 @@ import IconBullets from "../IconBullets";
 import Hero from "../Hero"; // Import new components
 import Headline from "../Headline";
 import Teaser from "../Teaser";
-import StandaloneCTA from "../StandaloneCTA";
+import StandaloneCta from "../StandaloneCta";
 import Video from "../Video";
 import CodeBlock from "../CodeBlock";
 import Markdown from "../Markdown";
@@ -73,7 +73,7 @@ const StreamField = ({ streamField = [] }) => {
             return <Teaser key={index} value={field.value} />;
             
           case "standalone_cta":
-            return <StandaloneCTA key={index} value={field.value} />;
+            return <StandaloneCta key={index} value={field.value} />;
             
           case "video":
             return <Video key={index} value={field.value} />;

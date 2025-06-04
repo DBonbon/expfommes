@@ -1,52 +1,4 @@
-# SETUP
-git add .
-git commit -m "add setup_postgis"
-name="frontend fixes eslint"
-version="0.2.0"
-
-# Start release with consistent version
-git flow release start $version
-
-# Create version file
-echo "$version" > VERSION
-
-# Add and commit the version file
-git add VERSION
-git commit -m "$name - v$version"
-
-# Finish the release (use same version!)
-git flow release finish $version -m "Release $version: $name"
-
-# Push everything
-git push origin develop
-git push origin main  
-git push --tags
-
-# Commit latest changes to develop
-git add .
-git commit -m "$name"
-git push origin develop
-
-# Start release (creates release/$version from develop)
-git flow release start $version
-
-# Run bump script (modifies version in relevant files)
-.githooks/bump.sh $version origin release/$version develop
-
-# Push the release branch if needed
-git push origin release/$version
-
-# Finish release (merges into main & develop, tags version, deletes release branch)
-EDITOR=true git flow release finish -m $version
-
-# Push merged branches & tags
-git push origin main
-git push origin develop
-git push origin --tags
-
-# Switch back to develop
-git checkout develop
-
+./.githooks/deploy-release.sh "standaloneCta CTA fix ref" "standaloneCta CTA fix ref"
 
 cd src &&
 pip install -r requirements/prod.txt &&
@@ -67,7 +19,7 @@ cd src && gunicorn --bind 0.0.0.0:$PORT teki.wsgi:application
 # Required Settings
 SECRET_KEY=s-t2feMkv+WgKVrXPO=OG(KlnMtAP!Wtf^)cFj-PD2XG7R^er%
 DJANGO_SETTINGS_MODULE=teki.settings.prod
-ALLOWED_HOSTS=teki-wagtail.onrender.com,localhost,127.0.0.1
+ALLOWED_HOSTS=fommes.onrender.com,localhost,127.0.0.1
 
 # Database
 DATABASE_NAME=fommes_db
@@ -100,6 +52,13 @@ EMAIL_HOST_USER=
 EMAIL_HOST_PASSWORD=
 DEFAULT_FROM_EMAIL=noreply@fommes.com
 
+# Superuser (for automated creation)
+DJANGO_SUPERUSER_USERNAME=admin
+DJANGO_SUPERUSER_EMAIL=admin@fommes.com
+DJANGO_SUPERUSER_PASSWORD=BAMaXehXBsLj1Kqaqm2dTOGZmXCkVjJoxUiPtGVk
+
 # Sentry
 SENTRY_DSN=
 SENTRY_ENVIRONMENT=prod
+
+

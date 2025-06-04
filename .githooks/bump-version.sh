@@ -1,39 +1,74 @@
 #!/bin/sh
-
-# Bumps the version number to relevant files at the end of any release and hotfix start
+# Determines the next version based on the latest release from the appropriate git remote
+# This script only calculates the version - it doesn't create tags (that's done by git flow)
 #
-# Positional arguments:
-# $1 The version (including the version prefix)
-# $2 The origin remote
-# $3 The full branch name (including the release prefix)
-# $4 The base from which this release is started
+# Usage: bump-version.sh [backend|frontend]
 #
-# The following variables are available as they are exported by git-flow:
-#
-# MASTER_BRANCH - The branch defined as Master
-# DEVELOP_BRANCH - The branch defined as Develop
+# Arguments:
+# $1 - Repository type: "backend" or "frontend"
 
-VERSION=$1
+REPO_TYPE=$1
 
-# Remove v prefix (if present)
-VERSION=${VERSION#"v"}
+if [ -z "$REPO_TYPE" ]; then
+    echo "Error: Repository type required (backend or frontend)"
+    echo "Usage: bump-version.sh [backend|frontend]"
+    exit 1
+fi
 
-ROOTDIR=$(git rev-parse --show-toplevel)
+# Determine the working directory based on repo type
+if [ "$REPO_TYPE" = "backend" ]; then
+    # For backend, work from root directory
+    WORK_DIR=$(git rev-parse --show-toplevel)
+    cd "$WORK_DIR"
+elif [ "$REPO_TYPE" = "frontend" ]; then
+    # For frontend, work from frontend directory if it exists as separate repo
+    # Otherwise work from root (for monorepo setups)
+    ROOT_DIR=$(git rev-parse --show-toplevel)
+    if [ -d "$ROOT_DIR/frontend" ] && [ -d "$ROOT_DIR/frontend/.git" ]; then
+        WORK_DIR="$ROOT_DIR/frontend"
+        cd "$WORK_DIR"
+    else
+        # Frontend is part of main repo, but we're in frontend context
+        WORK_DIR="$ROOT_DIR"
+        cd "$WORK_DIR"
+    fi
+else
+    echo "Error: Invalid repository type. Use 'backend' or 'frontend'"
+    exit 1
+fi
 
-# Bump django version
-sed -i.bak 's/^APP_VERSION.=.*/APP_VERSION = "'$VERSION'"/' $ROOTDIR/src/teki/settings/base.py
+# Fetch the latest release tag from the current git remote
+echo "Fetching latest release for $REPO_TYPE repository..."
+git fetch --tags >/dev/null 2>&1
 
-rm src/teki/settings/base.py.bak
+# Get the latest release tag
+LATEST_TAG=$(git describe --tags --abbrev=0 2>/dev/null)
 
-# Bump package.version
-sed -i.bak 's/^\( *\)"version": .*/\1"version": "'$VERSION'",/' $ROOTDIR/frontend/package.json
-rm frontend/package.json.bak
+if [ -z "$LATEST_TAG" ]; then
+    echo "No existing tags found. Starting with version 0.1.0"
+    NEW_VERSION="0.1.0"
+else
+    echo "Latest release: $LATEST_TAG"
+    
+    # Remove 'v' prefix if present
+    VERSION_NUMBER=${LATEST_TAG#"v"}
+    
+    # Split version into parts (assumes semantic versioning: major.minor.patch)
+    MAJOR=$(echo $VERSION_NUMBER | cut -d. -f1)
+    MINOR=$(echo $VERSION_NUMBER | cut -d. -f2)  
+    PATCH=$(echo $VERSION_NUMBER | cut -d. -f3)
+    
+    # Handle case where patch might be empty or non-numeric
+    if [ -z "$PATCH" ] || ! echo "$PATCH" | grep -q '^[0-9]\+$'; then
+        PATCH=0
+    fi
+    
+    # Increment patch version
+    PATCH=$((PATCH + 1))
+    NEW_VERSION="$MAJOR.$MINOR.$PATCH"
+fi
 
-# Bump docker version
-sed -i.bak 's/^LABEL version=.*/LABEL version="v'$VERSION'"/' $ROOTDIR/src/Dockerfile
-rm src/Dockerfile.bak
+echo "New version: $NEW_VERSION"
 
-# Commit changes
-git commit -a -m "Version bump $VERSION"
-
+# Return the version for use by deploy-release.sh
 exit 0
