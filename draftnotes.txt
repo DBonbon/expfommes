@@ -1,4 +1,4 @@
-./.githooks/deploy-release.sh "standaloneCta CTA fix ref" "standaloneCta CTA fix ref"
+./.githooks/deploy-release.sh "ensure current project is properly deployed" "ensure current project is properly deployed"
 
 cd src &&
 pip install -r requirements/prod.txt &&
