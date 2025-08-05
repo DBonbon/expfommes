@@ -1,4 +1,6 @@
-./.githooks/deploy-release.sh "fixing HomePageStoryBlock removing comma at its end" "comma at the end, made it tuple not a dict"
+./.githooks/deploy-release.sh "add show_in_menus to base.py" "add show_in_menus to base.py"
+
+
 
 cd src &&
 pip install -r requirements/prod.txt &&
@@ -15,6 +17,7 @@ python manage.py wagtail_replace_default_site_root_page
 start command:
 cd src && gunicorn --bind 0.0.0.0:$PORT teki.wsgi:application
 
+curl -H "Authorization: Bearer $LINODE_API_TOKEN" https://api.linode.com/v4/linode/instances
 
 # Required Settings
 SECRET_KEY=s-t2feMkv+WgKVrXPO=OG(KlnMtAP!Wtf^)cFj-PD2XG7R^er%

@@ -7,7 +7,7 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.serializers import Serializer
 from wagtail.models import Page, PageManager
-
+from wagtail.admin.panels import FieldPanel
 from ..mixins import EnhancedPanelMixin, SeoMixin
 
 
@@ -19,6 +19,10 @@ class BasePage(EnhancedPanelMixin, SeoMixin, Page):
     serializer_class = "main.pages.BasePageSerializer"
 
     objects: PageManager
+
+    settings_panels = Page.settings_panels + [
+        FieldPanel("show_in_menus"),
+    ]
 
     def __init__(self, *args, **kwargs):
         self.template = "pages/empty.html"
