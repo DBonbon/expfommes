@@ -1,4 +1,7 @@
--
+./.githooks/deploy-release.sh "add show_in_menus to base.py" "add show_in_menus to base.py"
+
+
+
 cd src &&
 pip install -r requirements/prod.txt &&
 python manage.py migrate &&
