@@ -1,4 +1,4 @@
-./.githooks/deploy-release.sh "add show_in_menus to base.py" "add show_in_menus to base.py"
+./.githooks/deploy-release.sh "aws s3 media settings" "aws s3 media settings"
 
 
 
