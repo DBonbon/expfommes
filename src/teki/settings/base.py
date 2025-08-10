@@ -53,7 +53,7 @@ INSTALLED_APPS = [
     "rest_framework",
     'rest_framework.authtoken',
     'corsheaders',
-    "storages",
+    #"storages",
 
     # Project specific apps
     "teki",

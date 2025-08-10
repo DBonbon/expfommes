@@ -11,9 +11,10 @@ class ChildPageSerializer(serializers.ModelSerializer):
         fields = ['id', 'title', 'url', 'full_url']  # Add any other fields you need
 
 class FictionaryIndexPageSerializer(BasePageSerializer):
+    children = serializers.SerializerMethodField()
     class Meta:
         model = FictionaryIndexPage
-        fields = BasePageSerializer.Meta.fields
+        fields = BasePageSerializer.Meta.fields + ['children']
 
     def get_children(self, obj):
         """ Returns the child pages of the authors page """
