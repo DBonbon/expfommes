@@ -7,6 +7,9 @@ from sentry_sdk.integrations.django import DjangoIntegration
 
 from teki.settings.base import *  # NOQA
 
+INSTALLED_APPS = INSTALLED_APPS + [
+    "storages",
+]
 
 DEBUG = False
 

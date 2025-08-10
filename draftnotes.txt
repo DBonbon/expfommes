@@ -1,4 +1,4 @@
-./.githooks/deploy-release.sh "aws s3 media settings modify storages settings" "aws s3 media settings modify storages settings"
+./.githooks/deploy-release.sh "articlesindexpage serialization of articles" "articlesindexpage serialization of articles"
 
 
 

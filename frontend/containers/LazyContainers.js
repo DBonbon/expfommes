@@ -3,7 +3,7 @@ import dynamic from 'next/dynamic';
 export default {
     AboutPage: dynamic(() => import('./AboutPage')),
     ArticlePage: dynamic(() => import('./ArticlePage')),
-    ArticleIndexPage: dynamic(() => import('./ArticlePage')),
+    ArticleIndexPage: dynamic(() => import('./ArticleIndexPage')),
     AuthorPage: dynamic(() => import('./AuthorPage')),
     AuthorsPage: dynamic(() => import('./AuthorsPage')),
     BasePage: dynamic(() => import('./BasePage')),
