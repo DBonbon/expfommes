@@ -3,7 +3,6 @@ from main.pages.article import ArticlePage
 from .base_serializer import BasePageSerializer
 from rest_framework import serializers
 from wagtail.models import Page
-from wagtail.rich_text import expand_db_html
 
 class ArticleSerializer(serializers.ModelSerializer):
     """ Serializer for article pages """
@@ -24,10 +23,9 @@ class ArticleSerializer(serializers.ModelSerializer):
     
     def get_first_image(self, obj):
         """Extract the first image from the article's StreamField body"""
-        article = obj.specific  # Get the specific ArticlePage instance
+        article = obj.specific
         
         for block in article.body:
-            # Check image_text block
             if block.block_type == 'image_text':
                 image = block.value.get('image')
                 if image:
@@ -38,11 +36,9 @@ class ArticleSerializer(serializers.ModelSerializer):
                         'width': image.width,
                         'height': image.height
                     }
-            
-            # Check image_carousel block (first image in list)
             elif block.block_type == 'image_carousel':
                 if block.value and len(block.value) > 0:
-                    image = block.value[0]  # First image in carousel
+                    image = block.value[0]
                     if image:
                         return {
                             'url': image.file.url,
@@ -51,11 +47,9 @@ class ArticleSerializer(serializers.ModelSerializer):
                             'width': image.width,
                             'height': image.height
                         }
-            
-            # Check thumbnail_gallery block (first image in list)
             elif block.block_type == 'thumbnail_gallery':
                 if block.value and len(block.value) > 0:
-                    image = block.value[0]  # First image in gallery
+                    image = block.value[0]
                     if image:
                         return {
                             'url': image.file.url,
@@ -64,8 +58,6 @@ class ArticleSerializer(serializers.ModelSerializer):
                             'width': image.width,
                             'height': image.height
                         }
-            
-            # Check feature_block
             elif block.block_type == 'feature_block':
                 image = block.value.get('image')
                 if image:
@@ -76,12 +68,11 @@ class ArticleSerializer(serializers.ModelSerializer):
                         'width': image.width,
                         'height': image.height
                     }
-        
-        return None  # No image found - frontend can use background color
+        return None
 
 class ArticleIndexPageSerializer(BasePageSerializer):
     articles = serializers.SerializerMethodField()
-    subtitle = serializers.SerializerMethodField()  # Add subtitle
+    subtitle = serializers.SerializerMethodField()
     
     class Meta:
         model = ArticleIndexPage
@@ -94,23 +85,5 @@ class ArticleIndexPageSerializer(BasePageSerializer):
     
     def get_articles(self, obj):
         """ Returns all articles from all author pages """
-        # Get all articles regardless of hierarchy - they're children of AuthorPages
         articles = ArticlePage.objects.live().specific()
-        
         return ArticleSerializer(articles, many=True, context=self.context).data
-    
-    # Alternative method if the above doesn't work:
-    def get_articles_alternative(self, obj):
-        """ Get articles from all AuthorPages regardless of hierarchy """
-        # Get all AuthorPages from anywhere in the site
-        author_pages = AuthorPage.objects.live().specific()
-        
-        all_articles = []
-        for author_page in author_pages:
-            articles = author_page.get_children().live().type(ArticlePage).specific()
-            all_articles.extend(list(articles))
-        
-        # Debug line - remove this after testing
-        print(f"DEBUG: Found {len(all_articles)} articles through all authors")
-        
-        return ArticleSerializer(all_articles, many=True, context=self.context).data
