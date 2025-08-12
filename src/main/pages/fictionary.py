@@ -6,7 +6,7 @@ from .base import BasePage
 
 
 class FictionaryPage(HeadlessPreviewMixin, BasePage):
-    parent_page_types = ['AuthorPage']
+    parent_page_types = ['FictionaryIndexPage']
     subpage_types = []
 
     extra_panels = BasePage.extra_panels

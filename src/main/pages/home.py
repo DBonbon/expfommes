@@ -12,9 +12,11 @@ class HomePage(HeadlessPreviewMixin, BasePage):
     intro = RichTextField(blank=True, null=True, verbose_name=_("Intro"))
 
     body = StreamField(HomePageStoryBlock())#StreamField(BodyBlock(), use_json_field=True, default=list)
+    sections = StreamField(HomePageStoryBlock(), use_json_field=True, blank=True, default=list)
     
     content_panels = BasePage.content_panels + [
         FieldPanel("intro"),
+        FieldPanel("sections"),
         FieldPanel('body'),
     ]
     

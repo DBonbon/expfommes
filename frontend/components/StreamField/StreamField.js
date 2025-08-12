@@ -13,6 +13,8 @@ import StandaloneCta from "../StandaloneCta";
 import Video from "../Video";
 import CodeBlock from "../CodeBlock";
 import Markdown from "../Markdown";
+import Logos from "../Logos";
+import Embed from "../Embed";
 
 const StreamField = ({ streamField = [] }) => {
   console.log("📡 StreamField Data Received:", streamField); // Debugging
@@ -83,6 +85,14 @@ const StreamField = ({ streamField = [] }) => {
             
           case "markdown":
             return <Markdown key={index} value={field.value} />;
+
+          case "logos":
+            // Accepts either an array or { items: [...], heading }
+            return <Logos key={index} items={Array.isArray(field.value) ? field.value : (field.value?.logos || field.value?.items || [])} heading={field.value?.heading} />;
+          
+          case "embed":
+            // Wagtail EmbedBlock often serializes to { html } or { url }
+            return <Embed key={index} value={field.value} />;
             
           default:
             console.warn(`⚠️ Unhandled StreamField type: ${field.type}`);

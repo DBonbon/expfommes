@@ -15,7 +15,7 @@ class ChildPageSerializer(serializers.ModelSerializer):
 
 class FictionaryIndexPage(HeadlessPreviewMixin, BasePage):
     parent_page_types = ['HomePage']
-    subpage_types = []
+    subpage_types = ['FictionaryPage']
 
     extra_panels = BasePage.extra_panels
     serializer_class = "main.pages.FictionaryIndexPageSerializer"
