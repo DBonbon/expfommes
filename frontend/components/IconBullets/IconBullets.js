@@ -9,44 +9,69 @@ import * as Hi from "react-icons/hi"; // Heroicons
 import * as Hi2 from "react-icons/hi2"; // Heroicons v2
 
 // Helper to convert kebab-case, snake_case or regular name to PascalCase with prefix
+// Helper to convert kebab/snake to PascalCase and add the correct prefix
 const formatIconName = (iconName, library) => {
   if (!iconName) return '';
-  
-  // Remove any existing prefix if present
-  let cleanName = iconName.replace(/^(fa|md|ai|hi)-/i, '');
-  
-  // Convert kebab-case or snake_case to camelCase first
-  const camelCase = cleanName.replace(/[-_]([a-z])/g, (_, letter) => letter.toUpperCase());
-  
-  // Then convert first character to uppercase for PascalCase
-  const pascalCase = camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
-  
+
+  // Strip known library prefixes from the name the editor might add
+  let base = iconName.replace(/^(fa6|fa|hi2|hi|md|material|ai)-/i, '').trim();
+
+  // Detect style suffixes you may type in admin: "-solid" or "-mini" (Heroicons)
+  // Default is Outline
+  let style = 'Outline';
+  if (/-solid$/i.test(base)) {
+    style = 'Solid';
+    base = base.replace(/-solid$/i, '');
+  } else if (/-mini$/i.test(base)) {
+    style = 'Mini';
+    base = base.replace(/-mini$/i, '');
+  }
+
+  // kebab_case -> camelCase
+  const camel = base.replace(/[-_]([a-z])/g, (_, c) => c.toUpperCase());
+  // camelCase -> PascalCase
+  const pascal = camel.charAt(0).toUpperCase() + camel.slice(1);
+
   // Add the appropriate prefix based on the library
   switch (library.toLowerCase()) {
-    case 'fa': return `Fa${pascalCase}`;
-    case 'fa6': return `Fa6${pascalCase}`;
+    case 'fa':
+      return `Fa${pascal}`;
+    case 'fa6':
+      return `Fa6${pascal}`;
     case 'md':
-    case 'material': return `Md${pascalCase}`;
+    case 'material':
+      return `Md${pascal}`;
     case 'ai':
-    case 'hero': return `AiOutline${pascalCase}`;
-    case 'hi': return `Hi${pascalCase}`;
-    case 'hi2': return `Hi2${pascalCase}`;
-    default: return `Fa${pascalCase}`;
+      // Default to outline; your fallback below already tries Fill/TwoTone if needed
+      return `AiOutline${pascal}`;
+    case 'hero': // Treat "hero" as Heroicons v2
+    case 'hi2':  // react-icons/hi2 exports: HiOutline..., HiSolid..., HiMini...
+    case 'hi':   // v1 also uses HiOutline..., HiSolid...
+      return `Hi${style}${pascal}`;
+    default:
+      return `Fa${pascal}`;
   }
-};
+}; // <<< IMPORTANT: close the function properly!
 
-// Get the appropriate icon library
+// Get the appropriate icon library object
 const getIconLibrary = (library) => {
   switch (library.toLowerCase()) {
-    case 'fa': return Fa;
-    case 'fa6': return Fa6;
+    case 'fa':
+      return Fa;
+    case 'fa6':
+      return Fa6;
     case 'md':
-    case 'material': return Md;
+    case 'material':
+      return Md;
     case 'ai':
-    case 'hero': return Ai;
-    case 'hi': return Hi;
-    case 'hi2': return Hi2;
-    default: return Fa;
+      return Ai;
+    case 'hero': // point "hero" to v2 by default
+    case 'hi2':
+      return Hi2;
+    case 'hi':   // v1
+      return Hi;
+    default:
+      return Fa;
   }
 };
 

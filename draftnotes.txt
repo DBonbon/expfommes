@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "change body-field in home.py to null=True" "change body-field in home.py to null=True"
+./.githooks/deploy-release.sh "add heading and sub-heading to iconbulletsblock" "add heading and sub-heading to iconbulletsblock"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "change body-field in home.py to null=True" "change body-field in home.py to null=True"
+../.githooks/deploy-release.sh "add heading and sub-heading to iconbulletsblock" "add heading and sub-heading to iconbulletsblock"
 
 i.e. just add another dot.
 
