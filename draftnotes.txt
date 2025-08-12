@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "text to dispalyed dynamically on bg image on heroblock" "text to dispalyed dynamically on bg image on heroblock"
+./.githooks/deploy-release.sh "change body-field in home.py to null=True" "change body-field in home.py to null=True"
 
 and if from the frontend :
-../..githooks/deploy-release.sh "text to dispalyed dynamically on bg image on heroblock" "text to dispalyed dynamically on bg image on heroblock"
+../.githooks/deploy-release.sh "change body-field in home.py to null=True" "change body-field in home.py to null=True"
 
 i.e. just add another dot.
 
