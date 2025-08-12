@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "articlesindexpage serialization of articles" "articlesindexpage serialization of articles"
+./.githooks/deploy-release.sh "add homepage content streamblock and styling heroblock" "add homepage content streamblock and styling heroblock"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "articlesindexpage serialization of articles" "articlesindexpage serialization of articles"
+../.githooks/deploy-release.sh "add homepage content streamblock.js and styling hero.js" "add homepage content streamblock.js and styling hero.js"
 
 i.e. just add another dot.
 
