@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "add homepage content streamblock and styling heroblock" "add homepage content streamblock and styling heroblock"
+./.githooks/deploy-release.sh "text to dispalyed dynamically on bg image on heroblock" "text to dispalyed dynamically on bg image on heroblock"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "add homepage content streamblock.js and styling hero.js" "add homepage content streamblock.js and styling hero.js"
+../..githooks/deploy-release.sh "text to dispalyed dynamically on bg image on heroblock" "text to dispalyed dynamically on bg image on heroblock"
 
 i.e. just add another dot.
 

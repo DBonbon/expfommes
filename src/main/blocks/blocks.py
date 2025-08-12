@@ -170,14 +170,14 @@ class OptionalCTABlock(CTABlock):
 
 class IconBlock(blocks.StructBlock):
     """Block to store icon data for frontend rendering."""
-    icon_name = blocks.CharBlock(required=True, help_text="Enter icon name (e.g., rocket, home, star)")
+    icon_name = blocks.CharBlock(required=False, help_text="Enter icon name (e.g., rocket, home, star)")
     library = blocks.ChoiceBlock(
         choices=[
             ("fa", "FontAwesome"),
             ("hero", "Heroicons"),
             ("material", "Material Icons"),
         ],
-        required=True,
+        required=False,
         help_text="Select the icon library"
     )
 
@@ -517,7 +517,7 @@ class ContentStoryBlock(blocks.StreamBlock):
 # ✅ Special HomePage StreamBlock (Includes Wagtail.io Blocks)
 class HomePageStoryBlock(StreamBlock):
     """StreamBlock for the homepage, including various featured sections."""
-    hero = HeroBlock()
+    hero = HeroBlock(required=False)
     headline = HeadlineBlock(required=False)
     highlight = HighlightBlock(required=False)
     teaser = TeaserBlock(required=False)
