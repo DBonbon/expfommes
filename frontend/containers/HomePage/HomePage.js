@@ -1,30 +1,35 @@
-// ./containers/HomePage/HomePage.js
-import React from 'react';
-import PropTypes from 'prop-types';
-import { basePageWrap } from '../BasePage';
-import PageContent from '../../components/PageContent';
-import Hero from '../../components/Hero';
-import s from './HomePage.module.css';
-import StreamField from '../../components/StreamField';
+// containers/HomePage/HomePage.js
+import React from "react";
+import PropTypes from "prop-types";
+import PageContent from "../../components/PageContent";
+import Hero from "../../components/Hero";
+import StreamField from "../../components/StreamField";
 
-const HomePage = ({ title, body }) => {
-    return (
-        <PageContent title={title} body={body}>
-            {/* Pass Hero as a child to PageContent */}
-            <Hero title={title} />
-            <StreamField streamField={body} />
-        </PageContent>
-    );
-};
+const HomePage = (props) => {
+  const { title, body = [], sections = [] } = props; // ⬅️ add sections here
 
-HomePage.defaultProps = {
-    title: '',
-    body: [],
+  return (
+    <PageContent title={title}>
+      {/* Pass Hero as a child to PageContent */}
+      <Hero title={title} />
+
+      {/* Homepage layout blocks */}
+      {Array.isArray(sections) && sections.length > 0 && (
+        <StreamField streamField={sections} />
+      )}
+
+      {/* Long-form body */}
+      {Array.isArray(body) && body.length > 0 && (
+        <StreamField streamField={body} />
+      )}
+    </PageContent>
+  );
 };
 
 HomePage.propTypes = {
-    title: PropTypes.string.isRequired,
-    body: PropTypes.array,
+  title: PropTypes.string,
+  body: PropTypes.array,
+  sections: PropTypes.array, // ⬅️ add this
 };
 
-export default basePageWrap(HomePage);
+export default HomePage;

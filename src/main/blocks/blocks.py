@@ -250,14 +250,39 @@ class TeaserBlock(blocks.StructBlock):
         label = "Teaser"
 
 class HeroBlock(blocks.StructBlock):
-    heading = blocks.CharBlock(verbose_name="Heading", required=False)
-    sub_heading = blocks.CharBlock(verbose_name="Sub heading", required=False)
-    intro = RichTextBlock(
-        verbose_name="Intro",
-        required=False,
-        features=["bold", "italic", "link"],
+    heading = blocks.CharBlock(required=False)
+    sub_heading = blocks.CharBlock(required=False)
+    intro = RichTextBlock(required=False, features=["bold", "italic", "link"])
+    image = CustomImageChooserBlock(required=False, help_text="Hero image (desktop)")
+    mobile_image = CustomImageChooserBlock(required=False, help_text="Hero image (mobile)")
+    # Where the text box sits (desktop & mobile can differ)
+    position_desktop = blocks.ChoiceBlock(
+        choices=[("tl","Top Left"),("tc","Top Center"),("tr","Top Right"),
+                 ("cl","Center Left"),("cc","Center"),("cr","Center Right"),
+                 ("bl","Bottom Left"),("bc","Bottom Center"),("br","Bottom Right")],
+        default="bl",
     )
-    icon = IconBlock(verbose_name="Icon", required=False)
+    position_mobile = blocks.ChoiceBlock(choices=[("tl","Top Left"),("tc","Top Center"),("tr","Top Right"),
+                                                  ("cl","Center Left"),("cc","Center"),("cr","Center Right"),
+                                                  ("bl","Bottom Left"),("bc","Bottom Center"),("br","Bottom Right")],
+                                         default="bc")
+
+    # Image focal point (percentages, 0–100). Drives object-position.
+    focal_x = blocks.IntegerBlock(default=50, min_value=0, max_value=100, help_text="Desktop focal X%")
+    focal_y = blocks.IntegerBlock(default=50, min_value=0, max_value=100, help_text="Desktop focal Y%")
+    focal_x_mobile = blocks.IntegerBlock(default=50, min_value=0, max_value=100)
+    focal_y_mobile = blocks.IntegerBlock(default=50, min_value=0, max_value=100)
+
+    # Overlay controls
+    overlay_style = blocks.ChoiceBlock(choices=[("none","None"),("dark","Dark"),("light","Light"),("vignette","Vignette")], default="dark")
+    overlay_strength = blocks.DecimalBlock(default=0.45, min_value=0, max_value=0.95)
+
+    # Text box background behind the text only
+    textbox_bg = blocks.ChoiceBlock(choices=[("none","None"),("solid","Solid"),("glass","Glass")], default="glass")
+    textbox_bg_strength = blocks.DecimalBlock(default=0.6, min_value=0, max_value=0.95)
+
+    icon = IconBlock(required=False)
+
 
 class StandaloneCTABlock(blocks.StructBlock):
     cta = CTABlock()
@@ -356,16 +381,16 @@ class LogoBlock(blocks.StructBlock):
         icon = "images"
     
 
-class LogoBlock(blocks.StructBlock):
-    """Block to display logos in a grid layout."""
+class LogoGridBlock(blocks.StructBlock):
+    heading = blocks.CharBlock(required=False)
     logos = blocks.ListBlock(
-        CustomImageChooserBlock(),
+        CustomImageChooserBlock(),  # or ImageChooserBlock()
         help_text="List of logos to display"
     )
 
     class Meta:
-        icon = "pick"
-        label = "Icon Block"
+        icon = "images"
+        label = "Logos"
 
 class IconBulletBlock(blocks.StructBlock):
     icon = IconBlock()
@@ -498,7 +523,7 @@ class HomePageStoryBlock(StreamBlock):
     teaser = TeaserBlock(required=False)
     standalone_cta = StandaloneCTABlock(required=False)
     icon_bullets = IconBulletsBlock(icon="rectangle-list")
-    logos = LogoBlock(required=False)
+    logos = LogoGridBlock(required=False)
     video = VideoBlock(required=False)      # Uploaded videos only
     embed = EmbedBlock(required=False)       # Add this line for YouTube/Vimeo  
     # MultipleQuoteBlock is included but commented out for later use
