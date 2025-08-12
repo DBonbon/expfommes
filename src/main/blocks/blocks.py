@@ -406,6 +406,8 @@ class IconBulletBlock(blocks.StructBlock):
         label = "Icon bullet"
 
 class IconBulletsBlock(blocks.StructBlock):
+    heading = blocks.CharBlock(max_length=255)
+    sub_heading = blocks.TextBlock(required=False)
     icon_bullets = blocks.ListBlock(IconBulletBlock())
 
     class Meta:
