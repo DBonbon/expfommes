@@ -10,7 +10,8 @@ import {
 } from '../api/wagtail';
 import { PageContextProvider } from '../api/PageContext';
 import LazyContainers from '../containers/LazyContainers';
-import Layout from '../components/Layout';
+import { Layout } from '../components/Layout';
+import { BaseImage } from '../components/Base';
 
 const isProd = process.env.NODE_ENV === 'production';
 

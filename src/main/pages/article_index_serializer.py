@@ -76,7 +76,7 @@ class ArticleIndexPageSerializer(BasePageSerializer):
     
     class Meta:
         model = ArticleIndexPage
-        fields = BasePageSerializer.Meta.fields + ['articles', 'subtitle']
+        fields = BasePageSerializer.Meta.fields + ['intro', 'articles', 'subtitle']
     
     def get_subtitle(self, obj):
         """ Generate a subtitle based on article count """

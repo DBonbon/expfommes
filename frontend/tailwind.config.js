@@ -7,17 +7,17 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: '#4CAF50',
-        secondary: '#FF9800',
-        accent: '#03A9F4',
-        neutralLight: '#F5F5F5',
-        neutralDark: '#9E9E9E',
-        hoverBackground: '#FFD699',
+        primary: '#4B0613',        // Dark red - brand, menu hover, CTA buttons
+        secondary: '#CBFFC5',      // Light green - logo bg, links, footer bg
+        accent: '#9DED94',         // Medium green - icon hover, secondary hover
+        neutralLight: '#F5F5F5',   // Light grey backgrounds
+        neutralDark: '#4A4A4A',    // Dark grey text
+        neutralMedium: '#9E9E9E',  // Medium grey for borders, subtle text
       },
       container: {
-        center: true,  // Center all containers by default
+        center: true,
         padding: {
-          DEFAULT: '1rem',   // Default padding for all screens
+          DEFAULT: '1rem',
           sm: '2rem',
           md: '3rem',
           lg: '4rem',
@@ -28,7 +28,7 @@ module.exports = {
       spacing: {
         'section-top-bottom': '3rem',
         'datablock-top-bottom': '2rem',
-        'subheader-top-bottom': '1rem',  // Updated subheader margin for minimal distance
+        'subheader-top-bottom': '1rem',
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
@@ -58,7 +58,7 @@ module.exports = {
         xl: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
       },
       borderRadius: {
-        lg: '1rem', // Rounded corners for cards
+        lg: '1rem',
       },
       objectFit: {
         'cover': 'cover',
@@ -79,6 +79,6 @@ module.exports = {
       },
     },
   },
-  darkMode: 'class',  // Enable dark mode via class
+  darkMode: 'class',
   plugins: [],
 };

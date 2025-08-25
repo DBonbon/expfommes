@@ -9,7 +9,7 @@ from .base import BasePage
 
 class AboutPage(HeadlessPreviewMixin, BasePage):
     intro = RichTextField(blank=True, help_text="Describe yourself, briefly")
-    company_name = models.CharField(
+    company_name = models.CharField( 
         max_length=250,
         blank=True,
         null=True,

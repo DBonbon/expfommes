@@ -1,10 +1,18 @@
-// CategoriesPage.js
+// CategoriesPage.js - Add this at the top after imports
 import React from 'react';
 import { basePageWrap } from '../BasePage';
-import PageContent from '../../components/PageContent';
-import DetailSnippet from '../../components/DetailSnippet/DetailSnippet';
+import { PageContent } from '../../components/Layout';
+import { DetailSnippet } from '../../components/Domain';
 import PropTypes from 'prop-types';
 import { useRouter } from 'next/router';
+
+// Add debug logging:
+console.log('CategoriesPage imports debug:', {
+  basePageWrap,
+  PageContent,
+  DetailSnippet,  // This is likely undefined
+  useRouter,
+});
 
 const CategoriesPage = (props) => {
     const {

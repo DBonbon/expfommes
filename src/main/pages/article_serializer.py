@@ -1,5 +1,4 @@
 from rest_framework import serializers
-from wagtail.rich_text import expand_db_html
 from fields.fields import TagField, CategoryField
 from .base_serializer import BasePageSerializer
 from . import ArticlePage
