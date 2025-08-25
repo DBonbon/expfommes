@@ -12,6 +12,7 @@ export default {
     FictionaryPage: dynamic(() => import('./FictionaryPage')),
     FictionaryIndexPage: dynamic(() => import('./FictionaryIndexPage')),
     HomePage: dynamic(() => import('./HomePage')),
+    PlatformPage: dynamic(() => import('./PlatformPage')),  // Correct spelling
     NotFoundPage: dynamic(() => import('./NotFoundPage')),
     PasswordProtectedPage: dynamic(() => import('./PasswordProtectedPage')),
     PureHtmlPage: dynamic(() => import('./PureHtmlPage')),

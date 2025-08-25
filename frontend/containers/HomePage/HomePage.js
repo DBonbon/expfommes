@@ -1,18 +1,15 @@
 // containers/HomePage/HomePage.js
 import React from "react";
 import PropTypes from "prop-types";
-import PageContent from "../../components/PageContent";
-import Hero from "../../components/Hero";
-import StreamField from "../../components/StreamField";
+import { PageContent } from '../../components/Layout';
+import { StreamField } from '../../components/Content';
 
 const HomePage = (props) => {
   const { title, body = [], sections = [] } = props; // ⬅️ add sections here
 
   return (
-    <PageContent title={title}>
-      {/* Pass Hero as a child to PageContent */}
-      <Hero title={title} />
-
+    <PageContent>{/*remove title only for homepage, before:PageContent title={title}*/}
+      
       {/* Homepage layout blocks */}
       {Array.isArray(sections) && sections.length > 0 && (
         <StreamField streamField={sections} />

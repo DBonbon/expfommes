@@ -1,3 +1,2 @@
-@import './reset.css';
-@import './globals.css';
-@import './fonts.css';
+  @import './reset.css';               /* optional; can remove later if you rely on Tailwind Preflight */
+  @import './design-system.css';       /* this one now includes tokens + fonts + layers */

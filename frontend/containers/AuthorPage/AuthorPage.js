@@ -1,23 +1,19 @@
 import React, { PureComponent } from 'react';
 import PropTypes from 'prop-types';
 import { basePageWrap } from '../BasePage';
-import Layout from '../../components/Layout';
-import s from './AuthorPage.module.css';
+import { PageContent } from '../../components/Layout';
+import { ImageText } from '../../components/Media';
+
+//import s from './AuthorPage.module.css';
 
 class AuthorPage extends PureComponent {
     static defaultProps = {
-        seo: { seoMetaRobots: { value: '' } },
         title: '',
         intro: '',
         authorImage: null,
     };
 
     static propTypes = {
-        seo: PropTypes.shape({
-            seoMetaRobots: PropTypes.shape({
-                value: PropTypes.string,
-            }),
-        }),
         title: PropTypes.string.isRequired,
         intro: PropTypes.string,
         authorImage: PropTypes.shape({
@@ -29,11 +25,12 @@ class AuthorPage extends PureComponent {
     };
 
     render() {
-        const { seo, title, intro, authorImage } = this.props;
+        const { title, intro, authorImage } = this.props;
         return (
-            <Layout title={title} intro={intro} authorImage={authorImage}>
+            <PageContent title={title} intro={intro} >
+                <ImageText authorImage={authorImage} />
                 {/* Additional children can go here if needed */}
-            </Layout>
+            </PageContent>
         );
     }
 }

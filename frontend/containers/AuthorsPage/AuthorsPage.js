@@ -1,8 +1,8 @@
 // import PropTypes from 'prop-types';
 import React, { PureComponent } from 'react';
 import { basePageWrap } from '../BasePage';
-import s from './AuthorsPage.module.css';
-import PageContent from '../../components/PageContent';
+//import s from './AuthorsPage.module.css';
+import { PageContent } from '../../components/Layout';
 import PropTypes from 'prop-types';
 
 class AuthorsPage extends PureComponent {

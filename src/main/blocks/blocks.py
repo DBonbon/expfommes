@@ -45,6 +45,12 @@ from wagtail import hooks
 from wagtail_footnotes.blocks import RichTextBlockWithFootnotes
 #from wagtail_footnotes.blocks import FootnoteBlock
 
+"""for blocks to be collappsible collapse remove the icon from the meta section and add the collapsible
+
+ex: class Meta:
+        form_classname = "collapsible collapsed"
+        label = "CTA"
+ """
 # 1. Use the register_rich_text_features hook.
 
 class CustomRichTextBlock(RichTextBlock):
@@ -59,10 +65,6 @@ class CustomRichTextBlock(RichTextBlock):
     class Meta:
         icon = "doc-full"  # Use an icon that represents rich text
         label = "Custom Rich Text"
-
-"""class CustomRichTextBlock(blocks.RichTextBlock):
-    def get_api_representation(self, value, context=None):
-        return expand_db_html(value.source)"""
 
 class CustomImageChooserBlock(ImageChooserBlock):
     def get_api_representation(self, value, context=None):
@@ -94,7 +96,10 @@ class CustomImageChooserBlock(ImageChooserBlock):
             }
 
 
+## collapsible block for complex srtuct block:
+
 ##Blocks
+
 class CTALinkStructValue(blocks.StructValue):
     def url(self):
         if cta_url := self.get("cta_url"):
@@ -104,7 +109,6 @@ class CTALinkStructValue(blocks.StructValue):
             return cta_page.url
 
         return ""
-
 
 class CTALinkMixin(blocks.StructBlock):
     class Meta:
@@ -157,9 +161,19 @@ class CTABlock(CTALinkMixin):
     @property
     def required(self):
         return True
+    
+    def get_api_representation(self, value, context=None):
+        """
+        Custom API representation that returns the actual URL instead of page ID
+        """
+        return {
+            'text': value.get('text'),
+            'cta_url': value.get('cta_url') if value.get('cta_url') else None,
+            'cta_page': value.get('cta_page').get_url() if value.get('cta_page') else None,
+        }
 
     class Meta:
-        icon = "bullhorn"
+        form_classname = "collapsible collapsed"
         label = "CTA"
 
 
@@ -208,6 +222,10 @@ class ImageText(StructBlock):
     text = RichTextBlock()
     image = CustomImageChooserBlock()
 
+    class Meta:
+        form_classname = "collapsible collapsed"
+        label = "Image with Text"
+
 class HeadlineBlock(blocks.StructBlock):
     heading = blocks.CharBlock(max_length=255)
     sub_heading = blocks.TextBlock(required=False)
@@ -217,7 +235,7 @@ class HeadlineBlock(blocks.StructBlock):
     dark_background = blocks.BooleanBlock(required=False, default=False)
 
     class Meta:
-        icon = "title"
+        form_classname = "collapsible collapsed"
         label = "Headline"
 
 class HighlightBlock(blocks.StructBlock):
@@ -235,7 +253,7 @@ class HighlightBlock(blocks.StructBlock):
         return context
 
     class Meta:
-        icon = "newspaper"
+        form_classname = "collapsible collapsed"
         label = "Highlight"
 
 class TeaserBlock(blocks.StructBlock):
@@ -285,10 +303,7 @@ class HeroBlock(blocks.StructBlock):
 
 
 class StandaloneCTABlock(blocks.StructBlock):
-    cta = CTABlock()
-    description = blocks.TextBlock(
-        label="Short description", required=False, max_length=100
-    )
+    
     button_style = blocks.ChoiceBlock(
         choices=[
             ("primary", "Primary Button"),
@@ -378,9 +393,10 @@ class LogoBlock(blocks.StructBlock):
     )
 
     class Meta:
-        icon = "images"
+        form_classname = "collapsible collapsed"
+        label = "Logos"
+        
     
-
 class LogoGridBlock(blocks.StructBlock):
     heading = blocks.CharBlock(required=False)
     logos = blocks.ListBlock(
@@ -389,8 +405,9 @@ class LogoGridBlock(blocks.StructBlock):
     )
 
     class Meta:
-        icon = "images"
+        form_classname = "collapsible collapsed"
         label = "Logos"
+        
 
 class IconBulletBlock(blocks.StructBlock):
     icon = IconBlock()
@@ -402,8 +419,9 @@ class IconBulletBlock(blocks.StructBlock):
     cta = OptionalCTABlock()
 
     class Meta:
-        icon = "tick-inverse"
+        form_classname = "collapsible collapsed"
         label = "Icon bullet"
+        
 
 class IconBulletsBlock(blocks.StructBlock):
     heading = blocks.CharBlock(max_length=255)
@@ -411,8 +429,9 @@ class IconBulletsBlock(blocks.StructBlock):
     icon_bullets = blocks.ListBlock(IconBulletBlock())
 
     class Meta:
+        form_classname = "collapsible collapsed"
         label = "Icon bullets"
-
+        
 class MultipleQuoteBlock(blocks.StructBlock):
     """Block to display multiple testimonials or quotes."""
     quotes = blocks.ListBlock(
@@ -424,7 +443,7 @@ class MultipleQuoteBlock(blocks.StructBlock):
     )
 
     class Meta:
-        icon = "openquote"
+        form_classname = "collapsible collapsed"
         label = "Multiple Quotes"
 
 class FeatureBlock(StructBlock):
@@ -475,8 +494,8 @@ class FeatureBlock(StructBlock):
     )
 
     class Meta:
+        form_classname = "collapsible collapsed"
         template = "blocks/feature_block.html"
-        icon = "placeholder"
         label = "Feature Block"
 
 
@@ -515,7 +534,7 @@ class ContentStoryBlock(blocks.StreamBlock):
     )"""
     #comparison_table = ComparisonTableBlock()
     #logos = LogoBlock(group="Logos")
-
+      
 # ✅ Special HomePage StreamBlock (Includes Wagtail.io Blocks)
 class HomePageStoryBlock(StreamBlock):
     """StreamBlock for the homepage, including various featured sections."""
@@ -524,7 +543,7 @@ class HomePageStoryBlock(StreamBlock):
     highlight = HighlightBlock(required=False)
     teaser = TeaserBlock(required=False)
     standalone_cta = StandaloneCTABlock(required=False)
-    icon_bullets = IconBulletsBlock(icon="rectangle-list")
+    icon_bullets = IconBulletsBlock(required=False)
     logos = LogoGridBlock(required=False)
     video = VideoBlock(required=False)      # Uploaded videos only
     embed = EmbedBlock(required=False)       # Add this line for YouTube/Vimeo  

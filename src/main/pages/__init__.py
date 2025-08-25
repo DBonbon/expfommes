@@ -26,4 +26,6 @@ from .directory import *  # NOQA
 from .directory_serializer import *  # NOQA
 
 # Import all auth-related pages and serializers
-from .auth import *  # NOQA
+from .auth import *  # NOQAfrom .platform import *  # NOQA
+from .platform import *
+from .platform_serializer import *  # NOQA
