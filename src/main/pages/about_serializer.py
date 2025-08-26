@@ -19,7 +19,7 @@ class AboutPageSerializer(BasePageSerializer):
     class Meta:
         model = AboutPage
         fields = [
-                     "intro", "company_name", "image", "children",
+                     "intro", "body", "image", "children",
                  ] + BasePageSerializer.Meta.fields
 
     def get_children(self, obj):

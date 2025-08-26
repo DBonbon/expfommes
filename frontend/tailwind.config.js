@@ -4,6 +4,13 @@ module.exports = {
     './components/**/*.{js,ts,jsx,tsx}',
     './containers/**/*.{js,ts,jsx,tsx}',
   ],
+  safelist: [
+    // Background opacity classes for hero component
+    'bg-black/10', 'bg-black/20', 'bg-black/30', 'bg-black/40', 'bg-black/50',
+    'bg-black/60', 'bg-black/70', 'bg-black/75', 'bg-black/80', 'bg-black/90',
+    'bg-white/10', 'bg-white/20', 'bg-white/30', 'bg-white/40', 'bg-white/50',
+    'bg-white/60', 'bg-white/70', 'bg-white/75', 'bg-white/80', 'bg-white/90',
+  ],
   theme: {
     extend: {
       colors: {
