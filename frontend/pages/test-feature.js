@@ -27,7 +27,17 @@ const TestFeaturePage = () => {
             e.target.style.color = 'white';
             e.target.style.borderColor = '#4B0613';
           }}
+          onFocus={(e) => {
+            e.target.style.backgroundColor = '#4B0613';
+            e.target.style.color = 'white';
+            e.target.style.borderColor = '#4B0613';
+          }}
           onMouseOut={(e) => {
+            e.target.style.backgroundColor = 'white';
+            e.target.style.color = '#4A4A4A';
+            e.target.style.borderColor = '#9E9E9E';
+          }}
+          onBlur={(e) => {
             e.target.style.backgroundColor = 'white';
             e.target.style.color = '#4A4A4A';
             e.target.style.borderColor = '#9E9E9E';
@@ -101,12 +111,12 @@ const TestFeaturePage = () => {
         <ul>
           <li>The inline styled button should look perfect</li>
           <li>If BaseButton looks like plain text/links → CSS not loading</li>
-          <li>If manual classes work but BaseButton doesn't → component issue</li>
+          <li>If manual classes work but BaseButton doesn&apos;t → component issue</li>
         </ul>
 
         <h3>Step 2: DevTools Check</h3>
         <ol>
-          <li>Right-click on any BaseButton → "Inspect Element"</li>
+          <li>Right-click on any BaseButton → &quot;Inspect Element&quot;</li>
           <li>Look in the HTML for classes like <code>btn</code>, <code>btn-outline</code></li>
           <li>In the Styles panel, check if CSS rules appear</li>
           <li>Look for any red errors in the Console tab</li>

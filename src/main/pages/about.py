@@ -3,18 +3,16 @@ from django.utils.translation import gettext_lazy as _
 from wagtail.fields import RichTextField, StreamField
 from wagtail.admin.panels import FieldPanel
 from wagtail_headless_preview.models import HeadlessPreviewMixin, HeadlessMixin
+from main.blocks.blocks import HomePageStoryBlock
 
 from .base import BasePage
 
 
 class AboutPage(HeadlessPreviewMixin, BasePage):
+    subpage_types = ["PlatformPage", "ContactPage", "UtilityPage"]
+
     intro = RichTextField(blank=True, help_text="Describe yourself, briefly")
-    company_name = models.CharField( 
-        max_length=250,
-        blank=True,
-        null=True,
-        verbose_name=_("Company name"),
-    )
+    body = StreamField(HomePageStoryBlock(), use_json_field=True, blank=True, default=list, collapsed=True)
     image = models.ForeignKey(
         "customimage.CustomImage",
         null=True,
@@ -28,7 +26,7 @@ class AboutPage(HeadlessPreviewMixin, BasePage):
 
     content_panels = BasePage.content_panels + [
         FieldPanel("intro"),
-        FieldPanel("company_name"),
+        FieldPanel("body"),
         FieldPanel("image"),
     ]
 

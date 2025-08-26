@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "styling changes plus platformpage plus collapsible cleanup for the admin surface" "styling changes plus platformpage plus collapsible cleanup for the admin surface"
+./.githooks/deploy-release.sh "add bullets list to richtextblock, scale the aboutpage" "add bullets list to richtextblock, scale the aboutpage"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "styling changes plus platformpage" "styling changes plus platformpage"
+../.githooks/deploy-release.sh "add bullets list to richtextblock, scale the aboutpage" "add bullets list to richtextblock, scale the aboutpage"
 
 i.e. just add another dot.
 
