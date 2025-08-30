@@ -1,8 +1,10 @@
+// tailwind.config.js - FIXED SPACING SYSTEM
 module.exports = {
   content: [
     './pages/**/*.{js,ts,jsx,tsx}',
     './components/**/*.{js,ts,jsx,tsx}',
     './containers/**/*.{js,ts,jsx,tsx}',
+    './styles/**/*.css', // <-- Add this line
   ],
   safelist: [
     // Background opacity classes for hero component
@@ -14,32 +16,47 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: '#4B0613',        // Dark red - brand, menu hover, CTA buttons
-        secondary: '#CBFFC5',      // Light green - logo bg, links, footer bg
-        accent: '#9DED94',         // Medium green - icon hover, secondary hover
+        primary: '#4e0256',        // Dark red - brand, menu hover, CTA buttons
+        secondary: '#27781e',      // Light green - logo bg, links, footer bg
+        accent: '#f78b93',         // Medium green - icon hover, secondary hover
         neutralLight: '#F5F5F5',   // Light grey backgrounds
         neutralDark: '#4A4A4A',    // Dark grey text
         neutralMedium: '#9E9E9E',  // Medium grey for borders, subtle text
       },
+      
+      // OPTIMAL SPACING SYSTEM - Industry Standard 8px Base
+      spacing: {
+        // CORE SPACING SCALE - Geometric progression (powers of 2)
+        'xs': '0.25rem',    // 4px - half-step for icons/small elements
+        'sm': '0.5rem',     // 8px - base unit
+        'md': '1rem',       // 16px - 2x base
+        'lg': '2rem',       // 32px - 4x base
+        'xl': '3rem',       // 48px - ADD THIS for major sections 
+        '2xl': '4rem',       // 64px - 8x base
+        
+      },
+
+      // RESPONSIVE CONTAINER SYSTEM - Keep as-is (working well)
       container: {
         center: true,
         padding: {
-          DEFAULT: '1rem',
-          sm: '2rem',
-          md: '3rem',
-          lg: '4rem',
-          xl: '5rem',
-          '2xl': '6rem',
+          DEFAULT: '1rem',    
+          sm: '1.5rem',       
+          md: '2rem',         
+          lg: '3rem',         
+          xl: '4rem',         
+          '2xl': '5rem',      
+        },
+        screens: {
+          sm: '640px',
+          md: '768px', 
+          lg: '1024px',
+          xl: '1280px',
+          '2xl': '1536px',
         },
       },
-      spacing: {
-        'section-top-bottom': '3rem',
-        'datablock-top-bottom': '2rem',
-        'subheader-top-bottom': '1rem',
-      },
-      fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-      },
+
+      // TYPOGRAPHY SYSTEM - Keep unchanged
       fontSize: {
         xs: ['0.75rem', { lineHeight: '1rem' }],
         sm: ['0.875rem', { lineHeight: '1.25rem' }],
@@ -53,6 +70,7 @@ module.exports = {
         '6xl': ['3.75rem', { lineHeight: '1' }],
         '7xl': ['4.5rem', { lineHeight: '1' }],
       },
+
       screens: {
         sm: '640px',
         md: '768px',
@@ -60,12 +78,25 @@ module.exports = {
         xl: '1280px',
         '2xl': '1536px',
       },
+
+      fontFamily: {
+        sans: ['Inter', 'sans-serif'],
+      },
+
       boxShadow: {
         lg: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
         xl: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
       },
+
       borderRadius: {
         lg: '1rem',
+      },
+
+      maxHeight: {
+        'screen': '100vh',
+      },
+      maxWidth: {
+        'full': '100%',
       },
       objectFit: {
         'cover': 'cover',
@@ -77,12 +108,6 @@ module.exports = {
         'bottom': 'bottom',
         'left': 'left',
         'right': 'right',
-      },
-      maxHeight: {
-        'screen': '100vh',
-      },
-      maxWidth: {
-        'full': '100%',
       },
     },
   },
