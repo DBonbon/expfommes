@@ -41,6 +41,7 @@ from pygments.lexers import get_lexer_by_name
 import wagtail.admin.rich_text.editors.draftail.features as draftail_features
 from wagtail.admin.rich_text.converters.html_to_contentstate import InlineStyleElementHandler
 from wagtail import hooks
+from django.conf import settings
 
 from wagtail_footnotes.blocks import RichTextBlockWithFootnotes
 #from wagtail_footnotes.blocks import FootnoteBlock
@@ -599,3 +600,29 @@ class HomePageStoryBlock(StreamBlock):
             'hero': {'max_num': 1},
             'teaser': {'max_num': 3},
         }
+
+class FictionaryItemBlock(blocks.StructBlock):
+    pos = blocks.ChoiceBlock(
+        choices=[
+            ('noun', 'Noun'),
+            ('verb', 'Verb'),
+            ('adj', 'Adjective'),
+            ('adv', 'Adverb'),
+            ('nm', 'Still life'),
+            ('ot', 'Other'),
+        ],
+        label="Part of Speech"
+    )
+    language = blocks.ChoiceBlock(
+        choices=settings.LANGUAGES,
+        label="Language"
+    )
+    title = blocks.CharBlock(required=True, max_length=255)
+    definition = blocks.TextBlock(required=True, max_length=1000)
+    motivation = blocks.TextBlock(required=False, max_length=5000)
+    example = blocks.TextBlock(required=False, max_length=5000)
+    synonyms = blocks.ListBlock(blocks.CharBlock(label="Synonym"), required=False)
+
+    class Meta:
+        label = "Fictionary Item"
+        icon = "doc-full"

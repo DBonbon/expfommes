@@ -3,7 +3,6 @@ import Document, { Html, Head, Main, NextScript } from 'next/document';
 class CustomDocument extends Document {
     static async getInitialProps(ctx) {
         let pageProps = null;
-
         const originalRenderPage = ctx.renderPage;
         ctx.renderPage = () =>
             originalRenderPage({
@@ -13,11 +12,10 @@ class CustomDocument extends Document {
                 },
                 enhanceComponent: (Component) => Component,
             });
-
         const initialProps = await Document.getInitialProps(ctx);
         return { ...initialProps, pageProps };
     }
-
+    
     static defaultProps = {
         pageProps: {
             componentProps: {
@@ -25,14 +23,17 @@ class CustomDocument extends Document {
             },
         },
     };
-
+    
     render() {
         const { pageProps } = this.props;
         const gtmId = pageProps?.componentProps?.siteSetting?.gtmId;
-
+        
         return (
             <Html>
-                <Head />
+                <Head>
+                    {/* ADD THIS VIEWPORT META TAG */}
+                    <meta name="viewport" content="width=device-width, initial-scale=1" />
+                </Head>
                 <body>
                     {!!gtmId && (
                         <script
@@ -45,7 +46,6 @@ class CustomDocument extends Document {
                             }}
                         />
                     )}
-
                     {!!gtmId && (
                         <noscript
                             dangerouslySetInnerHTML={{

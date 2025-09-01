@@ -269,7 +269,7 @@ CORS_ALLOWED_ORIGINS = get_env("CORS_ALLOWED_ORIGINS", default="http://localhost
 # CSRF settings
 CSRF_COOKIE_SAMESITE = get_env("CSRF_COOKIE_SAMESITE", default='Lax')
 CSRF_COOKIE_HTTPONLY = get_env_bool("CSRF_COOKIE_HTTPONLY", default=False)
-CSRF_TRUSTED_ORIGINS = get_env("CSRF_TRUSTED_ORIGINS", default="http://localhost:8081,http://localhost:3000").split(",")
+CSRF_TRUSTED_ORIGINS = get_env("CSRF_TRUSTED_ORIGINS", default="http://localhost:8081,http://localhost:3000,https://teki0.org.test:8082",).split(",")
 
 # Session settings
 SESSION_COOKIE_SAMESITE = get_env("SESSION_COOKIE_SAMESITE", default='Lax')

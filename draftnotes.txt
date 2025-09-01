@@ -1,8 +1,20 @@
-./.githooks/deploy-release.sh "about/why and opportunity - creating scripts to populate data programatically from onlie shell" "about/why and opportunity - creating scripts to populate data programatically from onlie shell"
+./.githooks/deploy-release.sh "fictionary page first" "fictionary pages"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "add bullets list to richtextblock, scale the aboutpage" "add bullets list to richtextblock, scale the aboutpage"
+../.githooks/deploy-release.sh "fictionary pages" "fictionary pages"
 i.e. just add another dot.
+
+
+docker-compose exec python python manage.py makemigrations
+docker-compose exec python python manage.py migrate
+
+
+cp docker/config/python.example.env docker/config/python.env
+echo 127.0.0.1 fommes.org.test >> c:\windows\System32\drivers\etc\hosts
+mkcert --cert-file docker/files/certs/cert.pem --key-file docker/files/certs/cert-key.pem fommes.org.test
+sed -i.bak 's/\#mkcert\ //g' docker/files/config/nginx.conf.template
+    rm -f docker/files/config/nginx.conf.template.bak
+docker-compose up -d
 
 cd src &&
 pip install -r requirements/prod.txt &&
@@ -69,105 +81,87 @@ SENTRY_ENVIRONMENT=prod
 
 docker-compose exec python python manage.py makemigrations && docker-compose exec python python manage.py migrate && docker-compose restart && docker-compose up -d
 
+python3 test-utils/gather_main_js.py \
+  --frontend-dir ./ \
+  --roots components containers \
+  --out combined_main_js.md
 
 
+  # 🎯 PROJECT SPACING STRATEGY - REFERENCE DOCUMENT
 
-# DJANGO SHELL: python manage.py shell
-from django.core.serializers.json import DjangoJSONEncoder
-from wagtail.models import Page
-from main.models import PlatformPage
-import json
+**ALWAYS REFER TO THIS - OUR AGREED APPROACH**
 
-def find_motivation():
-    """
-    Try by URL path first (safer if there are multiple pages/locales),
-    then by slug fallback.
-    Adjust the path segment if your actual path differs.
-    """
-    candidates = PlatformPage.objects.filter(url_path__icontains="/about/motivation/").specific()
-    if not candidates.exists():
-        candidates = PlatformPage.objects.filter(slug="motivation").specific()
-    if not candidates.exists():
-        raise RuntimeError("Motivation page not found. Check slug/path.")
-    page = candidates.first()
-    print(f"Using page id={page.id}, title={page.title}, slug={page.slug}, live={page.live}, has_unpublished_changes={page.has_unpublished_changes}, url_path={page.url_path}")
-    return page
+---
 
-def print_sections(page):
-    """
-    Pretty-print the raw StreamField data that is actually stored.
-    Using .stream_data avoids non-serializable objects.
-    """
-    data = page.sections.stream_data if page.sections else []
-    print(json.dumps(data, ensure_ascii=False, indent=2, cls=DjangoJSONEncoder))
+## **CORE PRINCIPLE: TOTAL SEPARATION**
 
-page = find_motivation()
-print_sections(page)
+- **LOGIC**: Components handle content/functionality ONLY
+- **SPACING**: ONLY from Tailwind + design-system.css
+- **TIMELINE**: Couple hours max, NOT weeks
+- **NO**: Custom spacing props, complex abstractions, card-header/page-title classes
+
+---
+
+## **3-STEP IMPLEMENTATION PLAN**
+
+### **STEP 1: RECAP ✅ COMPLETED**
+**What we established:**
+- Tailwind config: Clean geometric spacing scale (xs/sm/md/lg/xl)  
+- Problem: Mixed system (CSS vars + @apply in same file)
+- Goal: Pure layout-first spacing system
+
+---
+
+### **STEP 2: SPECIFICATION** 
+**Define in Tailwind + design-system.css:**
+
+**A. Clear Spacing Rules:**
+- **Section spacing**: `mb-16` (major separators)
+- **Content block spacing**: `mb-8` (content separators)  
+- **Element spacing**: `mb-4` (small separators)
+
+**B. Element Categories:**
+- **Page level**: Minimal spacing
+- **Section level**: Major separators (`<section>`)
+- **Block level**: Content separators  
+- **Typography**: H1/H2/H3 get spacing by font size (bigger font = more space)
+
+---
+
+### **STEP 3: IMPLEMENTATION ORDER**
+1. **Pages/Containers** (should work fine, 5min tweaks if needed)
+2. **StreamField blocks** (main content provider - key focus)
+3. **Grids** (standardize grid spacing)
+4. **Component cleanup** (remove ALL `p-4`, `my-6`, `mb-4` from components)
+5. **Typography spacing** (H1 = big space, H2 = medium, etc.)
+
+---
+
+## **KEY SIMPLIFICATIONS**
+
+✅ **USE**: Semantic HTML (H1/H2/H3, `<section>`)  
+✅ **CHANGE**: `<div>` to `<section>` when needed  
+✅ **REMOVE**: All component spacing classes  
+
+❌ **NO**: card-header, page-title, component-specific classes  
+❌ **NO**: Complex spacing props like `space="4"`  
+❌ **NO**: Weeks of migration work  
+
+---
+
+## **SUCCESS CRITERIA**
+
+- Components have ZERO external spacing classes
+- All spacing controlled by semantic HTML + CSS
+- Can change spacing globally without touching components
+- Implementation completed in couple hours
+
+---
+
+**🔄 CURRENT STATUS**: Step 2 in progress - defining specifications
 
 
-
-from wagtail.models import Page
-from main.models import PlatformPage
-
-page = find_motivation()
-
-# Build new blocks
-equality_block = {
-    "type": "icon_bullets",
-    "value": {
-        "heading": "Equality",
-        "sub_heading": "Without equality in words, equality in life remains out of reach.",
-        "icon_bullets": [
-            {"icon": {"icon_name": "scale-balanced", "library": "fa"}, "heading": "Order defines value", "description": "We say winner/loser, strong/weak, man and woman — order signals hierarchy and encodes inequality."},
-            {"icon": {"icon_name": "network-wired", "library": "fa"}, "heading": "Exclusion = regression", "description": "A society that defends discriminatory words can’t express equality—just as one that rejects the internet will always lag behind."},
-            {"icon": {"icon_name": "graduation-cap", "library": "fa"}, "heading": "Girls & science", "description": "About 40% of girls detach from scientific tracks early when language frames science as male."},
-            {"icon": {"icon_name": "person-arrow-up-from-line", "library": "fa"}, "heading": "Default male, default promotion", "description": "When “man” is the default in language, men are seen as the default in roles—fueling promotion gaps (e.g., 2.5×)."},
-            {"icon": {"icon_name": "ban", "library": "fa"}, "heading": "Abusive labels", "description": "Terms like “whore”, “easy-going”, or “virgin” reduce women to sexuality, normalizing judgement and abuse."},
-            {"icon": {"icon_name": "comment-slash", "library": "fa"}, "heading": "Banality of abuse", "description": "Phrases like “boys will be boys” or “she asked for it” trivialize harassment and mask violence as culture."},
-        ],
-    },
-}
-
-clarity_block = {
-    "type": "icon_bullets",
-    "value": {
-        "heading": "Clarity",
-        "sub_heading": "Biased words hide meaning and increase errors in communication.",
-        "icon_bullets": [
-            {"icon": {"icon_name": "comments", "library": "fa"}, "heading": "Hidden meaning", "description": "Biased words imply rather than state facts, forcing people to read between the lines."},
-            {"icon": {"icon_name": "question-circle", "library": "fa"}, "heading": "Ambiguity in inclusion", "description": "Terms like “mankind” or “manpower” leave unclear whether women are included or excluded."},
-            {"icon": {"icon_name": "code-branch", "library": "fa"}, "heading": "Contradictory codes", "description": "Calling women both “fragile” and “seductive” creates double-binds where bias, not clarity, decides meaning."},
-            {"icon": {"icon_name": "handshake-slash", "library": "fa"}, "heading": "Obstructed dialogue", "description": "Discriminatory terms turn a conversation into a fight over meaning, increasing misunderstanding and conflict."},
-        ],
-    },
-}
-
-safety_block = {
-    "type": "icon_bullets",
-    "value": {
-        "heading": "Safety",
-        "sub_heading": "Language that normalizes abuse fuels wider violence that harms everyone.",
-        "icon_bullets": [
-            {"icon": {"icon_name": "skull-crossbones", "library": "fa"}, "heading": "Mass violence ignored", "description": "≈60,000 women are murdered by partners each year—language often renders this invisible with euphemism."},
-            {"icon": {"icon_name": "circle-exclamation", "library": "fa"}, "heading": "Global mutilation", "description": "Hundreds of millions live with the trauma of mutilation; euphemisms hide the scale and urgency."},
-            {"icon": {"icon_name": "child", "library": "fa"}, "heading": "Violence breeds violence", "description": "Children exposed to domestic abuse are about twice as likely to reproduce violence later in life."},
-            {"icon": {"icon_name": "people-arrows-left-right", "library": "fa"}, "heading": "Workplace spillover", "description": "Where gender harassment is normalized, overall bullying and aggression increase—affecting everyone."},
-            {"icon": {"icon_name": "house-crack", "library": "fa"}, "heading": "Community unrest", "description": "Regions tolerating domestic abuse see higher general crime—violence doesn’t stay confined to gender."},
-            {"icon": {"icon_name": "bomb", "library": "fa"}, "heading": "Escalation in conflict", "description": "When sexual violence is accepted as a tactic, overall brutality rises—men, children, and communities are harmed."},
-            {"icon": {"icon_name": "scale-unbalanced", "library": "fa"}, "heading": "Extremism link", "description": "Societies that deny women’s equality struggle to de-radicalize; oppression sustains wider extremism."},
-        ],
-    },
-}
-
-# Start from the actual stored data (dicts), append, then reassign:
-existing = page.sections.stream_data if page.sections else []
-new_sections = existing + [equality_block, clarity_block, safety_block]
-
-page.sections = new_sections
-rev = page.save_revision()
-rev.publish()
-
-# Reload and show what's live now:
-page.refresh_from_db()
-print("LIVE after publish — sections count:", len(page.sections or []))
-print_sections(page)
+from main.pages.home_serializer import HomePageSerializer
+page = Page.objects.get(slug="home", live=True).specific
+serializer = HomePageSerializer(page)
+print(serializer.data)
