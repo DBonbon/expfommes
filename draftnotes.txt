@@ -1,8 +1,20 @@
-./.githooks/deploy-release.sh "about/why and opportunity - creating scripts to populate data programatically from onlie shell" "about/why and opportunity - creating scripts to populate data programatically from onlie shell"
+./.githooks/deploy-release.sh "fictionary page first" "fictionary pages"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "frontend to work with the entire reacticons library" "frontend to work with the entire reacticons library"
+../.githooks/deploy-release.sh "fictionary pages" "fictionary pages"
 i.e. just add another dot.
+
+
+docker-compose exec python python manage.py makemigrations
+docker-compose exec python python manage.py migrate
+
+
+cp docker/config/python.example.env docker/config/python.env
+echo 127.0.0.1 fommes.org.test >> c:\windows\System32\drivers\etc\hosts
+mkcert --cert-file docker/files/certs/cert.pem --key-file docker/files/certs/cert-key.pem fommes.org.test
+sed -i.bak 's/\#mkcert\ //g' docker/files/config/nginx.conf.template
+    rm -f docker/files/config/nginx.conf.template.bak
+docker-compose up -d
 
 cd src &&
 pip install -r requirements/prod.txt &&
@@ -147,3 +159,9 @@ python3 test-utils/gather_main_js.py \
 ---
 
 **🔄 CURRENT STATUS**: Step 2 in progress - defining specifications
+
+
+from main.pages.home_serializer import HomePageSerializer
+page = Page.objects.get(slug="home", live=True).specific
+serializer = HomePageSerializer(page)
+print(serializer.data)

@@ -52,6 +52,15 @@ migrations:
     docker-compose logs 
 
 
+to enter db container shell:
+
+    docker-compose exec db sh
+
+
+To access the PostgreSQL prompt inside the container:
+If psql is installed (it usually is in PostGIS images), run:
+
+    psql -U postgres -d app
 
 User issues:
 

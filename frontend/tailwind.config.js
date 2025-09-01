@@ -26,15 +26,16 @@ module.exports = {
       
       // OPTIMAL SPACING SYSTEM - Industry Standard 8px Base
       spacing: {
-        // CORE SPACING SCALE - Geometric progression (powers of 2)
-        'xs': '0.25rem',    // 4px - half-step for icons/small elements
-        'sm': '0.5rem',     // 8px - base unit
-        'md': '1rem',       // 16px - 2x base
-        'lg': '2rem',       // 32px - 4x base
-        'xl': '3rem',       // 48px - ADD THIS for major sections 
-        '2xl': '4rem',       // 64px - 8x base
-        
-      },
+          // CORE SPACING SCALE - Geometric progression (powers of 2)
+          'xs': '0.25rem',    // 4px - half-step for icons/small elements
+          'sm': '0.5rem',     // 8px - base unit
+          'md': '1rem',       // 16px - 2x base
+          'lg': '1.5rem',     // 24px - 3x base
+          'xl': '2rem',       // 32px - 4x base
+          '2xl': '3rem',      // 48px - 6x base
+          '3xl': '4rem',      // 64px - 8x base
+          '4xl': '6rem',      // 96px - 12x base
+        },
 
       // RESPONSIVE CONTAINER SYSTEM - Keep as-is (working well)
       container: {

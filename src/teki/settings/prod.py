@@ -111,7 +111,7 @@ if CSRF_COOKIE_HTTPONLY is None:
     CSRF_COOKIE_HTTPONLY = False
 
 if not CSRF_TRUSTED_ORIGINS or CSRF_TRUSTED_ORIGINS == [""]:
-    CSRF_TRUSTED_ORIGINS = ["http://localhost:8081", "http://localhost:3000"]
+    CSRF_TRUSTED_ORIGINS = ["http://localhost:8081", "http://localhost:3000",]
 
 #email
 # Email config fallback logic — only override if base.py left them empty
