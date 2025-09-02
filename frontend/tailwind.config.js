@@ -12,6 +12,11 @@ module.exports = {
     'bg-black/60', 'bg-black/70', 'bg-black/75', 'bg-black/80', 'bg-black/90',
     'bg-white/10', 'bg-white/20', 'bg-white/30', 'bg-white/40', 'bg-white/50',
     'bg-white/60', 'bg-white/70', 'bg-white/75', 'bg-white/80', 'bg-white/90',
+    // Explicitly define max width classes for hero text overlays (0-100%)
+    'max-w-[10%]', 'max-w-[20%]', 'max-w-[30%]', 'max-w-[40%]', 'max-w-[50%]',
+    'max-w-[60%]', 'max-w-[70%]', 'max-w-[80%]', 'max-w-[90%]', 'max-w-[100%]',
+    'md:max-w-[10%]', 'md:max-w-[20%]', 'md:max-w-[30%]', 'md:max-w-[40%]', 'md:max-w-[50%]',
+    'md:max-w-[60%]', 'md:max-w-[70%]', 'md:max-w-[80%]', 'md:max-w-[90%]', 'md:max-w-[100%]',
   ],
   theme: {
     extend: {

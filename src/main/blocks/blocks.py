@@ -256,7 +256,8 @@ class HeadlineBlock(blocks.StructBlock):
 class HighlightBlock(blocks.StructBlock):
     """Block for highlighted sections with a heading and description."""
     heading = blocks.CharBlock(required=True, help_text="Heading of the highlighted section")
-    description = blocks.TextBlock(required=True, help_text="Short descriptive text")
+    sub_heading = blocks.CharBlock(required=False, help_text="Heading of the highlighted section")
+    intro = blocks.TextBlock(required=True, help_text="Short descriptive text")
     image = CustomImageChooserBlock(required=False, help_text="Optional teaser image")
     image_on_right = blocks.BooleanBlock(required=False, default=False)
     cta = OptionalCTABlock(required=False)
@@ -273,8 +274,8 @@ class HighlightBlock(blocks.StructBlock):
 
 class TeaserBlock(blocks.StructBlock):
     """Block for teaser content with a title, subtitle, and optional image."""
-    title = blocks.CharBlock(required=True, help_text="Teaser title")
-    subtitle = blocks.CharBlock(required=False, help_text="Teaser subtitle")
+    heading = blocks.CharBlock(required=True, help_text="Teaser title")
+    sub_heading = blocks.CharBlock(required=False, help_text="Teaser subtitle")
     image = CustomImageChooserBlock(required=False, help_text="Optional teaser image")
     link = blocks.URLBlock(required=False, help_text="Optional link for more details")
 
@@ -285,7 +286,7 @@ class TeaserBlock(blocks.StructBlock):
 class HeroBlock(blocks.StructBlock):
     heading = blocks.CharBlock(required=False)
     sub_heading = blocks.CharBlock(required=False)
-    intro = RichTextBlock(required=False, features=["bold", "italic", "link"])
+    intro = blocks.TextBlock(required=False, help_text="Short descriptive text")
     image = CustomImageChooserBlock(required=False, help_text="Hero image (desktop)")
     mobile_image = CustomImageChooserBlock(required=False, help_text="Hero image (mobile)")
     
@@ -343,6 +344,20 @@ class HeroBlock(blocks.StructBlock):
     textbox_bg_strength = blocks.DecimalBlock(
         default=0.6, min_value=0, max_value=0.95,
         help_text="Opacity of text background only (0.2=very light, 0.4=light, 0.6=good contrast, 0.8=strong contrast). Use increments of 0.1 or 0.2 for best results."
+    )
+    
+    # Max width for text overlay (desktop & mobile)
+    text_max_width_desktop = blocks.IntegerBlock(
+        required=False,
+        min_value=0,
+        max_value=100,
+        help_text="Set maximum width of text overlay on desktop as percentage (0-100). Leave empty for full width."
+    )
+    text_max_width_mobile = blocks.IntegerBlock(
+        required=False,
+        min_value=0,
+        max_value=100,
+        help_text="Set maximum width of text overlay on mobile as percentage (0-100). Leave empty for full width."
     )
     
     icon = IconBlock(required=False)
@@ -471,6 +486,7 @@ class IconBulletBlock(blocks.StructBlock):
 class IconBulletsBlock(blocks.StructBlock):
     heading = blocks.CharBlock(max_length=255)
     sub_heading = blocks.TextBlock(required=False)
+    intro = blocks.TextBlock(required=False, help_text="Short descriptive text")
     icon_bullets = blocks.ListBlock(IconBulletBlock())
 
     class Meta:
@@ -621,7 +637,7 @@ class FictionaryItemBlock(blocks.StructBlock):
     definition = blocks.TextBlock(required=True, max_length=1000)
     motivation = blocks.TextBlock(required=False, max_length=5000)
     example = blocks.TextBlock(required=False, max_length=5000)
-    synonyms = blocks.ListBlock(blocks.CharBlock(label="Synonym"), required=False)
+    synonyms = blocks.ListBlock(blocks.CharBlock(label="Synonym", required=False), required=False)
 
     class Meta:
         label = "Fictionary Item"
