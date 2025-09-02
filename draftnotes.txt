@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "fictionary page first" "fictionary pages"
+./.githooks/deploy-release.sh "adding iconbullets intro" "adding iconbullets intro"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "fictionary pages" "fictionary pages"
+../.githooks/deploy-release.sh "adding sub-heading to composite blocks and add text max-width at heroblock" "adding sub-heading to composite blocks and add text max-width at heroblock"
 i.e. just add another dot.
 
 
