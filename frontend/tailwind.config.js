@@ -100,6 +100,10 @@ module.exports = {
 
       maxHeight: {
         'screen': '100vh',
+        'component-sm': '40vh', 
+        'component-md': '50vh',
+        'component-lg': '65vh',
+        'component-xl': '80vh',
       },
       maxWidth: {
         'full': '100%',

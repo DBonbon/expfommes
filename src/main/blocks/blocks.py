@@ -257,7 +257,7 @@ class HighlightBlock(blocks.StructBlock):
     """Block for highlighted sections with a heading and description."""
     heading = blocks.CharBlock(required=True, help_text="Heading of the highlighted section")
     sub_heading = blocks.CharBlock(required=False, help_text="Heading of the highlighted section")
-    intro = blocks.TextBlock(required=True, help_text="Short descriptive text")
+    intro = blocks.TextBlock(required=False, help_text="Short descriptive text")
     image = CustomImageChooserBlock(required=False, help_text="Optional teaser image")
     image_on_right = blocks.BooleanBlock(required=False, default=False)
     cta = OptionalCTABlock(required=False)
@@ -289,6 +289,7 @@ class HeroBlock(blocks.StructBlock):
     intro = blocks.TextBlock(required=False, help_text="Short descriptive text")
     image = CustomImageChooserBlock(required=False, help_text="Hero image (desktop)")
     mobile_image = CustomImageChooserBlock(required=False, help_text="Hero image (mobile)")
+    cta = CTABlock(required=False, group="Call to action")
     
     # Where the text box sits (desktop & mobile can differ)
     position_desktop = blocks.ChoiceBlock(
