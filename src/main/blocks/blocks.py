@@ -257,7 +257,7 @@ class HighlightBlock(blocks.StructBlock):
     """Block for highlighted sections with a heading and description."""
     heading = blocks.CharBlock(required=True, help_text="Heading of the highlighted section")
     sub_heading = blocks.CharBlock(required=False, help_text="Heading of the highlighted section")
-    intro = blocks.TextBlock(required=True, help_text="Short descriptive text")
+    intro = blocks.TextBlock(required=False, help_text="Short descriptive text")
     image = CustomImageChooserBlock(required=False, help_text="Optional teaser image")
     image_on_right = blocks.BooleanBlock(required=False, default=False)
     cta = OptionalCTABlock(required=False)
@@ -289,6 +289,7 @@ class HeroBlock(blocks.StructBlock):
     intro = blocks.TextBlock(required=False, help_text="Short descriptive text")
     image = CustomImageChooserBlock(required=False, help_text="Hero image (desktop)")
     mobile_image = CustomImageChooserBlock(required=False, help_text="Hero image (mobile)")
+    cta = CTABlock(required=False, group="Call to action")
     
     # Where the text box sits (desktop & mobile can differ)
     position_desktop = blocks.ChoiceBlock(
@@ -443,6 +444,46 @@ class VideoBlock(blocks.StructBlock):
     video = VideoChooserBlock(required=False)
     #embed = EmbedBlock(required=False) - this doesn't work properly with empty values and bugs
 
+    def get_api_representation(self, value, context=None):
+        """
+        Custom API representation that returns the actual video data instead of just the ID
+        """
+        result = {}
+        
+        # Add heading if present
+        if value.get('heading'):
+            result['heading'] = value.get('heading')
+        
+        # Handle video data
+        if video := value.get('video'):
+            try:
+                result['video'] = {
+                    'id': video.id,
+                    'title': video.title,
+                    'url': video.file.url if video.file else None,
+                    'content_type': getattr(video.file, 'content_type', 'video/mp4') if video.file else 'video/mp4',
+                    'file_size': video.file.size if video.file else None,
+                    'duration': getattr(video, 'duration', None),  # If wagtailmedia tracks duration
+                    'width': getattr(video, 'width', None),
+                    'height': getattr(video, 'height', None),
+                }
+            except AttributeError:
+                # Fallback if video object doesn't have expected attributes
+                result['video'] = {
+                    'id': video.id if hasattr(video, 'id') else None,
+                    'title': getattr(video, 'title', ''),
+                    'url': None,
+                    'content_type': 'video/mp4',
+                }
+        
+        # Handle embed if present (though commented out in your block)
+        if embed := value.get('embed'):
+            result['embed'] = {
+                'html': embed.html if hasattr(embed, 'html') else str(embed),
+            }
+        
+        return result
+
     class Meta:
         icon = "media"
 
@@ -568,6 +609,7 @@ class BodyBlock(StreamBlock):
     image_carousel = ListBlock(CustomImageChooserBlock())
     thumbnail_gallery = ListBlock(CustomImageChooserBlock())
     feature_block = FeatureBlock()
+    code = CodeBlock(required=False) 
 
 class ContentStoryBlock(blocks.StreamBlock):
     rich_text = RichTextBlock()
@@ -607,7 +649,7 @@ class HomePageStoryBlock(StreamBlock):
     icon_bullets = IconBulletsBlock(required=False)
     logos = LogoGridBlock(required=False)
     video = VideoBlock(required=False)      # Uploaded videos only
-    embed = EmbedBlock(required=False)       # Add this line for YouTube/Vimeo  
+    embed = EmbedBlock(required=False)      # Add this line for YouTube/Vimeo  
     # MultipleQuoteBlock is included but commented out for later use
     # multiple_quotes = MultipleQuoteBlock()
 

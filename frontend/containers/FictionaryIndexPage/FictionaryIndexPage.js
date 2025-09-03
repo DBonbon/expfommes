@@ -1,10 +1,12 @@
 // containers/FictionaryIndexPage/FictionaryIndexPage.js
+
+
+// containers/FictionaryIndexPage/FictionaryIndexPage.js
 import React from "react";
 import PropTypes from "prop-types";
 import { PageContent } from '../../components/Layout';
 import { StreamField } from '../../components/Content';
 import { basePageWrap } from '../BasePage';
-import s from './FictionaryIndexPage.module.css';
 
 const FictionaryIndexPage = (props) => {
   const { title, intro, body = [], children = [] } = props;
@@ -16,23 +18,23 @@ const FictionaryIndexPage = (props) => {
     <PageContent title={title} intro={intro}>     
       {/* Display the body StreamField content */}
       {Array.isArray(body) && body.length > 0 && (
-        <div className={s.fictionaryIndexContainer}>
+        <div className="content-block">
           <StreamField streamField={body} />
         </div>
       )}
       
       {/* Display child pages if available */}
       {Array.isArray(children) && children.length > 0 && (
-        <div className="mt-8">
-          <h2 className="text-2xl font-semibold mb-4">Fictionary Entries</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="list-block">
+          <h2 className="title-2">Fictionary Entries</h2>
+          <div className="grid-index">
             {children.map((child) => (
               <a 
                 key={child.id} 
                 href={child.url} 
-                className="block p-4 border rounded-md hover:shadow-md transition-shadow"
+                className="fictionary-card"
               >
-                <h3 className="text-lg font-medium">{child.title}</h3>
+                <h3 className="fictionary-card-title">{child.title}</h3>
               </a>
             ))}
           </div>

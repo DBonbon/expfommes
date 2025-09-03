@@ -1,8 +1,7 @@
-./.githooks/deploy-release.sh "adding iconbullets intro" "adding iconbullets intro"
+./.githooks/deploy-release.sh "api representation for video" "api representation for video"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "adding sub-heading to composite blocks and add text max-width at heroblock" "adding sub-heading to composite blocks and add text max-width at heroblock"
-i.e. just add another dot.
+../.githooks/deploy-release.sh "responsive styling overall setup" "responsive styling overall setup"
 
 
 docker-compose exec python python manage.py makemigrations
