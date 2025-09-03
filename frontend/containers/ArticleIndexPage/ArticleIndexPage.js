@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import { basePageWrap } from '../BasePage';
-import { IndexPageGallery } from '../../components/Cards';
+import { IndexPageGallery } from '../../components/Composite';
 import { PageContent } from '../../components/Layout';
 //import s from './ArticleIndexPage.module.css';
 

@@ -21,9 +21,9 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: '#4e0256',        // Dark red - brand, menu hover, CTA buttons
-        secondary: '#27781e',      // Light green - logo bg, links, footer bg
-        accent: '#f78b93',         // Medium green - icon hover, secondary hover
+        primary: '#f07636',        // Dark red - brand, menu hover, CTA buttons
+        secondary: '#af78b0',      // Light green - logo bg, links, footer bg
+        accent: '#f8a4f9',         // Medium green - icon hover, secondary hover
         neutralLight: '#F5F5F5',   // Light grey backgrounds
         neutralDark: '#4A4A4A',    // Dark grey text
         neutralMedium: '#9E9E9E',  // Medium grey for borders, subtle text

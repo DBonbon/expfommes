@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "adding iconbullets intro" "adding iconbullets intro"
+./.githooks/deploy-release.sh "api representation for video" "api representation for video"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "Fix React hooks error in Hero.js and add ESLint config to resolve build failures" "Fix React hooks error in Hero.js and add ESLint config to resolve build failures"
+../.githooks/deploy-release.sh "responsive styling overall setup" "responsive styling overall setup"
 
 
 docker-compose exec python python manage.py makemigrations
