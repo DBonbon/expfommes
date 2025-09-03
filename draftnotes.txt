@@ -1,7 +1,7 @@
 ./.githooks/deploy-release.sh "adding iconbullets intro" "adding iconbullets intro"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "adding sub-heading to composite blocks and add text max-width at heroblock" "adding sub-heading to composite blocks and add text max-width at heroblock"
+../.githooks/deploy-release.sh "Fix React hooks error in Hero.js and add ESLint config to resolve build failures" "Fix React hooks error in Hero.js and add ESLint config to resolve build failures"
 
 
 docker-compose exec python python manage.py makemigrations
