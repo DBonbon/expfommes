@@ -1,8 +1,87 @@
 # Component Mapping to Design System Classes
 
-## Overview
+## 🎯 **Project Overview & Architecture Decisions**
 
-This document maps all frontend components to semantic design system classes for consistent styling and maintainable code.
+This document captures the complete frontend styling refactor that eliminated inline styles and established a component-agnostic design system for the Fommes platform.
+
+### **Core Philosophy**
+- **Separation of Concerns**: Styling separated from layout logic
+- **Component Agnostic**: CSS classes work across any component type
+- **Mobile-First**: All responsive behavior starts from mobile and scales up
+- **Semantic Structure**: Class names describe purpose, not appearance
+- **Self-Contained Typography**: Text elements manage their own spacing
+
+### **Key Architectural Decisions**
+
+#### **1. Semantic Block Hierarchy**
+Instead of component-specific styles, we created semantic blocks:
+- `.content-block` - Main content sections (Hero, Highlight, etc.)
+- `.text-block` - Pure text content (Markdown, CodeBlock captions)
+- `.media-block` - Media-focused content (Video, images)
+- `.list-block` - Collections and grids (IconBullets, galleries)
+- `.composite-block` - Complex combinations (FeatureBlock)
+
+#### **2. Typography System**
+- **Responsive by default**: All text scales from mobile to desktop (`text-base md:text-lg`)
+- **Self-contained margins**: Each typography class handles its own spacing
+- **Hierarchical naming**: `.title-1` through `.title-6`, `.display-hero`, `.display-1`, `.display-2`
+- **No external margins**: Components don't add spacing to typography
+
+#### **3. Layout Strategy**
+- **Container responsibility**: Parent elements handle spacing between children
+- **Internal padding**: Components handle their own internal spacing
+- **Stack systems**: Vertical rhythm managed by container classes
+- **Responsive breakpoints**: 768px (md:) primary breakpoint for mobile→desktop
+
+#### **4. Grid & Spacing System**
+- **CSS Variables**: `--space-sm`, `--space-md`, `--space-lg` for consistency
+- **Mobile-first grids**: Start with single column, expand on larger screens
+- **Gap-based spacing**: CSS Grid `gap` property for clean layouts
+
+### **Problem-Solution Patterns**
+
+#### **Inline Styles → Semantic Classes**
+**Before:** `style="padding: 1rem; margin-bottom: 2rem; font-size: 1.5rem;"`
+**After:** `className="content-block title-2"`
+
+#### **Component-Specific CSS → Reusable System**
+**Before:** `.highlight-component { ... }`, `.teaser-component { ... }`
+**After:** `.content-block`, `.title-3`, `.media-default`
+
+#### **Fixed Sizing → Responsive Design**
+**Before:** `text-6xl` (always 60px)
+**After:** `text-4xl md:text-6xl` (36px mobile → 60px desktop)
+
+#### **Layout Coupling → Flexible Structure**
+**Before:** Hardcoded layouts within components
+**After:** Flexbox patterns that adapt to content
+
+### **Responsive Design Rules**
+
+#### **Typography Scaling**
+- **Display sizes**: Hero text scales dramatically (text-4xl → text-6xl)
+- **Body text**: Subtle scaling (text-base → text-lg)
+- **Titles**: Progressive scaling based on hierarchy level
+
+#### **Layout Patterns**
+- **Mobile**: Vertical stack (icon/image → title → text → CTA)
+- **Desktop**: Horizontal layout (icon/image + content side-by-side)
+- **Breakpoint**: 768px (md:) for layout transformation
+
+#### **Grid Behavior**
+- **Mobile**: Single column or 2 columns max
+- **Desktop**: 3-4 columns based on content type
+- **Fictionary cards**: 2 mobile → 4 desktop
+
+### **Color System Integration**
+- **Brand Colors**: 
+  - Primary: `#4e0256` (deep magenta) - buttons, accents
+  - Accent: `#f78b93` (coral-pink) - footer, highlights
+  - Authentic logo colors: Pink `#f8a4f9`, Orange `#f07636`
+- **Usage**: Consistent application across all components
+- **Footer**: Uses accent color background for brand consistency
+
+---
 
 ## Layout Hierarchy
 
@@ -248,3 +327,49 @@ On desktop, components use flexbox:
 ### 🔧 **Backend Fixes Applied:**
 - **VideoBlock**: Added `get_api_representation()` for proper video data serialization
 - **StreamField**: Added support for both `"code"` and `"code_block"` types
+
+### 🎨 **Visual Improvements:**
+- **Mobile Menu**: Fixed transparency issue - now solid white background
+- **Hero Typography**: Made responsive (text scales properly mobile→desktop)
+- **Fictionary Cards**: Added borders and centered titles
+- **Footer**: Applied brand accent color background
+- **Grid Spacing**: Fixed missing CSS variables for proper card spacing
+
+### 📁 **File Structure**
+- **CSS**: `frontend/styles/design-system.css` - All semantic classes
+- **Tokens**: `frontend/styles/tokens.css` - CSS variables and spacing
+- **Components**: Individual `.js` files updated with semantic classes
+- **Documentation**: `docs/component-mapping.md` - This file
+
+### 🔮 **Future Maintenance Guide**
+
+#### **Adding New Components**
+1. **Choose semantic block type**: `.content-block`, `.text-block`, `.media-block`, or `.list-block`
+2. **Use typography classes**: `.title-1` through `.title-6`, `.display-*`
+3. **Follow mobile-first**: Start mobile layout, add `md:` breakpoints
+4. **Avoid custom margins**: Let typography classes handle spacing
+
+#### **Modifying Existing Components**
+1. **Check documentation**: Reference this file for current class usage
+2. **Test responsiveness**: Verify mobile and desktop layouts
+3. **Maintain semantic structure**: Don't break the block hierarchy
+4. **Update documentation**: Keep this file current with changes
+
+#### **Common Patterns**
+- **Content blocks**: Always wrap in appropriate semantic block class
+- **Typography**: Use hierarchy (`.title-1` > `.title-2` > `.title-3`)
+- **Icons**: Use `.icon-2xl` for prominent display, `.icon-md` for inline
+- **Media**: Use `.media-default` for responsive images/videos
+- **Grids**: Use `.grid-index` for responsive card layouts
+
+#### **Troubleshooting**
+- **Spacing issues**: Check if CSS variables are defined in `tokens.css`
+- **Responsive problems**: Verify mobile-first approach with proper breakpoints
+- **Typography scaling**: Ensure responsive classes like `text-base md:text-lg`
+- **Grid spacing**: Confirm `gap: var(--space-md)` has corresponding CSS variable
+
+---
+
+*Last updated: September 4, 2025*
+*Status: **COMPLETE** - Production-ready responsive design system ✅*
+*Next focus: New feature development with established patterns*

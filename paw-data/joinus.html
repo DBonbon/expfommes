@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join the Fumanist Movement - Fommes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hero-section {
+            text-align: center;
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-section p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .registration-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .registration-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .benefits-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .card-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #4a5568;
+        }
+
+        .benefits-card .card-title {
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #4a5568;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .register-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .benefits-list {
+            list-style: none;
+        }
+
+        .benefits-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+        }
+
+        .benefits-list li:before {
+            content: "✨";
+            margin-right: 0.75rem;
+            font-size: 1.2rem;
+        }
+
+        .faq-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .faq-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #4a5568;
+        }
+
+        .faq-item {
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 1rem;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            color: #4a5568;
+            padding-left: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+        }
+
+        .phase-indicator {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            color: white;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .loading-state {
+            display: none;
+            text-align: center;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero-section">
+            <h1>Join the Fumanist Movement</h1>
+            <p>Create your free account and start building a more inclusive linguistic future. Connect with a global community of creators, scholars, and change-makers.</p>
+        </div>
+
+        <div class="phase-indicator">
+            <strong>🚀 Phase 1:</strong> Registration & Account Creation
+        </div>
+
+        <div class="main-content">
+            <div class="registration-card">
+                <h2 class="card-title">Create Your Account</h2>
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interest">Primary Interest</label>
+                        <select id="interest" name="interest" required>
+                            <option value="">Select your main interest</option>
+                            <option value="blogger">Personal Blogging</option>
+                            <option value="scholar">Academic Research</option>
+                            <option value="creator">Content Creation</option>
+                            <option value="community">Community Building</option>
+                            <option value="collaboration">Collaboration Projects</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bio">Brief Introduction (Optional)</label>
+                        <textarea id="bio" name="bio" rows="3" placeholder="Tell us a bit about yourself and your interest in fumanist language..."></textarea>
+                    </div>
+
+                    <button type="submit" class="register-btn">Join Fommes</button>
+                    
+                    <div class="loading-state" id="loadingState">
+                        <p>Creating your account...</p>
+                    </div>
+                </form>
+            </div>
+
+            <div class="benefits-card">
+                <h2 class="card-title">What You Get</h2>
+                <ul class="benefits-list">
+                    <li>Free personal blog with custom domain options</li>
+                    <li>Collaborative workspace for group projects</li>
+                    <li>Access to fumanist language resources</li>
+                    <li>Community forums and discussion groups</li>
+                    <li>Publishing tools for articles and research</li>
+                    <li>Networking with global fumanist community</li>
+                    <li>Creative apps for language experimentation</li>
+                    <li>Free hosting and technical infrastructure</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="faq-section">
+            <h2 class="faq-title">Getting Started Guide & FAQ</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">🌟 What happens after I register?</div>
+                <div class="faq-answer">
+                    Once you create your account, you'll receive a welcome email with your login credentials. You can immediately access your dashboard where you can set up your blog, join communities, and start exploring our collaborative tools.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">📝 How do I start my blog?</div>
+                <div class="faq-answer">
+                    After logging in, go to "My Blog" in your dashboard. Choose a blog name and design template. Our intuitive editor makes it easy to write and publish your first post about fumanist language or any topic you're passionate about.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">👥 How can I create or join groups?</div>
+                <div class="faq-answer">
+                    Visit the "Communities" section to browse existing groups by topic, language, or region. To create a new group, click "Create Community," choose your focus area, and invite others to join your initiative.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">🤝 What collaboration tools are available?</div>
+                <div class="faq-answer">
+                    Our platform includes shared document editing, project management tools, discussion forums, and real-time messaging. Perfect for co-authoring research, organizing events, or developing fumanist language resources together.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">🌍 Can I use Fommes in different languages?</div>
+                <div class="faq-answer">
+                    Yes! Fommes is multilingual and supports fumanist language development in various linguistic contexts. You can create content in your preferred language and connect with speakers from around the world.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">📚 Where can I learn more about fumanist language?</div>
+                <div class="faq-answer">
+                    Your dashboard includes a "Resources" section with guides, examples, and research materials. You can also join our "Newcomers" group where experienced community members share tips and answer questions.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">💡 How do I customize my profile and blog?</div>
+                <div class="faq-answer">
+                    Go to "Profile Settings" to upload your photo, write your bio, and set your interests. For your blog, use the "Customize" option to choose themes, add widgets, and create custom pages that reflect your fumanist perspective.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show loading state
+            document.getElementById('loadingState').style.display = 'block';
+            
+            // Get form data
+            const formData = new FormData(this);
+            const userData = Object.fromEntries(formData);
+            
+            // Basic validation
+            if (userData.password !== userData.confirmPassword) {
+                alert('Passwords do not match!');
+                document.getElementById('loadingState').style.display = 'none';
+                return;
+            }
+            
+            // Simulate registration process
+            setTimeout(() => {
+                alert(`Welcome to Fommes, ${userData.firstName}! Your account has been created successfully. Check your email for login details.`);
+                document.getElementById('loadingState').style.display = 'none';
+                
+                // In a real implementation, this would redirect to the user dashboard
+                // window.location.href = '/dashboard';
+                
+                // For demo purposes, reset form
+                this.reset();
+            }, 2000);
+        });
+
+        // Add interactive FAQ functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const answer = this.nextElementSibling;
+                const isVisible = answer.style.display === 'block';
+                
+                // Hide all answers
+                document.querySelectorAll('.faq-answer').forEach(a => {
+                    a.style.display = 'none';
+                });
+                
+                // Toggle current answer
+                answer.style.display = isVisible ? 'none' : 'block';
+            });
+        });
+    </script>
+</body>
+</html>
