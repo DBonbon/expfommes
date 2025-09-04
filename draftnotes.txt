@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "api representation for video" "api representation for video"
+./.githooks/deploy-release.sh "join-us block and f-end" "join-us block and f-end"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "responsive styling overall setup" "responsive styling overall setup"
+../.githooks/deploy-release.sh "join-us block and f-end" "join-us block and f-end"
 
 
 docker-compose exec python python manage.py makemigrations

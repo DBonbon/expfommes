@@ -1,0 +1,64 @@
+{% comment %}
+Template for JoinUsBlock - Basic fallback template for Django admin preview
+The main rendering will be handled by React on the frontend
+{% endcomment %}
+
+<div class="join-us-block">
+    {% if value.heading %}
+        <h2>{{ value.heading }}</h2>
+    {% endif %}
+    
+    {% if value.intro %}
+        <p>{{ value.intro }}</p>
+    {% endif %}
+    
+    {% if value.benefits %}
+        <div class="benefits-section">
+            {% if value.benefits_title %}
+                <h3>{{ value.benefits_title }}</h3>
+            {% endif %}
+            <ul>
+                {% for benefit in value.benefits %}
+                    <li>
+                        <strong>{{ benefit.title }}</strong>
+                        {% if benefit.description %}
+                            <p>{{ benefit.description }}</p>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+    
+    {% if value.cta_title or value.cta_description or value.cta %}
+        <div class="cta-section">
+            {% if value.cta_title %}
+                <h3>{{ value.cta_title }}</h3>
+            {% endif %}
+            {% if value.cta_description %}
+                <p>{{ value.cta_description }}</p>
+            {% endif %}
+            {% if value.cta %}
+                <a href="{% if value.cta.cta_page %}{{ value.cta.cta_page.url }}{% else %}{{ value.cta.cta_url }}{% endif %}">
+                    {{ value.cta.text|default:"Join Fommes" }}
+                </a>
+            {% endif %}
+        </div>
+    {% endif %}
+    
+    {% if value.faqs %}
+        <div class="faq-section">
+            {% if value.faq_title %}
+                <h3>{{ value.faq_title }}</h3>
+            {% endif %}
+            <div class="faq-list">
+                {% for faq in value.faqs %}
+                    <div class="faq-item">
+                        <h4>{{ faq.question }}</h4>
+                        <p>{{ faq.answer }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</div>

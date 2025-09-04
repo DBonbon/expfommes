@@ -15,7 +15,6 @@ class PlatformPage(HeadlessPreviewMixin, BasePage):
     content_panels = BasePage.content_panels + [
         FieldPanel("intro"),
         FieldPanel("sections"),
-
     ]
     extra_panels = BasePage.extra_panels
     serializer_class = "main.pages.PlatformPageSerializer"

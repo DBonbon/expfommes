@@ -637,6 +637,81 @@ class ContentStoryBlock(blocks.StreamBlock):
     )"""
     #comparison_table = ComparisonTableBlock()
     #logos = LogoBlock(group="Logos")
+
+class JoinUsBlock(blocks.StructBlock):
+    """Join Us section with intro, benefits, CTA, and FAQ"""
+    
+    heading = blocks.CharBlock(
+        required=False, 
+        help_text="Main heading (e.g., 'Join the Fumanist Movement')",
+        default="Join the Fumanist Movement"
+    )
+    intro = blocks.TextBlock(
+        required=False, 
+        help_text="Introduction text describing the community"
+    )
+    
+    # What You Get Section
+    benefits_title = blocks.CharBlock(
+        default="What You Get", 
+        required=False,
+        help_text="Title for the benefits section"
+    )
+    benefits = blocks.ListBlock(
+        blocks.StructBlock([
+            ("title", blocks.CharBlock(max_length=255, help_text="Benefit title")),
+            ("description", blocks.TextBlock(required=False, help_text="Optional description")),
+        ]),
+        help_text="List of benefits/features users get by joining"
+    )
+    
+    # Get Started / CTA Section
+    cta_title = blocks.CharBlock(
+        default="Get Started", 
+        required=False,
+        help_text="Title for the call-to-action section"
+    )
+    cta_description = blocks.TextBlock(
+        required=False,
+        help_text="Description text before the CTA button"
+    )
+    cta = blocks.StructBlock([
+        ("text", blocks.CharBlock(
+            label="CTA text", 
+            max_length=255, 
+            required=False,
+            default="Join Fommes"
+        )),
+        ("cta_page", blocks.PageChooserBlock(
+            label="CTA page", 
+            required=False,
+            help_text="Internal page to link to"
+        )),
+        ("cta_url", blocks.URLBlock(
+            label="CTA URL", 
+            required=False,
+            help_text="External URL to link to"
+        )),
+    ], required=False)
+    
+    # FAQ Section
+    faq_title = blocks.CharBlock(
+        default="Getting Started Guide & FAQ", 
+        required=False,
+        help_text="Title for the FAQ section"
+    )
+    faqs = blocks.ListBlock(
+        blocks.StructBlock([
+            ("question", blocks.CharBlock(max_length=255, help_text="FAQ question")),
+            ("answer", blocks.TextBlock(help_text="FAQ answer")),
+        ]),
+        help_text="Frequently asked questions and answers"
+    )
+    
+    class Meta:
+        template = "blocks/join_us_block.html"
+        icon = "group"
+        label = "Join Us Section"
       
 # ✅ Special HomePage StreamBlock (Includes Wagtail.io Blocks)
 class HomePageStoryBlock(StreamBlock):
@@ -650,6 +725,7 @@ class HomePageStoryBlock(StreamBlock):
     logos = LogoGridBlock(required=False)
     video = VideoBlock(required=False)      # Uploaded videos only
     embed = EmbedBlock(required=False)      # Add this line for YouTube/Vimeo  
+    join_us = JoinUsBlock(required=False)   # Add Join Us section
     # MultipleQuoteBlock is included but commented out for later use
     # multiple_quotes = MultipleQuoteBlock()
 
@@ -657,6 +733,7 @@ class HomePageStoryBlock(StreamBlock):
         block_counts={
             'hero': {'max_num': 1},
             'teaser': {'max_num': 3},
+            'join_us': {'max_num': 1},  # Only one Join Us section per page
         }
 
 class FictionaryItemBlock(blocks.StructBlock):
