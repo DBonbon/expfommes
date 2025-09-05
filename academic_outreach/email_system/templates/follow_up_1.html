@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ subject }}</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        .email-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #3498db;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+        .tagline {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+        }
+        .greeting {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        .follow-up-note {
+            background-color: #e8f4fd;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        .main-content {
+            margin: 25px 0;
+        }
+        .cta-section {
+            background-color: #f0f8ff;
+            padding: 25px;
+            border-radius: 6px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 10px;
+            transition: background-color 0.3s;
+        }
+        .cta-button:hover {
+            background-color: #2980b9;
+        }
+        .highlight-box {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        .signature {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+        }
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .email-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <div class="logo">fommes</div>
+            <div class="tagline">Following up on our inclusive language research invitation</div>
+        </div>
+
+        <div class="greeting">
+            Dear {{ researcher_title }} {{ researcher_name }},
+        </div>
+
+        <div class="follow-up-note">
+            I hope you had a chance to review my previous message about joining the Fommes.org research community, where your expertise in {{ expertise_area }} would be incredibly valuable.
+        </div>
+
+        <div class="main-content">
+            <p>I understand that academic inboxes can be overwhelming, so I wanted to follow up briefly with a few key points that might interest you:</p>
+
+            <div class="highlight-box">
+                <h3 style="margin-top: 0; color: #3498db;">Why Join Fommes.org?</h3>
+                <ul>
+                    <li><strong>Immediate impact:</strong> Your research reaches practitioners and policymakers directly</li>
+                    <li><strong>Global collaboration:</strong> Connect with researchers across {{ total_languages }} languages</li>
+                    <li><strong>Publication opportunity:</strong> Share your work with a specialized, engaged audience</li>
+                    <li><strong>No commitment required:</strong> Explore the platform at your own pace</li>
+                </ul>
+            </div>
+
+            <p>Many of your peers, including researchers from {{ peer_institutions }}, have already joined and are finding valuable connections for their work on {{ related_topics }}.</p>
+
+            <p>If you're interested in contributing an article, we're particularly looking for research on:</p>
+            <ul>
+                <li>{{ topic_1 }}</li>
+                <li>{{ topic_2 }}</li>
+                <li>{{ topic_3 }}</li>
+            </ul>
+
+            <p>These align perfectly with your published work on {{ researcher_focus_area }}.</p>
+        </div>
+
+        <div class="cta-section">
+            <h3 style="margin-top: 0; color: #3498db;">Quick 2-Minute Exploration</h3>
+            <p style="margin-bottom: 20px;">Take a quick look at what we're building for the inclusive language research community:</p>
+            
+            <a href="https://fommes.org/preview?researcher={{ researcher_id }}&source=follow_up" class="cta-button">
+                Preview Fommes.org
+            </a>
+        </div>
+
+        <div class="main-content">
+            <p><strong>Alternative:</strong> If you're not interested in joining at this time, but know colleagues who might be, I'd greatly appreciate any introductions. We're especially looking for researchers working on {{ specific_research_areas }}.</p>
+
+            <p>Thank you for your time and consideration. Your work continues to inspire progress in creating more inclusive linguistic practices.</p>
+        </div>
+
+        <div class="signature">
+            <p>Best regards,</p>
+            <p><strong>{{ sender_name }}</strong><br>
+            {{ sender_title }}<br>
+            Fommes.org<br>
+            {{ sender_email }}</p>
+            
+            <p style="font-size: 12px; color: #666; margin-top: 15px;">
+                P.S. If you'd prefer not to receive future follow-ups, just reply and let me know.
+            </p>
+        </div>
+
+        <div class="footer">
+            <p><strong>Fommes.org</strong> - Connecting researchers, advancing inclusive language</p>
+            <p>This is a follow-up to our previous email about joining our research community.</p>
+            <p><a href="{{ unsubscribe_url }}">Unsubscribe</a> from future emails.</p>
+        </div>
+    </div>
+
+    <!-- Tracking pixel -->
+    <img src="https://fommes.org/track/open/{{ tracking_id }}" width="1" height="1" style="display:none;" alt="">
+</body>
+</html>
