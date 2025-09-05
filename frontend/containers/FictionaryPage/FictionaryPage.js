@@ -10,7 +10,7 @@ const FictionaryPage = ({ title, body }) => {
     
     // Handle the body content which contains the FictionaryItemBlock items
     return (
-        <PageContent title={title}>
+        <PageContent >
             {Array.isArray(body) && body.length > 0 ? (
                 <div className="fictionary-content">
                     <StreamField streamField={body} />

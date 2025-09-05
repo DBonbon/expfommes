@@ -11,7 +11,7 @@ from .base import BasePage
 class AboutPage(HeadlessPreviewMixin, BasePage):
     subpage_types = ["PlatformPage", "ContactPage", "UtilityPage"]
 
-    intro = RichTextField(blank=True, help_text="Describe your page, briefly")
+    intro1 = RichTextField(blank=True, help_text="Describe your page, briefly")
     body = StreamField(HomePageStoryBlock(), use_json_field=True, blank=True, default=list, collapsed=True)
     image = models.ForeignKey(
         "customimage.CustomImage",
@@ -25,7 +25,7 @@ class AboutPage(HeadlessPreviewMixin, BasePage):
     )
 
     content_panels = BasePage.content_panels + [
-        FieldPanel("intro"),
+        FieldPanel("intro1"),
         FieldPanel("body"),
         FieldPanel("image"),
     ]

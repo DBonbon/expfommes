@@ -1,12 +1,36 @@
 ./.githooks/deploy-release.sh "join-us block and f-end" "join-us block and f-end"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "join-us block and f-end" "join-us block and f-end"
+../.githooks/deploy-release.sh "hero block cta fix and page-intro styling overrides richtex styling" "hero block cta fix and page-intro styling overrides richtex styling"
 
 
 docker-compose exec python python manage.py makemigrations
 docker-compose exec python python manage.py migrate
 
+
+# settings.py
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST = "mail.privateemail.com"
+EMAIL_PORT = 587           # or 465 with SSL
+EMAIL_HOST_USER = "contact@fommes.org"
+EMAIL_HOST_PASSWORD = "xyL8"
+EMAIL_USE_TLS = True     # True for 587; use EMAIL_USE_SSL=True for 465
+DEFAULT_FROM_EMAIL = "contact@fommes.org"
+
+namecheap password: T4rl
+
+
+run test for email:
+from django.core.mail import send_mail
+
+sent = send_mail(
+    subject="SMTP test",
+    message="Hello from Django via Namecheap Private Email.",
+    from_email="contat@fommes.org",          # or omit to use DEFAULT_FROM_EMAIL
+    recipient_list=["yrfriedman@gmail.com"],   # <-- change to an inbox you can check
+    fail_silently=False,                     # raise errors if something's wrong
+)
+print(sent)
 
 cp docker/config/python.example.env docker/config/python.env
 echo 127.0.0.1 fommes.org.test >> c:\windows\System32\drivers\etc\hosts
