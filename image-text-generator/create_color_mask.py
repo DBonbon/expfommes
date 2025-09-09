@@ -138,6 +138,7 @@ def create_color_based_mask(image_path, output_dir):
             
             # Update display
             display_img = img_rgb.copy()
+            cv2.rectangle(display_img, (x_start, y_start), (x_end, y_end), (0, 255, 0), 2) # Keep rectangle visible
             display_img[mask == 255] = [0, 255, 0]  # Highlight in green
         
         elif key == ord('-') and selected_color is not None:
@@ -157,34 +158,9 @@ def create_color_based_mask(image_path, output_dir):
             
             # Update display
             display_img = img_rgb.copy()
+            cv2.rectangle(display_img, (x_start, y_start), (x_end, y_end), (0, 255, 0), 2) # Keep rectangle visible
             display_img[mask == 255] = [0, 255, 0]  # Highlight in green
             
-        elif key == ord('a') and selected_color is not None:
-            # Apply color selection to the entire image (not just rectangle)
-            lower_bound = np.array([max(0, c - color_tolerance) for c in selected_color])
-            upper_bound = np.array([min(255, c + color_tolerance) for c in selected_color])
-            mask = cv2.inRange(img_rgb, lower_bound, upper_bound)
-            
-            # Update display
-            display_img = img_rgb.copy()
-            display_img[mask == 255] = [0, 255, 0]  # Highlight in green
-            print("Applied color mask to the entire image (press 'b' to go back to rectangle only)")
-        
-        elif key == ord('b') and selected_color is not None:
-            # Go back to rectangle-only selection
-            lower_bound = np.array([max(0, c - color_tolerance) for c in selected_color])
-            upper_bound = np.array([min(255, c + color_tolerance) for c in selected_color])
-            
-            # Apply within the rectangle only
-            mask = np.zeros(img_rgb.shape[:2], dtype=np.uint8)
-            roi = img_rgb[y_start:y_end, x_start:x_end]
-            roi_mask = cv2.inRange(roi, lower_bound, upper_bound)
-            mask[y_start:y_end, x_start:x_end] = roi_mask
-            
-            # Update display
-            display_img = img_rgb.copy()
-            display_img[mask == 255] = [0, 255, 0]  # Highlight in green
-            print("Restricted color mask to the rectangle area only")
     
     cv2.destroyAllWindows()
     
