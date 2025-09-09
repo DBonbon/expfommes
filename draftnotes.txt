@@ -1,12 +1,36 @@
-./.githooks/deploy-release.sh "join-us block and f-end" "join-us block and f-end"
+./.githooks/deploy-release.sh "cronjob for db-backup" "cronjob for db-backup"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "join-us block and f-end" "join-us block and f-end"
+../.githooks/deploy-release.sh "revert to previosu design-system and fixing inconsistencies" "revert to previosu design-system and fixing inconsistencies"
 
 
 docker-compose exec python python manage.py makemigrations
 docker-compose exec python python manage.py migrate
 
+
+# settings.py
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST = "mail.privateemail.com"
+EMAIL_PORT = 587           # or 465 with SSL
+EMAIL_HOST_USER = "contact@fommes.org"
+EMAIL_HOST_PASSWORD = "xyL8"
+EMAIL_USE_TLS = True     # True for 587; use EMAIL_USE_SSL=True for 465
+DEFAULT_FROM_EMAIL = "contact@fommes.org"
+
+namecheap password: T4rl
+
+
+run test for email:
+from django.core.mail import send_mail
+
+sent = send_mail(
+    subject="SMTP test",
+    message="Hello from Django via Namecheap Private Email.",
+    from_email="contat@fommes.org",          # or omit to use DEFAULT_FROM_EMAIL
+    recipient_list=["yrfriedman@gmail.com"],   # <-- change to an inbox you can check
+    fail_silently=False,                     # raise errors if something's wrong
+)
+print(sent)
 
 cp docker/config/python.example.env docker/config/python.env
 echo 127.0.0.1 fommes.org.test >> c:\windows\System32\drivers\etc\hosts
@@ -36,6 +60,13 @@ curl -H "Authorization: Bearer $LINODE_API_TOKEN" https://api.linode.com/v4/lino
 SECRET_KEY=s-t2feMkv+WgKVrXPO=OG(KlnMtAP!Wtf^)cFj-PD2XG7R^er%
 DJANGO_SETTINGS_MODULE=teki.settings.prod
 ALLOWED_HOSTS=fommes.onrender.com,localhost,127.0.0.1
+
+pg_dump -U fommes_user -h dpg-d0uqmaje5dus73a4p210-a -p 5432 -d fommes -F c -b -v -f /tmp/db_backup_$(date +%Y%m%d_%H%M%S).dump
+
+psql -U fommes_user -h dpg-d0uqmaje5dus73a4p210-a -p 5432 -d fommes_db
+
+pg_dump -U f_user -h adfasdfa -p 5432 -d fommes -F c -b -v -f /tmp/db_backup_$(date +%Y%m%d_%H%M%S).dump
+
 
 # Database
 DATABASE_NAME=fommes_db

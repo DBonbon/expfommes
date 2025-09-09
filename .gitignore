@@ -1,6 +1,10 @@
 # Virtualenv
 venv/
 .venv
+*_env/
+academic_outreach_env/
+env/
+.env.*
 
 # Python specific, Byte-compiled / optimized / DLL files
 *.pyc
@@ -42,6 +46,14 @@ docker-compose.override.yml
 # Environment
 src/.env
 src/.env.local
+academic_outreach/.env
+academic_outreach/.env.*
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+academic_outreach/database/*.db
 
 # Static folder
 src/static
