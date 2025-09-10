@@ -44,6 +44,7 @@ from wagtail import hooks
 from django.conf import settings
 
 from wagtail_footnotes.blocks import RichTextBlockWithFootnotes
+from wagtail_localize.fields import SynchronizedField
 #from wagtail_footnotes.blocks import FootnoteBlock
 
 """for blocks to be collappsible collapse remove the icon from the meta section and add the collapsible
@@ -210,6 +211,12 @@ class IconBlock(blocks.StructBlock):
         help_text="Select the icon library"
     )
 
+    class Meta:
+        override_translatable_fields = [
+            SynchronizedField("icon_name"),
+            SynchronizedField("library"),
+        ]
+        
 SPEECH_TYPES = (
         ('verb', 'Verb'),
         ('noun', 'Noun'),

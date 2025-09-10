@@ -1,4 +1,4 @@
-./.githooks/deploy-release.sh "cronjob for db-backup" "cronjob for db-backup"
+./.githooks/deploy-release.sh "auto google translate command for new pages" "auto google translate command for new pages"
 
 and if from the frontend :
 ../.githooks/deploy-release.sh "revert to previosu design-system and fixing inconsistencies" "revert to previosu design-system and fixing inconsistencies"
