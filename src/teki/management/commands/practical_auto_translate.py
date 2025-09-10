@@ -47,24 +47,24 @@ class Command(BaseCommand):
         parser.add_argument('--source-locale', type=str, default='en')
         parser.add_argument('--target-locales', nargs='+', default=['fr', 'he'])
         parser.add_argument('--dry-run', action='store_true')
-        parser.add_argument('--use-real-translator', action='store_true', 
-                          help='Use Google Translate instead of mock')
+        parser.add_argument('--use-mock', action='store_true',
+                        help='Use mock translator instead of Google Translate')
 
     def handle(self, *args, **options):
         days_back = options['days_back']
         source_locale_code = options['source_locale']
         target_locale_codes = options['target_locales']
         dry_run = options['dry_run']
-        use_real_translator = options['use_real_translator']
-
-        # Initialize translator
-        if use_real_translator:
-            translator = MockTranslator(use_google=True)
+        
+        # Use Google Translate by default, mock only if --use-mock flag is used
+        use_google = not options['use_mock']
+        translator = MockTranslator(use_google=use_google)
+        
+        if use_google:
             self.stdout.write("Using Google Translate")
         else:
-            translator = MockTranslator(use_google=False)
             self.stdout.write("Using mock translator")
-
+    
         try:
             source_locale = Locale.objects.get(language_code=source_locale_code)
         except Locale.DoesNotExist:
