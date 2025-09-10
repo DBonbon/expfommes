@@ -112,12 +112,6 @@ class Command(BaseCommand):
     def process_page_translation(self, source_page, target_locales, translator, dry_run):
         """Process translation for a single page"""
         
-        # Get or create translation source
-        try:
-            source = TranslationSource.objects.get_for_instance(source_page)
-        except Exception:
-            source = TranslationSource.get_or_create_from_instance(source_page)[0]
-
         translations_created = False
 
         for locale_code in target_locales:
@@ -127,15 +121,33 @@ class Command(BaseCommand):
                 self.stdout.write(f"    Target locale '{locale_code}' not found, skipping")
                 continue
 
-            # Check if target page exists
-            target_page = Page.objects.filter(
-                translation_key=source_page.translation_key,
-                locale=target_locale
-            ).first()
+            # Convert alias to translatable if needed
+            if not dry_run:
+                target_page = self.convert_alias_to_translatable(source_page, target_locale)
+                if not target_page:
+                    continue
+            else:
+                # For dry-run, just check if target page exists
+                target_page = Page.objects.filter(
+                    translation_key=source_page.translation_key,
+                    locale=target_locale
+                ).first()
+                if not target_page:
+                    self.stdout.write(f"    No target page found for {locale_code}")
+                    continue
+                if target_page.alias_of:
+                    self.stdout.write(f"    Would convert alias to translatable page")
 
-            if not target_page:
-                self.stdout.write(f"    No target page found for {locale_code}, skipping")
-                continue
+            # Get or create translation source
+            try:
+                source = TranslationSource.objects.get_for_instance(source_page)
+            except Exception:
+                if not dry_run:
+                    source = TranslationSource.get_or_create_from_instance(source_page)[0]
+                else:
+                    self.stdout.write(f"    Would create translation source")
+                    translations_created = True
+                    continue
 
             # Get translation record
             translation = Translation.objects.filter(
@@ -144,8 +156,17 @@ class Command(BaseCommand):
             ).first()
 
             if not translation:
-                self.stdout.write(f"    No translation record found for {locale_code}, skipping")
-                continue
+                if not dry_run:
+                    self.stdout.write(f"    Creating translation record for {locale_code}")
+                    translation, created = Translation.objects.get_or_create(
+                        source=source,
+                        target_locale=target_locale,
+                        defaults={'enabled': True}
+                    )
+                else:
+                    self.stdout.write(f"    Would create translation record for {locale_code}")
+                    translations_created = True
+                    continue
 
             if not dry_run:
                 with transaction.atomic():
@@ -278,6 +299,47 @@ class Command(BaseCommand):
         except Exception:
             pass
         return None
+    
+    def convert_alias_to_translatable(self, source_page, target_locale):
+        """Convert alias page to translatable page if needed"""
+    
+        # Find the target page (alias)
+        target_page = Page.objects.filter(
+            translation_key=source_page.translation_key,
+            locale=target_locale
+        ).first()
+        
+        if not target_page:
+            self.stdout.write(f"      No target page found for {target_locale.language_code}")
+            return None
+        
+        if not target_page.alias_of:
+            self.stdout.write(f"      Target page already translatable")
+            return target_page
+        
+        # Convert alias to translatable
+        self.stdout.write(f"      Converting alias to translatable page...")
+        
+        try:
+            # Create translation source
+            translation_source = TranslationSource.get_or_create_from_instance(source_page)[0]
+            
+            # Create translation record
+            translation, created = Translation.objects.get_or_create(
+                source=translation_source,
+                target_locale=target_locale,
+                defaults={'enabled': True}
+            )
+            
+            # Convert alias to real page
+            translation.save_target()
+            
+            self.stdout.write(f"      ✓ Converted alias to translatable page")
+            return target_page
+            
+        except Exception as e:
+            self.stdout.write(f"      ✗ Failed to convert alias: {e}")
+            return None
 
 
 # Utility command to test on a single page
