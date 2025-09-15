@@ -16,7 +16,7 @@ class DevPageSerializer(BasePageSerializer):
     class Meta:
         model = DevPage
         fields = [
-                     "intro", "body", "children",
+                     "intro", "body", "meta", "children",
                  ] + BasePageSerializer.Meta.fields
 
     def get_children(self, obj):
@@ -24,3 +24,4 @@ class DevPageSerializer(BasePageSerializer):
         children = obj.get_children().live().in_menu()  # Get only live pages that are in the menu
         return ChildPageSerializer(children, many=True).data
    
+

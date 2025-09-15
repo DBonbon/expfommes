@@ -129,6 +129,37 @@ opportunity:
 The opportunity is here: make gender-free language a reality. Move from theory to practice. Treat gendered language as the fundamental problem it is—with tangible, real-world consequences—not as a niche academic concern.
 Fommes bridges this gap, providing tools and infrastructure for influencers to share their voice, engage their communities, and drive real change."
 
+
+current status notes on structure:
+Alternative Content Flow Structure
+Current Flow Problem
+Your current sequence:
+
+Hero (mission)
+Visual (how global change works)
+Pillars (what influencers get)
+
+Issue: Influencers wait too long to see personal value.
+Alternative Flow: Benefits-First Structure
+1. Hero Section
+
+Line 1: "To spark the critical mass that makes gender-free language inevitable, worldwide"
+Line 2: "By empowering influencers with infrastructure that unites technology, awareness, and community action"
+
+2. Immediate Value Hook (NEW)
+"Join a growing network of influencers gaining visibility, building communities, and monetizing their expertise in language change—while making history."
+3. How It Works (replaces your visual)
+Brief explanation: "You get tools and platform → You engage your audience → Your community grows → Language change spreads → You gain recognition as a pioneer"
+4. What You Gain (your three pillars)
+Concrete benefits: tools, visibility, community, monetization opportunities
+5. The Global Impact
+"As you build your influence, you're part of a worldwide movement creating critical mass for language change"
+6. Goal + CTA
+Key Difference
+This structure answers "What's in it for me?" in section 2, then explains the mechanism, then details the benefits. The global change becomes a secondary advantage rather than the primary hook.
+The flow prioritizes individual value while maintaining the global mission context.
+
+
 i also develop a small animation for this. a short clip to convey this vision. this i hope bring clarity for both target public. 
 
 then other section will arrive. 

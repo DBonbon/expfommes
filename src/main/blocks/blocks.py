@@ -20,6 +20,7 @@ from wagtail.blocks import (
     FieldBlock,
     IntegerBlock,
     ListBlock,
+    DateBlock,
     PageChooserBlock,
     RawHTMLBlock,
     RichTextBlock,
@@ -247,6 +248,26 @@ class ImageText(StructBlock):
     class Meta:
         form_classname = "collapsible collapsed"
         label = "Image with Text"
+
+class AppMetaBlock(StructBlock):
+    start_date = DateBlock(required=False)
+    release_date = DateBlock(required=False)
+    languages = ListBlock(CharBlock(), required=False)
+    status = ChoiceBlock(choices=[
+        ('in_development', 'In Development'),
+        ('released', 'Released'),
+        ('archived', 'Archived'),
+    ], required=False)
+    # If User is a snippet:
+    # developers = ListBlock(SnippetChooserBlock(target_model='customuser.User'), required=False)
+    # Otherwise:
+    developers = ListBlock(CharBlock(label="Developer Name or Email"), required=False)
+    platforms = ListBlock(CharBlock(), required=False)
+    version = CharBlock(required=False)
+
+    class Meta:
+        form_classname = "collapsible collapsed"
+        label = "App Meta"
 
 class HeadlineBlock(blocks.StructBlock):
     heading = blocks.CharBlock(max_length=255)

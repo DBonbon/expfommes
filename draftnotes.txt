@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "fix command practical_auto_translate" "fix command practical_auto_translate"
+./.githooks/deploy-release.sh "add dev and dev index pages" "add dev and dev index pages"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "revert to previosu design-system and fixing inconsistencies" "revert to previosu design-system and fixing inconsistencies"
+../.githooks/deploy-release.sh "add dev and dev index pages, fix media max height, fix thumbnailgallery comps" "add dev and dev index pages, fix media max height, fix thumbnailgallery comps"
 
 
 docker-compose exec python python manage.py makemigrations

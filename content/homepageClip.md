@@ -1,5 +1,9 @@
 # notes for script for the clip:
 
+Fommes providing tools to influencers → 
+ioncreasing their visibility, connecting them to new communities → 
+engaging them about how gender free language can improve their language and life →  communities experiment with language → organic change emerges while preserving linguistic identity→ 
+when a critical mass experiment, a change will happen
 
 animation scenartio:
 
@@ -32,10 +36,9 @@ title: till they find their way... to speak equality in their language.
 visual: certain letters remain, they giggle in the region, as if they sustain, they don't fade out. 
 
 
-
 Gender-biased language moving from academia to real-world action
 
- Fommes provides the tools for influencers to trigger change
+Fommes provides the tools for influencers to trigger change
 
 Gender-biased language moving from academia to real-world action
 
@@ -49,3 +52,7 @@ When enough end users/followers reach critical mass
 Change happens organically - they find ways to adapt language to their needs
 
 
+
+
+
+ 
