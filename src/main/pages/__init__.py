@@ -29,3 +29,7 @@ from .directory_serializer import *  # NOQA
 from .auth import *  # NOQAfrom .platform import *  # NOQA
 from .platform import *
 from .platform_serializer import *  # NOQA
+from .dev import *  # NOQA
+from .dev_serializer import *  # NOQA
+from .dev_index import *  # NOQA
+from .dev_index_serializer import *  # NOQA
