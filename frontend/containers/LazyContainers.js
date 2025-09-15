@@ -9,6 +9,8 @@ export default {
     BasePage: dynamic(() => import('./BasePage')),
     ContactPage: dynamic(() => import('./ContactPage')),
     CategoriesPage: dynamic(() => import('./CategoriesPage')),
+    DevPage: dynamic(() => import('./DevPage')),
+    DevIndexPage: dynamic(() => import('./DevIndexPage')),
     FictionaryPage: dynamic(() => import('./FictionaryPage')),
     FictionaryIndexPage: dynamic(() => import('./FictionaryIndexPage')),
     HomePage: dynamic(() => import('./HomePage')),
