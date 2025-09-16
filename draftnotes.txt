@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "add dev and dev index pages" "add dev and dev index pages"
+./.githooks/deploy-release.sh "modify devpage stream field and meta field" "modify devpage stream field and meta field"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "add dev and dev index pages, fix media max height, fix thumbnailgallery comps" "add dev and dev index pages, fix media max height, fix thumbnailgallery comps"
+../.githooks/deploy-release.sh "modify devpage stream field and meta field" "modify devpage stream field and meta field"
 
 
 docker-compose exec python python manage.py makemigrations

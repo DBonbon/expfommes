@@ -1,9 +1,10 @@
+# ./src/main/pages/dev.py
 from django.utils.translation import gettext_lazy as _
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtail.fields import RichTextField, StreamField
 from wagtail.admin.panels import FieldPanel
-from main.blocks.blocks import BodyBlock, AppMetaBlock
+from main.blocks.blocks import BodyBlock, AppMetaBlock, HomePageStoryBlock
 from django.db import models
 # Assuming you have an Author model, otherwise use get_parent or a CharField for author name
 from django.conf import settings
@@ -15,7 +16,7 @@ from .base import BasePage
 
 class DevPage(HeadlessPreviewMixin, BasePage):
     intro = models.CharField(max_length=255, blank=True, null=True)
-    body = StreamField(BodyBlock(), use_json_field=True, default=list, blank=True)
+    body = StreamField(HomePageStoryBlock(), use_json_field=True, default=list, blank=True)
     meta = StreamField(
         [("meta", AppMetaBlock())],
         use_json_field=True,
@@ -55,6 +56,8 @@ class DevPage(HeadlessPreviewMixin, BasePage):
                     return image
         return None
     
+    parent_page_types = ['DevIndexPage']
+
     extra_panels = BasePage.extra_panels
     serializer_class = "main.pages.DevPageSerializer"
 

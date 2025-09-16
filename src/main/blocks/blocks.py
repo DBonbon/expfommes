@@ -249,10 +249,24 @@ class ImageText(StructBlock):
         form_classname = "collapsible collapsed"
         label = "Image with Text"
 
+
+PROJECT_TYPE_CHOICES = [
+    ('app', 'Interactive Application'),
+    ('game', 'Educational Game'), 
+    ('quiz', 'Interactive Quiz'),
+    ('tool', 'Development Tool'),
+    ('media', 'Interactive Media'),
+    ('tutorial', 'Learning Tutorial'),
+    ('api', 'API/Service'),
+    ('experiment', 'Creative Experiment'),
+    ('art', 'Artistic Project'),
+    ('sport', 'Sport Project'),
+]
+
 class AppMetaBlock(StructBlock):
     start_date = DateBlock(required=False)
     release_date = DateBlock(required=False)
-    languages = ListBlock(CharBlock(), required=False)
+    technologies = ListBlock(CharBlock(), required=False)
     status = ChoiceBlock(choices=[
         ('in_development', 'In Development'),
         ('released', 'Released'),
@@ -262,7 +276,11 @@ class AppMetaBlock(StructBlock):
     # developers = ListBlock(SnippetChooserBlock(target_model='customuser.User'), required=False)
     # Otherwise:
     developers = ListBlock(CharBlock(label="Developer Name or Email"), required=False)
-    platforms = ListBlock(CharBlock(), required=False)
+    project_type = ChoiceBlock(
+        choices=PROJECT_TYPE_CHOICES,
+        required=False,
+        help_text="Type of project"
+    )
     version = CharBlock(required=False)
 
     class Meta:
