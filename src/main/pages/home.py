@@ -20,6 +20,17 @@ class HomePage(HeadlessPreviewMixin, BasePage):
         FieldPanel('body'),
     ]
     
+    subpage_types = [
+        'DevIndexPage',
+        'ArticleIndexPage',
+        'AuthorsPage',
+        'AboutPage',
+        'ContactPage',
+        'CategoriesPage',
+        'DirectoryPage',
+        'FictionaryIndexPage',
+        'PlatformPage',
+        ]
     extra_panels = BasePage.extra_panels
     serializer_class = "main.pages.HomePageSerializer"
 
