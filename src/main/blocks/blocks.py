@@ -825,7 +825,7 @@ class HomePageStoryBlock(StreamBlock):
     class Meta:
         block_counts={
             'hero': {'max_num': 1},
-            'teaser': {'max_num': 3},
+            'teaser': {'max_num': 6},
             'join_us': {'max_num': 1},  # Only one Join Us section per page
         }
 
