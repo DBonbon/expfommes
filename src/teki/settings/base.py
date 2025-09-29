@@ -32,6 +32,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django.contrib.sitemaps",
     "django.contrib.gis",
+    'django.contrib.sites',
     # Third party apps
     "wagtail.embeds",
     "wagtail.sites",
@@ -54,6 +55,9 @@ INSTALLED_APPS = [
     'rest_framework.authtoken',
     'corsheaders',
     #"storages",
+
+    #allauth
+    
 
     # Project specific apps
     "teki",
@@ -180,7 +184,6 @@ DEFAULT_FROM_EMAIL = get_env("DEFAULT_FROM_EMAIL", default='noreply@example.com'
 
 # Auth
 AUTH_USER_MODEL = "customuser.User"
-
 # Wagtail
 WAGTAIL_SITE_NAME = "Company-Project"
 WAGTAILIMAGES_IMAGE_MODEL = "customimage.CustomImage"
