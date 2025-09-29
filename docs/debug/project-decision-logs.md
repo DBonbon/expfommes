@@ -112,6 +112,23 @@
 - Verified admin interface can add/edit StreamField blocks post-migration
 
 
+
+```markdown
+## Decision #5 - homepage content  
+**Date**: 20252-09-29  
+**Context**: decision and design of the homepage content
+**Decision**: structure check "content/homepage-content.md  
+**Rationale**: Demonstrates strategic thinking without overwhelming detail 
+**Impact**: about page, and writing more details about the how it works and the long game 
+**Status**: consider iconbullets vs highlight comp for the blocks after the hero. 
+
+**Implementation Details:**
+
+```
+
+
+
+
 ## Decision Template
 
 ```markdown
@@ -126,3 +143,5 @@
 **Implementation Details:**
 [Technical details, commands used, files modified, etc.]
 ```
+
+

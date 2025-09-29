@@ -1,6 +1,224 @@
+structure:
+
+1. hero
+2. what you get
+3. video clip - how it works
+4. why this will work
+5. the long game
+6. standalonecta 
+
+
 hero:
 Line 1: "To spark the critical mass that makes gender-free language inevitable, worldwide"
 Line 2: "By empowering influencers with infrastructure that unites technology, awareness, and community action"
+
+
+hero: 
+
+header: Fommes
+sub-heading: Accelerate the transition to Gender-Equal Languages, worldwide
+intro:Complete creator platform for influencers to share, motivate, and inspire the organic transformation that makes people think and speak about women and men as truly equal—in mind and heart.
+
+cta: join-us
+
+what you get:
+header:Design your content the way you want
+subheadling:Bring your imagination, our tools are ready for you 
+
+
+there was also this option previously:
+
+{
+  "type": "icon_bullets",
+  "value": {
+    "heading": "Design your content the way you want",
+    "subHeading": "Bring your imagination, our tools are ready for you",
+    "iconBullets": [
+      {
+        "icon": {
+          "iconName": "photo",
+          "library": "hi2"
+        },
+        "heading": "Gallery Showcases",
+        "description": "Create stunning multi-image stories that flow exactly how you want"
+      },
+      {
+        "icon": {
+          "iconName": "document-text",
+          "library": "hi2"
+        },
+        "heading": "Interactive Articles", 
+        "description": "Write in-depth content with footnotes and references - like a personal magazine"
+      },
+      {
+        "icon": {
+          "iconName": "hashtag",
+          "library": "hi2"
+        },
+        "heading": "Smart Organization",
+        "description": "Tag and filter your content so fans can discover your best work instantly"
+      },
+      {
+        "icon": {
+          "iconName": "sparkles",
+          "library": "hi2"
+        },
+        "heading": "Any Format",
+        "description": "Video essays, photo stories, research pieces - you decide the format"
+      }
+    ]
+  }
+}
+
+intro: Professional content creation for any format, community engagement tools that build lasting relationships, language innovation labs for viral trends, and development sandboxes for custom solutions. Everything you need to expand your influence and shape how the world communicates.
+why this will work:
+
+"Why This Will Work" - Refined Strategy
+1. Market Understanding: Human Nature + Language Change
+Point: "Language changes only when people want it to change - we work with this reality, not against it"
+Evidence: We understand critical mass dynamics, avoid top-down imposition, and respect that speakers naturally prefer shorter, clearer communication
+2. Technical Sophistication: Motivation + Tools
+Point: "We solve the real problem: showing people why gender-free language benefits them personally"
+Evidence: Our platform provides concrete arguments (reduces confusion, improves communication, decreases conflict) with viral-ready content tools
+3. Adoption Mechanism: Influencer-Driven Spread
+Point: "Influencers create the critical mass needed for linguistic change"
+Evidence: Catchy, creative tools → engaged communities → viral actions → political/educational initiatives → widespread adoption
+4. Global Scalability: Inevitable Timeline
+Point: "Gender-free language isn't a question of 'if' but 'when'"
+Evidence: Historical linguistic evolution + modern communication speed + our systematic approach = accelerated change
+This transforms your deep thinking into four concrete, believable statements that show strategic depth without overwhelming detail.
+
+
+
+
+"The Long Game" section using multiple StreamField blocks that demonstrate serious institutional thinking.
+Section Structure:
+
+Headline Block: Sets the serious, institutional tone
+IconBullets Block: 4-phase roadmap with clear milestones
+Highlight Block: Economic sustainability explanation
+IconBullets Block: Governance and risk management
+
+Key Tesla/iPhone Elements:
+
+Concrete timelines (not vague "someday")
+Economic realism (self-funding, not grant-dependent)
+Risk acknowledgment (shows you've thought through challenges)
+Democratic principles (community-driven, not dictatorial)
+Technical sophistication (decentralized, resilient)
+
+This section transforms you from "passionate activist" to "serious institutional leader" - exactly what influential people want to see before they commit.
+
+[
+  {
+    "type": "headline",
+    "value": {
+      "heading": "Built to Last: From Movement to Institution",
+      "subHeading": "This isn't a startup experiment - it's a systematic approach to linguistic evolution",
+      "intro": "Real change requires institutional thinking. We've planned for the long term, considered the challenges, and built sustainable systems that will outlast trends and deliver lasting linguistic transformation."
+    }
+  },
+  {
+    "type": "icon_bullets", 
+    "value": {
+      "heading": "Strategic Roadmap",
+      "subHeading": "Clear phases from individual impact to global transformation",
+      "iconBullets": [
+        {
+          "icon": {
+            "iconName": "rocket-launch",
+            "library": "hi2"
+          },
+          "heading": "Phase 1: Foundation (0-2 years)",
+          "description": "Build core influencer network, prove viral content tools, establish platform credibility in key markets"
+        },
+        {
+          "icon": {
+            "iconName": "users",
+            "library": "hi2"
+          },
+          "heading": "Phase 2: Critical Mass (2-5 years)", 
+          "description": "Achieve adoption tipping point in major language communities, demonstrate measurable linguistic change"
+        },
+        {
+          "icon": {
+            "iconName": "academic-cap",
+            "library": "hi2"
+          },
+          "heading": "Phase 3: Integration (5-10 years)",
+          "description": "Educational system adoption, policy influence, institutional partnerships with governments and NGOs"
+        },
+        {
+          "icon": {
+            "iconName": "globe-alt",
+            "library": "hi2"
+          },
+          "heading": "Phase 4: New Reality (10+ years)",
+          "description": "Gender-free language becomes standard practice, platform evolves to support next linguistic innovations"
+        }
+      ]
+    }
+  },
+  {
+    "type": "highlight",
+    "value": {
+      "heading": "Sustainable Economics",
+      "description": "Self-funding through value creation, not dependence on grants or venture capital. Revenue from premium influencer tools, educational licensing, and institutional consulting. Network effects ensure growth: more influencers create more platform value, attracting more users in a virtuous cycle.",
+      "image_on_right": false
+    }
+  },
+  {
+    "type": "icon_bullets",
+    "value": {
+      "heading": "Governance & Risk Management", 
+      "subHeading": "Democratic evolution with strategic safeguards",
+      "iconBullets": [
+        {
+          "icon": {
+            "iconName": "user-group",
+            "library": "hi2"
+          },
+          "heading": "Community Governance",
+          "description": "Influencer council represents major language zones, community votes guide platform evolution, open protocols ensure democratic development"
+        },
+        {
+          "icon": {
+            "iconName": "shield-check",
+            "library": "hi2"
+          },
+          "heading": "Cultural Resistance Planning",
+          "description": "Gradual, respectful approach to sensitive markets, local partnership strategies, cultural adaptation frameworks"
+        },
+        {
+          "icon": {
+            "iconName": "arrow-trending-up",
+            "library": "hi2"
+          },
+          "heading": "Competition Strategy",
+          "description": "Open-source advantage over tech giants, community loyalty through genuine value, pivot readiness if adoption challenges arise"
+        },
+        {
+          "icon": {
+            "iconName": "cog-6-tooth",
+            "library": "hi2"
+          },
+          "heading": "Technical Resilience",
+          "description": "Decentralized architecture, multiple revenue streams, sustainable business model independent of external funding cycles"
+        }
+      ]
+    }
+  }
+]
+
+
+standalone cta:
+
+header:Without Language That Speaks Equality, We'll Never Achieve It.
+sub-header:We need you. The tools are ready. The moment is now.
+
+intro: It's 2025. Gendered language perpetuates bias against women and limits how we all think. We provide the tools and platform to create content, express your creativity, and amplify your reach. Ready to use, now. Join us and meet the time as it seeks us.
+
+cta:Start Creating Today
 
 opportunity:
 

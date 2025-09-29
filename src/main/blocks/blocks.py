@@ -323,11 +323,54 @@ class TeaserBlock(blocks.StructBlock):
     heading = blocks.CharBlock(required=True, help_text="Teaser title")
     sub_heading = blocks.CharBlock(required=False, help_text="Teaser subtitle")
     image = CustomImageChooserBlock(required=False, help_text="Optional teaser image")
-    link = blocks.URLBlock(required=False, help_text="Optional link for more details")
+    link_page = blocks.PageChooserBlock(required=False, help_text="Internal page link")
+    link_url = blocks.URLBlock(required=False, help_text="External URL link")
+
+    def get_api_representation(self, value, context=None):
+        """
+        Custom API representation that returns the actual URL instead of page ID
+        """
+        final_link = None
+        
+        if value.get('link_url'):
+            final_link = value.get('link_url')
+        elif value.get('link_page'):
+            page = value.get('link_page')
+            try:
+                final_link = page.get_url() if page else None
+            except (AttributeError, TypeError):
+                final_link = None
+        
+        # Handle image serialization properly
+        image_data = None
+        if value.get('image'):
+            # Call CustomImageChooserBlock's get_api_representation directly
+            image_block = CustomImageChooserBlock()
+            image_data = image_block.get_api_representation(value.get('image'), context)
+        
+        return {
+            'title': value.get('heading', ''),
+            'subtitle': value.get('sub_heading', ''),
+            'image': image_data,
+            'link': final_link,
+        }
 
     class Meta:
+        form_classname = "collapsible collapsed"
         icon = "placeholder"
         label = "Teaser"
+
+class ToolsShowcaseBlock(blocks.StructBlock):
+    """Block for horizontal showcase of tool teasers with header"""
+    heading = blocks.CharBlock(required=False, help_text="Main heading for tools section")
+    sub_heading = blocks.CharBlock(required=False, help_text="Subheading for tools section")
+    intro = blocks.TextBlock(required=False, help_text="Introductory text")
+    tools = blocks.ListBlock(TeaserBlock(), help_text="List of tool teasers to showcase")
+
+    class Meta:
+        form_classname = "collapsible collapsed"
+        icon = "grip"
+        label = "Tools Showcase"
 
 class HeroBlock(blocks.StructBlock):
     heading = blocks.CharBlock(required=False)
@@ -771,6 +814,7 @@ class HomePageStoryBlock(StreamBlock):
     teaser = TeaserBlock(required=False)
     standalone_cta = StandaloneCTABlock(required=False)
     icon_bullets = IconBulletsBlock(required=False)
+    tools_showcase = ToolsShowcaseBlock(required=False)     
     logos = LogoGridBlock(required=False)
     video = VideoBlock(required=False)      # Uploaded videos only
     embed = EmbedBlock(required=False)      # Add this line for YouTube/Vimeo  

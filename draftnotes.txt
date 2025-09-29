@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "add standaloneCta style" "add standaloneCta style"
+./.githooks/deploy-release.sh "ToolsShowcase" "ToolsShowcase"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "add standaloneCta style" "add standaloneCta style"
+../.githooks/deploy-release.sh "ToolsShowcase" "ToolsShowcase"
 
 
 docker-compose exec python python manage.py makemigrations
