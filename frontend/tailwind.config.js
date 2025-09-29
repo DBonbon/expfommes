@@ -23,6 +23,7 @@ module.exports = {
       colors: {
         primary: '#f07636',        // Dark red - brand, menu hover, CTA buttons
         secondary: '#af78b0',      // Light green - logo bg, links, footer bg
+        tertiary: '#f89764',       // Light yellow - highlights, accents
         accent: '#f8a4f9',         // Medium green - icon hover, secondary hover
         neutralLight: '#F5F5F5',   // Light grey backgrounds
         neutralDark: '#4A4A4A',    // Dark grey text

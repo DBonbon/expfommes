@@ -1,9 +1,29 @@
 # notes for script for the clip:
 
 Fommes providing tools to influencers → 
-ioncreasing their visibility, connecting them to new communities → 
+increasing their visibility, connecting them to new communities → 
 engaging them about how gender free language can improve their language and life →  communities experiment with language → organic change emerges while preserving linguistic identity→ 
 when a critical mass experiment, a change will happen
+
+
+Fommes providing tools to influencers, like you
+
+
+
+so this is what i stated in my video clip i created, it's not yet in the homepage: fommes provides tools to influencers like you, so you can grow your influence and connect with communities worldwide. and use the influence to show how gender free language can improves their lives. your communities start experimenting find words that truly express their needs, this organic search spreads preserving linguistic identity while embracing change, at critical mass, these experiments, become inevitable linguistic reality. 
+
+
+Your voice make them feel how gender free language 
+improves their language and life
+
+when communities are engagted, they start to explore 
+how to design their language to express their needs. 
+
+An organic change emerges, 
+while preserving lignuistic identify. 
+
+When a critical mass experiment, a change will happen. 
+
 
 animation scenartio:
 

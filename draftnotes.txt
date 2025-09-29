@@ -1,11 +1,26 @@
-./.githooks/deploy-release.sh "modify devpage stream field and meta field" "modify devpage stream field and meta field"
+./.githooks/deploy-release.sh "add standaloneCta" "add standaloneCta"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "modify devpage stream field and meta field" "modify devpage stream field and meta field"
+../.githooks/deploy-release.sh "add standaloneCta" "add standaloneCta"
 
 
 docker-compose exec python python manage.py makemigrations
 docker-compose exec python python manage.py migrate
+
+
+first: 
+    login as root:
+
+    docker-compose exec --user root python bash
+
+    then chqnge permissions:
+    chown -R app:app /home/app/venv
+    exit
+    
+    login as app user:
+    docker-compose exec python bash
+    pip install django-extensions
+
 
 
 # settings.py
@@ -18,6 +33,10 @@ EMAIL_USE_TLS = True     # True for 587; use EMAIL_USE_SSL=True for 465
 DEFAULT_FROM_EMAIL = "contact@fommes.org"
 
 namecheap password: T4rl
+
+
+
+
 
 
 run test for email:

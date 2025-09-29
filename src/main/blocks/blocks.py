@@ -411,6 +411,10 @@ class HeroBlock(blocks.StructBlock):
     
 class StandaloneCTABlock(blocks.StructBlock):
     
+    heading = blocks.CharBlock(required=False)
+    sub_heading = blocks.CharBlock(required=False)
+    intro = blocks.TextBlock(required=False, help_text="Short descriptive text")
+    cta = CTABlock(required=False, group="Call to action")
     button_style = blocks.ChoiceBlock(
         choices=[
             ("primary", "Primary Button"),

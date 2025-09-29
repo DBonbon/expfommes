@@ -19,3 +19,4 @@ wagtailmedia
 boto3
 django-storages
 googletrans==4.0.0rc1
+django-allauth
