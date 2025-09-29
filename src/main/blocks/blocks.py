@@ -426,9 +426,8 @@ class StandaloneCTABlock(blocks.StructBlock):
         help_text="Style of the CTA button")
 
     class Meta:
-        icon = "bullhorn"
+        form_classname = "collapsible collapsed"
         label = "Standalone CTA"
-
 
 class CodeBlock(StructBlock):
     """
