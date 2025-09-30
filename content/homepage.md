@@ -220,6 +220,53 @@ intro: It's 2025. Gendered language perpetuates bias against women and limits ho
 
 cta:Start Creating Today
 
+
+
+
+{
+  "type": "icon_bullets",
+  "value": {
+    "heading": "Design your content the way you want",
+    "subHeading": "Bring your imagination, our tools are ready for you",
+    "iconBullets": [
+      {
+        "icon": {
+          "iconName": "photo",
+          "library": "hi2"
+        },
+        "heading": "Gallery Showcases",
+        "description": "Create stunning multi-image stories that flow exactly how you want"
+      },
+      {
+        "icon": {
+          "iconName": "document-text",
+          "library": "hi2"
+        },
+        "heading": "Interactive Articles", 
+        "description": "Write in-depth content with footnotes and references - like a personal magazine"
+      },
+      {
+        "icon": {
+          "iconName": "hashtag",
+          "library": "hi2"
+        },
+        "heading": "Smart Organization",
+        "description": "Tag and filter your content so fans can discover your best work instantly"
+      },
+      {
+        "icon": {
+          "iconName": "sparkles",
+          "library": "hi2"
+        },
+        "heading": "Any Format",
+        "description": "Video essays, photo stories, research pieces - you decide the format"
+      }
+    ]
+  }
+}
+
+
+
 opportunity:
 
 The opportunity is here: make gender-free language a reality. Move from theory to practice. Treat gendered language as the fundamental problem it is—with tangible, real-world consequences—not as a niche academic concern.
