@@ -267,6 +267,7 @@ LOGGING = {
 # Frontend URL for email links
 FRONTEND_URL = get_env("FRONTEND_URL", default='http://localhost:8081')
 # Add these to your Django settings
+CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOWED_ORIGINS = get_env("CORS_ALLOWED_ORIGINS", default="http://localhost:8081,http://localhost:3000").split(",")
 
 # CSRF settings

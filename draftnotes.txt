@@ -1,4 +1,4 @@
-./.githooks/deploy-release.sh "ToolsShowcase" "ToolsShowcase"
+./.githooks/deploy-release.sh "CORS_ALLOW_CREDENTIALS = True" "CORS_ALLOW_CREDENTIALS = True"
 
 and if from the frontend :
 ../.githooks/deploy-release.sh "ToolsShowcase" "ToolsShowcase"
