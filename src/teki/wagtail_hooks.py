@@ -49,20 +49,3 @@ def register_underscore_feature(features):
     # Add the feature to the default set of rich text features
     if feature_name not in features.default_features:
         features.default_features.append(feature_name)
-
-ICON_PICKER_URL = getattr(
-    settings,
-    "ICON_PICKER_URL",
-    "https://teki0.org/tools/icon-picker",  # change to your frontend
-)
-
-@hooks.register("register_admin_menu_item")
-def register_icon_picker_menu_item():
-    # icon_name can be any Wagtail icon (e.g. 'search', 'link-external', 'pick')
-    return MenuItem(
-        "Icon Picker",
-        ICON_PICKER_URL,
-        icon_name="search",
-        order=10000,
-        attrs={"target": "_blank", "rel": "noopener"},
-    )

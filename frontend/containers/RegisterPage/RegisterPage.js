@@ -80,7 +80,7 @@ class RegisterPage extends PureComponent {
         
         // Redirect to login after success
         setTimeout(() => {
-          window.location.href = '/login';
+          window.location.href = '/auth/login';
         }, 2000);
       } else {
         const errorData = await response.json();
@@ -235,7 +235,7 @@ class RegisterPage extends PureComponent {
 
         <div className={styles.footer}>
           <p>
-            Already have an account? <Link href="/login" className={styles.link}>Sign In</Link>
+            Already have an account? <Link href="/auth/login" className={styles.link}>Sign In</Link>
           </p>
         </div>
       </div>

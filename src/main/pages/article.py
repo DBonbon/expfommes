@@ -3,13 +3,12 @@ from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtail.admin.panels import FieldPanel, InlinePanel, MultiFieldPanel, FieldRowPanel
 from wagtail.fields import RichTextField, StreamField
-from wagtail.models import PageManager
-from wagtail_headless_preview.models import HeadlessPreviewMixin
+from wagtail.images import get_image_model
+from wagtail.images.models import Image
 from main.blocks.blocks import BodyBlock
 from .base import BasePage
 from django.db import models
 from modelcluster.fields import ParentalManyToManyField, ParentalKey
-from wagtail.fields import RichTextField, StreamField
 import datetime
 from wagtail.search import index
 from taggit.models import Tag as TaggitTag
@@ -25,46 +24,163 @@ from django_extensions.db.fields import AutoSlugField
 class ArticlePage(HeadlessPreviewMixin, BasePage):
     parent_page_types = ['AuthorPage']
     subpage_types = []
-
+    
     intro = RichTextField(blank=True, null=True, verbose_name=_("Intro"))
     body = StreamField(BodyBlock(), use_json_field=True, default=list)
+    
+    # New cover_image field
+    cover_image = models.ForeignKey(
+        'wagtailimages.Image',
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name='+',
+        help_text=_("Optional cover image. Used on article index page if no images are found in the article body.")
+    )
+    
     tags = ClusterTaggableManager(through="ArticlePageTag", blank=True)
-    language = models.CharField(max_length=10,
-                                choices=settings.LANGUAGES,
-                                default=settings.LANGUAGE_CODE)
+    language = models.CharField(
+        max_length=10,
+        choices=settings.LANGUAGES,
+        default=settings.LANGUAGE_CODE
+    )
     post_date = models.DateTimeField(
-        verbose_name="Article date", default=datetime.datetime.today)
-
+        verbose_name="Article date", 
+        default=datetime.datetime.today
+    )
+    
     content_panels = BasePage.content_panels + [
         FieldPanel("intro"),
         FieldPanel('body'),
+        FieldPanel('cover_image'),  # Add cover_image to content panels
         FieldPanel('language', help_text='original language of the article'),
         InlinePanel("categories", label="Select from Fommes predefined categories"),
         FieldPanel("tags"),
         InlinePanel('footnotes', label='Footnotes'),
     ]
-
+    
     settings_panels = Page.settings_panels + [
         FieldPanel("post_date"),
     ]
-
+    
     search_fields = Page.search_fields + [
         index.SearchField('title'),
         index.SearchField('intro'),
     ]
-
+    
     extra_panels = BasePage.extra_panels
     serializer_class = "main.pages.ArticlePageSerializer"
-
     objects: PageManager
-
+    
+    def get_first_image(self):
+        """
+        Returns the first image found in the article body, or cover_image as fallback.
+        Returns a dictionary with image data, or None if no image is found.
+        """
+        # First, try to find an image in the body StreamField
+        for block in self.body:
+            if block.block_type == 'image_text':
+                image = block.value.get('image')
+                if image:
+                    return {
+                        'url': image.file.url,
+                        'alt': getattr(image, 'alt', ''),
+                        'title': getattr(image, 'title', ''),
+                        'width': image.width,
+                        'height': image.height
+                    }
+            
+            elif block.block_type == 'image_carousel':
+                if block.value and len(block.value) > 0:
+                    image = block.value[0]
+                    if image:
+                        return {
+                            'url': image.file.url,
+                            'alt': getattr(image, 'alt', ''),
+                            'title': getattr(image, 'title', ''),
+                            'width': image.width,
+                            'height': image.height
+                        }
+            
+            elif block.block_type == 'thumbnail_gallery':
+                if block.value and len(block.value) > 0:
+                    image = block.value[0]
+                    if image:
+                        return {
+                            'url': image.file.url,
+                            'alt': getattr(image, 'alt', ''),
+                            'title': getattr(image, 'title', ''),
+                            'width': image.width,
+                            'height': image.height
+                        }
+            
+            elif block.block_type == 'feature_block':
+                image = block.value.get('image')
+                if image:
+                    return {
+                        'url': image.file.url,
+                        'alt': getattr(image, 'alt', ''),
+                        'title': getattr(image, 'title', ''),
+                        'width': image.width,
+                        'height': image.height
+                    }
+            
+            elif block.block_type == 'hero':
+                image = block.value.get('image')
+                if image:
+                    return {
+                        'url': image.file.url,
+                        'alt': getattr(image, 'alt', ''),
+                        'title': getattr(image, 'title', ''),
+                        'width': image.width,
+                        'height': image.height
+                    }
+            
+            elif block.block_type == 'highlight':
+                image = block.value.get('image')
+                if image:
+                    return {
+                        'url': image.file.url,
+                        'alt': getattr(image, 'alt', ''),
+                        'title': getattr(image, 'title', ''),
+                        'width': image.width,
+                        'height': image.height
+                    }
+            
+            elif block.block_type == 'teaser':
+                image = block.value.get('image')
+                if image:
+                    return {
+                        'url': image.file.url,
+                        'alt': getattr(image, 'alt', ''),
+                        'title': getattr(image, 'title', ''),
+                        'width': image.width,
+                        'height': image.height
+                    }
+        
+        # If no image found in body, use cover_image as fallback
+        if self.cover_image:
+            return {
+                'url': self.cover_image.file.url,
+                'alt': getattr(self.cover_image, 'alt', ''),
+                'title': getattr(self.cover_image, 'title', ''),
+                'width': self.cover_image.width,
+                'height': self.cover_image.height
+            }
+        
+        # No image found at all
+        return None
+    
     class Meta:
         verbose_name = _("Article")
 
-#Tags
+# Tags
 class ArticlePageTag(TaggedItemBase):
-    content_object = ParentalKey('ArticlePage', on_delete=models.CASCADE, related_name='tagged_items')
-
+    content_object = ParentalKey(
+        'ArticlePage', 
+        on_delete=models.CASCADE, 
+        related_name='tagged_items'
+    )
 
 @register_snippet
 class Tag(TaggitTag):
@@ -82,10 +198,9 @@ class ArticlePageCategory(models.Model):
         on_delete=models.CASCADE,
         related_name="post_pages"
     )
-
     panels = [
         FieldPanel("category"),
     ]
-
+    
     class Meta:
         unique_together = ("page", "category")

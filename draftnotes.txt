@@ -1,13 +1,13 @@
-./.githooks/deploy-release.sh "CORS_ALLOW_CREDENTIALS = True" "CORS_ALLOW_CREDENTIALS = True"
+./.githooks/deploy-release.sh "adding data and styling to author_page and intiail arrangemetn  of authors page" "adding data and styling to author_page and intiail arrangemetn  of authors page"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "ToolsShowcase" "ToolsShowcase"
+../.githooks/deploy-release.sh "adding data and styling to author_page and intiail arrangemetn  of authors pagen" "adding data and styling to author_page and intiail arrangemetn  of authors pagen"
 
 
 docker-compose exec python python manage.py makemigrations
 docker-compose exec python python manage.py migrate
 
-
+docker-compose exec python python manage.py makemigrations && docker-compose exec python python manage.py migrate
 first: 
     login as root:
 
@@ -21,9 +21,11 @@ first:
     docker-compose exec python bash
     pip install django-extensions
 
-
+docker-compose exec db psql -U postgres -d postgres
+<_db_name>
 
 # settings.py
+
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 EMAIL_HOST = "mail.privateemail.com"
 EMAIL_PORT = 587           # or 465 with SSL
@@ -214,3 +216,7 @@ from main.pages.home_serializer import HomePageSerializer
 page = Page.objects.get(slug="home", live=True).specific
 serializer = HomePageSerializer(page)
 print(serializer.data)
+
+cairosvg.svg2png(url='images/collaboration.svg', write_to='images/collaboration.png')
+
+cairosvg.svg2png(url='collaboration.svg', write_to='collaboration.png')
