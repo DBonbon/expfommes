@@ -126,7 +126,77 @@
 
 ```
 
+## Decision #6 - Icon picker adjustment
+**Date**: 2025-09-30
+**Context**:   
 
+✅ Removed the unused icon picker menu item from hooks.py
+✅ Simplified IconBlock to just icon_name field
+✅ Added a clickable link to react-icons.github.io in the help text
+✅ Kept your frontend BaseIcon.js working as-is
+
+The user workflow is now super clean:
+
+Click the link in the help text
+Find and copy icon name (e.g., FaRocket)
+Paste it into the field
+Frontend handles the rest automatically
+
+## Decision #7 - Implement Author Profile System with User Linking
+**Date**:2025-10-01
+Context: The Fommes platform needed to connect AuthorPages to user accounts to display author biographical information (username, display name, photo, additional information) on both individual author pages and in article listings. Additionally, we needed to retrieve all articles written by each author for display on their author page.
+Decision: Implemented a user linking system on AuthorPage with methods to retrieve user info and author's articles, exposed through API serializers for frontend consumption.
+Rationale:
+
+Separates content management (AuthorPage in Wagtail) from authentication (User model)
+Allows authors to have rich profile pages with biographical data
+Enables consistent author display across article index and individual author pages
+Maintains flexibility by making user linking optional (null=True, blank=True)
+
+Impact:
+
+Author pages can now display user profile information
+Article serializers expose author data with consistent fields across both ArticleIndexPage and AuthorPage
+Frontend can render author cards with photos, bios, and article listings
+API endpoints provide complete author information including all their published articles
+ 
+## Status: Completed
+Implementation Details:
+
+## Files Modified:
+1. AuthorPage Model (main/pages/author.py):
+2. 2. AuthorPageSerializer (main/pages/author_serializer.py):
+
+## Decision # 8dticle Index Locale Filtering Bug Fix
+**Date**:2025-10-01
+## Context:#The ArticleIndexPage was displaying all articles across all locales instead of filtering by the current language. For example, French articles appeared on the English stories page and vice versa.
+
+## Decision: Added locale filtering to ArticleIndexPageSerializer to only return articles matching the parent page's locale.
+Rationale:
+
+Users should only see articles in the language they're browsing
+Maintains proper content isolation between language versions
+Improves user experience by eliminating irrelevant content
+Aligns with Wagtail's i18n best practices
+
+## Impact:
+
+Article index pages now correctly show only articles in the current locale
+Article counts in subtitles are accurate per language
+Prevents confusion from mixed-language content
+Frontend can confidently display locale-specific article lists
+
+## Status: Completed
+Implementation Details:
+File Modified: main/pages/article_index_serializer.py
+
+## Decision #9 bug onetoone field in authorpage
+**Date**:2025-10-01
+## bug Note: OneToOneField vs ForeignKey Issue
+During implementation, we encountered a redirect-to-blank-page bug when publishing new AuthorPages. Investigation revealed that using OneToOneField for the user relationship caused silent validation failures during the post-publish redirect phase.
+Root Cause: The OneToOneField's unique constraint validation was failing silently when multiple author pages existed with user_id=NULL, preventing proper redirect after save.
+Resolution Options:
+Option A: Use ForeignKey (Current Implementation - Recommended)
 
 
 ## Decision Template

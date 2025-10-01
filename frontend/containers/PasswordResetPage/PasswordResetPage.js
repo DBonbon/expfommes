@@ -171,7 +171,7 @@ class PasswordResetPage extends PureComponent {
 
         <div className={styles.footer}>
           <p>
-            Remember your password? <Link href="/login" className={styles.link}>Sign In</Link>
+            Remember your password? <Link href="/auth/login" className={styles.link}>Sign In</Link>
           </p>
           <p>
             Don't have an account? <Link href="/register" className={styles.link}>Register</Link>

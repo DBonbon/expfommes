@@ -136,17 +136,23 @@ if not EMAIL_HOST_PASSWORD:
 if not DEFAULT_FROM_EMAIL:
     DEFAULT_FROM_EMAIL = 'noreply@example.com'
 
-# S3 media storage
-# DEFAULT_FILE_STORAGE = "storages.backends.s3boto3.S3Boto3Storage"
+# S3 media storage - MODERN DJANGO 4.2+ SYNTAX
+STORAGES = {
+    "default": {
+        "BACKEND": "storages.backends.s3boto3.S3Boto3Storage",
+    },
+    "staticfiles": {
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+    },
+}
 
+# Keep all your existing AWS settings
 AWS_STORAGE_BUCKET_NAME = get_env("AWS_STORAGE_BUCKET_NAME", required=True)
 AWS_S3_REGION_NAME = get_env("AWS_S3_REGION_NAME", default="eu-north-1")
 AWS_S3_ADDRESSING_STYLE = "virtual"
 AWS_S3_FILE_OVERWRITE = False
 AWS_DEFAULT_ACL = None
 AWS_QUERYSTRING_AUTH = False
-
-# Optional: Set MEDIA_URL for S3
 MEDIA_URL = f"https://{AWS_STORAGE_BUCKET_NAME}.s3.{AWS_S3_REGION_NAME}.amazonaws.com/"
 
 for var in ["AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_STORAGE_BUCKET_NAME"]:

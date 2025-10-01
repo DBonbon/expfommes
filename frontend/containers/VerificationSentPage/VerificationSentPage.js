@@ -209,7 +209,7 @@ class VerificationSentPage extends PureComponent {
 
         <div className={styles.footer}>
           <p>
-            Already verified? <Link href="/login" className={styles.link}>Sign In</Link>
+            Already verified? <Link href="/auth/login" className={styles.link}>Sign In</Link>
           </p>
           <p>
             Need help? <Link href="/contact" className={styles.link}>Contact Support</Link>

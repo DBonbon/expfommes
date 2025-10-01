@@ -124,7 +124,7 @@ class EmailVerificationPage extends PureComponent {
               <p>Your email address has been confirmed. You can now access all features of your account.</p>
               
               <div className={styles.actions}>
-                <Link href="/login" className={styles.button}>
+                <Link href="/auth/login" className={styles.button}>
                   Continue to Sign In
                 </Link>
               </div>
@@ -166,7 +166,7 @@ class EmailVerificationPage extends PureComponent {
             Need help? <Link href="/contact" className={styles.link}>Contact Support</Link>
           </p>
           <p>
-            Back to <Link href="/login" className={styles.link}>Sign In</Link>
+            Back to <Link href="/auth/login" className={styles.link}>Sign In</Link>
           </p>
         </div>
       </div>

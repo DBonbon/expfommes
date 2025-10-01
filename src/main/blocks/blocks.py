@@ -201,21 +201,23 @@ class OptionalCTABlock(CTABlock):
 
 class IconBlock(blocks.StructBlock):
     """Block to store icon data for frontend rendering."""
-    icon_name = blocks.CharBlock(required=False, help_text="Enter icon name (e.g., rocket, home, star)")
-    library = blocks.ChoiceBlock(
-        choices=[
-            ("fa", "FontAwesome"),
-            ("hero", "Heroicons"),
-            ("material", "Material Icons"),
-        ],
-        required=False,
-        help_text="Select the icon library"
+    
+    icon_name = blocks.CharBlock(
+        required=True,
+        max_length=100,
+        help_text=(
+            'Find and copy the full icon name from: '
+            '<a href="https://react-icons.github.io/react-icons/" target="_blank" rel="noopener noreferrer">'
+            'React Icons Library</a> '
+            '(e.g., FaRocket, HiHome, MdStar, AiFillHeart)'
+        ),
+        label="Icon Name"
     )
-
+    
     class Meta:
+        icon = "pick"
         override_translatable_fields = [
             SynchronizedField("icon_name"),
-            SynchronizedField("library"),
         ]
         
 SPEECH_TYPES = (

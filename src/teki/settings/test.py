@@ -28,3 +28,4 @@ TEMPLATES[0]["OPTIONS"]["loaders"] = [  # type: ignore[index]
 ]
 LOGGING: Dict[str, Any] = {}
 TEST_RUNNER = "teki.test_runner.PytestTestRunner"
+WAGTAILADMIN_BASE_URL = 'http://teki0.org.test:8082'

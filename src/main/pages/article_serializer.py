@@ -22,7 +22,7 @@ class ArticlePageSerializer(BasePageSerializer):
     categories = CategoryField()
     children = serializers.SerializerMethodField()
     footnotes = serializers.SerializerMethodField()
-    first_image = serializers.SerializerMethodField()  # Add first image field
+    first_image = serializers.SerializerMethodField()
     
     class Meta:
         model = ArticlePage
@@ -33,63 +33,12 @@ class ArticlePageSerializer(BasePageSerializer):
             "tags",
             "categories",
             "footnotes",
-            "first_image",  # Add to fields
+            "first_image",
         ]
     
     def get_first_image(self, obj):
-        """Extract the first image from the article's StreamField body"""
-        for block in obj.body:
-            # Check image_text block
-            if block.block_type == 'image_text':
-                image = block.value.get('image')
-                if image:
-                    return {
-                        'url': image.file.url,
-                        'alt': getattr(image, 'alt', ''),
-                        'title': getattr(image, 'title', ''),
-                        'width': image.width,
-                        'height': image.height
-                    }
-            
-            # Check image_carousel block (first image in list)
-            elif block.block_type == 'image_carousel':
-                if block.value and len(block.value) > 0:
-                    image = block.value[0]  # First image in carousel
-                    if image:
-                        return {
-                            'url': image.file.url,
-                            'alt': getattr(image, 'alt', ''),
-                            'title': getattr(image, 'title', ''),
-                            'width': image.width,
-                            'height': image.height
-                        }
-            
-            # Check thumbnail_gallery block (first image in list)
-            elif block.block_type == 'thumbnail_gallery':
-                if block.value and len(block.value) > 0:
-                    image = block.value[0]  # First image in gallery
-                    if image:
-                        return {
-                            'url': image.file.url,
-                            'alt': getattr(image, 'alt', ''),
-                            'title': getattr(image, 'title', ''),
-                            'width': image.width,
-                            'height': image.height
-                        }
-            
-            # Check feature_block
-            elif block.block_type == 'feature_block':
-                image = block.value.get('image')
-                if image:
-                    return {
-                        'url': image.file.url,
-                        'alt': getattr(image, 'alt', ''),
-                        'title': getattr(image, 'title', ''),
-                        'width': image.width,
-                        'height': image.height
-                    }
-        
-        return None  # No image found - frontend can use background color
+        """Use the ArticlePage's get_first_image method"""
+        return obj.get_first_image()
     
     def get_children(self, obj):
         """ Returns the child pages of the article page """
