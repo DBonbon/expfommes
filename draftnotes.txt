@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "adding data and styling to author_page and intiail arrangemetn  of authors page" "adding data and styling to author_page and intiail arrangemetn  of authors page"
+./.githooks/deploy-release.sh "authors page set up data and style" "authors page set up data and style"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "adding data and styling to author_page and intiail arrangemetn  of authors pagen" "adding data and styling to author_page and intiail arrangemetn  of authors pagen"
+../.githooks/deploy-release.sh "authors page set up data and style" "authors page set up data and style"
 
 
 docker-compose exec python python manage.py makemigrations
@@ -218,5 +218,3 @@ serializer = HomePageSerializer(page)
 print(serializer.data)
 
 cairosvg.svg2png(url='images/collaboration.svg', write_to='images/collaboration.png')
-
-cairosvg.svg2png(url='collaboration.svg', write_to='collaboration.png')

@@ -198,6 +198,32 @@ Root Cause: The OneToOneField's unique constraint validation was failing silentl
 Resolution Options:
 Option A: Use ForeignKey (Current Implementation - Recommended)
 
+## Decision #10 - Reusable UserInfoCard Component for Author Display
+**Date**: 2025-10-02  
+**Context**: We needed to display author information in multiple contexts: as a gallery grid on the AuthorsPage and as a profile header on individual AuthorPages. The initial approach created context-specific components, but this violated the DRY (Don't Repeat Yourself) principle and our design system's focus on systematic, reusable classes.
+
+**Decision**: Create a single, flexible `UserInfoCard` component that:
+- Accepts props to control behavior (maxBioLength, showUsername, avatarSize)
+- Uses only existing design system classes (card, title-3, grid-3, mb-*, text-*)
+- Works seamlessly in different layout contexts through composition
+- Leverages the existing BaseAvatar component for consistency
+
+**Rationale**: 
+1. **Systematic Design**: Our design-system.css already provides comprehensive grid, card, typography, and spacing systems. Creating new special-case classes would duplicate functionality and increase maintenance burden.
+2. **Single Source of Truth**: One component means one place to maintain user info display logic and styling.
+3. **Flexibility Through Props**: Rather than creating variants with separate CSS classes, we control behavior through component props (e.g., avatarSize="lg" for grids vs avatarSize="xl" for profiles).
+4. **Minimal CSS Addition**: Only 3 lines of CSS needed for the hover interaction (linked card title color change), everything else uses existing system classes.
+5. **Future Scalability**: The same component can be reused for comment author displays, contributor lists, team pages, etc., just by adjusting props.
+
+**Impact**: 
+- **Components**: UserInfoCard can be used across AuthorsPage, AuthorPage, and future contexts requiring user info display
+- **CSS**: Design system remains lean - only added hover effect for linked cards
+- **Maintenance**: Changes to user info display logic happen in one component
+- **API Contract**: Serializers provide userInfo object that component consumes consistently
+- **Performance**: No CSS bloat from duplicate or overly-specific classes
+
+**Status**: Completed
+
 
 ## Decision Template
 
