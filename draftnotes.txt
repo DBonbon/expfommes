@@ -1,7 +1,7 @@
 ./.githooks/deploy-release.sh "Add user registration system - set up signals to create user page and configure permissions" "Add user registration system - set up signals to create user page and configure permissions"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "commit text" "commit text"
+../.githooks/deploy-release.sh "Fix component styling - standardize typography, remove excessive padding/margins, restore carousel functionality" "Fix component styling - standardize typography, remove excessive padding/margins, restore carousel functionality"
 
 
 docker-compose exec python python manage.py makemigrations
