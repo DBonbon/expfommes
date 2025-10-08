@@ -20,7 +20,7 @@ class FictionaryIndexPage(HeadlessPreviewMixin, BasePage):
         FieldPanel('body'),
     ]
 
-    parent_page_types = ['HomePage']
+    parent_page_types = ['HomePage', 'DevIndexPage']
     subpage_types = ['FictionaryPage']
 
     extra_panels = BasePage.extra_panels

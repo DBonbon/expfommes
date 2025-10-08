@@ -15,6 +15,7 @@ from main.views.page_not_found import PageNotFoundView
 from nextjs.api import api_router
 from django.conf.urls.i18n import i18n_patterns
 from wagtail_footnotes import urls as footnotes_urls
+from main.views.explorer_nav import explorer_nav
 
 handler404 = PageNotFoundView.as_view()
 handler500 = error_500_view
@@ -64,6 +65,7 @@ urlpatterns += [
     path("wt/sentry-debug/", trigger_error),
     path(settings.ADMIN_URL, admin.site.urls),
     path("wt/api/nextjs/v1/", api_router.urls),
+    path("wt/cms/explorer-nav/", explorer_nav, name='wagtailadmin_explorer_nav'),
     path("wt/cms/", include(wagtailadmin_urls)),
     path("wt/documents/", include(wagtaildocs_urls)),
     path("wt/sitemap.xml", sitemap, name="sitemap"),

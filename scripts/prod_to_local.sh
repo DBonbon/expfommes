@@ -1,5 +1,5 @@
 #!/bin/bash
-#
+# scripts/prod_to_local.sh
 # Syncs database and media files from remote server
 set -e
 

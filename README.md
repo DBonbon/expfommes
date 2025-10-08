@@ -1,8 +1,8 @@
- c# fommes
-
+# fommes
 
 ## Index
 
+- [Living Memory System](#living-memory-system)
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [Where to go from here?](#where-to-go-from-here)
@@ -15,6 +15,22 @@
 - [FAQ](#faq)
 - [Contributing](#contributing)
 - [License](#license)
+
+## Living Memory System
+
+This project implements a **Living Memory System** - a knowledge management approach that treats every task, decision, and solution as building blocks for exponential learning growth.
+
+### Quick Links
+- **📋 Todo Management**: [`docs/todos/README.md`](docs/todos/README.md) - Active task management with living context
+- **💡 Feature Memory**: [`docs/features/README.md`](docs/features/README.md) - Feature design and implementation knowledge  
+- **🧠 Living Memory Concept**: [`docs/LIVING_MEMORY.md`](docs/LIVING_MEMORY.md) - The philosophy and system architecture
+- **📈 System Evolution**: [`docs/process/system-evolution.md`](docs/process/system-evolution.md) - How our processes improve over time
+
+### For Developers
+- **Start working**: Check [`docs/todos/current-sprint.md`](docs/todos/current-sprint.md) for active tasks
+- **Create new features**: Use VS Code task "Create Feature Design Docs"
+- **Build on past work**: Browse [`docs/features/`](docs/features/) for existing patterns and solutions
+- **Make decisions**: Reference [`docs/decisions/`](docs/decisions/) for architectural precedents
 
 
 ## Requirements

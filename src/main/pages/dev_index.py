@@ -19,7 +19,7 @@ class DevIndexPage(HeadlessPreviewMixin, BasePage):
     serializer_class = "main.pages.DevIndexPageSerializer"
 
     parent_page_types = ['HomePage']
-    subpage_types = ['DevPage']
+    subpage_types = ['DevPage', 'FictionaryIndexPage']
 
     objects: PageManager
 

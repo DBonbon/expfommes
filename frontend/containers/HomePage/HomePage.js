@@ -12,12 +12,12 @@ const HomePage = (props) => {
       
       {/* Homepage layout blocks */}
       {Array.isArray(sections) && sections.length > 0 && (
-        <StreamField streamField={sections} />
+        <StreamField className="stack-4xl" streamField={sections} pageType="homepage" />
       )}
 
       {/* Long-form body */}
       {Array.isArray(body) && body.length > 0 && (
-        <StreamField streamField={body} />
+        <StreamField streamField={body} pageType="homepage" />
       )}
     </PageContent>
   );

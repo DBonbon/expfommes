@@ -28,7 +28,6 @@ class HomePage(HeadlessPreviewMixin, BasePage):
         'ContactPage',
         'CategoriesPage',
         'DirectoryPage',
-        'FictionaryIndexPage',
         'PlatformPage',
         ]
     extra_panels = BasePage.extra_panels
