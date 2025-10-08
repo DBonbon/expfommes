@@ -86,14 +86,31 @@ class RegisterView(generics.CreateAPIView):
         user = serializer.save()
         token, _ = Token.objects.get_or_create(user=user)
         self.token = token
+        self.user = user
 
     def create(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         self.perform_create(serializer)
+        
+        # Prepare onboarding information for frontend
+        admin_url = f"{getattr(settings, 'FRONTEND_URL', 'http://localhost:3000')}/admin/"
+        
         return Response({
             "token": self.token.key,
-            "user": serializer.data
+            "user": serializer.data,
+            "onboarding": {
+                "message": "Welcome to Fommes! Your author account has been created.",
+                "admin_url": admin_url,
+                "next_steps": [
+                    "Check your email for detailed onboarding instructions",
+                    f"Visit {admin_url} to access your dashboard", 
+                    "Start creating and publishing your content",
+                    "Explore your dedicated author page"
+                ],
+                "author_page_created": True,
+                "email_sent": True
+            }
         }, status=status.HTTP_201_CREATED)
 
 # Password Management

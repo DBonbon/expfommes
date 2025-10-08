@@ -4,6 +4,10 @@
 
 ## Backend
 
+- [ ] {backend} {easy} Move dictionary under devindex - Relocate dictionary functionality under devindex. Section: Backend, main/pages
+- [ ] {backend} {frontend} {feature} {medium-} Create messages system - Create backend + frontend messaging functionality. This is a new feature requiring both backend API and frontend interface
+- [ ] {backend} {auth} {medium-} Set up Google login with allauth - Set up allauth packages on Wagtail for Google authentication. Check Django requirements and follow Python/Wagtail tutorials
+- [ ] {backend} {low} Review and refactor main/blocks.py - Make main/blocks.py more coherent. Modify block merging as necessary and improve code organization
 - [ ] {backend} {feature} {dev-pages} Create DevPage and DevIndexPage functionality - Full implementation including: DevIndexPage (intro + BodyBlock), DevPage (body + status + release_date + tags for technologies), DevIndexPageSerializer with get_first_image method similar to ArticleIndexPageSerializer, DevPageSerializer with all fields, status tracking for small applications (lipsync, image-cloud generator, etc.)
 - [ ] {backend} {process} {documentation} Create standardized commands/process for new page creation - Document backend steps: model creation, serializer setup, URL routing, admin configuration to streamline future page development
 - [ ] {backend} {i18n} {research} Review Wagtail locales documentation and translation plugins - Research best/cheapest translation plugins, verify current setup, document translation workflow for populating other languages
@@ -21,10 +25,12 @@
 
 ## Frontend
 
+- [ ] {frontend} {layout} {bug} {easy} Fix hero text layout z-index - The hero text layout component is above the image when scrolling but should be below. This is specifically about the text layout component, not the entire hero component
 - [ ] {frontend} {feature} {dev-pages} Create DevPage and DevIndexPage frontend components - Complete frontend implementation: containers, components, routing, styling for dev project showcase pages
 - [ ] {frontend} {process} {documentation} Create standardized commands/process for new frontend page creation - Document frontend steps: container creation, component setup, routing configuration, styling patterns to streamline future development
 - [ ] {frontend} {styling} Remove legacy heading classes and replace with title-1 or other text classes, continue to remove all legacy sections
 - [ ] {frontend} {layout} {bug} Fix page header margin issue - Pages without page headers (homepage, fictionary page) still have top margins/spacing as if header is present, creating unnecessary whitespace
+- [ ] {frontend} {feature} {medium} Implement footnotes in frontend articles - Determine and implement how to consume/display footnotes in frontend article components
 - [ ] {frontend} {feature} Implement dark mode toggle
 - [ ] {frontend} {performance} Optimize image loading times
 - [ ] {frontend} {blocks} Create reusable component for image galleries
@@ -35,6 +41,7 @@
 
 ## Content
 
+- [ ] {content} {medium} Create todo content template - Create template for writing text content and establish clear guidelines and principles for adding/editing content. This should provide solid framework for content creation
 - [ ] {content} {image-text-generator} {planning} Create finalization plan for image-text-generator - Set up comprehensive plan including: image bank sourcing, fast image location/search system, workflow optimization, integration with main project
 - [ ] {content} {image-text-generator} {resources} Research and establish image banks - Find reliable sources for images (free/paid), organize by categories, implement tagging system for quick retrieval
 - [ ] {content} {image-text-generator} {workflow} Optimize image search and selection process - Create efficient methods to locate needed images quickly, batch processing workflows
@@ -103,6 +110,8 @@
 
 ## Infrastructure
 
+- [ ] {infrastructure} {deployment} Configure platform for production - Add platform configuration to prod.py for online deployment testing
+- [ ] {infrastructure} {low} Create meta WebApp project template - Create project template for WebApps without specific domain pages (similar to cookiecutter but custom). Requires clarification of default webapp content and modification process when adding features from other projects
 - [ ] {infrastructure} {deployment} Streamline deployment process
 - [ ] {infrastructure} {monitoring} Set up performance monitoring
 - [ ] {infrastructure} {backup} Implement automated backup solution

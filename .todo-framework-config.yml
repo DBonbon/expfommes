@@ -1,0 +1,11 @@
+framework:
+  location: global
+  repository: C:\Users\yrfri\vscode-library\todo-framework
+  type: python-cli
+project:
+  name: fommes
+  type: web-development
+settings:
+  auto_learn: false
+  backup_on_sync: true
+  verbose: false

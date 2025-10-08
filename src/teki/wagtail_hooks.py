@@ -6,6 +6,14 @@ from wagtail.admin.rich_text.converters.html_to_contentstate import InlineStyleE
 from wagtail.rich_text import LinkHandler
 from wagtail.admin.menu import MenuItem
 from django.conf import settings
+from django.db.models import Q
+from wagtail.models import GroupPagePermission
+
+# Import customuser signals to ensure they are registered
+try:
+    import customuser.signals  # noqa
+except ImportError:
+    pass  # Handle case where customuser app might not be available
 
 @hooks.register("insert_global_admin_css")
 def insert_global_admin_css():
@@ -49,3 +57,29 @@ def register_underscore_feature(features):
     # Add the feature to the default set of rich text features
     if feature_name not in features.default_features:
         features.default_features.append(feature_name)
+
+
+@hooks.register('construct_explorer_page_queryset')
+def show_only_own_pages(parent_page, pages, request):
+    """
+    Filter pages to show only pages owned by the current user,
+    plus pages they have 'add' permission on.
+    """
+    user = request.user
+    
+    # Superusers see everything
+    if user.is_superuser:
+        return pages
+    
+    # Get pages where user's groups have 'add' permission
+    add_permission_pages = GroupPagePermission.objects.filter(
+        group__in=user.groups.all(),
+        permission__codename='add_page'  # CORRECT attribute for Wagtail 6+
+    ).values_list('page_id', flat=True)
+    
+    # Show: pages they own, pages they have add permission on, and root/home for navigation
+    return pages.filter(
+        Q(owner=user) | 
+        Q(id__in=add_permission_pages) |
+        Q(depth__lte=2)  # Root and Home pages
+    )
