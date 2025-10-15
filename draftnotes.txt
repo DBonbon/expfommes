@@ -1,4 +1,4 @@
-./.githooks/deploy-release.sh "Add user registration system - set up signals to create user page and configure permissions" "Add user registration system - set up signals to create user page and configure permissions"
+./.githooks/deploy-release.sh "Icon-name in iconblock set to false" "Icon-name in iconblock set to false"
 
 and if from the frontend :
 ../.githooks/deploy-release.sh "Fix component styling - standardize typography, remove excessive padding/margins, restore carousel functionality" "Fix component styling - standardize typography, remove excessive padding/margins, restore carousel functionality"

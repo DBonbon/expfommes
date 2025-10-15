@@ -203,7 +203,7 @@ class IconBlock(blocks.StructBlock):
     """Block to store icon data for frontend rendering."""
     
     icon_name = blocks.CharBlock(
-        required=True,
+        required=False,
         max_length=100,
         help_text=(
             'Find and copy the full icon name from: '
