@@ -927,7 +927,7 @@ export default ImagePreview;
 
 **Now that specs are finalized, here's what to do**:
 
-1. **Backend first**: Add the Django view and URL route (easiest part)
+1. **Backend first**: Add the Django view and URL route
 2. **Create Wagtail page**: Run the command, configure in admin
 3. **Frontend container**: Create the main page component
 4. **Build components**: Start with ImageUploader (simplest), then ColorMaskSelector (most complex), then Settings and Preview
