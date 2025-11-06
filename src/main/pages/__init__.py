@@ -33,3 +33,5 @@ from .dev import *  # NOQA
 from .dev_serializer import *  # NOQA
 from .dev_index import *  # NOQA
 from .dev_index_serializer import *  # NOQA
+from .fend_app import *  # NOQA
+from .fend_app_serializer import *  # NOQA

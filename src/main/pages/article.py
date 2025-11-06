@@ -5,7 +5,7 @@ from wagtail.admin.panels import FieldPanel, InlinePanel, MultiFieldPanel, Field
 from wagtail.fields import RichTextField, StreamField
 from wagtail.images import get_image_model
 from wagtail.images.models import Image
-from main.blocks.blocks import BodyBlock
+from main.blocks.page_blocks import BodyBlock
 from .base import BasePage
 from django.db import models
 from modelcluster.fields import ParentalManyToManyField, ParentalKey
