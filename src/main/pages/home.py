@@ -4,7 +4,7 @@ from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtail.fields import RichTextField, StreamField
 from wagtail.admin.panels import FieldPanel, InlinePanel, MultiFieldPanel, FieldRowPanel
-from main.blocks.blocks import BodyBlock, HomePageStoryBlock
+from main.blocks.page_blocks import BodyBlock, HomePageStoryBlock
 
 from .base import BasePage
 

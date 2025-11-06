@@ -1,4 +1,4 @@
-./.githooks/deploy-release.sh "src/scripts/populate_about_scripts" "src/scripts/populate_about_scripts"
+./.githooks/deploy-release.sh "add, FendPage, refractor page_blocks to seperate page related blocks and adding the devpageblock" "refractor page_blocks to seperate page related blocks and adding the devpageblock"
 
 and if from the frontend :
 ../.githooks/deploy-release.sh "Fix component styling - standardize typography, remove excessive padding/margins, restore carousel functionality" "Fix component styling - standardize typography, remove excessive padding/margins, restore carousel functionality"
@@ -23,6 +23,15 @@ first:
 
 docker-compose exec db psql -U postgres -d postgres
 <_db_name>
+
+
+docker-compose exec python ./manage.py new_page --name=FendApp
+
+npm run new:container FendAppPage
+
+npm run new Button
+
+
 
 # settings.py
 
@@ -144,77 +153,17 @@ python3 test-utils/gather_main_js.py \
 
 ---
 
-## **CORE PRINCIPLE: TOTAL SEPARATION**
-
-- **LOGIC**: Components handle content/functionality ONLY
-- **SPACING**: ONLY from Tailwind + design-system.css
-- **TIMELINE**: Couple hours max, NOT weeks
-- **NO**: Custom spacing props, complex abstractions, card-header/page-title classes
-
----
-
-## **3-STEP IMPLEMENTATION PLAN**
-
-### **STEP 1: RECAP ✅ COMPLETED**
-**What we established:**
-- Tailwind config: Clean geometric spacing scale (xs/sm/md/lg/xl)  
-- Problem: Mixed system (CSS vars + @apply in same file)
-- Goal: Pure layout-first spacing system
-
----
-
-### **STEP 2: SPECIFICATION** 
-**Define in Tailwind + design-system.css:**
-
-**A. Clear Spacing Rules:**
-- **Section spacing**: `mb-16` (major separators)
-- **Content block spacing**: `mb-8` (content separators)  
-- **Element spacing**: `mb-4` (small separators)
-
-**B. Element Categories:**
-- **Page level**: Minimal spacing
-- **Section level**: Major separators (`<section>`)
-- **Block level**: Content separators  
-- **Typography**: H1/H2/H3 get spacing by font size (bigger font = more space)
-
----
-
-### **STEP 3: IMPLEMENTATION ORDER**
-1. **Pages/Containers** (should work fine, 5min tweaks if needed)
-2. **StreamField blocks** (main content provider - key focus)
-3. **Grids** (standardize grid spacing)
-4. **Component cleanup** (remove ALL `p-4`, `my-6`, `mb-4` from components)
-5. **Typography spacing** (H1 = big space, H2 = medium, etc.)
-
----
-
-## **KEY SIMPLIFICATIONS**
-
-✅ **USE**: Semantic HTML (H1/H2/H3, `<section>`)  
-✅ **CHANGE**: `<div>` to `<section>` when needed  
-✅ **REMOVE**: All component spacing classes  
-
-❌ **NO**: card-header, page-title, component-specific classes  
-❌ **NO**: Complex spacing props like `space="4"`  
-❌ **NO**: Weeks of migration work  
-
----
-
-## **SUCCESS CRITERIA**
-
-- Components have ZERO external spacing classes
-- All spacing controlled by semantic HTML + CSS
-- Can change spacing globally without touching components
-- Implementation completed in couple hours
-
----
-
-**🔄 CURRENT STATUS**: Step 2 in progress - defining specifications
 
 
-from main.pages.home_serializer import HomePageSerializer
-page = Page.objects.get(slug="home", live=True).specific
-serializer = HomePageSerializer(page)
-print(serializer.data)
 
-cairosvg.svg2png(url='images/collaboration.svg', write_to='images/collaboration.png')
+python manage.py shell < scripts/populate_enterprise_page.py
+python manage.py shell < scripts/populate_how_it_works_page.py
+python manage.py shell < scripts/populate_why_it_works_page.py
+python manage.py shell < scripts/populate_self_interest_page.py
+python manage.py shell < scripts/populate_technology_page.py
+python manage.py shell < scripts/populate_reverse_page.py
+python manage.py shell < scripts/populate_evolution_page.py
+
+
+
+C:\Users\yrfri\pycharmProjects\fommes

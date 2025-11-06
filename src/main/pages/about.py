@@ -3,7 +3,7 @@ from django.utils.translation import gettext_lazy as _
 from wagtail.fields import RichTextField, StreamField
 from wagtail.admin.panels import FieldPanel
 from wagtail_headless_preview.models import HeadlessPreviewMixin, HeadlessMixin
-from main.blocks.blocks import HomePageStoryBlock
+from main.blocks.page_blocks import HomePageStoryBlock
 
 from .base import BasePage
 

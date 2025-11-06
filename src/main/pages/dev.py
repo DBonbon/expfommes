@@ -4,7 +4,8 @@ from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtail.fields import RichTextField, StreamField
 from wagtail.admin.panels import FieldPanel
-from main.blocks.blocks import BodyBlock, AppMetaBlock, HomePageStoryBlock
+from main.blocks.blocks import AppMetaBlock
+from main.blocks.page_blocks import DevPageBlock
 from django.db import models
 # Assuming you have an Author model, otherwise use get_parent or a CharField for author name
 from django.conf import settings
@@ -16,7 +17,7 @@ from .base import BasePage
 
 class DevPage(HeadlessPreviewMixin, BasePage):
     intro = models.CharField(max_length=255, blank=True, null=True)
-    body = StreamField(HomePageStoryBlock(), use_json_field=True, default=list, blank=True)
+    body = StreamField(DevPageBlock(), use_json_field=True, default=list, blank=True)
     meta = StreamField(
         [("meta", AppMetaBlock())],
         use_json_field=True,

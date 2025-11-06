@@ -1,0 +1,144 @@
+from wagtail.blocks import (
+    RichTextBlock,
+    CharBlock,
+    ChoiceBlock,
+    StructBlock,
+    ListBlock,
+    TextBlock,
+)
+from wagtail.blocks import StreamBlock
+from .blocks import (  # Import all the component blocks you need
+    HeroBlock,
+    HeadlineBlock,
+    HighlightBlock,
+    TeaserBlock,
+    StandaloneCTABlock,
+    IconBulletsBlock,
+    ToolsShowcaseBlock,
+    LogoGridBlock,
+    VideoBlock,
+    JoinUsBlock,
+    CTABlock,
+    ImageText,
+    FeatureBlock,
+    RichTextBlockWithFootnotes,
+    CodeBlock,
+    CustomImageChooserBlock,
+    
+    # ... etc
+)
+from wagtail.embeds.blocks import EmbedBlock
+from django.conf import settings
+
+
+class BodyBlock(StreamBlock):
+    h1 = CharBlock()
+    h2 = CharBlock()
+    paragraph = RichTextBlockWithFootnotes(features=['h1', 'h2', 'h3', 'h4', 'bold', 'underscore', 'italic', 'link', 'ul', 'ol', 'footnotes'])
+    image_text = ImageText()
+    image_carousel = ListBlock(CustomImageChooserBlock())
+    thumbnail_gallery = ListBlock(CustomImageChooserBlock())
+    feature_block = FeatureBlock()
+    code = CodeBlock(required=False) 
+
+class ContentStoryBlock(StreamBlock):
+    rich_text = RichTextBlock()
+    headline = HeadlineBlock()
+    highlight = HighlightBlock()
+    teaser = TeaserBlock()
+    icon_bullets = IconBulletsBlock(icon="rectangle-list")
+    #cards = CardsBlock(icon="table-list", group="Cards")
+    #logo_cards = LogoCardsBlock(icon="images", group="Cards")
+    cta = CTABlock(group="Call to action")
+    standalone_cta = StandaloneCTABlock(group="Call to action")
+    #standalone_quote = StandaloneQuoteBlock(group="Quotes")
+    #multiple_quotes = MultipleQuoteBlock(group="Quotes")
+    video = VideoBlock()
+    """get_started_block = SnippetChooserBlock(
+        "core.GetStartedSnippet",
+        icon="table-list",
+        template="patterns/components/streamfields/get_started_block/get_started_block.html",
+    )
+    sign_up_form = SnippetChooserBlock(
+        "core.SignupFormSnippet",
+        icon="envelope-open-text",
+        template="patterns/components/streamfields/sign_up_form_block/sign_up_form_block.html",
+    )"""
+    #comparison_table = ComparisonTableBlock()
+    #logos = LogoBlock(group="Logos")
+      
+# ✅ Special HomePage StreamBlock (Includes Wagtail.io Blocks)
+class HomePageStoryBlock(StreamBlock):
+    """StreamBlock for the homepage, including various featured sections."""
+    hero = HeroBlock(required=False)
+    headline = HeadlineBlock(required=False)
+    highlight = HighlightBlock(required=False)
+    teaser = TeaserBlock(required=False)
+    standalone_cta = StandaloneCTABlock(required=False)
+    icon_bullets = IconBulletsBlock(required=False)
+    tools_showcase = ToolsShowcaseBlock(required=False)     
+    logos = LogoGridBlock(required=False)
+    video = VideoBlock(required=False)      # Uploaded videos only
+    embed = EmbedBlock(required=False)      # Add this line for YouTube/Vimeo  
+    join_us = JoinUsBlock(required=False)   # Add Join Us section
+    # MultipleQuoteBlock is included but commented out for later use
+    # multiple_quotes = MultipleQuoteBlock()
+
+    class Meta:
+        block_counts={
+            'hero': {'max_num': 1},
+            'teaser': {'max_num': 6},
+            'join_us': {'max_num': 1},  # Only one Join Us section per page
+        }
+
+
+class DevPageBlock(StreamBlock):
+    """StreamBlock for the homepage, including various featured sections."""
+    hero = HeroBlock(required=False)
+    headline = HeadlineBlock(required=False)
+    highlight = HighlightBlock(required=False)
+    paragraph = RichTextBlockWithFootnotes(features=['h1', 'h2', 'h3', 'h4', 'bold', 'underscore', 'italic', 'link', 'ul', 'ol', 'footnotes'])
+    image_carousel = ListBlock(CustomImageChooserBlock())
+    #standalone_cta = StandaloneCTABlock(required=False)
+    icon_bullets = IconBulletsBlock(required=False)
+    tools_showcase = ToolsShowcaseBlock(required=False)     
+    logos = LogoGridBlock(required=False)
+    video = VideoBlock(required=False)      # Uploaded videos only
+    embed = EmbedBlock(required=False)      # Add this line for YouTube/Vimeo  
+    #join_us = JoinUsBlock(required=False)   # Add Join Us section
+    # MultipleQuoteBlock is included but commented out for later use
+    # multiple_quotes = MultipleQuoteBlock()
+
+    class Meta:
+        block_counts={
+            'hero': {'max_num': 1},
+             # Only one Join Us section per page
+        }
+
+class FictionaryItemBlock(StructBlock):
+    pos = ChoiceBlock(
+        choices=[
+            ('noun', 'Noun'),
+            ('verb', 'Verb'),
+            ('adj', 'Adjective'),
+            ('adv', 'Adverb'),
+            ('nm', 'Still life'),
+            ('ot', 'Other'),
+        ],
+        label="Part of Speech"
+    )
+    language = ChoiceBlock(
+        choices=settings.LANGUAGES,
+        label="Language"
+    )
+    title = CharBlock(required=True, max_length=255)
+    definition = TextBlock(required=True, max_length=1000)
+    motivation = TextBlock(required=False, max_length=5000)
+    example = TextBlock(required=False, max_length=5000)
+    synonyms = ListBlock(CharBlock(label="Synonym", required=False), required=False)
+
+    class Meta:
+        label = "Fictionary Item"
+        icon = "doc-full"
+
+

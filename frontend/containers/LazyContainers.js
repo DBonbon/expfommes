@@ -11,6 +11,7 @@ export default {
     CategoriesPage: dynamic(() => import('./CategoriesPage')),
     DevPage: dynamic(() => import('./DevPage')),
     DevIndexPage: dynamic(() => import('./DevIndexPage')),
+    FendAppPage: dynamic(() => import('./FendAppPage')),
     FictionaryPage: dynamic(() => import('./FictionaryPage')),
     FictionaryIndexPage: dynamic(() => import('./FictionaryIndexPage')),
     HomePage: dynamic(() => import('./HomePage')),
