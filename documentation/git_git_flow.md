@@ -102,7 +102,7 @@ check the remote branch was created:
 
 Forcing changing the head:
 
-curl -X PATCH -H "Authorization: token ghp_REMOVED>" \
+curl -X PATCH -H "Authorization:" \
 -d '{"default_branch":"main"}' \
 https://api.github.com/DBonbon/fommes.git
 

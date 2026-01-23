@@ -31,7 +31,6 @@ https://circleci.com/api/v1.1/project/<vcs-type>/<username>/<project-name>/follo
 
 
 curl -X DELETE \
--H "Circle-Token: CCIPAT_REMOVED" \
 https://circleci.com/api/v1.1/project/github/DBonbon/shmil/follow
 
 
