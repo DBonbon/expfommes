@@ -1,0 +1,13 @@
+  # stages/stage.yml
+  webservers:
+    hosts:
+      stage1:
+        ansible_user: deploy
+        ansible_port: 22
+        ansible_host: stage.fommes.org
+        domain: stage.fommes.org
+        stage_name: stage
+        ansistrano_deploy_to: /mnt/persist/www/fommes-stage
+        database_name: fommes_stage
+        database_user: fommes_stage
+        project_slug: fommes-stage

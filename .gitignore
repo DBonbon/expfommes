@@ -1,0 +1,79 @@
+# Virtualenv
+venv/
+.venv
+*_env/
+academic_outreach_env/
+env/
+.env.*
+
+# Python specific, Byte-compiled / optimized / DLL files
+*.pyc
+__pycache__/
+*.py[cod]
+
+# PyCharm
+.idea/
+
+# VS Code
+.vscode/*
+!.vscode/launch.json
+!.vscode/settings.json
+
+# Installer logs
+pip-log.txt
+
+# OSX
+.DS_Store
+
+# SQL-Files
+*.sql
+
+# Log files
+*.log
+
+# Tmp folders
+tmp
+temp
+
+# Docker
+docker/config/db.env
+docker/config/python.env
+docker/config/db_backup.env
+docker/files/certs/*
+!docker/files/certs/.gitkeep
+docker-compose.override.yml
+
+# Environment
+src/.env
+src/.env.local
+academic_outreach/.env
+academic_outreach/.env.*
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+academic_outreach/database/*.db
+
+# Static folder
+src/static
+src/media
+src/teki/static/teki/**
+!src/teki/static/teki/admin-overrides.css
+
+# Pytest
+.cache
+
+# Code Coverage
+htmlcov
+.coverage
+
+# Mypy
+.mypy_cache
+frontend/
+
+# secrets
+.env
+**/.env
+*.env
+

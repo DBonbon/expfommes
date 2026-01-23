@@ -1,0 +1,21 @@
+MINIMAL COLLAPSIBLE DEBUG REPORT
+========================================
+
+WORKING (have arrows):
+HeroBlock: inherits(blocks.StructBlock) meta(None)
+TeaserBlock: inherits(blocks.StructBlock) meta(icon = "placeholder"
+        label = "Teaser")
+
+NOT WORKING (no arrows):
+LogoGridBlock: inherits(blocks.StructBlock) meta(icon = "images"
+        label = "Logos")
+IconBulletBlock: inherits(blocks.StructBlock) meta(icon = "tick-inverse"
+        label = "Icon bullet"
+        form_classname = "collapsible collapsed")
+IconBulletsBlock: inherits(blocks.StructBlock) meta(label = "Icon bullets"
+        form_classname = "collapsible collapsed")
+
+CollapsibleStructBlock defined: NO
+
+ADMIN CSS REFERENCES:
+  CSS reference in src/teki/wagtail_hooks.py: teki/admin-overrides.css

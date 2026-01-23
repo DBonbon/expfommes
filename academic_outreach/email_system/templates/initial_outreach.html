@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ subject }}</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        .email-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e74c3c;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 10px;
+        }
+        .tagline {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+        }
+        .greeting {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        .research-compliment {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-left: 4px solid #e74c3c;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        .main-content {
+            margin: 25px 0;
+        }
+        .cta-section {
+            background-color: #fef9e7;
+            padding: 25px;
+            border-radius: 6px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #e74c3c;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 10px;
+            transition: background-color 0.3s;
+        }
+        .cta-button:hover {
+            background-color: #c0392b;
+        }
+        .secondary-cta {
+            background-color: #3498db;
+        }
+        .secondary-cta:hover {
+            background-color: #2980b9;
+        }
+        .benefits-list {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        .benefits-list ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .benefits-list li {
+            margin-bottom: 8px;
+        }
+        .signature {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+        }
+        .social-links {
+            margin: 20px 0;
+        }
+        .social-links a {
+            margin: 0 10px;
+            color: #e74c3c;
+            text-decoration: none;
+        }
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .email-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <div class="logo">fommes</div>
+            <div class="tagline">Advancing Inclusive Language Research & Practice</div>
+        </div>
+
+        <div class="greeting">
+            Dear {{ researcher_title }} {{ researcher_name }},
+        </div>
+
+        <div class="research-compliment">
+            {{ research_compliment }} caught our attention and aligns perfectly with our mission to advance inclusive language practices worldwide.
+        </div>
+
+        <div class="main-content">
+            <p>I hope this message finds you well. My name is {{ sender_name }}, and I'm reaching out on behalf of <strong>Fommes.org</strong>, a pioneering platform dedicated to promoting inclusive and gender-neutral language research and implementation.</p>
+
+            <p>Your work on <strong>{{ specific_research_area }}</strong> {{ connection_note }}. We've been particularly impressed by {{ specific_paper_mention }}, which demonstrates exactly the kind of innovative thinking our community values.</p>
+
+            <p>Fommes.org serves as a central hub where linguists, sociolinguists, and language policy researchers collaborate to:</p>
+
+            <div class="benefits-list">
+                <ul>
+                    <li><strong>Share cutting-edge research</strong> in inclusive language practices</li>
+                    <li><strong>Connect with international peers</strong> working on similar challenges</li>
+                    <li><strong>Influence real-world language policy</strong> through evidence-based recommendations</li>
+                    <li><strong>Access multilingual resources</strong> spanning {{ supported_languages }}</li>
+                    <li><strong>Collaborate on cross-linguistic studies</strong> with global impact</li>
+                </ul>
+            </div>
+
+            <p>We would be honored to have you join our growing community of {{ community_size }}+ researchers from leading institutions worldwide. Your expertise in {{ expertise_match }} would significantly enrich our discourse and help drive meaningful change in how society approaches language inclusivity.</p>
+        </div>
+
+        <div class="cta-section">
+            <h3 style="margin-top: 0; color: #e74c3c;">Join Our Academic Community</h3>
+            <p style="margin-bottom: 20px;">Explore our platform and connect with fellow researchers today:</p>
+            
+            <a href="https://fommes.org/join?source=academic_outreach&researcher={{ researcher_id }}" class="cta-button">
+                Join Fommes.org
+            </a>
+            
+            <a href="https://fommes.org/research?source=academic_outreach" class="cta-button secondary-cta">
+                Browse Research
+            </a>
+        </div>
+
+        <div class="main-content">
+            <h3 style="color: #e74c3c;">Share Your Expertise</h3>
+            <p>We'd also love to feature your research on our platform. Would you be interested in republishing one or more of your articles with us? This would help:</p>
+            
+            <ul>
+                <li>Reach a broader, specialized audience passionate about inclusive language</li>
+                <li>Generate more citations and academic visibility</li>
+                <li>Contribute to policy discussions in multiple linguistic communities</li>
+                <li>Connect with potential collaborators for future research</li>
+            </ul>
+
+            <p>The process is simple, and we handle all the technical aspects while ensuring proper attribution and maintaining your copyright.</p>
+        </div>
+
+        <div class="main-content">
+            <p>I understand how valuable your time is, so I'll keep this brief. If you're interested in learning more, I'd be delighted to schedule a brief call to discuss how Fommes.org can support your research goals and amplify your important work.</p>
+
+            <p>Thank you for considering this opportunity. Your contributions to inclusive language research are making a real difference, and we'd be privileged to support your continued impact.</p>
+        </div>
+
+        <div class="signature">
+            <p>Warm regards,</p>
+            <p><strong>{{ sender_name }}</strong><br>
+            {{ sender_title }}<br>
+            Fommes.org<br>
+            {{ sender_email }}</p>
+        </div>
+
+        <div class="social-links">
+            <a href="https://fommes.org/about">About Us</a> |
+            <a href="https://fommes.org/research">Research</a> |
+            <a href="https://fommes.org/community">Community</a>
+        </div>
+
+        <div class="footer">
+            <p><strong>Fommes.org</strong> - Connecting researchers, advancing inclusive language</p>
+            <p>This email was sent to {{ researcher_email }} because you are a recognized expert in inclusive language research.</p>
+            <p>If you no longer wish to receive these emails, you can <a href="{{ unsubscribe_url }}">unsubscribe here</a>.</p>
+        </div>
+    </div>
+
+    <!-- Tracking pixel for open tracking -->
+    <img src="https://fommes.org/track/open/{{ tracking_id }}" width="1" height="1" style="display:none;" alt="">
+</body>
+</html>

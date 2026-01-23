@@ -1,0 +1,10 @@
+# ansible-vault(1) encrypted file
+---
+python_version: python3
+ansistrano_deploy_to: /mnt/persist/www/fommes
+database_name: fommes
+database_user: fommes
+project_slug: fommes
+domain_stage: stage.fommes.org
+domain_prod: fommes.org
+email: info@fommes.org

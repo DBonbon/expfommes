@@ -1,0 +1,34 @@
+# Test staging deployment workflow for Fommes
+name: Test Staging Deployment
+
+on:
+  # Manual trigger only for testing
+  workflow_dispatch:
+
+jobs:
+  deploy-staging-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+          
+      - name: Install Ansible
+        run: |
+          pip install ansible
+          
+      - name: Set up SSH key
+        uses: webfactory/ssh-agent@v0.7.0
+        with:
+          ssh-private-key: ${{ secrets.STAGING_SSH_KEY }}
+      
+      - name: Deploy to Staging
+        run: |
+          # This will be customized based on your actual deployment script
+          ansible-playbook -i deployment/inventory/staging deployment/playbook.yml -v
+        env:
+          ANSIBLE_HOST_KEY_CHECKING: false
