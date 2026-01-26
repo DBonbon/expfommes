@@ -11,6 +11,15 @@ ROLES = (('regular_user', 'Regular_user'), ('collaborator', 'Collaborator'))
 class User(AbstractUser):
     display_name = models.CharField(verbose_name=_("Display name"), max_length=30, 
                                    help_text=_("Will be shown e.g. when commenting"), blank=True, null=True)
+    user_type = models.CharField(
+        max_length=20,
+        choices=[
+            ('individual', 'Individual'),
+            ('organization', 'Organization'),
+            ('collective', 'Collective'),
+        ],
+        default='individual',
+    )
     date_of_birth = models.DateField(verbose_name=_("Date of birth"), blank=True, null=True)
     address1 = models.CharField(verbose_name=_("Address line 1"), max_length=1024, blank=True, null=True)
     address2 = models.CharField(verbose_name=_("Address line 2"), max_length=1024, blank=True, null=True)
@@ -27,6 +36,12 @@ class User(AbstractUser):
                                            max_length=4096, blank=True, null=True)
     photo = models.ImageField(verbose_name=_("Photo"), upload_to='photos/', 
                              default='photos/default-user-avatar.png')
+    social_links = models.JSONField(
+        verbose_name=_("Social Links"),
+        default=list,
+        blank=True,
+        help_text=_("List of social media links")
+    )
 
     class Meta:
         ordering = ['last_name']
@@ -36,3 +51,4 @@ class User(AbstractUser):
 
     def __str__(self):
         return f"{self.username}: {self.first_name} {self.last_name}"
+    

@@ -48,6 +48,7 @@ class ArticlePage(HeadlessPreviewMixin, BasePage):
         verbose_name="Article date", 
         default=datetime.datetime.today
     )
+    featured = models.BooleanField(default=False)
     
     content_panels = BasePage.content_panels + [
         FieldPanel("intro"),
@@ -57,6 +58,7 @@ class ArticlePage(HeadlessPreviewMixin, BasePage):
         InlinePanel("categories", label="Select from Fommes predefined categories"),
         FieldPanel("tags"),
         InlinePanel('footnotes', label='Footnotes'),
+        FieldPanel('featured'),
     ]
     
     settings_panels = Page.settings_panels + [
