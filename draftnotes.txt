@@ -24,6 +24,7 @@ first:
 docker-compose exec db psql -U postgres -d postgres
 <_db_name>
 
+docker-compose exec python ./manage.py new_page --name=KnowledgeAbout --dir=knwoledge_section
 
 docker-compose exec python ./manage.py new_page --name=FendApp
 
@@ -167,3 +168,7 @@ python manage.py shell < scripts/populate_evolution_page.py
 
 
 C:\Users\yrfri\pycharmProjects\fommes
+
+Get-Content $HOME\.ssh\render_ed25519.pub$
+
+scp srv-d0vnjbgdl3ps73ft30gg@ssh.frankfurt.render.com:/opt/render/project/src/fommes_backup_20260304.sql .
