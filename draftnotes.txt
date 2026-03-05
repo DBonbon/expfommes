@@ -1,4 +1,4 @@
-./.githooks/deploy-release.sh "add, FendPage, refractor page_blocks to seperate page related blocks and adding the devpageblock" "refractor page_blocks to seperate page related blocks and adding the devpageblock"
+./.githooks/deploy-release.sh "add, member and knowledge sections" "add, member and knowledge sections"
 
 and if from the frontend :
 ../.githooks/deploy-release.sh "Fix component styling - standardize typography, remove excessive padding/margins, restore carousel functionality" "Fix component styling - standardize typography, remove excessive padding/margins, restore carousel functionality"
