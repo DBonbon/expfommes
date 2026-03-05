@@ -694,17 +694,6 @@ class FeatureBlock(StructBlock):
         template = "blocks/feature_block.html"
         label = "Feature Block"
 
-
-class BodyBlock(StreamBlock):
-    h1 = CharBlock()
-    h2 = CharBlock()
-    paragraph = RichTextBlockWithFootnotes(features=['h1', 'h2', 'h3', 'h4', 'bold', 'underscore', 'italic', 'link', 'ul', 'ol', 'footnotes'])
-    image_text = ImageText()
-    image_carousel = ListBlock(CustomImageChooserBlock())
-    thumbnail_gallery = ListBlock(CustomImageChooserBlock())
-    feature_block = FeatureBlock()
-    code = CodeBlock(required=False) 
-
 class ContentStoryBlock(blocks.StreamBlock):
     rich_text = RichTextBlock()
     #text_and_media = TextAndMediaBlock()
@@ -806,31 +795,7 @@ class JoinUsBlock(blocks.StructBlock):
         template = "blocks/join_us_block.html"
         icon = "group"
         label = "Join Us Section"
-      
-# ✅ Special HomePage StreamBlock (Includes Wagtail.io Blocks)
-class HomePageStoryBlock(StreamBlock):
-    """StreamBlock for the homepage, including various featured sections."""
-    hero = HeroBlock(required=False)
-    headline = HeadlineBlock(required=False)
-    highlight = HighlightBlock(required=False)
-    teaser = TeaserBlock(required=False)
-    standalone_cta = StandaloneCTABlock(required=False)
-    icon_bullets = IconBulletsBlock(required=False)
-    tools_showcase = ToolsShowcaseBlock(required=False)     
-    logos = LogoGridBlock(required=False)
-    video = VideoBlock(required=False)      # Uploaded videos only
-    embed = EmbedBlock(required=False)      # Add this line for YouTube/Vimeo  
-    join_us = JoinUsBlock(required=False)   # Add Join Us section
-    # MultipleQuoteBlock is included but commented out for later use
-    # multiple_quotes = MultipleQuoteBlock()
-
-    class Meta:
-        block_counts={
-            'hero': {'max_num': 1},
-            'teaser': {'max_num': 6},
-            'join_us': {'max_num': 1},  # Only one Join Us section per page
-        }
-
+    
 class FictionaryItemBlock(blocks.StructBlock):
     pos = blocks.ChoiceBlock(
         choices=[

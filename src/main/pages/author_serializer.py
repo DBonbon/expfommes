@@ -54,6 +54,7 @@ class AuthorPageSerializer(BasePageSerializer):
     children = serializers.SerializerMethodField()
     articles = serializers.SerializerMethodField()
     user_info = serializers.SerializerMethodField()
+    article_count = serializers.IntegerField()  # Include article_count
     
     class Meta:
         model = AuthorPage
@@ -61,10 +62,11 @@ class AuthorPageSerializer(BasePageSerializer):
             'children',
             'articles', 
             'user_info',
+            'article_count',
         ]
     
     def get_user_info(self, obj):
-        """Returns linked user information - safe for new pages"""
+        """Returns linked user information"""
         if not obj or not obj.pk:
             return None
         
@@ -76,38 +78,25 @@ class AuthorPageSerializer(BasePageSerializer):
         return None
     
     def get_articles(self, obj):
-        """Returns all ArticlePage children - safe for new pages with no children"""
+        """Returns all ArticlePage children"""
         if not obj or not obj.pk:
             return []
         
         try:
-            # Check if page has any children at all first
-            if not obj.get_children().exists():
-                return []
-            
-            if hasattr(obj, 'get_articles') and callable(obj.get_articles):
-                articles = obj.get_articles()
-                if articles and articles.exists():
-                    return ArticleSerializer(articles, many=True, context=self.context).data
+            articles = obj.get_articles()
+            return ArticleSerializer(articles, many=True, context=self.context).data
         except:
             pass
         return []
     
     def get_children(self, obj):
-        """Returns other child pages - safe for new pages with no children"""
+        """Returns all child pages"""
         if not obj or not obj.pk:
             return []
         
         try:
-            # Check if page has any children at all first
-            all_children = obj.get_children()
-            if not all_children.exists():
-                return []
-            
-            # Filter out articles
-            children = all_children.live().in_menu().not_type(ArticlePage)
-            if children.exists():
-                return ChildPageSerializer(children, many=True, context=self.context).data
+            children = obj.get_children().live()
+            return ChildPageSerializer(children, many=True, context=self.context).data
         except:
             pass
         return []

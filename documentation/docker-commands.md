@@ -12,7 +12,7 @@ migrations:
     first: 
     login as root:
 
-    docker-compose exec --user root python bash
+    docker-compose exec --user root python bash 
 
     then chqnge permissions:
     chown -R app:app /home/app/venv
@@ -74,6 +74,8 @@ then reapply:
 docker-compose exec python python manage.py migrate wagtailimages
 docker-compose exec python python manage.py migrate wagtailusers
 
+
+docker-compose exec python ./manage.py new_page --name=KnowledgeAbout --dir=knwoledge_section
 
 if issues sith permissions:
 

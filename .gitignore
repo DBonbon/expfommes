@@ -71,3 +71,11 @@ htmlcov
 # Mypy
 .mypy_cache
 frontend/
+
+# secrets
+.env
+**/.env
+*.env
+
+# local dirs and files
+audit/

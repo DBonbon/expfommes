@@ -323,3 +323,20 @@ class ReactViewMixin(object):
 
     def get_component_props(self) -> Dict[str, Any]:
         return {}
+
+# src/main/pages/mixins.py
+class ProjectItemMixin:
+    """
+    Mixin to mark pages as "project items" that should appear under ProjectIndexPage.
+    
+    This is an ABSTRACT mixin - it creates no database table.
+    Any page that includes this mixin will be automatically allowed as a child 
+    of ProjectIndexPage, without needing to list it in subpage_types.
+    
+    Usage:
+        class MyProjectPage(ProjectItemMixin, BasePage):
+            # This page will now be recognized as a project item
+            pass
+    """
+    class Meta:
+        abstract = True  # ← CRITICAL: No database table created
