@@ -39,10 +39,13 @@ fi
 
 # Fetch the latest release tag from the current git remote
 echo "Fetching latest release for $REPO_TYPE repository..."
-git fetch --tags >/dev/null 2>&1
+git fetch --tags || {
+  echo "ERROR: Could not fetch tags"
+  exit 1
+}
 
 # Get the latest release tag
-LATEST_TAG=$(git describe --tags --abbrev=0 2>/dev/null)
+LATEST_TAG=$(git tag --sort=-v:refname | head -n 1 2>/dev/null)
 
 if [ -z "$LATEST_TAG" ]; then
     echo "No existing tags found. Starting with version 0.1.0"
