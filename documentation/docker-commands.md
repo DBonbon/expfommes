@@ -12,7 +12,7 @@ migrations:
     first: 
     login as root:
 
-    docker-compose exec --user root python bash
+    docker-compose exec --user root python bash 
 
     then chqnge permissions:
     chown -R app:app /home/app/venv

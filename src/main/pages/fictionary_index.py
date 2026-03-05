@@ -4,7 +4,7 @@ from wagtail_headless_preview.models import HeadlessPreviewMixin
 from rest_framework import serializers
 from wagtail.models import Page
 from wagtail.rich_text import expand_db_html
-from main.blocks.blocks import BodyBlock
+from main.blocks.page_blocks import BodyBlock
 from wagtail.fields import RichTextField, StreamField
 from wagtail.admin.panels import FieldPanel, InlinePanel, MultiFieldPanel, FieldRowPanel
 

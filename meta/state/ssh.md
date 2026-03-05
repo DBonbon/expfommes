@@ -394,4 +394,4 @@ scp srv-xxxxx@ssh.frankfurt.render.com:/path/file .
 If you'd like, I can also give you a **much cleaner “professional SSH layout” (10x better)** that large projects use when they have many keys (GitHub, servers, CI, staging, etc.). It prevents the **key sprawl problem** you originally wanted to solve.
 
 
-this should be done later **much cleaner “professional SSH layout” (10x better)** as not a priority.
+this should be done later **much cleaner “professional SSH layout” (10x better)** as not a priority.D

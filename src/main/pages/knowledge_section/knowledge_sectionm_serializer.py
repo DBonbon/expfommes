@@ -1,4 +1,4 @@
-from main.pages.knwoledge_section.knowledge_sectionm import KnowledgeSectionmPage
+from main.pages.knowledge_section.knowledge_sectionm import KnowledgeSectionmPage
 from main.pages.base_serializer import BasePageSerializer
 
 

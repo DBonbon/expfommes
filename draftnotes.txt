@@ -171,4 +171,30 @@ C:\Users\yrfri\pycharmProjects\fommes
 
 Get-Content $HOME\.ssh\render_ed25519.pub$
 
-scp srv-d0vnjbgdl3ps73ft30gg@ssh.frankfurt.render.com:/opt/render/project/src/fommes_backup_20260304.sql .
+scp srv-d0vnjbgdl3ps73ft30gg@ssh.frankfurt.render.com:/opt/render/project/src/weekly_backup.dump .
+
+
+export DATABASE_URL="postgresql://fommes_user:REMOVED@dpg-d0uqmaje5dus73a4p210-a:5432/fommes_db"
+
+python manage.py dbshell -c "SELECT id,title FROM wagtailcore_page;"
+
+
+
+PS C:\Users\yrfri\pycharmProjects\fommes> ssh srv-d0vnjbgdl3ps73ft30gg@ssh.frankfurt.render.com
+Warning: Permanently added 'ssh.frankfurt.render.com' (ED25519) to the list of known hosts.
+DATABASE_NAME=fommes_db
+DATABASE_USER=fommes_user
+DATABASE_PORT=5432
+DATABASE_CONN_MAX_AGE=60
+DATABASE_PASSWORD=YX1gZZE7pacBizIbrantLdtEadp7Z7Za
+DATABASE_HOST=dpg-d0uqmaje5dus73a4p210-als -lh db.json
+
+PGPASSWORD="YX1gZZE7pacBizIbrantLdtEadp7Z7Za" pg_dump \
+--schema-only \
+--no-owner \
+--no-privileges \
+-h dpg-d0uqmaje5dus73a4p210-a.frankfurt-postgres.render.com \
+-p 5432 \
+-U fommes_user \
+-d fommes_db \
+> prod_schema.sql
