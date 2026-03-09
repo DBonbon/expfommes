@@ -1,8 +1,7 @@
-./.githooks/deploy-release.sh "revalidate set up to cacbe updated pages" "revalidate set up to cacbe updated pages"
+./.githooks/deploy-release.sh "add revalidate env vars to base.py" "add revalidate env vars to base.py"
 
 and if from the frontend :
 ../.githooks/deploy-release.sh "revalidate set up and gitaction prewarm.yml" "revalidate set up and gitaction prewarm.yml"
-
 
 docker-compose exec python python manage.py makemigrations
 docker-compose exec python python manage.py migrate
