@@ -111,3 +111,8 @@ footnote = Footnote.objects.first()
 print(footnote)
 page = ArticlePage.objects.first()
 print(page)
+
+
+https://fommes.onrender.com
+
+curl -o /dev/null -s -w "DNS: %{time_namelookup}s | Connect: %{time_connect}s | TTFB: %{time_starttransfer}s | Total: %{time_total}s\n" https://fommes.onrender.com/api/v2/navigation/

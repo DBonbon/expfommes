@@ -3,53 +3,106 @@ import querystring from 'querystring';
 import {
   getPage,
   getRedirect,
-  getPrimaryPages,
-  getSecondaryPages,
-  getLocales,
   WagtailApiResponseError
 } from '../api/wagtail';
 import { PageContextProvider } from '../api/PageContext';
 import LazyContainers from '../containers/LazyContainers';
-import { Layout } from '../components/Layout';
-import { BaseImage } from '../components/Base';
+import { Layout } from '../components/Templates';
+import BasePage from '../containers/BasePage/BasePage';
 
 const isProd = process.env.NODE_ENV === 'production';
 
 export default function CatchAllPage({ 
     componentName, 
-    componentProps,
-    primaryPages,
-    locales 
+    componentProps, 
 }) {
     const Component = LazyContainers[componentName];
+    console.log('🔍 componentName:', componentName);
+    console.log('🔍 Component resolved:', Component);
+
     
     // Use the correct data structure
-    const localeData = {
-        available_locales: locales || [],
-        current_locale: componentProps?.currentLocale || {
-            language_code: "en", 
-            language_name: "English"
-        },  // Add optional chaining and default
-        translations: componentProps?.translations || []  // Add optional chaining
-    };
 
     if (!Component) {
         return <h1>Component {componentName} not found</h1>;
     }
 
     return (
-        <PageContextProvider value={localeData}>
-            <Layout 
-                primaryPages={primaryPages} 
-                locales={locales}
+            <Layout
+              componentProps={componentProps}
             >
+              <BasePage
+                seo={componentProps?.seo}
+                wagtailUserbar={componentProps?.wagtailUserbar}
+              >
                 <Component {...componentProps} />
+              </BasePage>
             </Layout>
-        </PageContextProvider>
     );
 }
 
+export async function getStaticProps({ params }) {
+  let pathArray = params?.path || [];
+  let path = pathArray.length === 0 ? '/' : pathArray.join('/');
+
+  try {
+    const {
+      json: { componentName, componentProps, redirect }
+    } = await getPage(path, {}, {
+      headers: {
+        // ⚠️ cookies & host REMOVED — static pages must be user-agnostic
+      }
+    });
+    console.log('🔍 componentName:', componentName);
+    console.log('🔍 componentProps.sections:', componentProps?.sections);
+    console.log('🔍 componentProps.body:', componentProps?.body);
+    if (redirect) {
+      return {
+        redirect: {
+          destination: redirect.destination,
+          permanent: redirect.isPermanent
+        },
+        revalidate: 300
+      };
+    }
+
+    return {
+      props: {
+        componentName,
+        componentProps,
+        layoutConfig: componentProps?.layoutConfig || null,
+      },
+      revalidate: 300
+    };
+
+  } catch (err) {
+    if (!(err instanceof WagtailApiResponseError)) {
+      console.error('Error fetching page:', err);
+      throw err;
+    }
+
+    return {
+      notFound: true,
+      revalidate: 300
+    };
+  }
+}
+
+export async function getStaticPaths() {
+  return {
+    paths: [],
+    fallback: 'blocking',
+  };
+}
+
+/*
 export async function getServerSideProps({ req, params, res }) {
+  console.log('=== DEBUG INFO ===');
+  console.log('params:', params);
+  console.log('req.url:', req.url);
+  console.log('req.headers.host:', req.headers.host);
+  console.log('==================');
+  
   let path = params?.path || [];
   path = path.join('/');
 
@@ -140,6 +193,7 @@ export async function getServerSideProps({ req, params, res }) {
     return { props: {} };
   }
 }
+*/
 
 // For SSG
 /*

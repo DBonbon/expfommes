@@ -1,69 +1,35 @@
-// containers/AuthorsPage/AuthorsPage.js
-import React, { PureComponent } from 'react';
 import PropTypes from 'prop-types';
-import { basePageWrap } from '../BasePage';
-import { PageContent } from '../../components/Layout';
-import { UserInfoCard } from '../../components/Cards';
-import Link from 'next/link';
+import { PageBody, PageMain } from '../../components/Templates';
+import { CardGrid } from '../../components/Composite';
+import { UserCard } from '../../components/Molecules';
 
-class AuthorsPage extends PureComponent {
-    static defaultProps = {
-        seo: { seoMetaRobots: { value: '' } },
-        title: '',
-        intro: '',
-        children: [],
-    };
+const AuthorsPage = ({ title = '', intro = '', children = [] }) => (
+  <PageMain>
+  <PageBody title={title} intro={intro}>
+    <CardGrid
+      items={children.filter(author => author.userInfo)}
+      columns={3}
+      emptyMessage="No Authors Yet"
+      emptyDescription="Check back soon for author profiles!"
+    >
+      {(author) => (
+        <UserCard
+          key={author.id}
+          user={{
+            name: author.title,
+            ...author.userInfo,
+          }}
+        />
+      )}
+    </CardGrid>
+  </PageBody>
+</PageMain>
+);
 
-    static propTypes = {
-        seo: PropTypes.shape({
-            seoMetaRobots: PropTypes.shape({
-                value: PropTypes.string,
-            }),
-        }),
-        title: PropTypes.string.isRequired,
-        intro: PropTypes.string,
-        children: PropTypes.array,
-    };
+AuthorsPage.propTypes = {
+  title: PropTypes.string,
+  intro: PropTypes.string,
+  children: PropTypes.array,
+};
 
-    render() {
-        const { title, intro, children } = this.props;
-
-        return (
-            <PageContent title={title} intro={intro}>
-                {children && children.length > 0 ? (
-                    <div className="grid-3">
-                        {children.map((author) => {
-                            // Skip authors without userInfo
-                            if (!author.userInfo) {
-                                return null;
-                            }
-
-                            return (
-                                <Link 
-                                    key={author.id} 
-                                    href={author.url}
-                                    className="block no-underline"
-                                >
-                                    <UserInfoCard
-                                        userInfo={author.userInfo}
-                                        title={author.title}
-                                        maxBioLength={140}
-                                        showUsername={true}
-                                        avatarSize="lg"
-                                    />
-                                </Link>
-                            );
-                        })}
-                    </div>
-                ) : (
-                    <div className="empty">
-                        <h2 className="empty-title">No Authors Yet</h2>
-                        <p className="empty-text">Check back soon for author profiles!</p>
-                    </div>
-                )}
-            </PageContent>
-        );
-    }
-}
-
-export default basePageWrap(AuthorsPage);
+export default AuthorsPage;

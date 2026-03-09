@@ -1,37 +1,22 @@
-import React from 'react';
 import PropTypes from 'prop-types';
-import { basePageWrap } from '../BasePage';
-import { PageContent } from '../../components/Layout'; 
-import { StreamField } from '../../components/Content';
-import s from './FictionaryPage.module.css';
+import { PageBody, PageMain } from '../../components/Templates';
+import { StreamField } from '../../components/Utilities';
 
-const FictionaryPage = ({ title, body }) => {
-    console.log("FictionaryPage props:", { title, body });
-    
-    // Handle the body content which contains the FictionaryItemBlock items
-    return (
-        <PageContent >
-            {Array.isArray(body) && body.length > 0 ? (
-                <div className="fictionary-content">
-                    <StreamField streamField={body} />
-                </div>
-            ) : (
-                <div className="py-8">
-                    <p>No dictionary items found.</p>
-                </div>
-            )}
-        </PageContent>
-    );
-};
-
-FictionaryPage.defaultProps = {
-    title: '',
-    body: [],
-};
+const FictionaryPage = ({ title, body = [] }) => (
+  <PageMain>
+  <PageBody title={title}>
+    {body.length > 0 ? (
+      <StreamField streamField={body} />
+    ) : (
+      <div className="text-body text-muted">No dictionary items found.</div>
+    )}
+  </PageBody>
+</PageMain>
+);
 
 FictionaryPage.propTypes = {
-    title: PropTypes.string.isRequired,
-    body: PropTypes.array,
+  title: PropTypes.string.isRequired,
+  body: PropTypes.array,
 };
 
-export default basePageWrap(FictionaryPage);
+export default FictionaryPage;

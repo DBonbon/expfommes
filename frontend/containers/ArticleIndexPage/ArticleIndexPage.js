@@ -1,40 +1,53 @@
+// pages/ArticleIndexPage.js
 import PropTypes from 'prop-types';
-import { basePageWrap } from '../BasePage';
-import { IndexPageGallery } from '../../components/Composite';
-import { PageContent } from '../../components/Layout';
-//import s from './ArticleIndexPage.module.css';
+
+import { PageBody, PageMain } from '../../components/Templates';
+import { CardGrid } from '../../components/Composite';  // ← CardGrid
+import { PageCard } from '../../components/Molecules';  // ← PageCard
 
 const ArticleIndexPage = (props) => {  
-    const { title, intro, subtitle, articles = [] } = props;
-    
-    return (    
-                        <PageContent title={title} intro={intro}>
-                           <IndexPageGallery articles={articles} />
-                            {/* Other content components can go here */}
-                        </PageContent>
-                );
+  const { title, intro, articles = [] } = props;
+  
+  return (
+    <PageMain>
+  <PageBody title={title} intro={intro}>
+      <CardGrid 
+        items={articles}
+        columns={3}
+        gap="normal"
+        emptyMessage="No Articles Available"
+      >
+        {(article) => (
+          <PageCard 
+            key={article.id}
+            title={article.title}
+            intro={article.intro}
+            author={article.author}
+            date={article.date}
+            image={article.firstImage}
+            href={article.url}
+          />
+        )}
+      </CardGrid>
+    </PageBody>
+</PageMain>
+  );
 };
 
 ArticleIndexPage.propTypes = {
-    title: PropTypes.string.isRequired,
-    intro: PropTypes.string,
-    subtitle: PropTypes.string,
-    articles: PropTypes.arrayOf(
-        PropTypes.shape({
-            id: PropTypes.number.isRequired,
-            title: PropTypes.string.isRequired,
-            url: PropTypes.string.isRequired,
-            author: PropTypes.string.isRequired,
-            intro: PropTypes.string,
-            firstImage: PropTypes.shape({
-                url: PropTypes.string.isRequired,
-                alt: PropTypes.string,
-                title: PropTypes.string,
-                width: PropTypes.number,
-                height: PropTypes.number,
-            }),
-        })
-    ),
+  title: PropTypes.string.isRequired,
+  intro: PropTypes.string,
+  articles: PropTypes.arrayOf(
+    PropTypes.shape({
+      id: PropTypes.number.isRequired,
+      title: PropTypes.string.isRequired,
+      url: PropTypes.string.isRequired,
+      author: PropTypes.string,
+      date: PropTypes.string,
+      intro: PropTypes.string,
+      firstImage: PropTypes.object,
+    })
+  ),
 };
 
-export default basePageWrap(ArticleIndexPage);
+export default ArticleIndexPage;

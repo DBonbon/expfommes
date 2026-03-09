@@ -1,29 +1,19 @@
-import React from 'react';
 import PropTypes from 'prop-types';
-import { basePageWrap } from '../BasePage';
-import { PageContent } from '../../components/Layout'; 
-//import s from './ArticlePage.module.css';
-import { StreamField } from '../../components/Content';
+import { PageBody, PageMain } from '../../components/Templates';
+import { StreamField } from '../../components/Utilities';
 
-const ArticlePage = ({ title, intro, body }) => {
-    return (
-            <PageContent title={title} intro={intro}>
-                <StreamField streamField={body} />
-                {/* Other content components can go here */}
-            </PageContent>
-    );
-};
-
-ArticlePage.defaultProps = {
-    title: '',
-    intro: '',
-    body: [],
-};
+const ArticlePage = ({ title, intro, body = [] }) => (
+  <PageMain>
+  <PageBody title={title} intro={intro}>
+    <StreamField streamField={body} />
+  </PageBody>
+</PageMain>
+);
 
 ArticlePage.propTypes = {
-    title: PropTypes.string.isRequired,
-    intro: PropTypes.string,
-    body: PropTypes.array,
+  title: PropTypes.string.isRequired,
+  intro: PropTypes.string,
+  body: PropTypes.array,
 };
 
-export default basePageWrap(ArticlePage);
+export default ArticlePage;

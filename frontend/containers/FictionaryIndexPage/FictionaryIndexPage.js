@@ -1,48 +1,34 @@
-// containers/FictionaryIndexPage/FictionaryIndexPage.js
+import PropTypes from 'prop-types';
+import { PageBody, PageMain } from '../../components/Templates';
+import { StreamField } from '../../components/Utilities';
+import { CardGrid } from '../../components/Composite';
+import { DataCard } from '../../components/Molecules';
 
-
-// containers/FictionaryIndexPage/FictionaryIndexPage.js
-import React from "react";
-import PropTypes from "prop-types";
-import { PageContent } from '../../components/Layout';
-import { StreamField } from '../../components/Content';
-import { basePageWrap } from '../BasePage';
-
-const FictionaryIndexPage = (props) => {
-  const { title, intro, body = [], children = [] } = props;
-  
-  console.log("FictionaryIndexPage props:", props);
-  console.log("Body data:", body);
-
-  return (
-    <PageContent title={title} intro={intro}>     
-      {/* Display the body StreamField content */}
-      {Array.isArray(body) && body.length > 0 && (
-        <div className="content-block">
-          <StreamField streamField={body} />
-        </div>
+const FictionaryIndexPage = ({ title, intro, body = [], children = [] }) => (
+  <PageMain>
+  <PageBody title={title} intro={intro}>
+    {body.length > 0 && (
+      <StreamField streamField={body} />
+    )}
+    <CardGrid
+      items={children}
+      columns={3}
+      emptyMessage="No Entries Yet"
+      emptyDescription="Check back soon for fictionary entries!"
+    >
+      {(entry) => (
+        <DataCard
+          key={entry.id}
+          title={entry.title}
+          subtitle={entry.subtitle}
+          intro={entry.intro}
+          url={entry.url}
+        />
       )}
-      
-      {/* Display child pages if available */}
-      {Array.isArray(children) && children.length > 0 && (
-        <div className="list-block">
-          <h2 className="title-2">Fictionary Entries</h2>
-          <div className="grid-index">
-            {children.map((child) => (
-              <a 
-                key={child.id} 
-                href={child.url} 
-                className="fictionary-card"
-              >
-                <h3 className="fictionary-card-title">{child.title}</h3>
-              </a>
-            ))}
-          </div>
-        </div>
-      )}
-    </PageContent>
-  );
-};
+    </CardGrid>
+  </PageBody>
+</PageMain>
+);
 
 FictionaryIndexPage.propTypes = {
   title: PropTypes.string,
@@ -51,4 +37,4 @@ FictionaryIndexPage.propTypes = {
   children: PropTypes.array,
 };
 
-export default basePageWrap(FictionaryIndexPage);
+export default FictionaryIndexPage;
