@@ -305,3 +305,7 @@ WAGTAILMEDIA = {
         "avi", "h264", "m4v", "mkv", "mov", "mp4", "mpeg", "mpg", "ogv", "webm",
     ],
 }
+
+# Next.js revalidation webhook
+NEXTJS_REVALIDATE_URL = get_env('NEXTJS_REVALIDATE_URL', default='')
+NEXTJS_REVALIDATE_SECRET = get_env('NEXTJS_REVALIDATE_SECRET', default='')
