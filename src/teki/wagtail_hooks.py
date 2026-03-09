@@ -1,3 +1,4 @@
+# ,/src/teki/wagtail_hooks.py
 from django.templatetags.static import static
 from django.utils.html import format_html
 from wagtail import hooks
@@ -14,6 +15,12 @@ try:
     import customuser.signals  # noqa
 except ImportError:
     pass  # Handle case where customuser app might not be available
+
+# Import main signals to ensure they are registered
+try:
+    import main.signals  # noqa
+except ImportError:
+    pass
 
 @hooks.register("insert_global_admin_css")
 def insert_global_admin_css():
