@@ -393,3 +393,48 @@ class AuthPageAPIViewSet(BaseAPIViewSet):
 
 # Add this to register the endpoint (near the other api_router.register_endpoint calls)
 api_router.register_endpoint("auth_page", AuthPageAPIViewSet)
+
+
+class NavigationAPIViewSet(BaseAPIViewSet):
+
+    known_query_parameters = BaseAPIViewSet.known_query_parameters.union(["locale"])
+
+    def listing_view(self, request):
+
+        locale = request.GET.get("locale")
+
+        pages = Page.objects.live().in_menu()
+
+        if locale:
+            pages = pages.filter(locale__language_code=locale)
+
+        items = []
+
+        for page in pages.specific():
+            children = page.get_children().live().in_menu().specific()
+
+            child_items = []
+
+            for child in children:
+                child_items.append({
+                    "title": child.title,
+                    "url": child.url,
+                })
+
+            items.append({
+                "title": page.title,
+                "url": page.url,
+                "children": child_items,
+            })
+
+        return Response({
+            "items": items
+        })
+
+    @classmethod
+    def get_urlpatterns(cls):
+        return [
+            path("", cls.as_view({"get": "listing_view"}), name="listing"),
+        ]
+    
+api_router.register_endpoint("navigation", NavigationAPIViewSet)

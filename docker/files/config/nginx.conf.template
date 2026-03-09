@@ -64,7 +64,6 @@ server {
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_pass http://host.docker.internal:3000;
-        add_header X-Upstream django always;
     }
 
     location /_next/webpack-hmr {
@@ -80,11 +79,11 @@ server {
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_pass ${PYTHON_HOST}:8000/_util;
     }
-    
-    location /wt/ {
+
+    location /wt {
         proxy_set_header Host $host:8081;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_pass http://python:8000;
+        proxy_pass ${PYTHON_HOST}:8000/wt;
     }
 }

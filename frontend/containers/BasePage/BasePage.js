@@ -75,7 +75,7 @@ const BasePage = ({ children, seo = {}, shouldRenderSeo = true, wagtailUserbar }
                     )}
                 </Head>
             )}
-            <div className="BasePage">{children}</div>
+            {children}
             {!!wagtailUserbar && <WagtailUserbar {...wagtailUserbar} />}
         </>
     );

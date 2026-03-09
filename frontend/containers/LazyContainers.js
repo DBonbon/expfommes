@@ -1,3 +1,4 @@
+// .containers/LazyContainers.js
 import dynamic from 'next/dynamic';
 
 export default {
@@ -16,14 +17,20 @@ export default {
     FictionaryIndexPage: dynamic(() => import('./FictionaryIndexPage')),
     HomePage: dynamic(() => import('./HomePage')),
     PlatformPage: dynamic(() => import('./PlatformPage')),  // Correct spelling
+    ProjectPage: dynamic(() => import('./ProjectPage')),
+    ProjectIndexPage: dynamic(() => import('./ProjectIndexPage')),
+    MemberArticleIndexPage: dynamic(() => import('./Member/MemberArticleIndexPage')),
+    MemberAboutPage: dynamic(() => import('./Member/MemberAboutPage')),
+    MemberContactPage: dynamic(() => import('./Member/MemberContactPage')),
+    ToolIndexPage: dynamic(() => import('./ToolIndexPage')), 
     NotFoundPage: dynamic(() => import('./NotFoundPage')),
     PasswordProtectedPage: dynamic(() => import('./PasswordProtectedPage')),
     PureHtmlPage: dynamic(() => import('./PureHtmlPage')),
-    LoginPage: dynamic(() => import('./LoginPage')),
-    RegisterPage: dynamic(() => import('./RegisterPage')),
-    ProfilePage: dynamic(() => import('./ProfilePage')),
-    PasswordResetPage: dynamic(() => import('./PasswordResetPage')),
-    PasswordResetConfirmPage: dynamic(() => import('./PasswordResetConfirmPage')),
-    EmailVerificationPage: dynamic(() => import('./EmailVerificationPage')),
-    VerificationSentPage: dynamic(() => import('./VerificationSentPage')),
+    LoginPage: dynamic(() => import('./Auth/LoginPage')),
+    RegisterPage: dynamic(() => import('./Auth/RegisterPage')),
+    ProfilePage: dynamic(() => import('./Auth/ProfilePage')),
+    PasswordResetPage: dynamic(() => import('./Auth/PasswordResetPage')),
+    PasswordResetConfirmPage: dynamic(() => import('./Auth/PasswordResetConfirmPage')),
+    EmailVerificationPage: dynamic(() => import('./Auth/EmailVerificationPage')),
+    VerificationSentPage: dynamic(() => import('./Auth/VerificationSentPage')),
 };

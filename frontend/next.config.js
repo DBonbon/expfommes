@@ -7,7 +7,7 @@ let nextConfig = {
     productionBrowserSourceMaps: true,
     basePath,
     i18n,
-    output: "standalone",
+    // output: "standalone",//
     
     // Add this images configuration
     images: {

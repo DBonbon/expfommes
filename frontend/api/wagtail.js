@@ -1,197 +1,211 @@
-//api/wagtail.js
-import querystring from 'querystring';
-import {
-    keysToCamelFromSnake,
-    keysToSnakeFromCamel,
-} from '../utils/caseconverters';
+    // api/wagtail.js
+    import querystring from 'querystring';
+    import {
+        keysToCamelFromSnake,
+        keysToSnakeFromCamel,
+    } from '../utils/caseconverters';
 
-const API_URL = process.env.WAGTAIL_API_URL;
-const NEXT_PUBLIC_API_URL = process.env.NEXT_PUBLIC_WAGTAIL_API_URL;
+    /**
+     * Runtime-safe base URL selector
+     * - Server → absolute URL (WAGTAIL_API_URL)
+     * - Browser → relative URL (NEXT_PUBLIC_WAGTAIL_API_URL)
+     */
+    const isServer = typeof window === 'undefined';
 
-/**
- * Checks if a path is an authentication route
- * @param {string} path - The path to check
- * @returns {boolean} - Whether the path is an auth route
- */
+    const BASE_API_URL = isServer
+        ? process.env.WAGTAIL_API_URL
+        : process.env.NEXT_PUBLIC_WAGTAIL_API_URL;
 
-function createTimeoutController(milliseconds = 15000) {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), milliseconds);
-    
-    return {
-      signal: controller.signal,
-      clearTimeout: () => clearTimeout(timeoutId)
-    };
-  }
-  
-// Replace the getPag
-export async function getPage(path, params, options) {
-    params = params || {};
+    const NEXT_PUBLIC_API_URL = process.env.NEXT_PUBLIC_API_URL;
 
-    params = {
-        htmlPath: path,
-        ...params,
-    };
+    /**
+     * Timeout helper (currently unused but preserved)
+     */
+    function createTimeoutController(milliseconds = 15000) {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), milliseconds);
 
-    return await getRequest(`${API_URL}/page_by_path/`, params, options);
-}
-
-export async function getPasswordProtectedPage(
-    restrictionId,
-    pageId,
-    params,
-    options
-) {
-    params = params || {};
-    return await postRequest(
-        `${NEXT_PUBLIC_API_URL}/password_protected_page/${restrictionId}/${pageId}/`,
-        params,
-        options
-    );
-}
-
-export async function getAllPages() {
-    return await getRequest(`${API_URL}/page_relative_urls/`);
-}
-
-export async function getPagePreview(contentType, token, params, options) {
-    params = params || {};
-    params = {
-        contentType,
-        token,
-        ...params,
-    };
-
-    return await getRequest(`${API_URL}/page_preview/`, params, options);
-}
-
-export async function getPrimaryPages() {
-    const homepageUrl = `${API_URL}/page_by_path/`;
-    const homepageRes = await getRequest(homepageUrl, { htmlPath: '/' }, { cache: 'force-cache' });
-
-    return homepageRes.json.componentProps.children || [];
-}
-
-
-export async function getSecondaryPages(primaryPageUrl) {
-    // Fetch secondary pages for a given primary page
-    const secondaryPagesUrl = `${API_URL}/page_by_path/`;
-    const secondaryPagesRes = await getRequest(secondaryPagesUrl, { htmlPath: primaryPageUrl });
-
-    // Correctly access children
-    return secondaryPagesRes.json.componentProps.children || [];
-}
-
-// function to fetch locales:
-export async function getLocales() {
-    const url = `${API_URL}/locales/`;
-    const res = await getRequest(url, {}, { cache: 'force-cache' });
-    return res.json;
-}
-
-
-export async function getPublicViewData(slug, params, options) {
-    return await getRequest(
-        `${NEXT_PUBLIC_API_URL}/external_view_data/${slug}/`,
-        params,
-        options
-    );
-}
-
-export async function getViewData(slug, params, options) {
-    return await getRequest(
-        `${API_URL}/external_view_data/${slug}/`,
-        params,
-        options
-    );
-}
-
-export async function getRedirect(path, params, options) {
-    params = params || {};
-    params = {
-        htmlPath: path,
-        ...params,
-    };
-
-    return await getRequest(`${API_URL}/v1/redirect_by_path/`, params, options);
-}
-
-export async function getRequest(url, params, options) {
-    params = params || {};
-    params = keysToSnakeFromCamel(params);
-
-    let headers = options?.headers || {};
-    headers = {
-        'Content-Type': 'application/json',
-        ...headers,
-    };
-    const queryString = querystring.stringify(params);
-
-    let fetchOptions = { headers };
-
-    if (options?.cache) {
-        fetchOptions = {
-            ...fetchOptions,
-            cache: options.cache,
+        return {
+            signal: controller.signal,
+            clearTimeout: () => clearTimeout(timeoutId),
         };
     }
 
-    if (options?.revalidate) {
-        fetchOptions = {
-            ...fetchOptions,
-            next: {
-                revalidate: options.revalidate,
-            },
+    // -------------------- PAGE FETCHING --------------------
+
+    export async function getPage(path, params, options) {
+        params = {
+            htmlPath: path,
+            ...(params || {}),
         };
-    }
-    const res = await fetch(`${url}?${queryString}`, fetchOptions);
 
-    if (res.status < 200 || res.status >= 300) {
-        const error = new WagtailApiResponseError(res, url, params);
-        error.response = res;
-        throw error;
+        return await getRequest(`${BASE_API_URL}/page_by_path/`, params, options);
     }
 
-    const json = await res.json();
-    return {
-        headers: res.headers,
-        json: keysToCamelFromSnake(json),
-    };
-}
-
-export async function postRequest(url, params, options) {
-    params = params || {};
-    params = keysToSnakeFromCamel(params);
-
-    let headers = options?.headers || {};
-    headers = {
-        'Content-Type': 'application/json',
-        ...headers,
-    };
-    const res = await fetch(url, {
-        method: 'POST',
-        body: JSON.stringify(params),
-        headers,
-    });
-
-    if (res.status < 200 || res.status >= 300) {
-        const error = new WagtailApiResponseError(res, url, params);
-        error.response = res;
-        throw error;
-    }
-
-    const json = await res.json();
-    return {
-        headers: res.headers,
-        json: keysToCamelFromSnake(json),
-    };
-}
-
-export class WagtailApiResponseError extends Error {
-    constructor(res, url, params) {
-        super(
-            `${res.statusText}. Url: ${url}. Params: ${JSON.stringify(params)}`
+    export async function getPasswordProtectedPage(
+        restrictionId,
+        pageId,
+        params,
+        options
+    ) {
+        return await postRequest(
+            `${NEXT_PUBLIC_API_URL}/password_protected_page/${restrictionId}/${pageId}/`,
+            params || {},
+            options
         );
-        this.name = 'WagtailApiResponseError';
     }
-}
+
+    export async function getAllPages() {
+        return await getRequest(`${BASE_API_URL}/page_relative_urls/`);
+    }
+
+    export async function getPagePreview(contentType, token, params, options) {
+        params = {
+            contentType,
+            token,
+            ...(params || {}),
+        };
+
+        return await getRequest(`${BASE_API_URL}/page_preview/`, params, options);
+    }
+
+    export async function getPrimaryPages() {
+        const homepageRes = await getRequest(
+            `${BASE_API_URL}/page_by_path/`,
+            { htmlPath: '/' },
+            { cache: 'no-store' }
+        );
+
+        return homepageRes.json.componentProps?.children || [];
+    }
+
+    export async function getSecondaryPages(primaryPageUrl) {
+        const secondaryPagesRes = await getRequest(
+            `${BASE_API_URL}/page_by_path/`,
+            { htmlPath: primaryPageUrl }
+        );
+
+        return secondaryPagesRes.json.componentProps?.children || [];
+    }
+
+    export async function getLocales() {
+        const res = await getRequest(
+            `${BASE_API_URL}/locales/`,
+            {},
+            { cache: 'force-cache' }
+        );
+
+        return res.json;
+    }
+
+    export async function getPublicViewData(slug, params, options) {
+        return await getRequest(
+            `${BASE_API_URL}/external_view_data/${slug}/`,
+            params,
+            options
+        );
+    }
+
+    export async function getViewData(slug, params, options) {
+        return await getRequest(
+            `${BASE_API_URL}/external_view_data/${slug}/`,
+            params,
+            options
+        );
+    }
+
+    export async function getRedirect(path, params, options) {
+        params = {
+            htmlPath: path,
+            ...(params || {}),
+        };
+
+        return await getRequest(
+            `${BASE_API_URL}/v1/redirect_by_path/`,
+            params,
+            options
+        );
+    }
+
+    // -------------------- CORE REQUEST HANDLER --------------------
+
+    export async function getRequest(url, params = {}, options = {}) {
+        params = keysToSnakeFromCamel(params);
+
+        let headers = {
+            'Content-Type': 'application/json',
+            ...(options.headers || {}),
+        };
+
+        const queryString = querystring.stringify(params);
+
+        let fetchOptions = { headers };
+
+        if (options.cache) {
+            fetchOptions.cache = options.cache;
+        }
+
+        if (options.revalidate) {
+            fetchOptions.next = {
+                revalidate: options.revalidate,
+            };
+        }
+
+        const finalUrl = queryString ? `${url}?${queryString}` : url;
+
+        const res = await fetch(finalUrl, fetchOptions);
+
+        if (res.status < 200 || res.status >= 300) {
+            const error = new WagtailApiResponseError(res, finalUrl, params);
+            error.response = res;
+            throw error;
+        }
+
+        const json = await res.json();
+
+        return {
+            headers: res.headers,
+            json: keysToCamelFromSnake(json),
+        };
+    }
+
+    // -------------------- POST --------------------
+
+    export async function postRequest(url, params = {}, options = {}) {
+        params = keysToSnakeFromCamel(params);
+
+        const headers = {
+            'Content-Type': 'application/json',
+            ...(options.headers || {}),
+        };
+
+        const res = await fetch(url, {
+            method: 'POST',
+            body: JSON.stringify(params),
+            headers,
+        });
+
+        if (res.status < 200 || res.status >= 300) {
+            const error = new WagtailApiResponseError(res, url, params);
+            error.response = res;
+            throw error;
+        }
+
+        const json = await res.json();
+
+        return {
+            headers: res.headers,
+            json: keysToCamelFromSnake(json),
+        };
+    }
+
+    // -------------------- ERROR CLASS --------------------
+
+    export class WagtailApiResponseError extends Error {
+        constructor(res, url, params) {
+            super(
+                `${res.statusText}. Url: ${url}. Params: ${JSON.stringify(params)}`
+            );
+            this.name = 'WagtailApiResponseError';
+        }
+    }
