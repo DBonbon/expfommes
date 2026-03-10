@@ -109,6 +109,11 @@ echo "Committing changes to develop branch..."
 git add .
 git commit -m "$COMMIT_MESSAGE" || echo "No changes to commit"
 
+# ── NEW: push develop immediately after commit ──
+echo "Pushing develop before release start..."
+git push origin develop --force-with-lease
+# ───────────────────────────────────────────────
+
 # Step 3: Start git flow release
 echo "Starting git flow release v$NEW_VERSION..."
 git flow release start "v$NEW_VERSION"
