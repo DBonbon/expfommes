@@ -2,6 +2,10 @@
 
 
 migrations: 
+
+
+    docker-compose exec python python manage.py makemigrations && docker-compose exec python python manage.py migrate
+
     
     docker-compose exec python python manage.py makemigrations
     docker-compose exec python python manage.py migrate

@@ -141,4 +141,14 @@ class FictionaryItemBlock(StructBlock):
         label = "Fictionary Item"
         icon = "doc-full"
 
+class AboutBlock(StreamBlock):
+    """StreamBlock for the homepage, including various featured sections."""
+    headline = HeadlineBlock(required=False)
+    highlight = HighlightBlock(required=False)
+    standalone_cta = StandaloneCTABlock(required=False)
+    
 
+    class Meta:
+        block_counts={
+         # Only one Join Us section per page
+        }

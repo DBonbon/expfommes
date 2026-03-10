@@ -29,7 +29,10 @@ class AuthorsPageSerializer(BasePageSerializer):
     
     class Meta:
         model = AuthorsPage
-        fields = BasePageSerializer.Meta.fields + ['children']
+        fields = BasePageSerializer.Meta.fields + [
+            'children',
+            'intro',
+            'body',]
     
     def get_children(self, obj):
         """Returns child AuthorPages with their user info"""

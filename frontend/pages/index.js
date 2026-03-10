@@ -1,5 +1,7 @@
+// pages/index.js
 // For SSR
-export { default, getServerSideProps } from './[...path]';
+// pages/index.js
+export { default, getStaticProps } from './[...path]';
 
 // For SSG
 // export { default, getStaticProps } from './[...path]';
