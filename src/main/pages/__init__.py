@@ -1,3 +1,4 @@
+# src/main/pages/__init__.py
 from .article import *  # NOQA
 from .article_serializer import *  # NOQA
 from .base import *  # NOQA
@@ -35,3 +36,8 @@ from .dev_index import *  # NOQA
 from .dev_index_serializer import *  # NOQA
 from .fend_app import *  # NOQA
 from .fend_app_serializer import *  # NOQA
+from .knowledge import *  # NOQA
+from .knowledge_serializer import *  # NOQA
+
+from .knowledge_section import *  # NOQA
+from .member_section import *  # NOQA

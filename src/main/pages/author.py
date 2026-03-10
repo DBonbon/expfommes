@@ -5,16 +5,33 @@ from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtail.admin.panels import FieldPanel, InlinePanel
 from .base import BasePage
+from wagtail.fields import RichTextField, StreamField
 import logging
 from modelcluster.fields import ParentalKey
 from wagtail.models import Orderable
+from main.blocks.page_blocks import HomePageStoryBlock
 
 logger = logging.getLogger(__name__)
 
 class AuthorPage(HeadlessPreviewMixin, BasePage):
     parent_page_types = ['AuthorsPage']
-    subpage_types = ['ArticlePage', 'FictionaryPage']
-   
+    subpage_types = [
+        'ArticlePage',
+        'FictionaryPage',
+        'MemberAboutPage',
+        'MemberArticleIndexPage',
+        'MemberContactPage',
+        ]
+    
+    intro = RichTextField(blank=True, null=True, verbose_name=_("Intro"))
+    body = StreamField(
+        HomePageStoryBlock(),
+        use_json_field=True,
+        default=list,
+        blank=True,
+        collapsed=True,
+    )
+
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,
@@ -42,6 +59,8 @@ class AuthorPage(HeadlessPreviewMixin, BasePage):
     )"""
    
     content_panels = BasePage.content_panels + [
+        FieldPanel("intro"),
+        FieldPanel("body"),
         FieldPanel('user'),
         InlinePanel('categories', label="Select categories this author focuses on"),
     ]

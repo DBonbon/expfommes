@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "add revalidate env vars to base.py" "add revalidate env vars to base.py"
+./.githooks/deploy-release.sh "clean deploy after git scripts were modified to afvoid silent pull plus adding member pages" "clean deploy after git scripts were modified to afvoid silent pull plus adding member pages"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "revalidate set up and gitaction prewarm.yml" "revalidate set up and gitaction prewarm.yml"
+../.githooks/deploy-release.sh "change pages/index.js to test if  it solves homepage bug"" "change pages/index.js to test if  it solves homepage bug""
 
 docker-compose exec python python manage.py makemigrations
 docker-compose exec python python manage.py migrate
@@ -206,3 +206,53 @@ PGPASSWORD="YX1gZZE7pacBizIbrantLdtEadp7Z7Za" pg_dump \
 ./pages/404.js
 > Build failed because of webpack errors
 Error: Command "npm run build" exited with 1
+
+
+
+
+curl -X POST https://www.fommes.org/api/revalidate/ \
+  -H "Content-Type: application/json" \
+  -H "x-revalidate-secret: 7c2b158ef049786b4d13deb8a03226086b885d7976a48a0bd5ca231d106fe001" \
+  -d '{"path": "/en/voices/"}'
+
+  curl -X POST https://www.fommes.org/api/revalidate/ \
+  -H "Content-Type: application/json" \
+  -H "x-revalidate-secret: 7c2b158ef049786b4d13deb8a03226086b885d7976a48a0bd5ca231d106fe001" \
+  -d '{"path": "/fr/our-authors/"}'
+
+
+curl -X POST https://www.fommes.org/api/revalidate/ \
+  -H "Content-Type: application/json" \
+  -H "x-revalidate-secret: 7c2b158ef049786b4d13deb8a03226086b885d7976a48a0bd5ca231d106fe001" \
+  -d '{"path": "/voices/"}'
+
+
+
+  # Align develop
+git checkout develop
+git push origin develop --force
+
+# Align main
+git checkout main
+git push origin main --force
+
+# Align all tags (delete remote tags, re-push yours)
+git push origin --tags --force
+
+git branch backup-develop develop
+git branch backup-main main
+
+
+
+If something goes wrong: How to revert
+Restore develop to exactly where it was:
+
+git checkout develop
+git reset --hard backup-develop
+git push origin develop --force
+$
+# Restore main to exactly where it was:
+
+git checkout main
+git reset --hard backup-main
+git push origin main --force
