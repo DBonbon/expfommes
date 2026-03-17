@@ -12,7 +12,7 @@ from main.blocks.page_blocks import HomePageStoryBlock
 
 class KnowledgePage(HeadlessPreviewMixin, BasePage):
     parent_page_types = ['HomePage']
-    subpage_types = ['KnowledgeAboutPage', 'KnowledgeArticleIndexPage', 'KnowledgeHubPage','KnowledgeSectionmPage']
+    subpage_types = ['KnowledgeHubPage','KnowledgeSectionPage']
     
     is_sidebar_root = True
     

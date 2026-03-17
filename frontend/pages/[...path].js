@@ -6,38 +6,31 @@ import {
   WagtailApiResponseError
 } from '../api/wagtail';
 import { PageContextProvider } from '../api/PageContext';
+import dynamic from 'next/dynamic';
 import LazyContainers from '../containers/LazyContainers';
 import { Layout } from '../components/Templates';
 import BasePage from '../containers/BasePage/BasePage';
 
 const isProd = process.env.NODE_ENV === 'production';
 
-export default function CatchAllPage({ 
-    componentName, 
-    componentProps, 
-}) {
-    const Component = LazyContainers[componentName];
-    console.log('🔍 componentName:', componentName);
-    console.log('🔍 Component resolved:', Component);
+export default function CatchAllPage({ componentName, componentProps }) {
+    const importFn = LazyContainers[componentName];
 
-    
-    // Use the correct data structure
-
-    if (!Component) {
+    if (!importFn) {
         return <h1>Component {componentName} not found</h1>;
     }
 
+    const Component = dynamic(importFn);
+
     return (
-            <Layout
-              componentProps={componentProps}
-            >
-              <BasePage
+        <Layout componentProps={componentProps}>
+            <BasePage
                 seo={componentProps?.seo}
                 wagtailUserbar={componentProps?.wagtailUserbar}
-              >
+            >
                 <Component {...componentProps} />
-              </BasePage>
-            </Layout>
+            </BasePage>
+        </Layout>
     );
 }
 

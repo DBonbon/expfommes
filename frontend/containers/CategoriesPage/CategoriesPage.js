@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
-import { PageBody, PageMain } from '../../components/Templates';
+import PageBody from '../../components/Templates/PageBody'
+import PageMain from '../../components/Templates/PageMain';
 import { CardGrid } from '../../components/Composite';
 import { DataCard } from '../../components/Molecules';
 

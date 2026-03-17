@@ -8,7 +8,9 @@ from main.pages.base import BasePage
 
 
 class MemberArticleIndexPage(HeadlessPreviewMixin, BasePage):
-    subpage_types = []
+    subpage_types = [
+        'ArticlePage',
+    ]
 
     intro = RichTextField(
         blank=True,

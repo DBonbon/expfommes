@@ -3,7 +3,7 @@ import Head from 'next/head';
 import PropTypes from 'prop-types';
 import dynamic from 'next/dynamic';
 
-const WagtailUserbar = dynamic(() => import('../../components/Content/WagtailUserbar'));
+const WagtailUserbar = dynamic(() => import('../../components/Utilities/WagtailUserbar'));
 
 const BasePage = ({ children, seo = {}, shouldRenderSeo = true, wagtailUserbar }) => {
     const {

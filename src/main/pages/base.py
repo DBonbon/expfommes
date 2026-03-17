@@ -2,6 +2,7 @@ from typing import Any, Dict, List, Optional, Tuple, Type, Union
 
 from django.http import HttpResponse, JsonResponse
 from django.http.request import HttpRequest
+from django.core.exceptions import ValidationError
 from django.utils.module_loading import import_string
 from rest_framework.request import Request
 from rest_framework.response import Response
@@ -14,6 +15,9 @@ from ..mixins import EnhancedPanelMixin, SeoMixin
 class BasePage(EnhancedPanelMixin, SeoMixin, Page):
     is_creatable = False
     show_in_menus_default = True
+
+    # Section marker only
+    is_sidebar_root = False
 
     extra_panels: List[Tuple[str, str]] = []
     serializer_class = "main.pages.BasePageSerializer"
@@ -79,3 +83,31 @@ class BasePage(EnhancedPanelMixin, SeoMixin, Page):
         else:
             cls = self.serializer_class
         return cls
+
+    # ----------------------------------------
+    # Sidebar Resolution
+    # ----------------------------------------
+
+    def resolve_sidebar_root(self):
+        if getattr(self, "is_sidebar_root", False):
+            return self
+
+        for ancestor in self.get_ancestors().specific().order_by("-depth"):
+            if getattr(ancestor, "is_sidebar_root", False):
+                return ancestor
+
+        return None
+
+    # ----------------------------------------
+    # Validation
+    # ----------------------------------------
+
+    def clean(self):
+        super().clean()
+
+        if getattr(self, "is_sidebar_root", False):
+            for ancestor in self.get_ancestors().specific():
+                if getattr(ancestor, "is_sidebar_root", False):
+                    raise ValidationError(
+                        "Cannot create a sidebar root inside another sidebar root."
+                    )
