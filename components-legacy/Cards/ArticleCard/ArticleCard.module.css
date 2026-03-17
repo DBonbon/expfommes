@@ -1,0 +1,139 @@
+/* ArticleCard.module.css */
+.Card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.Card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.ImageContainer {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+}
+
+.Image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.Card:hover .Image {
+    transform: scale(1.05);
+}
+
+.PlaceholderImage {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.PlaceholderContent {
+    text-align: center;
+    color: white;
+}
+
+.PlaceholderIcon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.PlaceholderText {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.TextOverlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.9) 0%,
+        rgba(0, 0, 0, 0.7) 50%,
+        rgba(0, 0, 0, 0.3) 80%,
+        transparent 100%
+    );
+    padding: 2rem 1.5rem 1.5rem;
+}
+
+.TextContent {
+    color: white;
+}
+
+.Title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0 0 0.5rem 0;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.Intro {
+    font-size: 0.875rem;
+    line-height: 1.4;
+    margin: 0 0 0.75rem 0;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* Style any HTML content within the intro */
+.Intro p {
+    margin: 0;
+    color: inherit;
+}
+
+.Intro strong {
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.Intro em {
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.Intro a {
+    color: rgba(255, 255, 255, 0.95);
+    text-decoration: underline;
+}
+
+.Author {
+    font-size: 0.75rem;
+    font-weight: 500;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.8);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .TextOverlay {
+        padding: 1.5rem 1rem 1rem;
+    }
+    
+    .Title {
+        font-size: 1.125rem;
+    }
+    
+    .Intro {
+        font-size: 0.8rem;
+    }
+}

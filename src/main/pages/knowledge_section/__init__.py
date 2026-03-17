@@ -6,4 +6,4 @@ from .knowledge_about_serializer import *  # NOQA
 from .knowledge_hub import *  # NOQA
 from .knowledge_hub_serializer import *  # NOQA
 from .knowledge_section import *  # NOQA
-from .knowledge_sectionm_serializer import *  # NOQA
+from .knowledge_section_serializer import *  # NOQA

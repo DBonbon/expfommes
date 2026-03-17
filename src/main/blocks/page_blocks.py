@@ -1,3 +1,4 @@
+# src/main/blocks/page_blocks.py
 from wagtail.blocks import (
     RichTextBlock,
     CharBlock,
@@ -31,7 +32,7 @@ from wagtail.embeds.blocks import EmbedBlock
 from django.conf import settings
 
 
-class BodyBlock(StreamBlock):
+class ArticleBlock(StreamBlock):
     h1 = CharBlock()
     h2 = CharBlock()
     paragraph = RichTextBlockWithFootnotes(features=['h1', 'h2', 'h3', 'h4', 'bold', 'underscore', 'italic', 'link', 'ul', 'ol', 'footnotes'])
@@ -41,7 +42,7 @@ class BodyBlock(StreamBlock):
     feature_block = FeatureBlock()
     code = CodeBlock(required=False) 
 
-class ContentStoryBlock(StreamBlock):
+class PillarBlock(StreamBlock):
     rich_text = RichTextBlock()
     headline = HeadlineBlock()
     highlight = HighlightBlock()

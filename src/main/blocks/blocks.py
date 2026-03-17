@@ -556,7 +556,7 @@ class VideoBlock(blocks.StructBlock):
                     'title': video.title,
                     'url': video.file.url if video.file else None,
                     'content_type': getattr(video.file, 'content_type', 'video/mp4') if video.file else 'video/mp4',
-                    'file_size': video.file.size if video.file else None,
+                    'file_size': video.file.size if video.file and video.file.storage.exists(video.file.name) else None,
                     'duration': getattr(video, 'duration', None),  # If wagtailmedia tracks duration
                     'width': getattr(video, 'width', None),
                     'height': getattr(video, 'height', None),

@@ -111,7 +111,7 @@ git commit -m "$COMMIT_MESSAGE" || echo "No changes to commit"
 
 # ── NEW: push develop immediately after commit ──
 echo "Pushing develop before release start..."
-git push origin develop --force-with-lease
+git push origin develop --force
 # ───────────────────────────────────────────────
 
 # Step 3: Start git flow release
@@ -133,25 +133,17 @@ fi
 # Step 5: Push develop — local always wins
 echo "Pushing develop branch..."
 git checkout develop
-git push origin develop --force-with-lease
-if [ $? -ne 0 ]; then
-    echo "⚠️  force-with-lease rejected (someone else pushed). Forcing..."
-    git push origin develop --force
-fi
+git push origin develop --force
+
 
 # Step 6: Push main — local always wins
 echo "Pushing main branch..."
 git checkout main
-git push origin main --force-with-lease
-if [ $? -ne 0 ]; then
-    echo "⚠️  force-with-lease rejected (someone else pushed). Forcing..."
-    git push origin main --force
-fi
+git push origin main --force
 
 # Step 7: Push tags
 echo "Pushing tags..."
-git push origin --tags --force
-
+git push origin "v$NEW_VERSION" --force
 # Step 8: Return to develop
 git checkout develop
 

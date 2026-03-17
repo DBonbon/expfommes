@@ -4,7 +4,7 @@ from wagtail_headless_preview.models import HeadlessPreviewMixin
 from rest_framework import serializers
 from wagtail.models import Page
 from wagtail.rich_text import expand_db_html
-from main.blocks.page_blocks import BodyBlock
+from main.blocks.page_blocks import ArticleBlock
 from wagtail.fields import RichTextField, StreamField
 from wagtail.admin.panels import FieldPanel, InlinePanel, MultiFieldPanel, FieldRowPanel
 
@@ -13,7 +13,7 @@ from .base import BasePage
 
 class FictionaryIndexPage(HeadlessPreviewMixin, BasePage):
     intro = RichTextField(blank=True, help_text="Describe your page, briefly")
-    body = StreamField(BodyBlock(), use_json_field=True, default=list)
+    body = StreamField(ArticleBlock(), use_json_field=True, default=list)
 
     content_panels = BasePage.content_panels + [
         FieldPanel('intro'),

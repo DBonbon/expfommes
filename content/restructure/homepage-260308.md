@@ -235,4 +235,41 @@ And ask:
 
 When you’re ready, we refine.
 
-And then we design the navigation bridges.
+And then we design the navigation bridges
+
+the below is a structure taken  for knowledge page some of it is related to the homepage.
+
+---
+
+# HIGH-LEVEL BRANCH TREE (Clean Overview)
+
+Knowledge
+│
+├── Accumulation & Continuity
+│   ├── The Reset Problem
+│   ├── Infrastructure Theory
+│   ├── Structural Change
+│
+├── Infrastructure Strategy
+│   ├── Autonomy
+│   ├── Platform Fragility
+│   ├── Activist Sustainability
+│
+├── Global Dimension
+│   ├── Cross-Cultural Bias
+│   ├── Worldwide Action
+│
+├── Tools & Research
+│   ├── Tool Philosophy
+│   ├── Methodology
+│
+└── Vision & End Point
+├── Denormalization
+├── Future State
+|
+├── Symbolic Bias
+│   ├── Definition
+│   ├── Mechanisms
+│   ├── Domains
+│
+---

@@ -1,0 +1,115 @@
+/* RawHtml.module.css */
+/* Container for RichText */
+.Container {
+    padding: 10px;
+    line-height: 1.6;
+    font-family: Arial, sans-serif;
+}
+
+/* Paragraphs */
+.Container p {
+    margin: 0 0 1em;
+}
+
+/* Headers */
+.Container h1 {
+    font-size: 2em;
+    margin: 1em 0 0.5em;
+    font-weight: bold;
+}
+
+.Container h2 {
+    font-size: 1.5em;
+    margin: 1em 0 0.5em;
+    font-weight: bold;
+}
+
+.Container h3 {
+    font-size: 1.3em;
+    margin: 1em 0 0.5em;
+    font-weight: bold;
+}
+
+.Container h4 {
+    font-size: 1.1em;
+    margin: 1em 0 0.5em;
+    font-weight: bold;
+}
+
+/* Bold and Italic Text */
+.Container b,
+.Container strong {
+    font-weight: bold;
+}
+
+.Container i,
+.Container em {
+    font-style: italic;
+}
+
+/* Underline */
+.Container u {
+    text-decoration: underline;
+}
+
+/* Links */
+.Container a {
+    color: #0066cc;
+    text-decoration: underline;
+}
+
+.Container a:hover {
+    color: #004499;
+    text-decoration: none;
+}
+
+/* Lists */
+/* Lists */
+.Container ul,
+.Container ol {
+    margin: 0 0 1em;
+    padding-left: 20px;
+}
+
+.Container li {
+    margin-bottom: 0.5em;
+}
+
+/* Numbered and Bulleted Lists */
+.Container ul {
+    list-style-type: disc;
+}
+
+.Container ol {
+    list-style-type: decimal;
+}
+
+/* Nested lists */
+.Container ul ul,
+.Container ol ol,
+.Container ul ol,
+.Container ol ul {
+    margin: 0.5em 0;
+}
+
+/* Blockquotes */
+.Container blockquote {
+    margin: 1em 0;
+    padding-left: 20px;
+    border-left: 4px solid #ccc;
+    font-style: italic;
+}
+
+/* Line Break */
+.Container br {
+    content: "";
+    display: block;
+    margin-bottom: 0.5em;
+}
+
+/* Horizontal Line */
+.Container hr {
+    border: none;
+    border-top: 1px solid #ccc;
+    margin: 1.5em 0;
+}

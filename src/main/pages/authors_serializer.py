@@ -4,6 +4,7 @@ from .author import AuthorPage
 from .base_serializer import BasePageSerializer
 from rest_framework import serializers
 from wagtail.models import Page
+from wagtail.rich_text import expand_db_html
 
 class AuthorCardSerializer(serializers.ModelSerializer):
     """Serializer for author pages with rich user information"""
@@ -31,8 +32,7 @@ class AuthorsPageSerializer(BasePageSerializer):
         model = AuthorsPage
         fields = BasePageSerializer.Meta.fields + [
             'children',
-            'intro',
-            'body',]
+            'intro',]
     
     def get_children(self, obj):
         """Returns child AuthorPages with their user info"""

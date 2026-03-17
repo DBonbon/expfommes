@@ -19,7 +19,6 @@ class HomePageSerializer(BasePageSerializer):
         fields = BasePageSerializer.Meta.fields + [
             'intro',
             "sections",
-            'body',
             'children',  # Add 'children' to fields
         ]
     def get_children(self, obj):

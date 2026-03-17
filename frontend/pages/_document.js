@@ -32,7 +32,6 @@ class CustomDocument extends Document {
             <Html>
                 <Head>
                     {/* ADD THIS VIEWPORT META TAG */}
-                    <meta name="viewport" content="width=device-width, initial-scale=1" />
                 </Head>
                 <body>
                     {!!gtmId && (

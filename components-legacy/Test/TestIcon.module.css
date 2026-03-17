@@ -1,0 +1,82 @@
+.tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 14px;
+  padding: 18px 18px 22px;
+  border: 1px solid rgba(0,0,0,0.15);
+  background: linear-gradient(180deg, rgba(0,0,0,.02), rgba(0,0,0,0));
+  color: #1f2937; /* neutralDark-ish for text if you like */
+  transition: border-color .25s ease, background .25s ease;
+  max-width: 340px;
+}
+
+/* let your Tailwind tokens drive colors via CSS vars */
+.tile {
+  --accent: var(--accent-color, #9DED94);
+  --bg-size: 240px;
+  --tilt: -8deg;
+  --scale: 1.4;
+}
+
+.tile:hover {
+  border-color: var(--primary-color, #4B0613);
+  background: linear-gradient(180deg, rgba(0,0,0,.04), rgba(0,0,0,0));
+}
+
+/* Small foreground (outlined) icon */
+.fgIcon {
+  /* force our own sizing & color, ignore global icon :hover color */
+  width: 40px !important;
+  height: 40px !important;
+  color: var(--accent) !important;
+  pointer-events: none; /* prevent global .icon-*:hover rules */
+  position: relative;
+  z-index: 1;
+}
+
+/* Big background icon (uses solid variant for “filled stamp” look) */
+.bgIcon {
+  position: absolute;
+  right: -10%;
+  top: -20%;
+  width: var(--bg-size) !important;
+  height: var(--bg-size) !important;
+  color: var(--accent) !important;
+  opacity: .12;
+  transform: rotate(var(--tilt)) scale(var(--scale));
+  transform-origin: 20% 20%;
+  transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .25s ease;
+  pointer-events: none;
+  z-index: 0;
+  filter: saturate(110%);
+}
+
+.tile:hover .bgIcon {
+  transform: rotate(0deg) scale(var(--scale));
+  opacity: .16;
+}
+
+/* Subtle white highlight “impact” layer (no mask, but good enough for test) */
+.highlight {
+  position: absolute;
+  right: -10%;
+  top: -20%;
+  width: var(--bg-size);
+  height: var(--bg-size);
+  background: radial-gradient(40% 40% at 65% 35%, rgba(255,255,255,.35), rgba(255,255,255,0) 70%);
+  opacity: .22;
+  transform: rotate(var(--tilt)) scale(var(--scale));
+  transform-origin: 20% 20%;
+  transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .25s ease;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 0;
+}
+.tile:hover .highlight {
+  transform: rotate(0deg) scale(var(--scale));
+  opacity: .16;
+}
+
+.title { margin: 10px 0 4px; font-weight: 600; position: relative; z-index: 1; }
+.sub   { margin: 0; opacity: .85; font-size: .95rem; position: relative; z-index: 1; }

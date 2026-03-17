@@ -16,12 +16,13 @@ logger = logging.getLogger(__name__)
 class AuthorPage(HeadlessPreviewMixin, BasePage):
     parent_page_types = ['AuthorsPage']
     subpage_types = [
-        'ArticlePage',
         'FictionaryPage',
         'MemberAboutPage',
         'MemberArticleIndexPage',
         'MemberContactPage',
         ]
+    
+    is_sidebar_root = True
     
     intro = RichTextField(blank=True, null=True, verbose_name=_("Intro"))
     body = StreamField(

@@ -1,0 +1,45 @@
+/* ImageCarousel.module.css - Carousel-specific styles including arrows */
+
+/* Arrow base styling - carousel specific */
+.ArrowPrev,
+.ArrowNext {
+    position: absolute;
+    top: 50%;
+    background-color: rgba(0, 0, 0, 0.2);
+    color: white;
+    border: none;
+    cursor: pointer;
+    padding: 1rem;
+    font-size: 1.5rem;
+    transform: translateY(-50%);
+    transition: background-color 0.3s ease;
+    z-index: 10;
+}
+
+.ArrowPrev {
+    left: 1rem;
+}
+
+.ArrowNext {
+    right: 1rem;
+}
+
+.ArrowPrev:hover,
+.ArrowNext:hover {
+    background-color: rgba(0, 0, 0, 0.5); /* Darker on hover */
+}
+
+/* Custom indicator dots - carousel library specific styling */
+.Dot {
+    background: transparent;
+    border: 2px solid #000;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin: 0 5px;
+    display: inline-block;
+}
+
+.DotSelected {
+    background-color: #000; /* Filled dot for selected slide */
+}

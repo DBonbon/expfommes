@@ -5,7 +5,7 @@ from wagtail.admin.panels import FieldPanel, InlinePanel, MultiFieldPanel, Field
 from wagtail.fields import RichTextField, StreamField
 from wagtail.images import get_image_model
 from wagtail.images.models import Image
-from main.blocks.page_blocks import BodyBlock
+from main.blocks.page_blocks import ArticleBlock
 from .base import BasePage
 from django.db import models
 from modelcluster.fields import ParentalManyToManyField, ParentalKey
@@ -22,11 +22,11 @@ from django.conf import settings
 from django_extensions.db.fields import AutoSlugField
 
 class ArticlePage(HeadlessPreviewMixin, BasePage):
-    parent_page_types = ['AuthorPage']
+    parent_page_types = ['MemberArticleIndexPage']
     subpage_types = []
     
     intro = RichTextField(blank=True, null=True, verbose_name=_("Intro"))
-    body = StreamField(BodyBlock(), use_json_field=True, default=list)
+    body = StreamField(ArticleBlock(), use_json_field=True, default=list)
     
     # New cover_image field
     cover_image = models.ForeignKey(
