@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "adding fields to member and knowlewge subpages, adjusting sidebar serialization" "adding fields to member and knowlewge subpages, adjusting sidebar serialization"
+./.githooks/deploy-release.sh "add project and tool pages and indexpages" "add project and tool pages and indexpages"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "clean deploy after git scripts were modified to afvoid silent pull"" "clean deploy after git scripts were modified to afvoid silent pull""
+../.githooks/deploy-release.sh "adding fields to member and knowlewge subpages, adjusting sidebar accordion design"" "adding fields to member and knowlewge subpages, adjusting sidebar accordion design""
 
 docker-compose exec python python manage.py makemigrations
 docker-compose exec python python manage.py migrate
