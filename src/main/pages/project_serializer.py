@@ -16,7 +16,7 @@ class ProjectPageSerializer(BasePageSerializer):
     class Meta:
         model = ProjectPage
         fields = [
-                     "intro", "body", "meta", "children",
+                     "intro", "description" ,"body", "meta", "children",
                  ] + BasePageSerializer.Meta.fields
 
     def get_children(self, obj):

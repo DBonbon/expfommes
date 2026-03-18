@@ -19,7 +19,6 @@ class HomePage(HeadlessPreviewMixin, BasePage):
     ]
     
     subpage_types = [
-        'DevIndexPage',
         'ArticleIndexPage',
         'AuthorsPage',
         'AboutPage',
@@ -27,6 +26,8 @@ class HomePage(HeadlessPreviewMixin, BasePage):
         'CategoriesPage',
         'DirectoryPage',
         'PlatformPage',
+        'ProjectIndexPage',
+        'ToolIndexPage',
         'KnowledgePage',
         ]
     extra_panels = BasePage.extra_panels

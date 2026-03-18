@@ -85,7 +85,8 @@ if issues sith permissions:
 
 docker-compose exec python python manage.py shell
 
-
+docker-compose exec python ./manage.py new_page --name=ToolIndexPage
+docker-compose exec python ./manage.py new_page --name=ToolPage
 remove permission:
 
     from django.contrib.auth.models import Permission

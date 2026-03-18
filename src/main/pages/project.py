@@ -9,9 +9,9 @@ from main.blocks.page_blocks import DevPageBlock
 from django.db import models
 from django.conf import settings
 from .base import BasePage
-from .mixins import ProjectItemMixin  # ← Import the mixin
 
-class ProjectPage(ProjectItemMixin, HeadlessPreviewMixin, BasePage):  # ← Add mixin FIRST
+
+class ProjectPage(HeadlessPreviewMixin, BasePage):  # ← Add mixin FIRST
     intro = models.CharField(max_length=255, blank=True, null=True)
     body = StreamField(DevPageBlock(), use_json_field=True, default=list, blank=True)
     meta = StreamField(
