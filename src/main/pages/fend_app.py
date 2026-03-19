@@ -3,12 +3,14 @@ from wagtail.models import PageManager
 from wagtail.fields import StreamField
 from wagtail.admin.panels import FieldPanel
 from wagtail_headless_preview.models import HeadlessPreviewMixin
+from main.mixins import ToolItemMixin  # ← Import the mixin
 
 from .base import BasePage
 from main.blocks.blocks_app import FendAppStreamBlock
 
 
-class FendAppPage(HeadlessPreviewMixin, BasePage):
+class FendAppPage(ToolItemMixin, HeadlessPreviewMixin, BasePage):
+    parent_page_types = ['ToolIndexPage']
     # Add the StreamField
     body = StreamField(
         FendAppStreamBlock,
