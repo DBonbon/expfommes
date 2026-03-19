@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "add project and tool pages and indexpages" "add project and tool pages and indexpages"
+./.githooks/deploy-release.sh "toolitempage added to fetch divers app tools under toolindexpage" "toolitempage added to fetch divers app tools under toolindexpage"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "adding fields to member and knowlewge subpages, adjusting sidebar accordion design"" "adding fields to member and knowlewge subpages, adjusting sidebar accordion design""
+../.githooks/deploy-release.sh "project and tool indexpages and cards"" "project and tool indexpages and cards""
 
 docker-compose exec python python manage.py makemigrations
 docker-compose exec python python manage.py migrate

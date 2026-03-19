@@ -325,18 +325,25 @@ class ReactViewMixin(object):
         return {}
 
 # src/main/pages/mixins.py
-class ProjectItemMixin:
+class ToolItemMixin:
     """
-    Mixin to mark pages as "project items" that should appear under ProjectIndexPage.
+    Mixin to mark pages as "Tool items" that should appear under ToolIndexPage.
     
     This is an ABSTRACT mixin - it creates no database table.
     Any page that includes this mixin will be automatically allowed as a child 
-    of ProjectIndexPage, without needing to list it in subpage_types.
+    of ToolIndexPage, without needing to list it in subpage_types.
     
     Usage:
-        class MyProjectPage(ProjectItemMixin, BasePage):
-            # This page will now be recognized as a project item
+        class MyToolPage(ToolItemMixin, BasePage):
+            # This page will now be recognized as a Tool item
             pass
+    or Wagtail admin to actually let that page be created under ToolIndexPage: 
+    the child page also needs to allow ToolIndexPage as a parent via parent_page_types
+
+    parent_page_types = ['ToolIndexPage']
     """
     class Meta:
         abstract = True  # ← CRITICAL: No database table created
+
+    # backwards compatibility for old migrations
+ProjectItemMixin = ToolItemMixin
