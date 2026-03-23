@@ -21,6 +21,7 @@ from .blocks import (  # Import all the component blocks you need
     JoinUsBlock,
     CTABlock,
     ImageText,
+    CarouselBlock,
     FeatureBlock,
     RichTextBlockWithFootnotes,
     CodeBlock,
@@ -37,7 +38,8 @@ class ArticleBlock(StreamBlock):
     h2 = CharBlock()
     paragraph = RichTextBlockWithFootnotes(features=['h1', 'h2', 'h3', 'h4', 'bold', 'underscore', 'italic', 'link', 'ul', 'ol', 'footnotes'])
     image_text = ImageText()
-    image_carousel = ListBlock(CustomImageChooserBlock())
+    #image_carousel = CarouselBlock()
+    carousel_image = CarouselBlock()
     thumbnail_gallery = ListBlock(CustomImageChooserBlock())
     feature_block = FeatureBlock()
     code = CodeBlock(required=False) 
@@ -99,7 +101,7 @@ class DevPageBlock(StreamBlock):
     headline = HeadlineBlock(required=False)
     highlight = HighlightBlock(required=False)
     paragraph = RichTextBlockWithFootnotes(features=['h1', 'h2', 'h3', 'h4', 'bold', 'underscore', 'italic', 'link', 'ul', 'ol', 'footnotes'])
-    image_carousel = ListBlock(CustomImageChooserBlock())
+    carousel_image = CarouselBlock(required=False) 
     #standalone_cta = StandaloneCTABlock(required=False)
     icon_bullets = IconBulletsBlock(required=False)
     tools_showcase = ToolsShowcaseBlock(required=False)     

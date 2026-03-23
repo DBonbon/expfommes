@@ -251,6 +251,18 @@ class ImageText(StructBlock):
         form_classname = "collapsible collapsed"
         label = "Image with Text"
 
+class CarouselSlide(StructBlock):
+    image = CustomImageChooserBlock()
+    heading = blocks.CharBlock(required=False)
+    subtitle = blocks.CharBlock(required=False)
+
+    class Meta:
+        form_classname = "collapsible collapsed"
+        label = "Carousel Slide"
+
+
+class CarouselBlock(StructBlock):
+    slides = ListBlock(CarouselSlide())
 
 PROJECT_TYPE_CHOICES = [
     ('app', 'Interactive Application'),
@@ -381,77 +393,6 @@ class HeroBlock(blocks.StructBlock):
     image = CustomImageChooserBlock(required=False, help_text="Hero image (desktop)")
     mobile_image = CustomImageChooserBlock(required=False, help_text="Hero image (mobile)")
     cta = CTABlock(required=False, group="Call to action")
-    
-    # Where the text box sits (desktop & mobile can differ)
-    position_desktop = blocks.ChoiceBlock(
-        choices=[("tl","Top Left"),("tc","Top Center"),("tr","Top Right"),
-                 ("cl","Center Left"),("cc","Center"),("cr","Center Right"),
-                 ("bl","Bottom Left"),("bc","Bottom Center"),("br","Bottom Right")],
-        default="bl",
-        help_text="Controls where the text box appears on the image (desktop)"
-    )
-    position_mobile = blocks.ChoiceBlock(
-        choices=[("tl","Top Left"),("tc","Top Center"),("tr","Top Right"),
-                 ("cl","Center Left"),("cc","Center"),("cr","Center Right"),
-                 ("bl","Bottom Left"),("bc","Bottom Center"),("br","Bottom Right")],
-        default="bc",
-        help_text="Controls where the text box appears on the image (mobile)"
-    )
-    
-    # Image focal point (percentages, 0–100). Drives object-position.
-    focal_x = blocks.IntegerBlock(
-        default=50, min_value=0, max_value=100, 
-        help_text="Desktop image crop horizontal position (0=left, 50=center, 100=right)"
-    )
-    focal_y = blocks.IntegerBlock(
-        default=50, min_value=0, max_value=100, 
-        help_text="Desktop image crop vertical position (0=top, 50=center, 100=bottom)"
-    )
-    focal_x_mobile = blocks.IntegerBlock(
-        default=50, min_value=0, max_value=100,
-        help_text="Mobile image crop horizontal position (0=left, 50=center, 100=right)"
-    )
-    focal_y_mobile = blocks.IntegerBlock(
-        default=50, min_value=0, max_value=100,
-        help_text="Mobile image crop vertical position (0=top, 50=center, 100=bottom)"
-    )
-    
-    # Overlay controls
-    overlay_style = blocks.ChoiceBlock(
-        choices=[("none","None"),("dark","Dark"),("light","Light"),("vignette","Vignette")], 
-        default="dark",
-        help_text="Overlay effect across entire image: None=no overlay, Dark=black tint, Light=white tint, Vignette=dark edges only"
-    )
-    overlay_strength = blocks.DecimalBlock(
-        default=0.45, min_value=0, max_value=0.95,
-        help_text="Opacity of the full image overlay (0.2=subtle, 0.4=light, 0.6=medium, 0.8=strong). Use increments of 0.1 or 0.2 for best results."
-    )
-    
-    # Text box background behind the text only  
-    textbox_bg = blocks.ChoiceBlock(
-        choices=[("none","None"),("solid","Solid"),("glass","Glass")], 
-        default="glass",
-        help_text="Background style behind text only: None=transparent, Solid=opaque background, Glass=blurred semi-transparent"
-    )
-    textbox_bg_strength = blocks.DecimalBlock(
-        default=0.6, min_value=0, max_value=0.95,
-        help_text="Opacity of text background only (0.2=very light, 0.4=light, 0.6=good contrast, 0.8=strong contrast). Use increments of 0.1 or 0.2 for best results."
-    )
-    
-    # Max width for text overlay (desktop & mobile)
-    text_max_width_desktop = blocks.IntegerBlock(
-        required=False,
-        min_value=0,
-        max_value=100,
-        help_text="Set maximum width of text overlay on desktop as percentage (0-100). Leave empty for full width."
-    )
-    text_max_width_mobile = blocks.IntegerBlock(
-        required=False,
-        min_value=0,
-        max_value=100,
-        help_text="Set maximum width of text overlay on mobile as percentage (0-100). Leave empty for full width."
-    )
-    
     icon = IconBlock(required=False)
     
 class StandaloneCTABlock(blocks.StructBlock):
@@ -535,6 +476,7 @@ class MarkDown(TextBlock):
 
 class VideoBlock(blocks.StructBlock):
     heading = blocks.CharBlock(required=False)
+    sub_heading = blocks.TextBlock(required=False)
     video = VideoChooserBlock(required=False)
     #embed = EmbedBlock(required=False) - this doesn't work properly with empty values and bugs
 
@@ -547,7 +489,11 @@ class VideoBlock(blocks.StructBlock):
         # Add heading if present
         if value.get('heading'):
             result['heading'] = value.get('heading')
-        
+
+        # Add sub-heading if present
+        if value.get('sub_heading'):
+            result['sub_heading'] = value.get('sub_heading')
+
         # Handle video data
         if video := value.get('video'):
             try:
