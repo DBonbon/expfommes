@@ -1,4 +1,4 @@
-./.githooks/deploy-release.sh "toolitempage added to fetch divers app tools under toolindexpage" "toolitempage added to fetch divers app tools under toolindexpage"
+./.githooks/deploy-release.sh "carousel block modified image_carousel, to carousel_image as curropted data" "carousel block modified image_carousel, to carousel_image as curropted data"
 
 and if from the frontend :
 ../.githooks/deploy-release.sh "project and tool indexpages and cards"" "project and tool indexpages and cards""

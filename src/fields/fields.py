@@ -1,3 +1,5 @@
+# Custom fields for Wagtail API serialization
+# ./fields.py
 from collections import OrderedDict
 
 from rest_framework.fields import Field
