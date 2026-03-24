@@ -57,8 +57,11 @@ INSTALLED_APPS = [
     #"storages",
 
     #allauth
+    'allauth',
+    'allauth.account',
+    'allauth.socialaccount',
+    'allauth.socialaccount.providers.google',
     
-
     # Project specific apps
     "teki",
     "sitesettings",
@@ -83,6 +86,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    'allauth.account.middleware.AccountMiddleware',
 ]
 
 ROOT_URLCONF = "teki.urls"
@@ -184,6 +188,23 @@ DEFAULT_FROM_EMAIL = get_env("DEFAULT_FROM_EMAIL", default='noreply@example.com'
 
 # Auth
 AUTH_USER_MODEL = "customuser.User"
+
+AUTHENTICATION_BACKENDS = [
+    'django.contrib.auth.backends.ModelBackend',
+    'allauth.account.auth_backends.AuthenticationBackend',
+]
+
+ACCOUNT_ADAPTER = 'allauth.account.adapter.DefaultAccountAdapter'
+SOCIALACCOUNT_ADAPTER = 'allauth.socialaccount.adapter.DefaultSocialAccountAdapter'
+
+SOCIALACCOUNT_PROVIDERS = {
+    'google': {
+        'OAUTH_PKCE_ENABLED': True,
+    }
+}
+ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'http'
+LOGIN_REDIRECT_URL = '/wt/api/auth/google/callback/'
+
 # Wagtail
 WAGTAIL_SITE_NAME = "Company-Project"
 WAGTAILIMAGES_IMAGE_MODEL = "customimage.CustomImage"

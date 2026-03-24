@@ -74,3 +74,7 @@ USER app
 
 ENTRYPOINT ["./docker-entrypoint.sh"]
 CMD ["gunicorn"]
+
+
+# google secrete
+# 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

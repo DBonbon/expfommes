@@ -26,6 +26,7 @@ const containers = {
     KnowledgeAboutPage: () => import('./Knowledge/KnowledgeAboutPage'),
     KnowledgePage: () => import('./Knowledge/KnowledgePage'),
     ToolIndexPage: () => import('./ToolIndexPage'),
+    UtilityPage: () => import('./UtilityPage'),
     NotFoundPage: () => import('./NotFoundPage'),
     PasswordProtectedPage: () => import('./PasswordProtectedPage'),
     PureHtmlPage: () => import('./PureHtmlPage'),
