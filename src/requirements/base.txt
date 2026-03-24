@@ -19,5 +19,7 @@ wagtailmedia
 boto3
 django-storages
 googletrans==4.0.0rc1
-django-allauth
+django-allauth[socialaccount]>=65.0,<66.0
 requests>=2.31.0
+PyJWT>=2.12.1
+cryptography

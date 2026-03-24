@@ -207,3 +207,16 @@ class GetCSRFToken(APIView):
 
     def get(self, request):
         return Response({"detail": "CSRF cookie set"})
+
+
+class GoogleLoginCallbackView(APIView):
+    permission_classes = [permissions.AllowAny]
+
+    def get(self, request):
+        from django.shortcuts import redirect
+        user = request.user
+        if user.is_authenticated:
+            token, _ = Token.objects.get_or_create(user=user)
+            frontend_url = getattr(settings, 'FRONTEND_URL', 'http://localhost:8081')
+            return redirect(f"{frontend_url}/auth/google/callback/?token={token.key}&user={user.username}")
+        return redirect(f"{getattr(settings, 'FRONTEND_URL', 'http://localhost:8081')}/auth/login/?error=google_failed")

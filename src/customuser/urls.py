@@ -25,4 +25,5 @@ urlpatterns = [
 
     # CSRF
     path('get-csrf-token/', views.GetCSRFToken.as_view(), name='csrf-token'),
+    path('google/callback/', views.GoogleLoginCallbackView.as_view(), name='google-callback'),
 ]

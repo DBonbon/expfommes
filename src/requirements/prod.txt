@@ -1,7 +1,7 @@
-# Extend base.txt
--r base.txt
+    # Extend base.txt
+    -r base.txt
 
-# Add production extra requirements here
+    # Add production extra requirements here
 
-python-dotenv
-django-cors-headers
+    python-dotenv
+    django-cors-headers

@@ -58,18 +58,14 @@ const AuthorPage = ({ title, userInfo, articles = [] }) => {
           {olderArticles.length > 0 && (
             <div className="stack stack-normal">
               <div className="text-block-title">More Articles</div>
-              <div className="stack stack-tight">
-                {olderArticles.map((article) => (
-                  <Link
-                    key={article.id}
-                    href={article.url}
-                    className="author-page-simple-article"
-                  >
-                    <div className="text-item-title">{article.title}</div>
-                    <div className="text-label text-muted">{article.author}</div>
-                  </Link>
-                ))}
-              </div>
+                <div className="stack stack-tight">
+                  {olderArticles.map((article) => (
+                    <Link key={article.id} href={article.url} className="card card-data surface-pad-normal">
+                      <div className="text-item-title">{article.title}</div>
+                      <div className="text-label text-muted">{article.author}</div>
+                    </Link>
+                  ))}
+                </div>
             </div>
           )}
 
