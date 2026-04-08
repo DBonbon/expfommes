@@ -1,2 +1,2 @@
-/* STYLES/INDEX.CSS */
-@import './design-system.css';       /* this one now includes tokens + fonts + layers */
+/* styles/index.css */
+@import './design-system.css';   /* design system — primitives, tokens, organisms */

@@ -400,31 +400,82 @@ class NavigationAPIViewSet(BaseAPIViewSet):
     known_query_parameters = BaseAPIViewSet.known_query_parameters.union(["locale"])
 
     def listing_view(self, request):
+        locale = request.GET.get("locale")
+
+        pages_qs = Page.objects.live().in_menu()
+        if locale:
+            pages_qs = pages_qs.filter(locale__language_code=locale)
+
+        # Single query — no N+1
+        pages = [p for p in pages_qs.order_by('path') if p.get_url()]
+
+        # Build set of paths of pages that are in menu
+        # so we can check if a page's parent is also in menu
+        in_menu_paths = {p.path for p in pages}
+
+        page_map = {}
+        roots = []
+
+        for page in pages:
+            # Check parent is also in menu by seeing if parent path is in our set
+            parent_path = page.path[:-(Page.steplen)]
+            parent_in_menu = parent_path in in_menu_paths
+
+            item = {
+                "title": page.title,
+                "url": page.get_url(),
+                "children": [],
+            }
+            page_map[page.pk] = item
+
+            parent_page = next(
+                (p for p in reversed(pages[:pages.index(page)])
+                if page.path.startswith(p.path) and page.depth == p.depth + 1),
+                None
+            )
+
+            if parent_page and parent_page.pk in page_map:
+                # Parent is in menu — attach as child
+                page_map[parent_page.pk]["children"].append(item)
+            elif not parent_in_menu:
+                # Parent not in menu — add as root candidate
+                roots.append(item)
+            # else: parent exists but not in menu — skip entirely
+
+        home = next((r for r in roots if r["children"]), None)
+        return Response({"items": home["children"] if home else roots})
+
+    @classmethod
+    def get_urlpatterns(cls):
+        return [
+            path("", cls.as_view({"get": "listing_view"}), name="listing"),
+        ]
+    
+api_router.register_endpoint("navigation", NavigationAPIViewSet)
+
+class FooterAPIViewSet(BaseAPIViewSet):
+
+    known_query_parameters = BaseAPIViewSet.known_query_parameters.union(["locale"])
+
+    def listing_view(self, request):
 
         locale = request.GET.get("locale")
 
-        pages = Page.objects.live().in_menu()
+        from main.models import UtilityPage  # adjust to your app name
+        pages = UtilityPage.objects.live().filter(show_in_menus=True)
 
         if locale:
             pages = pages.filter(locale__language_code=locale)
 
         items = []
 
-        for page in pages.specific():
-            children = page.get_children().live().in_menu().specific()
-
-            child_items = []
-
-            for child in children:
-                child_items.append({
-                    "title": child.title,
-                    "url": child.url,
-                })
-
+        for page in pages:
+            url = page.url
+            if not url:
+                continue
             items.append({
                 "title": page.title,
-                "url": page.url,
-                "children": child_items,
+                "url": url,
             })
 
         return Response({
@@ -436,5 +487,5 @@ class NavigationAPIViewSet(BaseAPIViewSet):
         return [
             path("", cls.as_view({"get": "listing_view"}), name="listing"),
         ]
-    
-api_router.register_endpoint("navigation", NavigationAPIViewSet)
+
+api_router.register_endpoint("footer", FooterAPIViewSet)

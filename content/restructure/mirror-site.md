@@ -1,3 +1,5 @@
+# mirrot site - strategy for general users
+
 # bring intitial users - plan 
 
 ## General

@@ -1,7 +1,7 @@
 ./.githooks/deploy-release.sh "google auth settings" "google auth settings"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "horizonal scroll, carousel, video normalized and centralized"" "horizonal scroll, carousel, video normalized and centralized""
+../.githooks/deploy-release.sh "google auth settings plus adding utilitypage "" "google auth settings plus adding utilitypage ""
 
 docker-compose exec python python manage.py makemigrations
 docker-compose exec python python manage.py migrate

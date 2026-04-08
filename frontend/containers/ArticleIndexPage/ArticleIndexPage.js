@@ -2,7 +2,6 @@
 import PropTypes from 'prop-types';
 
 import PageBody from '../../components/Templates/PageBody'
-import PageMain from '../../components/Templates/PageMain';
 import { CardGrid } from '../../components/Composite';  // ← CardGrid
 import { PageCard } from '../../components/Molecules';  // ← PageCard
 
@@ -10,7 +9,7 @@ const ArticleIndexPage = (props) => {
   const { title, intro, articles = [] } = props;
   
   return (
-    <PageMain>
+    
   <PageBody title={title} intro={intro}>
       <CardGrid 
         items={articles}
@@ -31,7 +30,7 @@ const ArticleIndexPage = (props) => {
         )}
       </CardGrid>
     </PageBody>
-</PageMain>
+
   );
 };
 

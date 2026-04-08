@@ -1,3 +1,34 @@
+ NB- TBE BELOW IS A FIRST DRAFT. IT CONTINS MANY INACCURACIES. AND CHARGES THE KNOWLEDGE BRANCH WITH RESPOONSABILITIES IT DOESN'T CARRY. 
+
+ I WON'T FIX THE ERRORS IT'S TIME WASTE, 
+
+ RATHER I ROVIDE THIS AS AN INITIAL CONTEXT. THEN I'LL PROVIDE WITH WHAT I NEED FEROM THE KNOWLEGE BRANCH, SUBRANCHES ETC'. SO IF THE BELOW CAN BE USEFUL YOU CAN USE THIS CONTEXT. 
+
+ KNOWLEGE BRANCH IS ABOUT ACDTING ON SRTUCTURal bias. 
+
+ lnowege bracnch will tell us the below, we still need to restructure what from the below should go to the knowledege landong page:
+
+ 1. what is structural bias -
+ 2. why it's a cine qua nom to equality
+    1. because:
+       1. it hides the problem - as if thwere is no problem, banalyse legimize it.
+       2. they are hard to resolve.
+          1.  because they aer hidden, and also complex, the relate to basic practices of our human interractions. 
+          2.  they need grassroots bottom up action - it's change of mind, and heart, not a low that can make it. i.e. criticial mass action. 
+          3.  these arent' solutions that we have, yet, they need to be developed. i.e. it's the critical mass action. 
+       3. as women as expose to constant mental, physical, economical abuse, these topoics are rarely handle, yes ,the are the banalizers, justifiers, of this abuse, so as long as we don't handle this equality will never be possible. 
+ 3. why does this exist? - this is an interesting intelelctdualy topic, but really hard to explain, and reason, not even sure it's possible. i think it's worth noting this. but mostly what is important to state that it doesn't5 matter. in other words, what counts is that it needs to be changed and addressed - in other words, the why it exists can tell us how to address this. but not so much. and by why it exist i can explain why not so much. becasue we can state that people are ignorant, they don't know it's a problem, but then, once people are informed, they aren't ignorant. while they can close their eyes, they cannot pretend that their eyes are open. which means, that an action needs to be taken in this perspecdtive. this isn't eduction or only to a limite extent. if someone refuses it, they aren't ignorant but resp9onsible. 
+ 4. explore - neverthe less we will provide a section explore where those who question the existance of symbolic bias can test their position. quizes etc'. this however isn't the main public target of this section. a secondary. 
+ 5. learn - another section where we'll provide are articles about differnt issues.
+ 6. about- is to proteray some data on how the community can act on it and how we intend to support them. 
+ 7. sub-branches are - 
+    1. language - this has already some good portion of data, articles etc'. 
+    2. financial
+    3. physical - that includes phychological, physical harassemtn in cases it is still hiden, structdured, medical etc'. 
+    4. media - that relates to how women are displayed and perceived - example people value less feminini voice then male voice, the there are publicities, movies etc. here again - talking structures. 
+ ---
+
+
 **Knowledge branches** are extremely important because they prevent your homepage from becoming overloaded while still protecting the depth of your mission.
 
 The Knowledge space is where:
@@ -7,6 +38,9 @@ The Knowledge space is where:
 * your long-term “end point” is articulated
 * your tools are justified
 * your movement becomes philosophically grounded
+
+
+
 
 It should not feel like “blog content.”
 It should feel like **a competence pole**.

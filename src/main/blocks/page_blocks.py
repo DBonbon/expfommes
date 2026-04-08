@@ -41,7 +41,6 @@ class ArticleBlock(StreamBlock):
     #image_carousel = CarouselBlock()
     carousel_image = CarouselBlock()
     thumbnail_gallery = ListBlock(CustomImageChooserBlock())
-    feature_block = FeatureBlock()
     code = CodeBlock(required=False) 
 
 class PillarBlock(StreamBlock):

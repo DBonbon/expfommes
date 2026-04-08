@@ -1,12 +1,11 @@
 import PropTypes from 'prop-types';
 import PageBody from '../../components/Templates/PageBody'
-import PageMain from '../../components/Templates/PageMain';
 import { StreamField } from '../../components/Utilities';
 import { CardGrid } from '../../components/Composite';
 import { DataCard } from '../../components/Molecules';
 
 const FictionaryIndexPage = ({ title, intro, body = [], children = [] }) => (
-  <PageMain>
+  
   <PageBody title={title} intro={intro}>
     {body.length > 0 && (
       <StreamField streamField={body} />
@@ -28,7 +27,7 @@ const FictionaryIndexPage = ({ title, intro, body = [], children = [] }) => (
       )}
     </CardGrid>
   </PageBody>
-</PageMain>
+
 );
 
 FictionaryIndexPage.propTypes = {

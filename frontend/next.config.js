@@ -1,5 +1,6 @@
 const { i18n } = require('./next-i18next.config');
 const { withSentryConfig } = require('@sentry/nextjs');
+
 const basePath = '';
 
 let nextConfig = {
@@ -7,8 +8,6 @@ let nextConfig = {
     productionBrowserSourceMaps: true,
     basePath,
     i18n,
-    // output: "standalone",//
-    
     // Add this images configuration
     images: {
         domains: ['localhost', 'api.local.test'],
@@ -25,7 +24,6 @@ let nextConfig = {
             },
         ],
     },
-    
     // Add ESLint configuration to continue build despite warnings
     eslint: {
         // Warning: This allows production builds to successfully complete even if
@@ -36,9 +34,6 @@ let nextConfig = {
 
 // Keep your existing Sentry configuration
 const sentryWebpackPluginOptions = {
-    // For all available options, see:
-    // https://github.com/getsentry/sentry-webpack-plugin#options
-    // Suppresses source map uploading logs during build
     silent: true,
     dryRun: process.env.IGNORE_SENTRY ? true : false,
     org: 'your-sentry-organization',
@@ -46,17 +41,10 @@ const sentryWebpackPluginOptions = {
 };
 
 const sentryOptions = {
-    // For all available options, see:
-    // https://docs.sentry.io/platforms/javascript/guides/nextjs/manual-setup/
-    // Upload a larger set of source maps for prettier stack traces (increases build time)
     widenClientFileUpload: true,
-    // Transpiles SDK to be compatible with IE11 (increases bundle size)
     transpileClientSDK: false,
-    // Routes browser requests to Sentry through a Next.js rewrite to circumvent ad-blockers (increases server load)
     tunnelRoute: '/monitoring',
-    // Hides source maps from generated client bundles
     hideSourceMaps: true,
-    // Automatically tree-shake Sentry logger statements to reduce bundle size
     disableLogger: true,
 };
 

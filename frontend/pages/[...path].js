@@ -1,19 +1,22 @@
-// ./pages/[...path].js - DIAGNOSTIC VERSION
+// ./pages/[...path].js
 import querystring from 'querystring';
 import {
   getPage,
   getRedirect,
+  getLocales,
   WagtailApiResponseError
 } from '../api/wagtail';
+import { getNavigation } from '../api/navigation';
+import { getFooterPages } from '../api/footer';
 import { PageContextProvider } from '../api/PageContext';
 import dynamic from 'next/dynamic';
 import LazyContainers from '../containers/LazyContainers';
-import { Layout } from '../components/Templates';
+import { AppShell } from '../components/Templates';
 import BasePage from '../containers/BasePage/BasePage';
 
 const isProd = process.env.NODE_ENV === 'production';
 
-export default function CatchAllPage({ componentName, componentProps }) {
+export default function CatchAllPage({ componentName, componentProps, shellProps }) {
     const importFn = LazyContainers[componentName];
 
     if (!importFn) {
@@ -23,14 +26,19 @@ export default function CatchAllPage({ componentName, componentProps }) {
     const Component = dynamic(importFn);
 
     return (
-        <Layout componentProps={componentProps}>
+        <AppShell
+            componentProps={componentProps}
+            primaryPages={shellProps?.primaryPages || []}
+            locales={shellProps?.locales || []}
+            footerPages={shellProps?.footerPages || []}
+        >
             <BasePage
                 seo={componentProps?.seo}
                 wagtailUserbar={componentProps?.wagtailUserbar}
             >
                 <Component {...componentProps} />
             </BasePage>
-        </Layout>
+        </AppShell>
     );
 }
 
@@ -38,17 +46,24 @@ export async function getStaticProps({ params }) {
   let pathArray = params?.path || [];
   let path = pathArray.length === 0 ? '/' : pathArray.join('/');
 
+  // Detect locale from path — /en/... → 'en', /fr/... → 'fr'
+  const localeCode = pathArray[0]?.length === 2 ? pathArray[0] : 'en';
+
   try {
-    const {
-      json: { componentName, componentProps, redirect }
-    } = await getPage(path, {}, {
-      headers: {
-        // ⚠️ cookies & host REMOVED — static pages must be user-agnostic
-      }
-    });
-    console.log('🔍 componentName:', componentName);
-    console.log('🔍 componentProps.sections:', componentProps?.sections);
-    console.log('🔍 componentProps.body:', componentProps?.body);
+    const [
+      pageResult,
+      navData,
+      footerData,
+      localesData,
+    ] = await Promise.all([
+      getPage(path, {}, {}),
+      getNavigation(localeCode).catch(() => ({ primaryPages: [] })),
+      getFooterPages(localeCode).catch(() => []),
+      getLocales().catch(() => []),
+    ]);
+
+    const { componentName, componentProps, redirect } = pageResult.json;
+
     if (redirect) {
       return {
         redirect: {
@@ -64,6 +79,11 @@ export async function getStaticProps({ params }) {
         componentName,
         componentProps,
         layoutConfig: componentProps?.layoutConfig || null,
+        shellProps: {
+          primaryPages: navData?.primaryPages || [],
+          locales: localesData || [],
+          footerPages: footerData || [],
+        },
       },
       revalidate: 300
     };
