@@ -1,0 +1,2373 @@
+[
+  {
+    "slug": "/en/about/opportunity/",
+    "data": {
+      "component_name": "PlatformPage",
+      "component_props": {
+        "title": "Opportunity",
+        "last_published_at": "2025-09-02T11:41:42.011000+02:00",
+        "seo_title": "",
+        "search_description": "",
+        "seo": {
+          "seo_og_image": null,
+          "seo_html_title": "Opportunity",
+          "seo_meta_description": "",
+          "seo_og_title": "Opportunity",
+          "seo_og_description": "",
+          "seo_og_url": "http://localhost:8081/en/about/opportunity/",
+          "seo_og_type": null,
+          "seo_twitter_title": "Opportunity",
+          "seo_twitter_description": "",
+          "seo_twitter_image": null,
+          "seo_meta_robots": {
+            "index": true,
+            "follow": true,
+            "value": "index,follow"
+          },
+          "seo_canonical_link": "http://localhost:8081/en/about/opportunity/"
+        },
+        "site_setting": {
+          "gtm_id": "",
+          "cookie_content": null
+        },
+        "wagtail_userbar": null,
+        "csrf_token": "mki2ap2EOfzgrXNyqB7LBXnCIAl4kOm3wtxUo2lUbQXooUf2zxo6bfDJnYFW5Xr8",
+        "sidebar": null,
+        "layout_config": {
+          "has_sidebar": false
+        },
+        "intro": "<p data-block-key=\"patww\">Get a real shot at the title: as a member you gain relevance and grow your impact. At the same time, fommes provides you with tools to catalyse a real global change - help your community shift from words that qualify people by their genitals to a language that recognises their value.</p>",
+        "sections": [
+          {
+            "type": "highlight",
+            "value": {
+              "heading": "Individual",
+              "sub_heading": "Boost your action, spark dynamics, expand your reach",
+              "intro": "Fommes offers you a platform to publish, collaborate, and connect. It creates a pole of competence: a hub for scholars, activists, creators, and citizens. A chance to become visible and relevant by engaging the cause.",
+              "image": {
+                "id": 19,
+                "title": "climb-puzzle-head",
+                "full_url": "http://teki0.org.test:8082/wt/media/images/climb-puzzle-head.original.jpg",
+                "original": {
+                  "src": "/wt/media/images/climb-puzzle-head.original.jpg",
+                  "width": 532,
+                  "height": 708,
+                  "alt": "climb-puzzle-head",
+                  "full_url": "http://teki0.org.test:8082/wt/media/images/climb-puzzle-head.original.jpg"
+                },
+                "thumbnail": {
+                  "src": "/wt/media/images/climb-puzzle-head.2e16d0ba.fill-120x120.jpg",
+                  "width": 120,
+                  "height": 120,
+                  "alt": "climb-puzzle-head",
+                  "full_url": "http://teki0.org.test:8082/wt/media/images/climb-puzzle-head.2e16d0ba.fill-120x120.jpg"
+                },
+                "srcset": {
+                  "small": {
+                    "src": "/wt/media/images/climb-puzzle-head.width-480.jpg",
+                    "width": 480,
+                    "height": 638,
+                    "alt": "climb-puzzle-head",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/climb-puzzle-head.width-480.jpg"
+                  },
+                  "medium": {
+                    "src": "/wt/media/images/climb-puzzle-head.width-768.jpg",
+                    "width": 532,
+                    "height": 708,
+                    "alt": "climb-puzzle-head",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/climb-puzzle-head.width-768.jpg"
+                  },
+                  "large": {
+                    "src": "/wt/media/images/climb-puzzle-head.width-1024.jpg",
+                    "width": 532,
+                    "height": 708,
+                    "alt": "climb-puzzle-head",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/climb-puzzle-head.width-1024.jpg"
+                  },
+                  "extra_large": {
+                    "src": "/wt/media/images/climb-puzzle-head.width-1200.jpg",
+                    "width": 532,
+                    "height": 708,
+                    "alt": "climb-puzzle-head",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/climb-puzzle-head.width-1200.jpg"
+                  }
+                },
+                "srcset_webp": {
+                  "small": {
+                    "src": "/wt/media/images/climb-puzzle-head.width-480.format-webp.webp",
+                    "width": 480,
+                    "height": 638,
+                    "alt": "climb-puzzle-head",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/climb-puzzle-head.width-480.format-webp.webp"
+                  },
+                  "medium": {
+                    "src": "/wt/media/images/climb-puzzle-head.width-768.format-webp.webp",
+                    "width": 532,
+                    "height": 708,
+                    "alt": "climb-puzzle-head",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/climb-puzzle-head.width-768.format-webp.webp"
+                  },
+                  "large": {
+                    "src": "/wt/media/images/climb-puzzle-head.width-1024.format-webp.webp",
+                    "width": 532,
+                    "height": 708,
+                    "alt": "climb-puzzle-head",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/climb-puzzle-head.width-1024.format-webp.webp"
+                  },
+                  "extra_large": {
+                    "src": "/wt/media/images/climb-puzzle-head.width-1200.format-webp.webp",
+                    "width": 532,
+                    "height": 708,
+                    "alt": "climb-puzzle-head",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/climb-puzzle-head.width-1200.format-webp.webp"
+                  }
+                },
+                "focal_point": null
+              },
+              "image_on_right": false,
+              "cta": {
+                "text": "",
+                "url": null
+              }
+            },
+            "id": "1f111885-d4d9-4f23-ad16-a65ce017b251"
+          },
+          {
+            "type": "highlight",
+            "value": {
+              "heading": "Global",
+              "sub_heading": "A bottom-up path to real change",
+              "intro": "Fommes offers a viable strategy for global impact — a bottom-up approach that respects the autonomy of language users. Change happens through the Critical Mass Effect: language doesn’t evolve in isolation, but when enough people experiment and adopt new forms. By publishing, speaking, and sharing differently, each new voice fuels the dynamics of exchange and amplifies the chance of cultural shift.",
+              "image": null,
+              "image_on_right": false,
+              "cta": {
+                "text": "",
+                "url": null
+              }
+            },
+            "id": "538288af-c280-4a46-96a8-3356e622c0be"
+          },
+          {
+            "type": "icon_bullets",
+            "value": {
+              "heading": "Individual",
+              "sub_heading": "Your voice, your chance to be relevant.",
+              "intro": "",
+              "icon_bullets": [
+                {
+                  "icon": {
+                    "icon_name": "TbTargetArrow"
+                  },
+                  "heading": "Concrete shot at change",
+                  "description": "<p data-block-key=\"dovbp\">This is more than joining a community — it’s an actual chance to impact society.</p>",
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                },
+                {
+                  "icon": {
+                    "icon_name": "BsMusicNoteList"
+                  },
+                  "heading": "Speak equality",
+                  "description": "<p data-block-key=\"e68l4\">A language that speaks equality, rather than just talking about it.</p>",
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                },
+                {
+                  "icon": {
+                    "icon_name": "PiWaveformBold"
+                  },
+                  "heading": "Build visibility",
+                  "description": "<p data-block-key=\"61bqk\">Engage your public, connect with peers, and grow influence around the cause.</p>",
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                },
+                {
+                  "icon": {
+                    "icon_name": "GiSparkles"
+                  },
+                  "heading": "Spark ideas",
+                  "description": "<p data-block-key=\"i0sb8\">Share innovative ways of expressing equality — your creativity inspires others.</p>",
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                },
+                {
+                  "icon": {
+                    "icon_name": "SiFigshare"
+                  },
+                  "heading": "Closing call",
+                  "description": "<p data-block-key=\"0yigi\">Together we can spark the critical mass that brings gender-free language to life.</p>",
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                }
+              ]
+            },
+            "id": "cbb335d1-52c8-4b37-a5d1-4b07663e9eda"
+          },
+          {
+            "type": "icon_bullets",
+            "value": {
+              "heading": "Global",
+              "sub_heading": "From one voice to many — how change scales.",
+              "intro": "",
+              "icon_bullets": [
+                {
+                  "icon": {
+                    "icon_name": "globe"
+                  },
+                  "heading": "Language changes collectively",
+                  "description": "<p data-block-key=\"kyutg\">No shift happens in isolation — it takes a community experimenting together.</p>",
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                },
+                {
+                  "icon": {
+                    "icon_name": "comments"
+                  },
+                  "heading": "Exchange drives change",
+                  "description": "<p data-block-key=\"8w58d\">Speaking and publishing differently stimulates new dynamics of culture.</p>",
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                },
+                {
+                  "icon": {
+                    "icon_name": "bullhorn"
+                  },
+                  "heading": "Amplify voices",
+                  "description": "<p data-block-key=\"tniep\">Every new voice increases visibility and accelerates adoption of equality.</p>",
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                },
+                {
+                  "icon": {
+                    "icon_name": "chart-line"
+                  },
+                  "heading": "Scale the impact",
+                  "description": "<p data-block-key=\"dqnbe\">Each contribution adds momentum, making cultural transformation inevitable.</p>",
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                },
+                {
+                  "icon": {
+                    "icon_name": "seedling"
+                  },
+                  "heading": "Plant the seed of change",
+                  "description": "<p data-block-key=\"50i3w\">Individual actions bloom into collective transformation across societies.</p>",
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                }
+              ]
+            },
+            "id": "8ff3e164-8d23-42d5-92cc-538ac5b27734"
+          }
+        ],
+        "body": [],
+        "children": []
+      }
+    },
+    "children": []
+  },
+  {
+    "slug": "/en/about/tools/",
+    "data": {
+      "component_name": "PlatformPage",
+      "component_props": {
+        "title": "Tools we offer",
+        "last_published_at": "2025-10-14T11:26:10.909000+02:00",
+        "seo_title": "",
+        "search_description": "",
+        "seo": {
+          "seo_og_image": null,
+          "seo_html_title": "Tools we offer",
+          "seo_meta_description": "",
+          "seo_og_title": "Tools we offer",
+          "seo_og_description": "",
+          "seo_og_url": "http://localhost:8081/en/about/tools/",
+          "seo_og_type": null,
+          "seo_twitter_title": "Tools we offer",
+          "seo_twitter_description": "",
+          "seo_twitter_image": null,
+          "seo_meta_robots": {
+            "index": true,
+            "follow": true,
+            "value": "index,follow"
+          },
+          "seo_canonical_link": "http://localhost:8081/en/about/tools/"
+        },
+        "site_setting": {
+          "gtm_id": "",
+          "cookie_content": null
+        },
+        "wagtail_userbar": null,
+        "csrf_token": "GcK3hC52tM22yToDLtoHlctwPHLMzj10Xh9dcA7VHdbbxoPjCfDOK3rHSBMhKv8W",
+        "sidebar": null,
+        "layout_config": {
+          "has_sidebar": false
+        },
+        "intro": "<p data-block-key=\"79pbe\"><i>Fommes provides free, high-end tools that allow anyone to publish, collaborate, and innovate toward gender-free language. It is more than a blog: it is an infrastructure for cultural change that goes beyond text, reaching people through the applications and media they actually use.</i></p><p data-block-key=\"d5ttj\"><i>Better group the into: publishing, collaboration, innovation</i></p>",
+        "sections": [
+          {
+            "type": "icon_bullets",
+            "value": {
+              "heading": "Create content that soars",
+              "sub_heading": "",
+              "intro": "Fommes gives you the complete infrastructure to make an impact. Not just tools—a platform that amplifies your voice, connects you with a global community, and positions you at the forefront of cultural change.",
+              "icon_bullets": [
+                {
+                  "icon": {
+                    "icon_name": "HiMegaphone"
+                  },
+                  "heading": "Visibility & Reach",
+                  "description": "<p data-block-key=\"2mtm2\">Publish content that reaches audiences across platforms and languages. Built-in distribution tools help you expand beyond your existing network.</p>",
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                },
+                {
+                  "icon": {
+                    "icon_name": "HiTrophy"
+                  },
+                  "heading": "Impact & Recognition",
+                  "description": "<p data-block-key=\"2ly3a\">Join a pole of competence where scholars, activists, creators, and citizens collaborate. Become visible and relevant by engaging the cause that matters.</p>",
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                },
+                {
+                  "icon": {
+                    "icon_name": "HiUserGroup"
+                  },
+                  "heading": "Community & Collaboration",
+                  "description": "<p data-block-key=\"2ly3a\">Connect with peers who share your vision. Work together on projects, share resources, and build collective momentum for change.</p>",
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                },
+                {
+                  "icon": {
+                    "icon_name": "HiCurrencyDollar"
+                  },
+                  "heading": "Monetization Opportunities",
+                  "description": "<p data-block-key=\"2ly3a\">Keep creative control and commercial rights. Whether through content, apps, or innovations—the revenue is yours.</p>",
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                },
+                {
+                  "icon": {
+                    "icon_name": "HiBeaker"
+                  },
+                  "heading": "Innovation Support",
+                  "description": "<p data-block-key=\"2ly3a\">Access APIs, hosting infrastructure, and development support. Build games, apps, and interactive experiences without the typical costs and barriers.</p>",
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                },
+                {
+                  "icon": {
+                    "icon_name": "HiWrenchScrewdriver"
+                  },
+                  "heading": "Professional Tools",
+                  "description": "<p data-block-key=\"zt6bg\">High-end publishing, collaboration, and media tools that rival (and often exceed) expensive commercial platforms. Free, future-proof, and designed for serious creators.</p>",
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                }
+              ]
+            },
+            "id": "092a683e-4508-473e-b4f2-b9d530ee6829"
+          },
+          {
+            "type": "highlight",
+            "value": {
+              "heading": "Publication Tools",
+              "sub_heading": "Professional publishing for creators who demand quality and control",
+              "intro": "Create any content format you can imagine—blogs, academic articles, podcasts, multimedia stories, interactive experiments. Our elegant CMS gives you the structure and flexibility to publish exactly what you envision, without needing a developer.\r\nIntuitive content organization, customizable page types, advanced image management, and world-class translation support. Like Medium or Substack, but more powerful and completely free.",
+              "image": {
+                "id": 31,
+                "title": "blog-page-presentation",
+                "full_url": "http://teki0.org.test:8082/wt/media/images/Screenshot_2025-08-25_212807.original.jpg",
+                "original": {
+                  "src": "/wt/media/images/Screenshot_2025-08-25_212807.original.jpg",
+                  "width": 1663,
+                  "height": 838,
+                  "alt": "blog-page-presentation",
+                  "full_url": "http://teki0.org.test:8082/wt/media/images/Screenshot_2025-08-25_212807.original.jpg"
+                },
+                "thumbnail": {
+                  "src": "/wt/media/images/Screenshot_2025-08-25_212807.2e16d0ba.fill-120x120.jpg",
+                  "width": 120,
+                  "height": 120,
+                  "alt": "blog-page-presentation",
+                  "full_url": "http://teki0.org.test:8082/wt/media/images/Screenshot_2025-08-25_212807.2e16d0ba.fill-120x120.jpg"
+                },
+                "srcset": {
+                  "small": {
+                    "src": "/wt/media/images/Screenshot_2025-08-25_212807.width-480.jpg",
+                    "width": 480,
+                    "height": 241,
+                    "alt": "blog-page-presentation",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/Screenshot_2025-08-25_212807.width-480.jpg"
+                  },
+                  "medium": {
+                    "src": "/wt/media/images/Screenshot_2025-08-25_212807.width-768.jpg",
+                    "width": 768,
+                    "height": 387,
+                    "alt": "blog-page-presentation",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/Screenshot_2025-08-25_212807.width-768.jpg"
+                  },
+                  "large": {
+                    "src": "/wt/media/images/Screenshot_2025-08-25_212807.width-1024.jpg",
+                    "width": 1024,
+                    "height": 516,
+                    "alt": "blog-page-presentation",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/Screenshot_2025-08-25_212807.width-1024.jpg"
+                  },
+                  "extra_large": {
+                    "src": "/wt/media/images/Screenshot_2025-08-25_212807.width-1200.jpg",
+                    "width": 1200,
+                    "height": 604,
+                    "alt": "blog-page-presentation",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/Screenshot_2025-08-25_212807.width-1200.jpg"
+                  }
+                },
+                "srcset_webp": {
+                  "small": {
+                    "src": "/wt/media/images/Screenshot_2025-08-25_212807.width-480.format-webp.webp",
+                    "width": 480,
+                    "height": 241,
+                    "alt": "blog-page-presentation",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/Screenshot_2025-08-25_212807.width-480.format-webp.webp"
+                  },
+                  "medium": {
+                    "src": "/wt/media/images/Screenshot_2025-08-25_212807.width-768.format-webp.webp",
+                    "width": 768,
+                    "height": 387,
+                    "alt": "blog-page-presentation",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/Screenshot_2025-08-25_212807.width-768.format-webp.webp"
+                  },
+                  "large": {
+                    "src": "/wt/media/images/Screenshot_2025-08-25_212807.width-1024.format-webp.webp",
+                    "width": 1024,
+                    "height": 516,
+                    "alt": "blog-page-presentation",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/Screenshot_2025-08-25_212807.width-1024.format-webp.webp"
+                  },
+                  "extra_large": {
+                    "src": "/wt/media/images/Screenshot_2025-08-25_212807.width-1200.format-webp.webp",
+                    "width": 1200,
+                    "height": 604,
+                    "alt": "blog-page-presentation",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/Screenshot_2025-08-25_212807.width-1200.format-webp.webp"
+                  }
+                },
+                "focal_point": null
+              },
+              "image_on_right": false,
+              "cta": {
+                "text": "Explore Publication Tools",
+                "url": "/en/about/tools/publication/"
+              }
+            },
+            "id": "a8a5d536-8b87-413f-a530-fed358019a85"
+          },
+          {
+            "type": "highlight",
+            "value": {
+              "heading": "Enterprise Collaboration",
+              "sub_heading": "Structured collaboration for teams and organizations at scale",
+              "intro": "Run businesses, academic departments, or community organizations from one secure platform. Multi-tenant architecture with granular permissions, approval workflows, and real-time collaboration tools.\r\nReplace your internal wiki, intranet, and scattered collaboration systems with a unified infrastructure that enables teams to work at scale while fostering community and shared competence.",
+              "image": {
+                "id": 32,
+                "title": "backend-groups-presentation",
+                "full_url": "http://teki0.org.test:8082/wt/media/images/backend-groups-presentation.original.jpg",
+                "original": {
+                  "src": "/wt/media/images/backend-groups-presentation.original.jpg",
+                  "width": 1408,
+                  "height": 845,
+                  "alt": "backend-groups-presentation",
+                  "full_url": "http://teki0.org.test:8082/wt/media/images/backend-groups-presentation.original.jpg"
+                },
+                "thumbnail": {
+                  "src": "/wt/media/images/backend-groups-presentation.2e16d0ba.fill-120x120.jpg",
+                  "width": 120,
+                  "height": 120,
+                  "alt": "backend-groups-presentation",
+                  "full_url": "http://teki0.org.test:8082/wt/media/images/backend-groups-presentation.2e16d0ba.fill-120x120.jpg"
+                },
+                "srcset": {
+                  "small": {
+                    "src": "/wt/media/images/backend-groups-presentation.width-480.jpg",
+                    "width": 480,
+                    "height": 288,
+                    "alt": "backend-groups-presentation",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/backend-groups-presentation.width-480.jpg"
+                  },
+                  "medium": {
+                    "src": "/wt/media/images/backend-groups-presentation.width-768.jpg",
+                    "width": 768,
+                    "height": 460,
+                    "alt": "backend-groups-presentation",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/backend-groups-presentation.width-768.jpg"
+                  },
+                  "large": {
+                    "src": "/wt/media/images/backend-groups-presentation.width-1024.jpg",
+                    "width": 1024,
+                    "height": 614,
+                    "alt": "backend-groups-presentation",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/backend-groups-presentation.width-1024.jpg"
+                  },
+                  "extra_large": {
+                    "src": "/wt/media/images/backend-groups-presentation.width-1200.jpg",
+                    "width": 1200,
+                    "height": 720,
+                    "alt": "backend-groups-presentation",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/backend-groups-presentation.width-1200.jpg"
+                  }
+                },
+                "srcset_webp": {
+                  "small": {
+                    "src": "/wt/media/images/backend-groups-presentation.width-480.format-webp.webp",
+                    "width": 480,
+                    "height": 288,
+                    "alt": "backend-groups-presentation",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/backend-groups-presentation.width-480.format-webp.webp"
+                  },
+                  "medium": {
+                    "src": "/wt/media/images/backend-groups-presentation.width-768.format-webp.webp",
+                    "width": 768,
+                    "height": 460,
+                    "alt": "backend-groups-presentation",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/backend-groups-presentation.width-768.format-webp.webp"
+                  },
+                  "large": {
+                    "src": "/wt/media/images/backend-groups-presentation.width-1024.format-webp.webp",
+                    "width": 1024,
+                    "height": 614,
+                    "alt": "backend-groups-presentation",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/backend-groups-presentation.width-1024.format-webp.webp"
+                  },
+                  "extra_large": {
+                    "src": "/wt/media/images/backend-groups-presentation.width-1200.format-webp.webp",
+                    "width": 1200,
+                    "height": 720,
+                    "alt": "backend-groups-presentation",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/backend-groups-presentation.width-1200.format-webp.webp"
+                  }
+                },
+                "focal_point": null
+              },
+              "image_on_right": false,
+              "cta": {
+                "text": "Explore Collaboration Tools",
+                "url": "/en/about/tools/enterprise-collaboration/"
+              }
+            },
+            "id": "5d483557-8c1c-4328-8e65-7fe0cd28a14e"
+          },
+          {
+            "type": "highlight",
+            "value": {
+              "heading": "A Hub for Innovation",
+              "sub_heading": "Beyond text: engage new audience through apps and media",
+              "intro": "Share apps, games, quizzes, and interactive media that make gender-free language accessible and fun. Stream our existing tools (Fictionary, quantum tutorials, image generation) or build your own with our APIs and development support.\r\nYou keep creative control. You keep the royalties. We provide the platform and infrastructure—you provide the innovation.",
+              "image": {
+                "id": 33,
+                "title": "lipsycn",
+                "full_url": "http://teki0.org.test:8082/wt/media/images/lipsycn.original.jpg",
+                "original": {
+                  "src": "/wt/media/images/lipsycn.original.jpg",
+                  "width": 785,
+                  "height": 498,
+                  "alt": "lipsycn",
+                  "full_url": "http://teki0.org.test:8082/wt/media/images/lipsycn.original.jpg"
+                },
+                "thumbnail": {
+                  "src": "/wt/media/images/lipsycn.2e16d0ba.fill-120x120.jpg",
+                  "width": 120,
+                  "height": 120,
+                  "alt": "lipsycn",
+                  "full_url": "http://teki0.org.test:8082/wt/media/images/lipsycn.2e16d0ba.fill-120x120.jpg"
+                },
+                "srcset": {
+                  "small": {
+                    "src": "/wt/media/images/lipsycn.width-480.jpg",
+                    "width": 480,
+                    "height": 304,
+                    "alt": "lipsycn",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/lipsycn.width-480.jpg"
+                  },
+                  "medium": {
+                    "src": "/wt/media/images/lipsycn.width-768.jpg",
+                    "width": 768,
+                    "height": 487,
+                    "alt": "lipsycn",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/lipsycn.width-768.jpg"
+                  },
+                  "large": {
+                    "src": "/wt/media/images/lipsycn.width-1024.jpg",
+                    "width": 785,
+                    "height": 498,
+                    "alt": "lipsycn",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/lipsycn.width-1024.jpg"
+                  },
+                  "extra_large": {
+                    "src": "/wt/media/images/lipsycn.width-1200.jpg",
+                    "width": 785,
+                    "height": 498,
+                    "alt": "lipsycn",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/lipsycn.width-1200.jpg"
+                  }
+                },
+                "srcset_webp": {
+                  "small": {
+                    "src": "/wt/media/images/lipsycn.width-480.format-webp.webp",
+                    "width": 480,
+                    "height": 304,
+                    "alt": "lipsycn",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/lipsycn.width-480.format-webp.webp"
+                  },
+                  "medium": {
+                    "src": "/wt/media/images/lipsycn.width-768.format-webp.webp",
+                    "width": 768,
+                    "height": 487,
+                    "alt": "lipsycn",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/lipsycn.width-768.format-webp.webp"
+                  },
+                  "large": {
+                    "src": "/wt/media/images/lipsycn.width-1024.format-webp.webp",
+                    "width": 785,
+                    "height": 498,
+                    "alt": "lipsycn",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/lipsycn.width-1024.format-webp.webp"
+                  },
+                  "extra_large": {
+                    "src": "/wt/media/images/lipsycn.width-1200.format-webp.webp",
+                    "width": 785,
+                    "height": 498,
+                    "alt": "lipsycn",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/lipsycn.width-1200.format-webp.webp"
+                  }
+                },
+                "focal_point": null
+              },
+              "image_on_right": false,
+              "cta": {
+                "text": "Explore Interactive Media",
+                "url": "/en/about/tools/interactive/"
+              }
+            },
+            "id": "e91212f1-6767-4da8-ac24-d1fd902ba86c"
+          },
+          {
+            "type": "standalone_cta",
+            "value": {
+              "heading": "Ready to Get Started?",
+              "sub_heading": "",
+              "intro": "Join creators, scholars, and activists who are building the future of gender-equal language. All tools are ready. All support is in place. The moment is now.",
+              "cta": {
+                "text": "Start Creating Today",
+                "url": "/en/about/join-us/"
+              },
+              "button_style": "primary"
+            },
+            "id": "6b6dd5c1-07ac-42d9-b638-1227e36c646f"
+          }
+        ],
+        "body": [],
+        "children": [
+          {
+            "id": 114,
+            "title": "publication",
+            "url": "/en/about/tools/publication/",
+            "full_url": "http://localhost:8081/en/about/tools/publication/"
+          },
+          {
+            "id": 116,
+            "title": "Enterprise Collaboration",
+            "url": "/en/about/tools/enterprise-collaboration/",
+            "full_url": "http://localhost:8081/en/about/tools/enterprise-collaboration/"
+          }
+        ]
+      }
+    },
+    "children": [
+      {
+        "slug": "/en/about/tools/publication/",
+        "data": {
+          "component_name": "AboutPage",
+          "component_props": {
+            "intro1": "<p data-block-key=\"9giep\">Professional publishing for creators who demand quality and control</p>",
+            "body": [
+              {
+                "type": "headline",
+                "value": {
+                  "heading": "Express your creativity",
+                  "sub_heading": "Create content the way you envision it",
+                  "intro": "Our publication platform gives you the power of enterprise-grade tools with the simplicity of a modern blog. Whether you're writing academic papers, creative stories, multimedia journalism, or interactive experiments, you have complete creative control —without compromise, without technical barriers. \r\nLike Medium or Substack, but more flexible. Like WordPress, but more elegant. And completely free.",
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  },
+                  "icon": {
+                    "icon_name": "FaRocket"
+                  },
+                  "dark_background": false
+                },
+                "id": "c4bacc17-459c-4b78-924c-af6c8640d567"
+              },
+              {
+                "type": "highlight",
+                "value": {
+                  "heading": "Creative Control",
+                  "sub_heading": "Structure content your way, without needing a developer",
+                  "intro": "You decide how your content looks, flows, and functions. Our intuitive editor lets you structure pages exactly as you need them—no coding required, no template restrictions.\r\nKey features:\r\n\r\n- Customizable page types - Create any content format: essays, galleries, podcasts, academic articles, multimedia stories\r\n\r\n- Flexible content organization - Structure your site with categories, tags, and custom navigation that makes sense for your audience\r\n\r\n- Advanced image management - Upload, crop, optimize, and organize visuals with professional-grade tools\r\n\r\n- No developer needed - Publish complex, beautiful content entirely on your own",
+                  "image": {
+                    "id": 37,
+                    "title": "tools_composite",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/tools_composite.original.jpg",
+                    "original": {
+                      "src": "/wt/media/images/tools_composite.original.jpg",
+                      "width": 1200,
+                      "height": 632,
+                      "alt": "tools_composite",
+                      "full_url": "http://teki0.org.test:8082/wt/media/images/tools_composite.original.jpg"
+                    },
+                    "thumbnail": {
+                      "src": "/wt/media/images/tools_composite.2e16d0ba.fill-120x120.jpg",
+                      "width": 120,
+                      "height": 120,
+                      "alt": "tools_composite",
+                      "full_url": "http://teki0.org.test:8082/wt/media/images/tools_composite.2e16d0ba.fill-120x120.jpg"
+                    },
+                    "srcset": {
+                      "small": {
+                        "src": "/wt/media/images/tools_composite.width-480.jpg",
+                        "width": 480,
+                        "height": 252,
+                        "alt": "tools_composite",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/tools_composite.width-480.jpg"
+                      },
+                      "medium": {
+                        "src": "/wt/media/images/tools_composite.width-768.jpg",
+                        "width": 768,
+                        "height": 404,
+                        "alt": "tools_composite",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/tools_composite.width-768.jpg"
+                      },
+                      "large": {
+                        "src": "/wt/media/images/tools_composite.width-1024.jpg",
+                        "width": 1024,
+                        "height": 539,
+                        "alt": "tools_composite",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/tools_composite.width-1024.jpg"
+                      },
+                      "extra_large": {
+                        "src": "/wt/media/images/tools_composite.width-1200.jpg",
+                        "width": 1200,
+                        "height": 632,
+                        "alt": "tools_composite",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/tools_composite.width-1200.jpg"
+                      }
+                    },
+                    "srcset_webp": {
+                      "small": {
+                        "src": "/wt/media/images/tools_composite.width-480.format-webp.webp",
+                        "width": 480,
+                        "height": 252,
+                        "alt": "tools_composite",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/tools_composite.width-480.format-webp.webp"
+                      },
+                      "medium": {
+                        "src": "/wt/media/images/tools_composite.width-768.format-webp.webp",
+                        "width": 768,
+                        "height": 404,
+                        "alt": "tools_composite",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/tools_composite.width-768.format-webp.webp"
+                      },
+                      "large": {
+                        "src": "/wt/media/images/tools_composite.width-1024.format-webp.webp",
+                        "width": 1024,
+                        "height": 539,
+                        "alt": "tools_composite",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/tools_composite.width-1024.format-webp.webp"
+                      },
+                      "extra_large": {
+                        "src": "/wt/media/images/tools_composite.width-1200.format-webp.webp",
+                        "width": 1200,
+                        "height": 632,
+                        "alt": "tools_composite",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/tools_composite.width-1200.format-webp.webp"
+                      }
+                    },
+                    "focal_point": null
+                  },
+                  "image_on_right": false,
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                },
+                "id": "91d2b1e3-5f4d-4ee0-b0eb-667f80ea0430"
+              },
+              {
+                "type": "highlight",
+                "value": {
+                  "heading": "Content Versatility",
+                  "sub_heading": "Any format, any medium, any style",
+                  "intro": "Stream any content type you can imagine. Our platform isn't just a blog—it's a complete content ecosystem that adapts to your creative vision.\r\nWhat you can publish:\r\n\r\nWritten content - Stories, essays, academic articles, research papers\r\n\r\nAudio & video - Podcasts, video essays, multimedia presentations\r\n\r\nInteractive content - Surveys, quizzes, games, experiments\r\n\r\nRich media - Galleries, slideshows, embedded content from any source\r\n\r\nMixed formats - Combine text, images, audio, video, and interactive elements seamlessly\r\n\r\nFrom a simple blog post to a complex multimedia investigation—you have the tools.",
+                  "image": {
+                    "id": 34,
+                    "title": "tree-people-think2_composite",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/tree-people-think2_composite.original.jpg",
+                    "original": {
+                      "src": "/wt/media/images/tree-people-think2_composite.original.jpg",
+                      "width": 1200,
+                      "height": 632,
+                      "alt": "tree-people-think2_composite",
+                      "full_url": "http://teki0.org.test:8082/wt/media/images/tree-people-think2_composite.original.jpg"
+                    },
+                    "thumbnail": {
+                      "src": "/wt/media/images/tree-people-think2_composite.2e16d0ba.fill-120x120.jpg",
+                      "width": 120,
+                      "height": 120,
+                      "alt": "tree-people-think2_composite",
+                      "full_url": "http://teki0.org.test:8082/wt/media/images/tree-people-think2_composite.2e16d0ba.fill-120x120.jpg"
+                    },
+                    "srcset": {
+                      "small": {
+                        "src": "/wt/media/images/tree-people-think2_composite.width-480.jpg",
+                        "width": 480,
+                        "height": 252,
+                        "alt": "tree-people-think2_composite",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/tree-people-think2_composite.width-480.jpg"
+                      },
+                      "medium": {
+                        "src": "/wt/media/images/tree-people-think2_composite.width-768.jpg",
+                        "width": 768,
+                        "height": 404,
+                        "alt": "tree-people-think2_composite",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/tree-people-think2_composite.width-768.jpg"
+                      },
+                      "large": {
+                        "src": "/wt/media/images/tree-people-think2_composite.width-1024.jpg",
+                        "width": 1024,
+                        "height": 539,
+                        "alt": "tree-people-think2_composite",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/tree-people-think2_composite.width-1024.jpg"
+                      },
+                      "extra_large": {
+                        "src": "/wt/media/images/tree-people-think2_composite.width-1200.jpg",
+                        "width": 1200,
+                        "height": 632,
+                        "alt": "tree-people-think2_composite",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/tree-people-think2_composite.width-1200.jpg"
+                      }
+                    },
+                    "srcset_webp": {
+                      "small": {
+                        "src": "/wt/media/images/tree-people-think2_composite.width-480.format-webp.webp",
+                        "width": 480,
+                        "height": 252,
+                        "alt": "tree-people-think2_composite",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/tree-people-think2_composite.width-480.format-webp.webp"
+                      },
+                      "medium": {
+                        "src": "/wt/media/images/tree-people-think2_composite.width-768.format-webp.webp",
+                        "width": 768,
+                        "height": 404,
+                        "alt": "tree-people-think2_composite",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/tree-people-think2_composite.width-768.format-webp.webp"
+                      },
+                      "large": {
+                        "src": "/wt/media/images/tree-people-think2_composite.width-1024.format-webp.webp",
+                        "width": 1024,
+                        "height": 539,
+                        "alt": "tree-people-think2_composite",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/tree-people-think2_composite.width-1024.format-webp.webp"
+                      },
+                      "extra_large": {
+                        "src": "/wt/media/images/tree-people-think2_composite.width-1200.format-webp.webp",
+                        "width": 1200,
+                        "height": 632,
+                        "alt": "tree-people-think2_composite",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/tree-people-think2_composite.width-1200.format-webp.webp"
+                      }
+                    },
+                    "focal_point": null
+                  },
+                  "image_on_right": false,
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                },
+                "id": "beecc66c-948a-4854-b615-6f994c8d34c4"
+              },
+              {
+                "type": "highlight",
+                "value": {
+                  "heading": "Global Reach",
+                  "sub_heading": "One publication, infinite distribution",
+                  "intro": "Your content shouldn't be trapped in one place. We help you reach audiences wherever they are.\r\n\r\nDistribution features:\r\n\r\nMulti-platform sharing - Distribute to social media, peer review platforms, and partner sites with built-in integrations\r\n\r\nWorld-class translation - Publish in multiple languages with professional-grade localization tools\r\n\r\nSmart referencing - Powerful filtering and search tools that help readers find exactly what they need\r\n\r\nSEO optimization - Content structured for maximum discoverability\r\n\r\nCreate once. Reach everywhere.",
+                  "image": {
+                    "id": 35,
+                    "title": "woman-climbs-lead_composite",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/woman-climbs-lead_composite.original.jpg",
+                    "original": {
+                      "src": "/wt/media/images/woman-climbs-lead_composite.original.jpg",
+                      "width": 1200,
+                      "height": 632,
+                      "alt": "woman-climbs-lead_composite",
+                      "full_url": "http://teki0.org.test:8082/wt/media/images/woman-climbs-lead_composite.original.jpg"
+                    },
+                    "thumbnail": {
+                      "src": "/wt/media/images/woman-climbs-lead_composite.2e16d0ba.fill-120x120.jpg",
+                      "width": 120,
+                      "height": 120,
+                      "alt": "woman-climbs-lead_composite",
+                      "full_url": "http://teki0.org.test:8082/wt/media/images/woman-climbs-lead_composite.2e16d0ba.fill-120x120.jpg"
+                    },
+                    "srcset": {
+                      "small": {
+                        "src": "/wt/media/images/woman-climbs-lead_composite.width-480.jpg",
+                        "width": 480,
+                        "height": 252,
+                        "alt": "woman-climbs-lead_composite",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/woman-climbs-lead_composite.width-480.jpg"
+                      },
+                      "medium": {
+                        "src": "/wt/media/images/woman-climbs-lead_composite.width-768.jpg",
+                        "width": 768,
+                        "height": 404,
+                        "alt": "woman-climbs-lead_composite",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/woman-climbs-lead_composite.width-768.jpg"
+                      },
+                      "large": {
+                        "src": "/wt/media/images/woman-climbs-lead_composite.width-1024.jpg",
+                        "width": 1024,
+                        "height": 539,
+                        "alt": "woman-climbs-lead_composite",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/woman-climbs-lead_composite.width-1024.jpg"
+                      },
+                      "extra_large": {
+                        "src": "/wt/media/images/woman-climbs-lead_composite.width-1200.jpg",
+                        "width": 1200,
+                        "height": 632,
+                        "alt": "woman-climbs-lead_composite",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/woman-climbs-lead_composite.width-1200.jpg"
+                      }
+                    },
+                    "srcset_webp": {
+                      "small": {
+                        "src": "/wt/media/images/woman-climbs-lead_composite.width-480.format-webp.webp",
+                        "width": 480,
+                        "height": 252,
+                        "alt": "woman-climbs-lead_composite",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/woman-climbs-lead_composite.width-480.format-webp.webp"
+                      },
+                      "medium": {
+                        "src": "/wt/media/images/woman-climbs-lead_composite.width-768.format-webp.webp",
+                        "width": 768,
+                        "height": 404,
+                        "alt": "woman-climbs-lead_composite",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/woman-climbs-lead_composite.width-768.format-webp.webp"
+                      },
+                      "large": {
+                        "src": "/wt/media/images/woman-climbs-lead_composite.width-1024.format-webp.webp",
+                        "width": 1024,
+                        "height": 539,
+                        "alt": "woman-climbs-lead_composite",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/woman-climbs-lead_composite.width-1024.format-webp.webp"
+                      },
+                      "extra_large": {
+                        "src": "/wt/media/images/woman-climbs-lead_composite.width-1200.format-webp.webp",
+                        "width": 1200,
+                        "height": 632,
+                        "alt": "woman-climbs-lead_composite",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/woman-climbs-lead_composite.width-1200.format-webp.webp"
+                      }
+                    },
+                    "focal_point": null
+                  },
+                  "image_on_right": false,
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                },
+                "id": "eafb126d-2ae4-4d6a-b997-59fa60a0ffa7"
+              },
+              {
+                "type": "icon_bullets",
+                "value": {
+                  "heading": "Everything You Need",
+                  "sub_heading": "Publishing features",
+                  "intro": "",
+                  "icon_bullets": [
+                    {
+                      "icon": {
+                        "icon_name": "HiPencilSquare"
+                      },
+                      "heading": "Rich text editor",
+                      "description": "<p data-block-key=\"jd2ug\">with intuitive formatting</p>",
+                      "cta": {
+                        "text": "",
+                        "url": null
+                      }
+                    },
+                    {
+                      "icon": {
+                        "icon_name": "HiClockRotateLef"
+                      },
+                      "heading": "Version control",
+                      "description": "<p data-block-key=\"l4xn5\">Track changes, restore previous versions</p>",
+                      "cta": {
+                        "text": "",
+                        "url": null
+                      }
+                    },
+                    {
+                      "icon": {
+                        "icon_name": "HiCalendarDays"
+                      },
+                      "heading": "Draft & scheduling",
+                      "description": "<p data-block-key=\"l4xn5\">Publish now or schedule for later</p>",
+                      "cta": {
+                        "text": "",
+                        "url": null
+                      }
+                    },
+                    {
+                      "icon": {
+                        "icon_name": "HiIdentification"
+                      },
+                      "heading": "Content ownership",
+                      "description": "<p data-block-key=\"l4xn5\">Every piece automatically attributed to its creator</p>",
+                      "cta": {
+                        "text": "",
+                        "url": null
+                      }
+                    }
+                  ]
+                },
+                "id": "f4baba00-6eae-42bf-b838-28f91c9a0669"
+              },
+              {
+                "type": "icon_bullets",
+                "value": {
+                  "heading": "Media Management",
+                  "sub_heading": "Layout features",
+                  "intro": "",
+                  "icon_bullets": [
+                    {
+                      "icon": {
+                        "icon_name": "HiPhoto"
+                      },
+                      "heading": "Advanced image tools",
+                      "description": "<p data-block-key=\"jd2ug\">Crop, resize, optimize automatically</p>",
+                      "cta": {
+                        "text": "",
+                        "url": null
+                      }
+                    },
+                    {
+                      "icon": {
+                        "icon_name": "HiVideoCamera"
+                      },
+                      "heading": "Video & audio embedding",
+                      "description": "<p data-block-key=\"l4xn5\">Support for all major platforms</p>",
+                      "cta": {
+                        "text": "",
+                        "url": null
+                      }
+                    },
+                    {
+                      "icon": {
+                        "icon_name": "HiFolder"
+                      },
+                      "heading": "File management",
+                      "description": "<p data-block-key=\"l4xn5\">Organize documents, downloads, resources</p>",
+                      "cta": {
+                        "text": "",
+                        "url": null
+                      }
+                    },
+                    {
+                      "icon": {
+                        "icon_name": "HiDevicePhoneMobile"
+                      },
+                      "heading": "Responsive delivery",
+                      "description": "<p data-block-key=\"l4xn5\">Images optimized for every device automatically</p>",
+                      "cta": {
+                        "text": "",
+                        "url": null
+                      }
+                    }
+                  ]
+                },
+                "id": "60984464-cb45-489d-b66d-56ea8075a1e0"
+              },
+              {
+                "type": "icon_bullets",
+                "value": {
+                  "heading": "Audiance buildings",
+                  "sub_heading": "Visibility features",
+                  "intro": "",
+                  "icon_bullets": [
+                    {
+                      "icon": {
+                        "icon_name": "HiEnvelope"
+                      },
+                      "heading": "Email integration",
+                      "description": "<p data-block-key=\"jd2ug\">Build and manage your subscriber list</p>",
+                      "cta": {
+                        "text": "",
+                        "url": null
+                      }
+                    },
+                    {
+                      "icon": {
+                        "icon_name": "HiChartBar"
+                      },
+                      "heading": "Analytics",
+                      "description": "<p data-block-key=\"l4xn5\">Understand who reads what and when</p>",
+                      "cta": {
+                        "text": "",
+                        "url": null
+                      }
+                    },
+                    {
+                      "icon": {
+                        "icon_name": "HiChatBubbleLeftRight"
+                      },
+                      "heading": "Comments & engagement",
+                      "description": "<p data-block-key=\"l4xn5\">Foster community discussion</p>",
+                      "cta": {
+                        "text": "",
+                        "url": null
+                      }
+                    },
+                    {
+                      "icon": {
+                        "icon_name": "HiRss"
+                      },
+                      "heading": "RSS feeds",
+                      "description": "<p data-block-key=\"l4xn5\">Let readers follow via their preferred tools</p>",
+                      "cta": {
+                        "text": "",
+                        "url": null
+                      }
+                    }
+                  ]
+                },
+                "id": "99b67986-24e3-4108-a8c2-f47b0d37d59e"
+              }
+            ],
+            "image": null,
+            "children": [],
+            "title": "publication",
+            "last_published_at": "2025-10-14T17:49:21.741000+02:00",
+            "seo_title": "",
+            "search_description": "",
+            "seo": {
+              "seo_og_image": null,
+              "seo_html_title": "publication",
+              "seo_meta_description": "",
+              "seo_og_title": "publication",
+              "seo_og_description": "",
+              "seo_og_url": "http://localhost:8081/en/about/tools/publication/",
+              "seo_og_type": null,
+              "seo_twitter_title": "publication",
+              "seo_twitter_description": "",
+              "seo_twitter_image": null,
+              "seo_meta_robots": {
+                "index": true,
+                "follow": true,
+                "value": "index,follow"
+              },
+              "seo_canonical_link": "http://localhost:8081/en/about/tools/publication/"
+            },
+            "site_setting": {
+              "gtm_id": "",
+              "cookie_content": null
+            },
+            "wagtail_userbar": null,
+            "csrf_token": "XqHBaX8C7w2OtxLIBwTOK3BuVH7IAcraENhsgAp71re8LFJLWtm0wvmZGwEbM37C",
+            "sidebar": null,
+            "layout_config": {
+              "has_sidebar": false
+            }
+          }
+        }
+      },
+      {
+        "slug": "/en/about/tools/enterprise-collaboration/",
+        "data": {
+          "component_name": "AboutPage",
+          "component_props": {
+            "intro1": "<p data-block-key=\"tjuja\">Structured collaboration for teams and organizations at scale</p>",
+            "body": [
+              {
+                "type": "headline",
+                "value": {
+                  "heading": "A unified platforme",
+                  "sub_heading": "Centralize your collaborations management",
+                  "intro": "Transform how your organization creates and manages gender-equal content. Our enterprise collaboration infrastructure replaces scattered systems with one unified platform—eliminating the complexity of managing wikis, intranets, and multiple collaboration tools.\r\nFrom academic departments to startups to grassroots organizations, we provide secure, scalable infrastructure that enables teams to work together while maintaining clear ownership, permissions, and workflows.\r\nReplace your internal wiki, intranet, and collaboration tools. Work at scale without the chaos.",
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  },
+                  "icon": {
+                    "icon_name": "FaRocket"
+                  },
+                  "dark_background": false
+                },
+                "id": "55871fb6-43bd-4807-a42d-864474c86aff"
+              },
+              {
+                "type": "highlight",
+                "value": {
+                  "heading": "Team Collaboration",
+                  "sub_heading": "Work together seamlessly, without conflicts",
+                  "intro": "Real collaboration means everyone can contribute without stepping on each other's toes. Our platform makes teamwork intuitive and conflict-free.\r\n\r\nCollaboration features:\r\n\r\nInline comments - Discuss changes directly in the content editor. No more scattered email threads or separate chat apps.\r\n\r\nReal-time editing alerts - See who's working on what, right now. Get notified if someone else opens the same page you're editing.\r\n\r\nConcurrent editing protection - The system prevents conflicts automatically, so changes don't get lost or overwritten.\r\n\r\nContent attribution - Every page, every edit, every contribution is automatically credited to its creator.\r\n\r\nYour team works together, synced and aligned.",
+                  "image": {
+                    "id": 24,
+                    "title": "men-puzzle",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/men-puzzle.original.jpg",
+                    "original": {
+                      "src": "/wt/media/images/men-puzzle.original.jpg",
+                      "width": 494,
+                      "height": 368,
+                      "alt": "men-puzzle",
+                      "full_url": "http://teki0.org.test:8082/wt/media/images/men-puzzle.original.jpg"
+                    },
+                    "thumbnail": {
+                      "src": "/wt/media/images/men-puzzle.2e16d0ba.fill-120x120.jpg",
+                      "width": 120,
+                      "height": 120,
+                      "alt": "men-puzzle",
+                      "full_url": "http://teki0.org.test:8082/wt/media/images/men-puzzle.2e16d0ba.fill-120x120.jpg"
+                    },
+                    "srcset": {
+                      "small": {
+                        "src": "/wt/media/images/men-puzzle.width-480.jpg",
+                        "width": 480,
+                        "height": 357,
+                        "alt": "men-puzzle",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/men-puzzle.width-480.jpg"
+                      },
+                      "medium": {
+                        "src": "/wt/media/images/men-puzzle.width-768.jpg",
+                        "width": 494,
+                        "height": 368,
+                        "alt": "men-puzzle",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/men-puzzle.width-768.jpg"
+                      },
+                      "large": {
+                        "src": "/wt/media/images/men-puzzle.width-1024.jpg",
+                        "width": 494,
+                        "height": 368,
+                        "alt": "men-puzzle",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/men-puzzle.width-1024.jpg"
+                      },
+                      "extra_large": {
+                        "src": "/wt/media/images/men-puzzle.width-1200.jpg",
+                        "width": 494,
+                        "height": 368,
+                        "alt": "men-puzzle",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/men-puzzle.width-1200.jpg"
+                      }
+                    },
+                    "srcset_webp": {
+                      "small": {
+                        "src": "/wt/media/images/men-puzzle.width-480.format-webp.webp",
+                        "width": 480,
+                        "height": 357,
+                        "alt": "men-puzzle",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/men-puzzle.width-480.format-webp.webp"
+                      },
+                      "medium": {
+                        "src": "/wt/media/images/men-puzzle.width-768.format-webp.webp",
+                        "width": 494,
+                        "height": 368,
+                        "alt": "men-puzzle",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/men-puzzle.width-768.format-webp.webp"
+                      },
+                      "large": {
+                        "src": "/wt/media/images/men-puzzle.width-1024.format-webp.webp",
+                        "width": 494,
+                        "height": 368,
+                        "alt": "men-puzzle",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/men-puzzle.width-1024.format-webp.webp"
+                      },
+                      "extra_large": {
+                        "src": "/wt/media/images/men-puzzle.width-1200.format-webp.webp",
+                        "width": 494,
+                        "height": 368,
+                        "alt": "men-puzzle",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/men-puzzle.width-1200.format-webp.webp"
+                      }
+                    },
+                    "focal_point": null
+                  },
+                  "image_on_right": false,
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                },
+                "id": "76426bf9-da44-4919-b232-4ad8ab969c40"
+              },
+              {
+                "type": "highlight",
+                "value": {
+                  "heading": "Permissions & Workflow Management",
+                  "sub_heading": "Complete control over who can do what",
+                  "intro": "Not everyone needs access to everything. Our granular permission system lets you define exactly who can view, edit, publish, or delete content—at any level of your organization.\r\nPermission features:\r\n\r\nGranular role-based permissions - Assign precise capabilities: Add, Edit, Publish, Bulk Delete, Lock—at any point in your content tree\r\n\r\nCascading permissions - Set permissions once at the top level and automatically apply them to all child pages as needed\r\n\r\nDrafts & approval workflows - Content changes can be drafted, submitted for moderation, and published only once approved—ideal for structured editorial flows\r\n\r\nScheduled publishing - Plan content releases in advance with automatic publishing at specified times\r\n\r\nVersion tracking - Every change is logged. Roll back to any previous version if needed.\r\nLock workflows - Prevent changes to finalized content until explicitly unlocked\r\n\r\nYou decide who controls what. No surprises, no accidents.",
+                  "image": {
+                    "id": 20,
+                    "title": "color-sillouettes",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/color-sillouettes.original.jpg",
+                    "original": {
+                      "src": "/wt/media/images/color-sillouettes.original.jpg",
+                      "width": 1024,
+                      "height": 512,
+                      "alt": "color-sillouettes",
+                      "full_url": "http://teki0.org.test:8082/wt/media/images/color-sillouettes.original.jpg"
+                    },
+                    "thumbnail": {
+                      "src": "/wt/media/images/color-sillouettes.2e16d0ba.fill-120x120.jpg",
+                      "width": 120,
+                      "height": 120,
+                      "alt": "color-sillouettes",
+                      "full_url": "http://teki0.org.test:8082/wt/media/images/color-sillouettes.2e16d0ba.fill-120x120.jpg"
+                    },
+                    "srcset": {
+                      "small": {
+                        "src": "/wt/media/images/color-sillouettes.width-480.jpg",
+                        "width": 480,
+                        "height": 240,
+                        "alt": "color-sillouettes",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/color-sillouettes.width-480.jpg"
+                      },
+                      "medium": {
+                        "src": "/wt/media/images/color-sillouettes.width-768.jpg",
+                        "width": 768,
+                        "height": 384,
+                        "alt": "color-sillouettes",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/color-sillouettes.width-768.jpg"
+                      },
+                      "large": {
+                        "src": "/wt/media/images/color-sillouettes.width-1024.jpg",
+                        "width": 1024,
+                        "height": 512,
+                        "alt": "color-sillouettes",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/color-sillouettes.width-1024.jpg"
+                      },
+                      "extra_large": {
+                        "src": "/wt/media/images/color-sillouettes.width-1200.jpg",
+                        "width": 1024,
+                        "height": 512,
+                        "alt": "color-sillouettes",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/color-sillouettes.width-1200.jpg"
+                      }
+                    },
+                    "srcset_webp": {
+                      "small": {
+                        "src": "/wt/media/images/color-sillouettes.width-480.format-webp.webp",
+                        "width": 480,
+                        "height": 240,
+                        "alt": "color-sillouettes",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/color-sillouettes.width-480.format-webp.webp"
+                      },
+                      "medium": {
+                        "src": "/wt/media/images/color-sillouettes.width-768.format-webp.webp",
+                        "width": 768,
+                        "height": 384,
+                        "alt": "color-sillouettes",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/color-sillouettes.width-768.format-webp.webp"
+                      },
+                      "large": {
+                        "src": "/wt/media/images/color-sillouettes.width-1024.format-webp.webp",
+                        "width": 1024,
+                        "height": 512,
+                        "alt": "color-sillouettes",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/color-sillouettes.width-1024.format-webp.webp"
+                      },
+                      "extra_large": {
+                        "src": "/wt/media/images/color-sillouettes.width-1200.format-webp.webp",
+                        "width": 1024,
+                        "height": 512,
+                        "alt": "color-sillouettes",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/color-sillouettes.width-1200.format-webp.webp"
+                      }
+                    },
+                    "focal_point": null
+                  },
+                  "image_on_right": false,
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                },
+                "id": "e8b3f02d-2579-41f6-b7b7-c647649bbffd"
+              },
+              {
+                "type": "highlight",
+                "value": {
+                  "heading": "Multi-Tenant Architecture",
+                  "sub_heading": "One platform, infinite organizations",
+                  "intro": "Run multiple departments, teams, or projects from one platform—each with its own space, permissions, and workflows. Perfect for universities, research networks, NGOs, and organizations with complex structures.\r\nArchitecture benefits:\r\n\r\nSeparate spaces - Each team, department, or project gets its own area with complete autonomy\r\nShared infrastructure - Everyone benefits from the same secure, scalable platform without duplication\r\nCross-team collaboration - Teams can work independently or collaborate when needed\r\nCentralized management - Administrators can oversee the entire organization from one dashboard\r\n\r\nOne platform that scales from a small team to a global organization.",
+                  "image": {
+                    "id": 18,
+                    "title": "4-puzzle-heads-with-hands",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/4-puzzle-heads-with-hands.original.jpg",
+                    "original": {
+                      "src": "/wt/media/images/4-puzzle-heads-with-hands.original.jpg",
+                      "width": 642,
+                      "height": 675,
+                      "alt": "4-puzzle-heads-with-hands",
+                      "full_url": "http://teki0.org.test:8082/wt/media/images/4-puzzle-heads-with-hands.original.jpg"
+                    },
+                    "thumbnail": {
+                      "src": "/wt/media/images/4-puzzle-heads-with-hands.2e16d0ba.fill-120x120.jpg",
+                      "width": 120,
+                      "height": 120,
+                      "alt": "4-puzzle-heads-with-hands",
+                      "full_url": "http://teki0.org.test:8082/wt/media/images/4-puzzle-heads-with-hands.2e16d0ba.fill-120x120.jpg"
+                    },
+                    "srcset": {
+                      "small": {
+                        "src": "/wt/media/images/4-puzzle-heads-with-hands.width-480.jpg",
+                        "width": 480,
+                        "height": 504,
+                        "alt": "4-puzzle-heads-with-hands",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/4-puzzle-heads-with-hands.width-480.jpg"
+                      },
+                      "medium": {
+                        "src": "/wt/media/images/4-puzzle-heads-with-hands.width-768.jpg",
+                        "width": 642,
+                        "height": 675,
+                        "alt": "4-puzzle-heads-with-hands",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/4-puzzle-heads-with-hands.width-768.jpg"
+                      },
+                      "large": {
+                        "src": "/wt/media/images/4-puzzle-heads-with-hands.width-1024.jpg",
+                        "width": 642,
+                        "height": 675,
+                        "alt": "4-puzzle-heads-with-hands",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/4-puzzle-heads-with-hands.width-1024.jpg"
+                      },
+                      "extra_large": {
+                        "src": "/wt/media/images/4-puzzle-heads-with-hands.width-1200.jpg",
+                        "width": 642,
+                        "height": 675,
+                        "alt": "4-puzzle-heads-with-hands",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/4-puzzle-heads-with-hands.width-1200.jpg"
+                      }
+                    },
+                    "srcset_webp": {
+                      "small": {
+                        "src": "/wt/media/images/4-puzzle-heads-with-hands.width-480.format-webp.webp",
+                        "width": 480,
+                        "height": 504,
+                        "alt": "4-puzzle-heads-with-hands",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/4-puzzle-heads-with-hands.width-480.format-webp.webp"
+                      },
+                      "medium": {
+                        "src": "/wt/media/images/4-puzzle-heads-with-hands.width-768.format-webp.webp",
+                        "width": 642,
+                        "height": 675,
+                        "alt": "4-puzzle-heads-with-hands",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/4-puzzle-heads-with-hands.width-768.format-webp.webp"
+                      },
+                      "large": {
+                        "src": "/wt/media/images/4-puzzle-heads-with-hands.width-1024.format-webp.webp",
+                        "width": 642,
+                        "height": 675,
+                        "alt": "4-puzzle-heads-with-hands",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/4-puzzle-heads-with-hands.width-1024.format-webp.webp"
+                      },
+                      "extra_large": {
+                        "src": "/wt/media/images/4-puzzle-heads-with-hands.width-1200.format-webp.webp",
+                        "width": 642,
+                        "height": 675,
+                        "alt": "4-puzzle-heads-with-hands",
+                        "full_url": "http://teki0.org.test:8082/wt/media/images/4-puzzle-heads-with-hands.width-1200.format-webp.webp"
+                      }
+                    },
+                    "focal_point": null
+                  },
+                  "image_on_right": false,
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                },
+                "id": "a41bcad9-b503-4a43-90c7-5e788e9dbf95"
+              },
+              {
+                "type": "icon_bullets",
+                "value": {
+                  "heading": "Built for Organizations",
+                  "sub_heading": "Features to enhance",
+                  "intro": "",
+                  "icon_bullets": [
+                    {
+                      "icon": {
+                        "icon_name": "HiLockClosed"
+                      },
+                      "heading": "Secure Access Control",
+                      "description": "<p data-block-key=\"trb6u\"> Role-based authentication with SSO support for enterprise security</p>",
+                      "cta": {
+                        "text": "",
+                        "url": null
+                      }
+                    },
+                    {
+                      "icon": {
+                        "icon_name": "HiDocumentMagnifyingGlass"
+                      },
+                      "heading": "Audit Trails",
+                      "description": "<p data-block-key=\"0e0xp\">Complete logs of who did what and when—essential for compliance and accountability.</p>",
+                      "cta": {
+                        "text": "",
+                        "url": null
+                      }
+                    },
+                    {
+                      "icon": {
+                        "icon_name": "HiArrowPath"
+                      },
+                      "heading": "Backup & Recovery",
+                      "description": "<p data-block-key=\"0e0xp\">Automatic backups with one-click restoration ensure your work is never lost.</p>",
+                      "cta": {
+                        "text": "",
+                        "url": null
+                      }
+                    },
+                    {
+                      "icon": {
+                        "icon_name": "HiCodeBracket"
+                      },
+                      "heading": "API Access",
+                      "description": "<p data-block-key=\"0e0xp\">Integrate with your existing tools and workflows via comprehensive APIs.</p><ol><li data-block-key=\"45set\"><b>Scalable Infrastructure</b></li></ol><ul><li data-block-key=\"f729u\"><b>Icon:</b> HiServerStack (Heroicons 2)</li><li data-block-key=\"2pufe\"><b>Heading:</b> Scalable Infrastructure</li><li data-block-key=\"dbb91\"><b>Description:</b> From 10 users to 10,000—performance stays consistent as you grow</li></ul>",
+                      "cta": {
+                        "text": "",
+                        "url": null
+                      }
+                    },
+                    {
+                      "icon": {
+                        "icon_name": "HiPaintBrush"
+                      },
+                      "heading": "Custom Branding",
+                      "description": "<p data-block-key=\"0e0xp\">Match your organization's identity with customizable themes and branding</p>",
+                      "cta": {
+                        "text": "",
+                        "url": null
+                      }
+                    }
+                  ]
+                },
+                "id": "600b816b-381c-43ae-a831-df8720d4e2ab"
+              },
+              {
+                "type": "standalone_cta",
+                "value": {
+                  "heading": "Transform Your Organization",
+                  "sub_heading": "",
+                  "intro": "Replace scattered systems with unified infrastructure. Give your team the tools they need to collaborate effectively and publish professionally—without the complexity or cost of enterprise software.",
+                  "cta": {
+                    "text": "Get Started",
+                    "url": "/en/about/join-us/"
+                  },
+                  "button_style": "primary"
+                },
+                "id": "6d986889-1e45-4cb6-9bb4-e3dba595e0a9"
+              }
+            ],
+            "image": null,
+            "children": [],
+            "title": "Enterprise Collaboration",
+            "last_published_at": "2025-10-15T13:43:21.620000+02:00",
+            "seo_title": "",
+            "search_description": "",
+            "seo": {
+              "seo_og_image": null,
+              "seo_html_title": "Enterprise Collaboration",
+              "seo_meta_description": "",
+              "seo_og_title": "Enterprise Collaboration",
+              "seo_og_description": "",
+              "seo_og_url": "http://localhost:8081/en/about/tools/enterprise-collaboration/",
+              "seo_og_type": null,
+              "seo_twitter_title": "Enterprise Collaboration",
+              "seo_twitter_description": "",
+              "seo_twitter_image": null,
+              "seo_meta_robots": {
+                "index": true,
+                "follow": true,
+                "value": "index,follow"
+              },
+              "seo_canonical_link": "http://localhost:8081/en/about/tools/enterprise-collaboration/"
+            },
+            "site_setting": {
+              "gtm_id": "",
+              "cookie_content": null
+            },
+            "wagtail_userbar": null,
+            "csrf_token": "B6fI8WlaEVc7qsnZUwxWXq84o7CPSIN9ydimKJpo42UV8pAaBGJBa0J3qNyhHxrM",
+            "sidebar": null,
+            "layout_config": {
+              "has_sidebar": false
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "slug": "/en/about/what-you-get/",
+    "data": {
+      "component_name": "PlatformPage",
+      "component_props": {
+        "title": "what-you-get",
+        "last_published_at": "2025-10-16T11:30:11.442000+02:00",
+        "seo_title": "",
+        "search_description": "",
+        "seo": {
+          "seo_og_image": null,
+          "seo_html_title": "what-you-get",
+          "seo_meta_description": "",
+          "seo_og_title": "what-you-get",
+          "seo_og_description": "",
+          "seo_og_url": "http://localhost:8081/en/about/what-you-get/",
+          "seo_og_type": null,
+          "seo_twitter_title": "what-you-get",
+          "seo_twitter_description": "",
+          "seo_twitter_image": null,
+          "seo_meta_robots": {
+            "index": true,
+            "follow": true,
+            "value": "index,follow"
+          },
+          "seo_canonical_link": "http://localhost:8081/en/about/what-you-get/"
+        },
+        "site_setting": {
+          "gtm_id": "",
+          "cookie_content": null
+        },
+        "wagtail_userbar": null,
+        "csrf_token": "XvY6yxlcHtgBrFJZf98rkvYgfo4yDF0LH2xyKbsWcMlRuC8h8OJLIi1Zp3Eoncsc",
+        "sidebar": null,
+        "layout_config": {
+          "has_sidebar": false
+        },
+        "intro": "<p data-block-key=\"7l0dh\"> Everything you need to create gender-equal content and build your influence. </p>",
+        "sections": [
+          {
+            "type": "icon_bullets",
+            "value": {
+              "heading": "Become an influencer",
+              "sub_heading": "Make an impact with the complete infrastructure we provide you",
+              "intro": "Not just tools—a platform that amplifies your voice, connects you with a global community, and positions you at the forefront of cultural change.",
+              "icon_bullets": [
+                {
+                  "icon": {
+                    "icon_name": "MdStar"
+                  },
+                  "heading": "Visibility & Reach",
+                  "description": "<p data-block-key=\"xbv92\">Publish content that reaches audiences across platforms and languages. Built-in distribution tools help you expand beyond your existing network. </p>",
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                },
+                {
+                  "icon": {
+                    "icon_name": "MdStar"
+                  },
+                  "heading": "Impact & Recognition",
+                  "description": "<p data-block-key=\"z9pfz\">Join a pole of competence where scholars, activists, creators, and citizens collaborate. Become visible and relevant by engaging the cause that matters</p>",
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                },
+                {
+                  "icon": {
+                    "icon_name": "MdStar"
+                  },
+                  "heading": "Monetization Opportunities",
+                  "description": "<p data-block-key=\"z9pfz\">Keep creative control and commercial rights. Whether through content, apps, or innovations—the revenue is yours.</p>",
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                },
+                {
+                  "icon": {
+                    "icon_name": "MdStar"
+                  },
+                  "heading": "Innovation Support",
+                  "description": "<p data-block-key=\"z9pfz\">Access APIs, hosting infrastructure, and development support. Build games, apps, and interactive experiences without the typical costs and barriers.</p>",
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                },
+                {
+                  "icon": {
+                    "icon_name": "MdStar"
+                  },
+                  "heading": "Professional Tools",
+                  "description": "<p data-block-key=\"z9pfz\">High-end publishing, collaboration, and media tools that rival (and often exceed) expensive commercial platforms. Free, future-proof, and designed for serious creators.</p>",
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                }
+              ]
+            },
+            "id": "b7f7efd0-af5c-4cf2-abc8-806c87e33da4"
+          },
+          {
+            "type": "highlight",
+            "value": {
+              "heading": "Publication Tools",
+              "sub_heading": "Professional publishing for creators who demand quality and control",
+              "intro": "Create any content format you can imagine—blogs, academic articles, podcasts, multimedia stories, interactive experiments. Our elegant CMS gives you the structure and flexibility to publish exactly what you envision, without needing a developer.\r\nIntuitive content organization, customizable page types, advanced image management, and world-class translation support. Like Medium or Substack, but more powerful and completely free.",
+              "image": {
+                "id": 37,
+                "title": "tools_composite",
+                "full_url": "http://teki0.org.test:8082/wt/media/images/tools_composite.original.jpg",
+                "original": {
+                  "src": "/wt/media/images/tools_composite.original.jpg",
+                  "width": 1200,
+                  "height": 632,
+                  "alt": "tools_composite",
+                  "full_url": "http://teki0.org.test:8082/wt/media/images/tools_composite.original.jpg"
+                },
+                "thumbnail": {
+                  "src": "/wt/media/images/tools_composite.2e16d0ba.fill-120x120.jpg",
+                  "width": 120,
+                  "height": 120,
+                  "alt": "tools_composite",
+                  "full_url": "http://teki0.org.test:8082/wt/media/images/tools_composite.2e16d0ba.fill-120x120.jpg"
+                },
+                "srcset": {
+                  "small": {
+                    "src": "/wt/media/images/tools_composite.width-480.jpg",
+                    "width": 480,
+                    "height": 252,
+                    "alt": "tools_composite",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/tools_composite.width-480.jpg"
+                  },
+                  "medium": {
+                    "src": "/wt/media/images/tools_composite.width-768.jpg",
+                    "width": 768,
+                    "height": 404,
+                    "alt": "tools_composite",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/tools_composite.width-768.jpg"
+                  },
+                  "large": {
+                    "src": "/wt/media/images/tools_composite.width-1024.jpg",
+                    "width": 1024,
+                    "height": 539,
+                    "alt": "tools_composite",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/tools_composite.width-1024.jpg"
+                  },
+                  "extra_large": {
+                    "src": "/wt/media/images/tools_composite.width-1200.jpg",
+                    "width": 1200,
+                    "height": 632,
+                    "alt": "tools_composite",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/tools_composite.width-1200.jpg"
+                  }
+                },
+                "srcset_webp": {
+                  "small": {
+                    "src": "/wt/media/images/tools_composite.width-480.format-webp.webp",
+                    "width": 480,
+                    "height": 252,
+                    "alt": "tools_composite",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/tools_composite.width-480.format-webp.webp"
+                  },
+                  "medium": {
+                    "src": "/wt/media/images/tools_composite.width-768.format-webp.webp",
+                    "width": 768,
+                    "height": 404,
+                    "alt": "tools_composite",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/tools_composite.width-768.format-webp.webp"
+                  },
+                  "large": {
+                    "src": "/wt/media/images/tools_composite.width-1024.format-webp.webp",
+                    "width": 1024,
+                    "height": 539,
+                    "alt": "tools_composite",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/tools_composite.width-1024.format-webp.webp"
+                  },
+                  "extra_large": {
+                    "src": "/wt/media/images/tools_composite.width-1200.format-webp.webp",
+                    "width": 1200,
+                    "height": 632,
+                    "alt": "tools_composite",
+                    "full_url": "http://teki0.org.test:8082/wt/media/images/tools_composite.width-1200.format-webp.webp"
+                  }
+                },
+                "focal_point": null
+              },
+              "image_on_right": false,
+              "cta": {
+                "text": "Publication Tools",
+                "url": "/en/about/tools/publication/"
+              }
+            },
+            "id": "1d8a47cb-4d74-4ff3-bad7-b61bfdb3b60e"
+          }
+        ],
+        "body": [],
+        "children": [
+          {
+            "id": 134,
+            "title": "publication",
+            "url": "/en/about/what-you-get/publication/",
+            "full_url": "http://localhost:8081/en/about/what-you-get/publication/"
+          },
+          {
+            "id": 136,
+            "title": "Enterprise Collaboration",
+            "url": "/en/about/what-you-get/enterprise/",
+            "full_url": "http://localhost:8081/en/about/what-you-get/enterprise/"
+          },
+          {
+            "id": 138,
+            "title": "Interactive Media Ecosystem",
+            "url": "/en/about/what-you-get/interactive/",
+            "full_url": "http://localhost:8081/en/about/what-you-get/interactive/"
+          }
+        ]
+      }
+    },
+    "children": [
+      {
+        "slug": "/en/about/what-you-get/publication/",
+        "data": {
+          "component_name": "PlatformPage",
+          "component_props": {
+            "title": "publication",
+            "last_published_at": "2025-10-16T11:30:11.759000+02:00",
+            "seo_title": "",
+            "search_description": "",
+            "seo": {
+              "seo_og_image": null,
+              "seo_html_title": "publication",
+              "seo_meta_description": "",
+              "seo_og_title": "publication",
+              "seo_og_description": "",
+              "seo_og_url": "http://localhost:8081/en/about/what-you-get/publication/",
+              "seo_og_type": null,
+              "seo_twitter_title": "publication",
+              "seo_twitter_description": "",
+              "seo_twitter_image": null,
+              "seo_meta_robots": {
+                "index": true,
+                "follow": true,
+                "value": "index,follow"
+              },
+              "seo_canonical_link": "http://localhost:8081/en/about/what-you-get/publication/"
+            },
+            "site_setting": {
+              "gtm_id": "",
+              "cookie_content": null
+            },
+            "wagtail_userbar": null,
+            "csrf_token": "953tMemr1XPnPGeO3nZ1g0bVq1bAsCLLodVtkWcMYwmvca7gD98O7ooc83ifm9Ox",
+            "sidebar": null,
+            "layout_config": {
+              "has_sidebar": false
+            },
+            "intro": "",
+            "sections": [],
+            "body": [],
+            "children": []
+          }
+        }
+      },
+      {
+        "slug": "/en/about/what-you-get/enterprise/",
+        "data": {
+          "component_name": "PlatformPage",
+          "component_props": {
+            "title": "Enterprise Collaboration",
+            "last_published_at": "2025-10-16T11:30:12.104000+02:00",
+            "seo_title": "",
+            "search_description": "",
+            "seo": {
+              "seo_og_image": null,
+              "seo_html_title": "Enterprise Collaboration",
+              "seo_meta_description": "",
+              "seo_og_title": "Enterprise Collaboration",
+              "seo_og_description": "",
+              "seo_og_url": "http://localhost:8081/en/about/what-you-get/enterprise/",
+              "seo_og_type": null,
+              "seo_twitter_title": "Enterprise Collaboration",
+              "seo_twitter_description": "",
+              "seo_twitter_image": null,
+              "seo_meta_robots": {
+                "index": true,
+                "follow": true,
+                "value": "index,follow"
+              },
+              "seo_canonical_link": "http://localhost:8081/en/about/what-you-get/enterprise/"
+            },
+            "site_setting": {
+              "gtm_id": "",
+              "cookie_content": null
+            },
+            "wagtail_userbar": null,
+            "csrf_token": "EE0gyOrQcz74BiwkgA2h6umIDCVcaB09wSm1Md9oQPuV6uZC30HETgzMuteJmqwS",
+            "sidebar": null,
+            "layout_config": {
+              "has_sidebar": false
+            },
+            "intro": "Structured collaboration for teams and organizations at scale",
+            "sections": [
+              {
+                "type": "headline",
+                "value": {
+                  "heading": "",
+                  "sub_heading": "",
+                  "intro": "Transform how your organization creates and manages gender-equal content. Our enterprise collaboration infrastructure replaces scattered systems with one unified platform—eliminating the complexity of managing wikis, intranets, and multiple collaboration tools.\n\nFrom academic departments to startups to grassroots organizations, we provide secure, scalable infrastructure that enables teams to work together while maintaining clear ownership, permissions, and workflows.\n\nReplace your internal wiki, intranet, and collaboration tools. Work at scale without the chaos.",
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  },
+                  "icon": {
+                    "icon_name": ""
+                  },
+                  "dark_background": false
+                },
+                "id": "38124690-328e-4c94-b0fa-f6422f020969"
+              },
+              {
+                "type": "highlight",
+                "value": {
+                  "heading": "Team Collaboration",
+                  "sub_heading": "Work together seamlessly, without conflicts",
+                  "intro": "Real collaboration means everyone can contribute without stepping on each other's toes. Our platform makes teamwork intuitive and conflict-free.\n\n**Collaboration features:**\n\n- **Inline comments** - Discuss changes directly in the content editor. No more scattered email threads or separate chat apps.\n- **Real-time editing alerts** - See who's working on what, right now. Get notified if someone else opens the same page you're editing.\n- **Concurrent editing protection** - The system prevents conflicts automatically, so changes don't get lost or overwritten.\n- **Content attribution** - Every page, every edit, every contribution is automatically credited to its creator.\n\nYour team works together, not against each other.",
+                  "image": null,
+                  "image_on_right": false,
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                },
+                "id": "f7cd1687-51c8-4044-93ef-a83705cbd078"
+              },
+              {
+                "type": "highlight",
+                "value": {
+                  "heading": "Permissions & Workflow Management",
+                  "sub_heading": "Complete control over who can do what",
+                  "intro": "Not everyone needs access to everything. Our granular permission system lets you define exactly who can view, edit, publish, or delete content—at any level of your organization.\n\n**Permission features:**\n\n- **Granular role-based permissions** - Assign precise capabilities: Add, Edit, Publish, Bulk Delete, Lock—at any point in your content tree\n- **Cascading permissions** - Set permissions once at the top level and automatically apply them to all child pages as needed\n- **Drafts & approval workflows** - Content changes can be drafted, submitted for moderation, and published only once approved—ideal for structured editorial flows\n- **Scheduled publishing** - Plan content releases in advance with automatic publishing at specified times\n- **Version tracking** - Every change is logged. Roll back to any previous version if needed.\n- **Lock workflows** - Prevent changes to finalized content until explicitly unlocked\n\nYou decide who controls what. No surprises, no accidents.",
+                  "image": null,
+                  "image_on_right": true,
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                },
+                "id": "2647a5a5-1979-4e5e-b436-ab0cfd990114"
+              },
+              {
+                "type": "highlight",
+                "value": {
+                  "heading": "Multi-Tenant Architecture",
+                  "sub_heading": "One platform, infinite organizations",
+                  "intro": "Run multiple departments, teams, or projects from one platform—each with its own space, permissions, and workflows. Perfect for universities, research networks, NGOs, and organizations with complex structures.\n\n**Architecture benefits:**\n\n- **Separate spaces** - Each team, department, or project gets its own area with complete autonomy\n- **Shared infrastructure** - Everyone benefits from the same secure, scalable platform without duplication\n- **Cross-team collaboration** - Teams can work independently or collaborate when needed\n- **Centralized management** - Administrators can oversee the entire organization from one dashboard\n\nOne platform that scales from a small team to a global organization.",
+                  "image": null,
+                  "image_on_right": false,
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                },
+                "id": "4dcc5635-421b-4581-91fe-3762817f2bbf"
+              },
+              {
+                "type": "highlight",
+                "value": {
+                  "heading": "Replace Scattered Systems",
+                  "sub_heading": "One platform instead of five subscriptions",
+                  "intro": "Stop paying for and managing multiple tools that don't talk to each other. Fommes replaces your internal wiki, intranet, content management system, collaboration platform, and publication tool—all in one place.\n\n**What you can replace:**\n\n- **Internal wiki** (Confluence, Notion) - Centralized knowledge management with better organization\n- **Intranet** (SharePoint) - Team communication and resource sharing without the complexity\n- **Content management** (WordPress, Drupal) - Publish externally while managing internally\n- **Collaboration tools** (Google Docs, Slack threads) - Work together without scattered conversations\n- **Publication platforms** (Medium, Substack) - Professional publishing with organizational control\n\n**Cost savings:** Eliminate 3-5 subscriptions. Reduce training time. Increase productivity.\n\n**Security & compliance:** Enterprise-grade security with complete data ownership. Host on your infrastructure if needed.",
+                  "image": null,
+                  "image_on_right": true,
+                  "cta": {
+                    "text": "",
+                    "url": null
+                  }
+                },
+                "id": "47a7a5cf-0927-47f0-8076-2c809dac3f04"
+              },
+              {
+                "type": "icon_bullets",
+                "value": {
+                  "heading": "Built for Organizations",
+                  "sub_heading": "",
+                  "intro": "",
+                  "icon_bullets": [
+                    {
+                      "icon": {
+                        "icon_name": "HiLockClosed"
+                      },
+                      "heading": "Secure Access Control",
+                      "description": "Role-based authentication with SSO support for enterprise security",
+                      "cta": {
+                        "text": "",
+                        "url": null
+                      }
+                    },
+                    {
+                      "icon": {
+                        "icon_name": "HiDocumentMagnifyingGlass"
+                      },
+                      "heading": "Audit Trails",
+                      "description": "Complete logs of who did what and when—essential for compliance and accountability",
+                      "cta": {
+                        "text": "",
+                        "url": null
+                      }
+                    },
+                    {
+                      "icon": {
+                        "icon_name": "HiArrowPath"
+                      },
+                      "heading": "Backup & Recovery",
+                      "description": "Automatic backups with one-click restoration ensure your work is never lost",
+                      "cta": {
+                        "text": "",
+                        "url": null
+                      }
+                    },
+                    {
+                      "icon": {
+                        "icon_name": "HiCodeBracket"
+                      },
+                      "heading": "API Access",
+                      "description": "Integrate with your existing tools and workflows via comprehensive APIs",
+                      "cta": {
+                        "text": "",
+                        "url": null
+                      }
+                    },
+                    {
+                      "icon": {
+                        "icon_name": "HiPaintBrush"
+                      },
+                      "heading": "Custom Branding",
+                      "description": "Match your organization's identity with customizable themes and branding",
+                      "cta": {
+                        "text": "",
+                        "url": null
+                      }
+                    },
+                    {
+                      "icon": {
+                        "icon_name": "HiServerStack"
+                      },
+                      "heading": "Scalable Infrastructure",
+                      "description": "From 10 users to 10,000—performance stays consistent as you grow",
+                      "cta": {
+                        "text": "",
+                        "url": null
+                      }
+                    }
+                  ]
+                },
+                "id": "ce683dfb-7d09-44db-a8a6-26616f4b4712"
+              },
+              {
+                "type": "standalone_cta",
+                "value": {
+                  "heading": "Transform Your Organization",
+                  "sub_heading": "",
+                  "intro": "Replace scattered systems with unified infrastructure. Give your team the tools they need to collaborate effectively and publish professionally—without the complexity or cost of enterprise software.",
+                  "cta": {
+                    "text": "Get Started",
+                    "url": "/en/about/join-us/"
+                  },
+                  "button_style": "primary"
+                },
+                "id": "94892793-e80a-458b-9a1c-d7debe2230a4"
+              }
+            ],
+            "body": [],
+            "children": []
+          }
+        }
+      },
+      {
+        "slug": "/en/about/what-you-get/interactive/",
+        "data": {
+          "component_name": "PlatformPage",
+          "component_props": {
+            "title": "Interactive Media Ecosystem",
+            "last_published_at": "2025-10-16T11:30:12.340000+02:00",
+            "seo_title": "",
+            "search_description": "",
+            "seo": {
+              "seo_og_image": null,
+              "seo_html_title": "Interactive Media Ecosystem",
+              "seo_meta_description": "",
+              "seo_og_title": "Interactive Media Ecosystem",
+              "seo_og_description": "",
+              "seo_og_url": "http://localhost:8081/en/about/what-you-get/interactive/",
+              "seo_og_type": null,
+              "seo_twitter_title": "Interactive Media Ecosystem",
+              "seo_twitter_description": "",
+              "seo_twitter_image": null,
+              "seo_meta_robots": {
+                "index": true,
+                "follow": true,
+                "value": "index,follow"
+              },
+              "seo_canonical_link": "http://localhost:8081/en/about/what-you-get/interactive/"
+            },
+            "site_setting": {
+              "gtm_id": "",
+              "cookie_content": null
+            },
+            "wagtail_userbar": null,
+            "csrf_token": "4eBqix53tRJCCoAr0mFhqeoawi7aT1KMXRJ3vU9h1LXa0DqcaJ3wMCtcMcUjp4Ee",
+            "sidebar": null,
+            "layout_config": {
+              "has_sidebar": false
+            },
+            "intro": "Reach new audiences through engaging experiences beyond text",
+            "sections": [
+              {
+                "type": "headline",
+                "value": {
+                  "heading": "",
+                  "sub_heading": "",
+                  "intro": "Writing reaches minds. But interactive experiences reach hearts, spark curiosity, and make complex ideas accessible and fun. Our interactive media ecosystem helps you engage audiences who might never read a 2,000-word essay—but will absolutely play a game, take a quiz, or explore an app.\n\nThis is how cultural change happens in the digital age. Not just through arguments, but through experiences. Not just through persuasion, but through participation.\n\nBeyond text: meet people in the tools and media they actually use.",
+                  "cta": {
+                    "text": null,
+                    "url": null
+                  },
+                  "icon": {
+                    "icon_name": null
+                  },
+                  "dark_background": false
+                },
+                "id": "51d9ab28-6a8d-4d7c-a4c4-503edad764cd"
+              },
+              {
+                "type": "highlight",
+                "value": {
+                  "heading": "Why Interactive Media",
+                  "sub_heading": "Engagement that goes deeper than reading",
+                  "intro": "Gender-free language can feel abstract. Interactive media makes it concrete, relatable, and memorable.\n\n**Why it works:**\n\n- **Lower barriers** - People engage with games and apps who would never read academic papers\n- **Emotional connection** - Interactive experiences create feelings, not just thoughts\n- **Viral potential** - People share experiences they enjoy—your message spreads organically\n- **Diverse audiences** - Reach beyond the already-convinced to people discovering these ideas for the first time\n- **Memorable impact** - Playing a game or using an app creates lasting impressions that reading alone cannot\n\nYou're not just informing people. You're giving them experiences that change how they think.",
+                  "image": null,
+                  "image_on_right": false,
+                  "cta": {
+                    "text": null,
+                    "url": null
+                  }
+                },
+                "id": "006c115e-4e41-4481-8145-7bb7808b430b"
+              },
+              {
+                "type": "highlight",
+                "value": {
+                  "heading": "What You Can Build",
+                  "sub_heading": "From quizzes to full applications",
+                  "intro": "Our platform supports any interactive experience you can imagine—from simple quizzes to complex applications.\n\n**Interactive formats:**\n\n- **Games & quizzes** - Make learning fun and competitive. Test knowledge, spark debate, create challenges.\n- **Podcasts & videos** - Stream audio and video content with professional-quality delivery and embedding.\n- **Interactive experiments** - Let users explore concepts hands-on. Visualizations, simulations, demonstrations.\n- **Custom applications** - Build your own tools in Python. From simple utilities to complex platforms.\n- **Multimedia experiences** - Combine text, images, audio, video, and interactivity in one seamless experience.\n\nIf you can write it in Python, Fommes can stream it.",
+                  "image": null,
+                  "image_on_right": true,
+                  "cta": {
+                    "text": null,
+                    "url": null
+                  }
+                },
+                "id": "b267a15d-d6b8-47d4-9946-c6518dda9c67"
+              },
+              {
+                "type": "highlight",
+                "value": {
+                  "heading": "How It Works",
+                  "sub_heading": "We provide infrastructure, you provide innovation",
+                  "intro": "Building interactive media shouldn't require a full development team and expensive infrastructure. We handle the technical complexity so you can focus on creativity.\n\n**What we provide:**\n\n- **APIs for developers** - Comprehensive APIs that let you build custom applications and integrate with our platform\n- **Hosting infrastructure** - We host your apps, handle scaling, manage updates—cutting your dev costs dramatically\n- **Distribution platform** - Instant access to our user base. No marketing budget needed to find your first audience.\n- **Technical support** - Development documentation, example code, and community support to help you build\n\n**What you keep:**\n\n- **Creative control** - Your vision, your rules. We never dictate what you can or cannot create.\n- **Intellectual property** - You own everything you build. Full rights, forever.\n- **Revenue** - Monetize your apps however you choose. The royalties are yours.\n- **Commercial freedom** - Use your work however you want—on Fommes or anywhere else.\n\nYou focus on innovation. We handle everything else.",
+                  "image": null,
+                  "image_on_right": false,
+                  "cta": {
+                    "text": null,
+                    "url": null
+                  }
+                },
+                "id": "9d3b826f-c11b-4844-8d9b-4bfbf3012b20"
+              },
+              {
+                "type": "highlight",
+                "value": {
+                  "heading": "Examples & Inspiration",
+                  "sub_heading": "What's already possible (and what you'll create next)",
+                  "intro": "See what creators have already built on our platform—and imagine what you'll create.\n\n**Existing applications:**\n\n- **Fictionary** - A gender-free dictionary where users explore and experiment with inclusive language alternatives. Search, compare, discuss.\n- **Interactive quizzes** - Test knowledge about gender bias in language. Results shareable across social media.\n- **2D lip-sync animations** - Animated characters that speak gender-free language, making abstract concepts visual and engaging.\n- **Image Text-Clouds** - Transform words into striking visual art. Show language patterns and biases through beautiful, shareable graphics.\n- **Quantum tutorials** - Interactive learning experiences that teach complex concepts through hands-on experimentation.\n\n**What you could build:**\n\n- Language games that teach while entertaining\n- AI-powered writing assistants for gender-free expression\n- Collaborative storytelling platforms\n- Data visualizations showing language bias patterns\n- Translation tools with gender-neutral outputs\n- Voice synthesis for gender-free audio content\n- Virtual reality experiences exploring language and identity\n\nThe only limit is imagination.",
+                  "image": null,
+                  "image_on_right": true,
+                  "cta": {
+                    "text": null,
+                    "url": null
+                  }
+                },
+                "id": "16d68741-cf86-451d-8776-48c282a891e1"
+              },
+              {
+                "type": "icon_bullets",
+                "value": {
+                  "heading": "Built for Creators",
+                  "sub_heading": "",
+                  "intro": "",
+                  "icon_bullets": [
+                    {
+                      "icon": {
+                        "icon_name": "python"
+                      },
+                      "heading": "Python Support",
+                      "description": "Write your apps in Python with full access to popular libraries and frameworks",
+                      "cta": {
+                        "text": null,
+                        "url": null
+                      }
+                    },
+                    {
+                      "icon": {
+                        "icon_name": "currency-dollar"
+                      },
+                      "heading": "Zero Infrastructure Cost",
+                      "description": "No server costs, no hosting fees, no surprise bills—we cover the infrastructure",
+                      "cta": {
+                        "text": null,
+                        "url": null
+                      }
+                    },
+                    {
+                      "icon": {
+                        "icon_name": "rocket-launch"
+                      },
+                      "heading": "Instant Distribution",
+                      "description": "Publish your app and immediately reach our global community of users",
+                      "cta": {
+                        "text": null,
+                        "url": null
+                      }
+                    },
+                    {
+                      "icon": {
+                        "icon_name": "book-open"
+                      },
+                      "heading": "Developer Documentation",
+                      "description": "Comprehensive guides, API references, and example code to get you started quickly",
+                      "cta": {
+                        "text": null,
+                        "url": null
+                      }
+                    },
+                    {
+                      "icon": {
+                        "icon_name": "user-group"
+                      },
+                      "heading": "Community Support",
+                      "description": "Connect with other developers, share solutions, collaborate on projects",
+                      "cta": {
+                        "text": null,
+                        "url": null
+                      }
+                    },
+                    {
+                      "icon": {
+                        "icon_name": "code-bracket-square"
+                      },
+                      "heading": "Version Control",
+                      "description": "Iterate safely with version tracking and rollback capabilities",
+                      "cta": {
+                        "text": null,
+                        "url": null
+                      }
+                    },
+                    {
+                      "icon": {
+                        "icon_name": "chart-bar"
+                      },
+                      "heading": "Analytics & Feedback",
+                      "description": "Understand how users engage with your apps through detailed usage analytics",
+                      "cta": {
+                        "text": null,
+                        "url": null
+                      }
+                    },
+                    {
+                      "icon": {
+                        "icon_name": "globe-alt"
+                      },
+                      "heading": "Open Standards",
+                      "description": "Build on open technologies—your work isn't locked into proprietary systems",
+                      "cta": {
+                        "text": null,
+                        "url": null
+                      }
+                    }
+                  ]
+                },
+                "id": "f3177456-6e58-43c7-b016-e12d6a6cbcde"
+              },
+              {
+                "type": "standalone_cta",
+                "value": {
+                  "heading": "Start Building",
+                  "sub_heading": "",
+                  "intro": "Join creators who are reaching audiences through innovative, engaging experiences. The platform is ready. The APIs are documented. The community is waiting to see what you'll build.",
+                  "cta": {
+                    "text": "Get Started",
+                    "url": "/en/about/join-us/"
+                  },
+                  "button_style": "primary"
+                },
+                "id": "6270b4dd-f8b8-4afd-841e-3f537a63ef88"
+              }
+            ],
+            "body": [],
+            "children": []
+          }
+        }
+      }
+    ]
+  }
+]

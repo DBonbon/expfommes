@@ -1,3 +1,4 @@
+# .src/main/mixins.py
 from typing import Any, Callable, Dict, List, Tuple, Type, Union
 
 from django.db import models

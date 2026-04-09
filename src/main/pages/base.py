@@ -1,3 +1,4 @@
+# .src/main/pages/base.py
 from typing import Any, Dict, List, Optional, Tuple, Type, Union
 
 from django.http import HttpResponse, JsonResponse

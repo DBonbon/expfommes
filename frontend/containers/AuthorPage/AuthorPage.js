@@ -1,6 +1,5 @@
 import PropTypes from 'prop-types';
 import PageBody from '../../components/Templates/PageBody'
-import PageMain from '../../components/Templates/PageMain';
 import { UserCard, PageCard } from '../../components/Molecules';
 import Link from 'next/link';
 
@@ -15,7 +14,7 @@ const AuthorPage = ({ title, userInfo, articles = [] }) => {
   const olderArticles = articles.slice(5);
 
   return (
-    <PageMain>
+    
   <PageBody>
       <UserCard
         user={{
@@ -74,7 +73,7 @@ const AuthorPage = ({ title, userInfo, articles = [] }) => {
         <div className="text-body text-muted">No articles published yet.</div>
       )}
     </PageBody>
-</PageMain>
+
   );
 };
 

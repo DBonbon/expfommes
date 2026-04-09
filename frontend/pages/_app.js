@@ -1,3 +1,4 @@
+// ./pages/_app.js
 import '../index.css';
 import Head from 'next/head';
 import { AuthProvider } from '../contexts/AuthContext';

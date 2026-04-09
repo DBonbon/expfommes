@@ -1,11 +1,10 @@
 import PropTypes from 'prop-types';
 import PageBody from '../../components/Templates/PageBody'
-import PageMain from '../../components/Templates/PageMain';
 import { CardGrid } from '../../components/Composite';
 import { DataCard } from '../../components/Molecules';
 
 const CategoriesPage = ({ title, intro, articles = [] }) => (
-  <PageMain>
+  
   <PageBody title={title} intro={intro}>
     <CardGrid
       items={articles}
@@ -23,7 +22,7 @@ const CategoriesPage = ({ title, intro, articles = [] }) => (
       )}
     </CardGrid>
   </PageBody>
-</PageMain>
+
 );
 
 CategoriesPage.propTypes = {

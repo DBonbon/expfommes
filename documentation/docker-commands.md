@@ -121,3 +121,16 @@ print(page)
 https://fommes.onrender.com
 
 curl -o /dev/null -s -w "DNS: %{time_namelookup}s | Connect: %{time_connect}s | TTFB: %{time_starttransfer}s | Total: %{time_total}s\n" https://fommes.onrender.com/api/v2/navigation/
+
+
+
+
+./components/Apps/Quiz/BooleanAnswerOptions.js
+./components/Apps/Quiz/DualScaleAnswerOptions.js
+./components/Apps/Quiz/MultipleChoiceAnswerOptions.js
+./components/Apps/Quiz/Quiz.js
+./components/Apps/Quiz/QuizMeta.js
+./components/Apps/Quiz/QuizNavigation.js
+./components/Apps/Quiz/QuizProgress.js
+./components/Apps/Quiz/QuizQuestion.js
+./components/Apps/Quiz/ScaleAnswerOptions.js
