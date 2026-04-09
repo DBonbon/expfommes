@@ -46,6 +46,8 @@ from django.conf import settings
 
 from wagtail_footnotes.blocks import RichTextBlockWithFootnotes
 from wagtail_localize.fields import SynchronizedField
+from wagtail.documents.blocks import DocumentChooserBlock
+from decimal import Decimal
 #from wagtail_footnotes.blocks import FootnoteBlock
 
 """for blocks to be collappsible collapse remove the icon from the meta section and add the collapsible
@@ -767,3 +769,115 @@ class FictionaryItemBlock(blocks.StructBlock):
     class Meta:
         label = "Fictionary Item"
         icon = "doc-full"
+
+class TableRowTagBlock(blocks.StructBlock):
+    label = blocks.CharBlock(max_length=50, required=False)
+    importance = blocks.ChoiceBlock(
+        choices=[
+            ('high', 'High'),
+            ('medium', 'Medium'),
+            ('low', 'Low'),
+        ],
+        default='medium',
+    )
+
+    class Meta:
+        icon = "tag"
+        label = "Tag"
+
+
+class TableRowBlock(blocks.StructBlock):
+    title = blocks.CharBlock()
+    description = blocks.RichTextBlock(required=False)
+    type = blocks.ChoiceBlock(choices=[
+        ('currency', 'Currency'),
+        ('price_range', 'Price Range'),
+        ('percentage', 'Percentage'),
+        ('integer', 'Integer'),
+        ('text', 'Text'),
+    ], required=False)
+    currency_sign = blocks.CharBlock(
+        required=False,
+        max_length=5,
+        help_text="e.g. €, $, £, CHF — used for Currency and Price Range types"
+    )
+    number = blocks.DecimalBlock(required=False, help_text="Value — or lower bound for Price Range")
+    number_to = blocks.DecimalBlock(required=False, help_text="Upper bound — only for Price Range")
+    remark = blocks.CharBlock(required=False)
+    tags = blocks.ListBlock(
+        TableRowTagBlock(),
+        min_num=0,
+        max_num=5,
+        required=False,
+        help_text="Up to 5 tags"
+    )
+
+    class Meta:
+        icon = "list-ul"
+        label = "Table Row"
+
+class ManualTableBlock(blocks.StructBlock):
+    caption = blocks.CharBlock(required=False)
+    rows = blocks.ListBlock(TableRowBlock())
+
+    class Meta:
+        icon = "table"
+        label = "Manual Table"
+        form_classname = "collapsible collapsed"
+
+class SpreadsheetBlock(blocks.StructBlock):
+    caption = blocks.CharBlock(required=False)
+    file = DocumentChooserBlock(
+        help_text="Upload a .csv or .xlsx file via the Documents section first"
+    )
+    headers = blocks.ListBlock(
+        blocks.CharBlock(label="Column header"),
+        help_text="Enter column headers — these define the columns shown to the frontend"
+    )
+    data_start_row = blocks.IntegerBlock(
+        default=1,
+        help_text="Row number where data begins (1 = first row of the file, 2 = second, etc.)"
+    )
+
+    def get_api_representation(self, value, context=None):
+        import csv
+
+        doc = value.get('file')
+        caption = value.get('caption', '')
+        custom_headers = list(value.get('headers') or [])
+        data_start = int(value.get('data_start_row') or 1) - 1  # convert to 0-index
+
+        if not doc:
+            return {'caption': caption, 'headers': custom_headers, 'rows': []}
+
+        path = doc.file.path
+        all_rows = []
+
+        try:
+            if path.endswith('.csv'):
+                with open(path, newline='', encoding='utf-8') as f:
+                    reader = csv.reader(f)
+                    all_rows = list(reader)
+
+            elif path.endswith('.xlsx'):
+                import openpyxl
+                wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+                ws = wb.active
+                all_rows = [
+                    [str(c) if c is not None else '' for c in row]
+                    for row in ws.iter_rows(values_only=True)
+                ]
+
+        except Exception as e:
+            return {'caption': caption, 'headers': custom_headers, 'rows': [], 'error': str(e)}
+
+        return {
+            'caption': caption,
+            'headers': custom_headers,
+            'rows': all_rows[data_start:],
+        }
+
+    class Meta:
+        icon = "doc-full"
+        label = "Spreadsheet Upload"
+        form_classname = "collapsible collapsed"

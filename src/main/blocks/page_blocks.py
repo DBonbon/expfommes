@@ -26,7 +26,8 @@ from .blocks import (  # Import all the component blocks you need
     RichTextBlockWithFootnotes,
     CodeBlock,
     CustomImageChooserBlock,
-    
+    ManualTableBlock,
+    SpreadsheetBlock, 
     # ... etc
 )
 from wagtail.embeds.blocks import EmbedBlock
@@ -41,7 +42,9 @@ class ArticleBlock(StreamBlock):
     #image_carousel = CarouselBlock()
     carousel_image = CarouselBlock()
     thumbnail_gallery = ListBlock(CustomImageChooserBlock())
-    code = CodeBlock(required=False) 
+    code = CodeBlock(required=False)
+    manual_table = ManualTableBlock()        # ← add
+    spreadsheet = SpreadsheetBlock()
 
 class PillarBlock(StreamBlock):
     rich_text = RichTextBlock()

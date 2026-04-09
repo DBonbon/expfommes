@@ -24,11 +24,11 @@ migrations:
     
     login as app user:
     docker-compose exec python bash
-    pip install django-extensions
+    pip install PyJWT>=2.12.1
 
     or run it from with:
 
-    sudo docker-compose exec python pip install wagtail_localize
+    sudo docker-compose exec python pip install PyJWT>=2.12.1
     sudo docker-compose exec python pip install wagtail-footnotes
 
     
