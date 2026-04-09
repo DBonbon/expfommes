@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "google auth settings" "google auth settings"
+./.githooks/deploy-release.sh "fixing local latency and moving client side functions to ...path.js" "fixing local latency and moving client side functions to ...path.js"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "google auth settings plus adding utilitypage "" "google auth settings plus adding utilitypage ""
+../.githooks/deploy-release.sh "fixing local latency and moving client side functions to ...path.js plus adding utilitypage "" "fixing local latency and moving client side functions to ...path.js plus adding utilitypage ""
 
 docker-compose exec python python manage.py makemigrations
 docker-compose exec python python manage.py migrate
