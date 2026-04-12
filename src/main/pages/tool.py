@@ -36,7 +36,7 @@ class ToolPage(ToolItemMixin, HeadlessPreviewMixin, BasePage):  # ← Add mixin 
         FieldPanel("author"),
     ]
     
-    parent_page_types = ['ToolIndexPage']
+    parent_page_types = ['SectionLandingPage']
     extra_panels = BasePage.extra_panels
     serializer_class = "main.pages.ToolPageSerializer"
     objects: PageManager

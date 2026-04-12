@@ -81,12 +81,18 @@ docker-compose exec python python manage.py migrate wagtailusers
 
 docker-compose exec python ./manage.py new_page --name=KnowledgeAbout --dir=knwoledge_section
 
+
+
+
 if issues sith permissions:
 
 docker-compose exec python python manage.py shell
 
 docker-compose exec python ./manage.py new_page --name=ToolIndexPage
 docker-compose exec python ./manage.py new_page --name=ToolPage
+
+docker-compose exec python ./manage.py new_page --name=SectionIndex --dir=section
+
 remove permission:
 
     from django.contrib.auth.models import Permission

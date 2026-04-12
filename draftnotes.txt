@@ -260,7 +260,7 @@ git push origin main --force
 
 
 
-npm run new:container KnowledgeArticleIndexPage
-npm run new:container KnowledgeAboutPage
-npm run new:container KnowledgeSectionPage
+npm run new:container SectionIndexPage
+npm run new:container SectionContentPage
+npm run new:container SectionLandingPage
 npm run new:container KnowledgeHubPage

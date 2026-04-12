@@ -36,7 +36,7 @@ class ProjectPage(HeadlessPreviewMixin, BasePage):  # ← Add mixin FIRST
         FieldPanel("author"),
     ]
     
-    parent_page_types = ['ProjectIndexPage']
+    parent_page_types = ['SectionLandingPage']
     extra_panels = BasePage.extra_panels
     serializer_class = "main.pages.ProjectPageSerializer"
     objects: PageManager
