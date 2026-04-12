@@ -5,6 +5,7 @@ from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtail.fields import StreamField
 from wagtail.admin.panels import FieldPanel
 from main.blocks.blocks import AppMetaBlock
+from wagtail.fields import RichTextField
 from main.blocks.page_blocks import DevPageBlock
 from django.db import models
 from django.conf import settings
@@ -28,12 +29,18 @@ class ProjectPage(HeadlessPreviewMixin, BasePage):  # ← Add mixin FIRST
         on_delete=models.SET_NULL,
         related_name="project_pages"
     )
+    draft = RichTextField(
+        blank=True,
+        verbose_name="Draft",
+        help_text="Add here your draft notes – this field will not be published online. This field is optional and can remain blank.",
+    )
     
     content_panels = BasePage.content_panels + [
         FieldPanel("intro"),
         FieldPanel("body"),
         FieldPanel("meta"),
         FieldPanel("author"),
+        FieldPanel("draft"),
     ]
     
     parent_page_types = ['SectionLandingPage']

@@ -10,10 +10,16 @@ from main.pages.base import BasePage
 class SectionContentPage(HeadlessPreviewMixin, BasePage):
     intro = RichTextField(blank=True, null=True, verbose_name=_("Intro"))
     body = StreamField(PillarBlock(), use_json_field=True, default=list, blank=True, collapsed=True)
+    draft = RichTextField(
+        blank=True,
+        verbose_name="Draft",
+        help_text="Add here your draft notes – this field will not be published online. This field is optional and can remain blank.",
+    )
 
     content_panels = BasePage.content_panels + [
         FieldPanel("intro"),
         FieldPanel("body"),
+        FieldPanel("draft"),
     ]
     extra_panels = BasePage.extra_panels
 
