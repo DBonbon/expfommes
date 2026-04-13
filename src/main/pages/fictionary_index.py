@@ -27,7 +27,7 @@ class FictionaryIndexPage(ToolItemMixin, HeadlessPreviewMixin, BasePage):
         FieldPanel("draft"),
     ]
 
-    parent_page_types = ['ToolIndexPage']
+    parent_page_types = ['SectionLandingPage']
     subpage_types = ['FictionaryPage']
     extra_panels = BasePage.extra_panels
     serializer_class = "main.pages.FictionaryIndexPageSerializer"

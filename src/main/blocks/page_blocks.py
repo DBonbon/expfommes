@@ -52,13 +52,13 @@ class PillarBlock(StreamBlock):
     highlight = HighlightBlock()
     teaser = TeaserBlock()
     icon_bullets = IconBulletsBlock(icon="rectangle-list")
-    #cards = CardsBlock(icon="table-list", group="Cards")
-    #logo_cards = LogoCardsBlock(icon="images", group="Cards")
     cta = CTABlock(group="Call to action")
     standalone_cta = StandaloneCTABlock(group="Call to action")
     #standalone_quote = StandaloneQuoteBlock(group="Quotes")
     #multiple_quotes = MultipleQuoteBlock(group="Quotes")
     video = VideoBlock()
+    manual_table = ManualTableBlock()        # ← add
+    spreadsheet = SpreadsheetBlock()
     """get_started_block = SnippetChooserBlock(
         "core.GetStartedSnippet",
         icon="table-list",
@@ -69,8 +69,7 @@ class PillarBlock(StreamBlock):
         icon="envelope-open-text",
         template="patterns/components/streamfields/sign_up_form_block/sign_up_form_block.html",
     )"""
-    #comparison_table = ComparisonTableBlock()
-    #logos = LogoBlock(group="Logos")
+    
       
 # ✅ Special HomePage StreamBlock (Includes Wagtail.io Blocks)
 class HomePageStoryBlock(StreamBlock):
