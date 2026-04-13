@@ -1,4 +1,4 @@
-./.githooks/deploy-release.sh "modify fictionaryindexpage parent and adding tables to pillarblock" "modify fictionaryindexpage parent and adding tables to pillarblock"
+./.githooks/deploy-release.sh "adjust api representation of spreadsheetblock to work with s3 url" "adjust api representation of spreadsheetblock to work with s3 url"
 
 and if from the frontend :
 ../.githooks/deploy-release.sh "adding section pages, is-nav-group and creationg new pages before cleanup"" "adding section pages, is-nav-group and creationg new pages before cleanup""

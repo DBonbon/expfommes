@@ -841,32 +841,46 @@ class SpreadsheetBlock(blocks.StructBlock):
 
     def get_api_representation(self, value, context=None):
         import csv
+        import io
 
         doc = value.get('file')
         caption = value.get('caption', '')
         custom_headers = list(value.get('headers') or [])
-        data_start = int(value.get('data_start_row') or 1) - 1  # convert to 0-index
+        data_start = int(value.get('data_start_row') or 1) - 1
 
         if not doc:
             return {'caption': caption, 'headers': custom_headers, 'rows': []}
 
-        path = doc.file.path
+        file_name = doc.file.name
         all_rows = []
 
         try:
-            if path.endswith('.csv'):
-                with open(path, newline='', encoding='utf-8') as f:
-                    reader = csv.reader(f)
-                    all_rows = list(reader)
-
-            elif path.endswith('.xlsx'):
-                import openpyxl
-                wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
-                ws = wb.active
-                all_rows = [
-                    [str(c) if c is not None else '' for c in row]
-                    for row in ws.iter_rows(values_only=True)
-                ]
+            try:
+                path = doc.file.path
+                if file_name.endswith('.csv'):
+                    with open(path, newline='', encoding='utf-8') as f:
+                        all_rows = list(csv.reader(f))
+                elif file_name.endswith('.xlsx'):
+                    import openpyxl
+                    wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+                    ws = wb.active
+                    all_rows = [
+                        [str(c) if c is not None else '' for c in row]
+                        for row in ws.iter_rows(values_only=True)
+                    ]
+            except NotImplementedError:
+                with doc.file.open('rb') as f:
+                    raw = f.read()
+                if file_name.endswith('.csv'):
+                    all_rows = list(csv.reader(io.StringIO(raw.decode('utf-8'))))
+                elif file_name.endswith('.xlsx'):
+                    import openpyxl
+                    wb = openpyxl.load_workbook(io.BytesIO(raw), read_only=True, data_only=True)
+                    ws = wb.active
+                    all_rows = [
+                        [str(c) if c is not None else '' for c in row]
+                        for row in ws.iter_rows(values_only=True)
+                    ]
 
         except Exception as e:
             return {'caption': caption, 'headers': custom_headers, 'rows': [], 'error': str(e)}
