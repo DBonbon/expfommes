@@ -12,10 +12,16 @@ class HomePage(HeadlessPreviewMixin, BasePage):
     intro = RichTextField(blank=True, null=True, verbose_name=_("Intro"))
 
     sections = StreamField(HomePageStoryBlock(), use_json_field=True, blank=True, default=list, collapsed=True)
+    draft = RichTextField(
+        blank=True,
+        verbose_name="Draft",
+        help_text="Add here your draft notes – this field will not be published online. This field is optional and can remain blank.",
+    )
     
     content_panels = BasePage.content_panels + [
         FieldPanel("intro"),
         FieldPanel("sections"),
+        FieldPanel("draft"),
     ]
     
     subpage_types = [
@@ -29,6 +35,7 @@ class HomePage(HeadlessPreviewMixin, BasePage):
         'ProjectIndexPage',
         'ToolIndexPage',
         'KnowledgePage',
+        'SectionLandingPage',
         ]
     extra_panels = BasePage.extra_panels
     serializer_class = "main.pages.HomePageSerializer"

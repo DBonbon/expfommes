@@ -1,0 +1,44 @@
+from django.utils.translation import gettext_lazy as _
+from wagtail.models import PageManager
+from wagtail_headless_preview.models import HeadlessPreviewMixin
+from wagtail.fields import RichTextField, StreamField
+from wagtail.admin.panels import FieldPanel
+from main.blocks.page_blocks import HomePageStoryBlock
+from main.pages.base import BasePage
+
+
+class SectionLandingPage(HeadlessPreviewMixin, BasePage):
+    is_sidebar_root = True
+
+    intro = RichTextField(blank=True, null=True, verbose_name=_("Intro"))
+    body = StreamField(HomePageStoryBlock(), use_json_field=True, default=list, blank=True, collapsed=True)
+    draft = RichTextField(
+        blank=True,
+        verbose_name="Draft",
+        help_text="Add here your draft notes – this field will not be published online. This field is optional and can remain blank.",
+    )
+
+    content_panels = BasePage.content_panels + [
+        FieldPanel("intro"),
+        FieldPanel("body"),
+        FieldPanel("draft"),
+    ]
+    extra_panels = BasePage.extra_panels
+
+    parent_page_types = ['HomePage', 'SectionLandingPage']
+    subpage_types = [
+        'SectionLandingPage',
+        'SectionContentPage',
+        'SectionIndexPage',
+        'ToolPage',
+        'DevPage',
+        'FictionaryIndexPage',
+        'FendAppPage',
+        'ProjectPage',
+    ]
+
+    serializer_class = "main.pages.SectionLandingPageSerializer"
+    objects: PageManager
+
+    class Meta:
+        verbose_name = _("Section Landing")

@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "adding manual table and spreadsheet to article block" "adding manual table and spreadsheet to article block"
+./.githooks/deploy-release.sh "adding section pages, is-nav-group and creationg new pages script before migration and cleanup" "adding section pages, is-nav-group and creationg new pages script before migration cleanup"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "adding manual table and spreadsheet to article block"" "adding manual table and spreadsheet to article block""
+../.githooks/deploy-release.sh "adding section pages, is-nav-group and creationg new pages before cleanup"" "adding section pages, is-nav-group and creationg new pages before cleanup""
 
 docker-compose exec python python manage.py makemigrations
 docker-compose exec python python manage.py migrate
@@ -260,7 +260,7 @@ git push origin main --force
 
 
 
-npm run new:container KnowledgeArticleIndexPage
-npm run new:container KnowledgeAboutPage
-npm run new:container KnowledgeSectionPage
+npm run new:container SectionIndexPage
+npm run new:container SectionContentPage
+npm run new:container SectionLandingPage
 npm run new:container KnowledgeHubPage

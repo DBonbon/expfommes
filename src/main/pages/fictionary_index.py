@@ -15,10 +15,16 @@ from .base import BasePage
 class FictionaryIndexPage(ToolItemMixin, HeadlessPreviewMixin, BasePage):
     intro = RichTextField(blank=True, help_text="Describe your page, briefly")
     body = StreamField(ArticleBlock(), use_json_field=True, default=list)
+    draft = RichTextField(
+        blank=True,
+        verbose_name="Draft",
+        help_text="Add here your draft notes – this field will not be published online. This field is optional and can remain blank.",
+    )
 
     content_panels = BasePage.content_panels + [
         FieldPanel('intro'),
         FieldPanel('body'),
+        FieldPanel("draft"),
     ]
 
     parent_page_types = ['ToolIndexPage']

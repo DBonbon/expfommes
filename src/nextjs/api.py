@@ -147,6 +147,19 @@ class PageByPathAPIViewSet(BaseAPIViewSet):
     def listing_view(self, request):
         page, args, kwargs = self.get_object()
 
+        # Nav group redirect
+        specific = page.specific
+        if getattr(specific, 'is_nav_group', False):
+            first_child = specific.get_children().live().public().first()
+            if first_child and first_child.get_url():
+                return Response({
+                    "redirect": {
+                        "destination": first_child.get_url(),
+                        "is_permanent": False,
+                    }
+                })
+            raise Http404
+
         if request.GET.get("host", None):
             request._wagtail_site = self.get_external_site_from_request(request)
 
@@ -396,36 +409,33 @@ api_router.register_endpoint("auth_page", AuthPageAPIViewSet)
 
 
 class NavigationAPIViewSet(BaseAPIViewSet):
-
     known_query_parameters = BaseAPIViewSet.known_query_parameters.union(["locale"])
 
     def listing_view(self, request):
         locale = request.GET.get("locale")
-
         pages_qs = Page.objects.live().in_menu()
+
         if locale:
             pages_qs = pages_qs.filter(locale__language_code=locale)
 
         # Single query — no N+1
         pages = [p for p in pages_qs.order_by('path') if p.get_url()]
 
-        # Build set of paths of pages that are in menu
-        # so we can check if a page's parent is also in menu
         in_menu_paths = {p.path for p in pages}
-
         page_map = {}
         roots = []
 
         for page in pages:
-            # Check parent is also in menu by seeing if parent path is in our set
             parent_path = page.path[:-(Page.steplen)]
             parent_in_menu = parent_path in in_menu_paths
 
             item = {
                 "title": page.title,
                 "url": page.get_url(),
+                "is_nav_group": getattr(page.specific, 'is_nav_group', False),
                 "children": [],
             }
+
             page_map[page.pk] = item
 
             parent_page = next(
@@ -435,12 +445,9 @@ class NavigationAPIViewSet(BaseAPIViewSet):
             )
 
             if parent_page and parent_page.pk in page_map:
-                # Parent is in menu — attach as child
                 page_map[parent_page.pk]["children"].append(item)
             elif not parent_in_menu:
-                # Parent not in menu — add as root candidate
                 roots.append(item)
-            # else: parent exists but not in menu — skip entirely
 
         home = next((r for r in roots if r["children"]), None)
         return Response({"items": home["children"] if home else roots})
@@ -450,8 +457,10 @@ class NavigationAPIViewSet(BaseAPIViewSet):
         return [
             path("", cls.as_view({"get": "listing_view"}), name="listing"),
         ]
-    
+
+
 api_router.register_endpoint("navigation", NavigationAPIViewSet)
+
 
 class FooterAPIViewSet(BaseAPIViewSet):
 

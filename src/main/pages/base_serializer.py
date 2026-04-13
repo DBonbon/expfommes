@@ -42,6 +42,7 @@ class BasePageSerializer(serializers.ModelSerializer):
             "csrf_token",
             "sidebar",
             "layout_config",
+            "is_nav_group",
         ]
 
     # ----------------------------------------

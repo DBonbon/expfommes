@@ -57,13 +57,14 @@ export async function getStaticProps({ params }) {
       localesData,
     ] = await Promise.all([
       getPage(path, {}, {}),
-      getNavigation(localeCode).catch(() => ({ primaryPages: [] })),
+      getNavigation(localeCode).catch(() => ({ primaryPages: [], navGroupMap: {} })),
       getFooterPages(localeCode).catch(() => []),
       getLocales().catch(() => []),
     ]);
 
     const { componentName, componentProps, redirect } = pageResult.json;
 
+    // Keep backend redirect handling first
     if (redirect) {
       return {
         redirect: {
@@ -71,6 +72,22 @@ export async function getStaticProps({ params }) {
           permanent: redirect.isPermanent
         },
         revalidate: 300
+      };
+    }
+
+    // Normalize current path to match navigation URLs like /en/foo/bar/
+    const normalizedCurrentUrl =
+      path === '/' ? '/' : `/${path.replace(/^\/|\/$/g, '')}/`;
+
+    const navGroupDestination = navData?.navGroupMap?.[normalizedCurrentUrl];
+
+    if (navGroupDestination && navGroupDestination !== normalizedCurrentUrl) {
+      return {
+        redirect: {
+          destination: navGroupDestination,
+          permanent: false,
+        },
+        revalidate: 300,
       };
     }
 

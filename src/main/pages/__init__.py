@@ -42,12 +42,13 @@ from .knowledge_serializer import *  # NOQA
 
 from .knowledge_section import *  # NOQA
 from .member_section import *  # NOQA
+from .section import *  # NOQA
 from .tool_index import *  # NOQA
 from .tool_index_serializer import *  # NOQA
 from .tool import *  # NOQA
 from .tool_serializer import *  # NOQA
-from .member_section import *  # NOQA
 from .project_index import *  # NOQA
 from .project_index_serializer import *  # NOQA
 from .project import *  # NOQA
 from .project_serializer import *  # NOQA
+

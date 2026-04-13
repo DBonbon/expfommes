@@ -1,8 +1,9 @@
 # .src/main/pages/base.py
 from typing import Any, Dict, List, Optional, Tuple, Type, Union
-
-from django.http import HttpResponse, JsonResponse
+from django.db import models
+from django.http import Http404, HttpResponse, JsonResponse
 from django.http.request import HttpRequest
+from django.shortcuts import redirect
 from django.core.exceptions import ValidationError
 from django.utils.module_loading import import_string
 from rest_framework.request import Request
@@ -16,17 +17,20 @@ from ..mixins import EnhancedPanelMixin, SeoMixin
 class BasePage(EnhancedPanelMixin, SeoMixin, Page):
     is_creatable = False
     show_in_menus_default = True
-
-    # Section marker only
     is_sidebar_root = False
+
+    is_nav_group = models.BooleanField(
+        default=False,
+        help_text="⚠️ If enabled, this page acts as a navigation grouping node only. You should not add content to it. The page redirects to its first live child."
+    )
 
     extra_panels: List[Tuple[str, str]] = []
     serializer_class = "main.pages.BasePageSerializer"
-
     objects: PageManager
 
     settings_panels = Page.settings_panels + [
         FieldPanel("show_in_menus"),
+        FieldPanel("is_nav_group"),
     ]
 
     def __init__(self, *args, **kwargs):
@@ -37,7 +41,6 @@ class BasePage(EnhancedPanelMixin, SeoMixin, Page):
     def serve(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
         is_preview = getattr(request, "is_preview", False)
         setattr(request, "is_preview", is_preview)
-
         json = self.get_component_data({"request": request})
         response_cls: Union[Type[Response], Type[JsonResponse]] = (
             Response if isinstance(request, Request) else JsonResponse
@@ -62,7 +65,6 @@ class BasePage(EnhancedPanelMixin, SeoMixin, Page):
     ) -> Dict[str, Any]:
         context = context or {}
         dict_serializer_cls: Optional[Type[Serializer]]
-
         if serializer_cls:
             if isinstance(serializer_cls, str):
                 dict_serializer_cls = import_string(serializer_cls)
@@ -70,10 +72,8 @@ class BasePage(EnhancedPanelMixin, SeoMixin, Page):
                 dict_serializer_cls = serializer_cls
         else:
             dict_serializer_cls = self.get_serializer_class()
-
         if not dict_serializer_cls:
             raise Exception("Serializer not found")
-
         serializer = dict_serializer_cls(self, context=context)
         return serializer.data
 
@@ -92,11 +92,9 @@ class BasePage(EnhancedPanelMixin, SeoMixin, Page):
     def resolve_sidebar_root(self):
         if getattr(self, "is_sidebar_root", False):
             return self
-
         for ancestor in self.get_ancestors().specific().order_by("-depth"):
             if getattr(ancestor, "is_sidebar_root", False):
                 return ancestor
-
         return None
 
     # ----------------------------------------
@@ -105,10 +103,3 @@ class BasePage(EnhancedPanelMixin, SeoMixin, Page):
 
     def clean(self):
         super().clean()
-
-        if getattr(self, "is_sidebar_root", False):
-            for ancestor in self.get_ancestors().specific():
-                if getattr(ancestor, "is_sidebar_root", False):
-                    raise ValidationError(
-                        "Cannot create a sidebar root inside another sidebar root."
-                    )

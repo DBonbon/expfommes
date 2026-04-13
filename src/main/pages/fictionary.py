@@ -18,9 +18,15 @@ class FictionaryPage(HeadlessPreviewMixin, BasePage):
         blank=True,
         default=list,
     )
+    draft = RichTextField(
+        blank=True,
+        verbose_name="Draft",
+        help_text="Add here your draft notes – this field will not be published online. This field is optional and can remain blank.",
+    )
     
     content_panels = BasePage.content_panels + [
         FieldPanel('body'),
+        FieldPanel("draft"),
     ]
 
     extra_panels = BasePage.extra_panels
