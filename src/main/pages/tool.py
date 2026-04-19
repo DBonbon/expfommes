@@ -12,6 +12,7 @@ from .base import BasePage
 from main.mixins import ToolItemMixin  # ← Import the mixin
 from wagtail.fields import RichTextField
 from modelcluster.fields import ParentalManyToManyField
+from django.forms import CheckboxSelectMultiple
 
 class ToolPage(ToolItemMixin, HeadlessPreviewMixin, BasePage):  # ← Add mixin FIRST
     intro = models.CharField(max_length=255, blank=True, null=True)
@@ -46,7 +47,7 @@ class ToolPage(ToolItemMixin, HeadlessPreviewMixin, BasePage):  # ← Add mixin 
         FieldPanel("body"),
         FieldPanel("meta"),
         FieldPanel("author"),
-        FieldPanel("taxonomy"),
+        FieldPanel("taxonomy", widget=CheckboxSelectMultiple),
         FieldPanel("draft"),
     ]
     
