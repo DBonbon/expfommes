@@ -11,6 +11,7 @@ from django.conf import settings
 from .base import BasePage
 from main.mixins import ToolItemMixin  # ← Import the mixin
 from wagtail.fields import RichTextField
+from modelcluster.fields import ParentalManyToManyField
 
 class ToolPage(ToolItemMixin, HeadlessPreviewMixin, BasePage):  # ← Add mixin FIRST
     intro = models.CharField(max_length=255, blank=True, null=True)
@@ -34,12 +35,18 @@ class ToolPage(ToolItemMixin, HeadlessPreviewMixin, BasePage):  # ← Add mixin 
         verbose_name="Draft",
         help_text="Add here your draft notes – this field will not be published online. This field is optional and can remain blank.",
     )
+    taxonomy = ParentalManyToManyField(
+        'main.TaxonomyItem',
+        blank=True,
+        related_name='tool_pages'
+    )
     
     content_panels = BasePage.content_panels + [
         FieldPanel("intro"),
         FieldPanel("body"),
         FieldPanel("meta"),
         FieldPanel("author"),
+        FieldPanel("taxonomy"),
         FieldPanel("draft"),
     ]
     
