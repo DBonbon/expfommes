@@ -284,6 +284,7 @@ class AppMetaBlock(StructBlock):
     release_date = DateBlock(required=False)
     technologies = ListBlock(CharBlock(), required=False)
     status = ChoiceBlock(choices=[
+        ('in_the_pipeline', 'In The Pipeline'),
         ('in_development', 'In Development'),
         ('released', 'Released'),
         ('archived', 'Archived'),

@@ -498,3 +498,22 @@ class FooterAPIViewSet(BaseAPIViewSet):
         ]
 
 api_router.register_endpoint("footer", FooterAPIViewSet)
+
+class TaxonomyAPIViewSet(BaseAPIViewSet):
+    """Expose all taxonomy groups with their items"""
+
+    def listing_view(self, request):
+        from main.taxonomy import TaxonomyGroup
+        from main.taxonomy_serializers import TaxonomyGroupSerializer
+
+        groups = TaxonomyGroup.objects.prefetch_related('items').all()
+        serializer = TaxonomyGroupSerializer(groups, many=True)
+        return Response({"groups": serializer.data})
+
+    @classmethod
+    def get_urlpatterns(cls):
+        return [
+            path("", cls.as_view({"get": "listing_view"}), name="listing"),
+        ]
+
+api_router.register_endpoint("taxonomy", TaxonomyAPIViewSet)
