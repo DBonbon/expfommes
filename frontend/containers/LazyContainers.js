@@ -8,6 +8,7 @@ const containers = {
     BasePage: () => import('./BasePage'),
     ContactPage: () => import('./ContactPage'),
     CategoriesPage: () => import('./CategoriesPage'),
+    ConceptPage: () => import('./ConceptPage'),
     //DevPage: () => import('./DevPage'),
     //DevIndexPage: () => import('./DevIndexPage'),
     FendAppPage: () => import('./FendAppPage'),

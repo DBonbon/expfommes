@@ -5,11 +5,12 @@ from wagtail.snippets.models import register_snippet
 from wagtail.snippets.views.snippets import SnippetViewSet, SnippetViewSetGroup
 from django_extensions.db.fields import AutoSlugField
 from wagtail.snippets.models import register_snippet
+from wagtail.fields import RichTextField
 
 class TaxonomyGroup(models.Model):
     name = models.CharField(max_length=100)
     slug = AutoSlugField(populate_from='name', editable=True)
-    description = models.TextField(blank=True)
+    description = RichTextField(blank=True)
 
     panels = [FieldPanel('name'), FieldPanel('slug'), FieldPanel('description')]
 
@@ -32,7 +33,7 @@ class TaxonomyItem(models.Model):
     name = models.CharField(max_length=100)
     slug = AutoSlugField(populate_from='name', editable=True)
     icon = models.CharField(max_length=100, blank=True)
-    description = models.TextField(blank=True)
+    description = RichTextField(blank=True)
     color = models.CharField(max_length=20, blank=True)
     hub_page = models.ForeignKey(
         'wagtailcore.Page',

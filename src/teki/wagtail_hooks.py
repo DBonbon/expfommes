@@ -9,6 +9,11 @@ from wagtail.admin.menu import MenuItem
 from django.conf import settings
 from django.db.models import Q
 from wagtail.models import GroupPagePermission
+from wagtail.snippets.models import register_snippet
+from wagtail.snippets.views.snippets import SnippetViewSet, SnippetViewSetGroup
+from wagtail.admin.panels import FieldPanel, MultiFieldPanel
+from wagtail.admin.rich_text.converters.html_to_contentstate import LinkElementHandler
+from main.models import ConceptLinkHandler, ConceptRelationship, RelationshipScope
 
 # Import customuser signals to ensure they are registered
 try:
@@ -89,4 +94,92 @@ def show_only_own_pages(parent_page, pages, request):
         Q(owner=user) | 
         Q(id__in=add_permission_pages) |
         Q(depth__lte=2)  # Root and Home pages
+    )
+
+class RelationshipScopeViewSet(SnippetViewSet):
+    model = RelationshipScope
+    icon = "tag"
+    list_display = ["name", "domain"]
+    search_fields = ["name", "description"]
+    panels = [
+        FieldPanel("name"),
+        FieldPanel("domain"),
+        FieldPanel("description"),
+    ]
+
+
+class ConceptRelationshipViewSet(SnippetViewSet):
+    model = ConceptRelationship
+    icon = "link"
+    list_display = ["__str__", "relation_type", "confidence", "is_user_hypothesis"]
+    list_filter = ["relation_type", "confidence", "is_user_hypothesis", "scope"]
+    search_fields = ["from_concept__title", "to_concept__title", "note"]
+    panels = [
+        MultiFieldPanel([
+            FieldPanel("from_concept"),
+            FieldPanel("relation_type"),
+            FieldPanel("to_concept"),
+        ], heading="Relationship"),
+        MultiFieldPanel([
+            FieldPanel("confidence"),
+            FieldPanel("scope"),
+            FieldPanel("is_user_hypothesis"),
+            FieldPanel("note"),
+        ], heading="Metadata"),
+    ]
+
+
+class ConceptGraphGroup(SnippetViewSetGroup):
+    menu_label = "Concept graph"
+    icon = "diagram"
+    items = [RelationshipScopeViewSet, ConceptRelationshipViewSet]
+
+register_snippet(ConceptGraphGroup)
+
+
+@hooks.register("register_rich_text_features")
+def register_concept_link_feature(features):
+    feature_name = "concept"
+    type_ = "CONCEPT"
+
+    features.register_link_type(ConceptLinkHandler)
+
+    features.register_editor_plugin(
+        "draftail",
+        feature_name,
+        draftail_features.EntityFeature(
+            {
+                "type": type_,
+                "icon": "link",
+                "description": "Concept link",
+                "chooserUrls": {
+                    "pageChooser": "/wt/cms/choose-page/?page_type=main.conceptpage"
+                },
+            },
+            js=["wagtailadmin/js/page-editor.js"],
+        ),
+    )
+
+    features.register_converter_rule(
+        "contentstate",
+        feature_name,
+        {
+            "from_database_format": {
+                'a[linktype="concept"]': LinkElementHandler(type_),
+            },
+            "to_database_format": {
+                "entity_decorators": {
+                    type_: concept_entity_decorator
+                }
+            },
+        },
+    )
+
+    if feature_name not in features.default_features:
+        features.default_features.append(feature_name)
+
+
+def concept_entity_decorator(props):
+    return (
+        f'<a linktype="concept" id="{props.get("id", "")}">'
     )

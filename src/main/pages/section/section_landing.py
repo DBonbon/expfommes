@@ -35,6 +35,7 @@ class SectionLandingPage(HeadlessPreviewMixin, BasePage):
         'FictionaryIndexPage',
         'FendAppPage',
         'ProjectPage',
+        'ConceptPage',
     ]
 
     serializer_class = "main.pages.SectionLandingPageSerializer"

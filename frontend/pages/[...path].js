@@ -8,6 +8,7 @@ import {
 } from '../api/wagtail';
 import { getNavigation } from '../api/navigation';
 import { getFooterPages } from '../api/footer';
+import { getTaxonomy } from '../api/taxonomy';
 import { PageContextProvider } from '../api/PageContext';
 import dynamic from 'next/dynamic';
 import LazyContainers from '../containers/LazyContainers';
@@ -31,6 +32,7 @@ export default function CatchAllPage({ componentName, componentProps, shellProps
             primaryPages={shellProps?.primaryPages || []}
             locales={shellProps?.locales || []}
             footerPages={shellProps?.footerPages || []}
+            taxonomyGroups={shellProps?.taxonomyGroups || []}
         >
             <BasePage
                 seo={componentProps?.seo}
@@ -55,13 +57,14 @@ export async function getStaticProps({ params }) {
       navData,
       footerData,
       localesData,
+      taxonomyGroups,
     ] = await Promise.all([
       getPage(path, {}, {}),
       getNavigation(localeCode).catch(() => ({ primaryPages: [], navGroupMap: {} })),
       getFooterPages(localeCode).catch(() => []),
       getLocales().catch(() => []),
+      getTaxonomy().catch(() => []),
     ]);
-
     const { componentName, componentProps, redirect } = pageResult.json;
 
     // Keep backend redirect handling first
@@ -100,6 +103,7 @@ export async function getStaticProps({ params }) {
           primaryPages: navData?.primaryPages || [],
           locales: localesData || [],
           footerPages: footerData || [],
+          taxonomyGroups: taxonomyGroups || [],
         },
       },
       revalidate: 300

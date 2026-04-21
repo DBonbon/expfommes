@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "Taxonomy Item+Group" "Taxonomy Item+Group"
+./.githooks/deploy-release.sh "concept page and relations for knowledge maps" "concept page and relations for knowledge maps"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "adding section pages, is-nav-group and creationg new pages before cleanup"" "adding section pages, is-nav-group and creationg new pages before cleanup""
+../.githooks/deploy-release.sh "aconcept page and relations for knowledge maps, fixing richtext bullets and spacing"" "aconcept page and relations for knowledge maps, fixing richtext bullets and spacing""
 
 docker-compose exec python python manage.py makemigrations
 docker-compose exec python python manage.py migrate
