@@ -37,7 +37,7 @@ from django.conf import settings
 class ArticleBlock(StreamBlock):
     h1 = CharBlock()
     h2 = CharBlock()
-    paragraph = RichTextBlockWithFootnotes(features=['h1', 'h2', 'h3', 'h4', 'bold', 'underscore', 'italic', 'link', 'ul', 'ol', 'footnotes'])
+    paragraph = RichTextBlockWithFootnotes(features=['h1', 'h2', 'h3', 'h4', 'bold', 'underscore', 'italic', 'link', 'concept', 'ul', 'ol', 'footnotes'])
     image_text = ImageText()
     #image_carousel = CarouselBlock()
     carousel_image = CarouselBlock()
@@ -47,7 +47,7 @@ class ArticleBlock(StreamBlock):
     spreadsheet = SpreadsheetBlock()
 
 class PillarBlock(StreamBlock):
-    rich_text = RichTextBlock()
+    paragraph = RichTextBlock(features=['h2', 'h3', 'h4', 'bold', 'italic', 'link', 'concept', 'ul', 'ol'])
     headline = HeadlineBlock()
     highlight = HighlightBlock()
     teaser = TeaserBlock()
@@ -101,7 +101,7 @@ class DevPageBlock(StreamBlock):
     hero = HeroBlock(required=False)
     headline = HeadlineBlock(required=False)
     highlight = HighlightBlock(required=False)
-    paragraph = RichTextBlockWithFootnotes(features=['h1', 'h2', 'h3', 'h4', 'bold', 'underscore', 'italic', 'link', 'ul', 'ol', 'footnotes'])
+    paragraph = RichTextBlockWithFootnotes(features=['h1', 'h2', 'h3', 'h4', 'bold', 'underscore', 'italic', 'link', 'concept', 'ul', 'ol', 'footnotes'])
     carousel_image = CarouselBlock(required=False) 
     #standalone_cta = StandaloneCTABlock(required=False)
     icon_bullets = IconBulletsBlock(required=False)
