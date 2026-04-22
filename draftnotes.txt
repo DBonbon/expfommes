@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "concept page and relations for knowledge maps" "concept page and relations for knowledge maps"
+./.githooks/deploy-release.sh "script to copy to pages draft field" "script to copy to pages draft field"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "aconcept page and relations for knowledge maps, fixing richtext bullets and spacing"" "aconcept page and relations for knowledge maps, fixing richtext bullets and spacing""
+../.githooks/deploy-release.sh "ascript to copy to pages draft field, fixing richtext bullets and spacing"" "ascript to copy to pages draft field, fixing richtext bullets and spacing""
 
 docker-compose exec python python manage.py makemigrations
 docker-compose exec python python manage.py migrate
@@ -264,3 +264,10 @@ npm run new:container SectionIndexPage
 npm run new:container SectionContentPage
 npm run new:container SectionLandingPage
 npm run new:container KnowledgeHubPage
+
+
+
+
+
+
+

@@ -57,7 +57,6 @@ class IncomingRelationshipSerializer(serializers.ModelSerializer):
 class ConceptPageSerializer(BasePageSerializer):
     summary = serializers.SerializerMethodField()
     group = serializers.SerializerMethodField()
-    related_concepts = serializers.SerializerMethodField()
     diagram = serializers.SerializerMethodField()
     outgoing = serializers.SerializerMethodField()
     incoming = serializers.SerializerMethodField()
