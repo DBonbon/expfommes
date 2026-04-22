@@ -149,3 +149,6 @@ git checkout develop
 
 echo "✅ Release deployment completed successfully!"
 echo "Released version: v$NEW_VERSION"
+
+
+

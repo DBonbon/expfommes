@@ -499,6 +499,36 @@ class FooterAPIViewSet(BaseAPIViewSet):
 
 api_router.register_endpoint("footer", FooterAPIViewSet)
 
+
+class ConceptGraphAPIViewSet(BaseAPIViewSet):
+    """Expose all concept relationships for graph visualization"""
+
+    def listing_view(self, request):
+        from main.snippets.concept_graph import ConceptRelationship, RelationshipScope
+        from main.snippets.concept_graph_serializers import (
+            ConceptRelationshipSerializer,
+            RelationshipScopeSerializer,
+        )
+
+        relationships = ConceptRelationship.objects.select_related(
+            'from_concept', 'to_concept', 'scope'
+        ).all()
+        scopes = RelationshipScope.objects.all()
+
+        return Response({
+            "relationships": ConceptRelationshipSerializer(relationships, many=True).data,
+            "scopes": RelationshipScopeSerializer(scopes, many=True).data,
+        })
+
+    @classmethod
+    def get_urlpatterns(cls):
+        return [
+            path("", cls.as_view({"get": "listing_view"}), name="listing"),
+        ]
+
+api_router.register_endpoint("concept_graph", ConceptGraphAPIViewSet)
+
+
 class TaxonomyAPIViewSet(BaseAPIViewSet):
     """Expose all taxonomy groups with their items"""
 

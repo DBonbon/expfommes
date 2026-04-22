@@ -119,7 +119,6 @@ class RelationshipScope(models.Model):
     def __str__(self):
         return f"{self.get_domain_display()} — {self.name}"
 
-
 class ConceptRelationship(models.Model):
     """
     A single directed claim: from_concept → [relation_type] → to_concept.
