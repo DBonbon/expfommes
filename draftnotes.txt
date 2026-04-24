@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "script to copy to pages draft field" "script to copy to pages draft field"
+./.githooks/deploy-release.sh "add models by to concept relations list" "add models by to concept relations list"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "ascript to copy to pages draft field, fixing richtext bullets and spacing"" "ascript to copy to pages draft field, fixing richtext bullets and spacing""
+../.githooks/deploy-release.sh "concept page, modal for conceptpage links, and initail sigma mappingg"" "concept page, modal for conceptpage links, and initail sigma mappingg""
 
 docker-compose exec python python manage.py makemigrations
 docker-compose exec python python manage.py migrate
