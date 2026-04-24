@@ -29,6 +29,7 @@ from .blocks import (  # Import all the component blocks you need
     ManualTableBlock,
     SpreadsheetBlock,
     ConceptTaggedRichTextWithFootnotes,
+    DiagramBlock,
     # ... etc
 )
 from wagtail.embeds.blocks import EmbedBlock
@@ -46,6 +47,7 @@ class ArticleBlock(StreamBlock):
     code = CodeBlock(required=False)
     manual_table = ManualTableBlock()        # ← add
     spreadsheet = SpreadsheetBlock()
+    diagram = DiagramBlock(required=False)
 
 class PillarBlock(StreamBlock):
     paragraph = ConceptTaggedRichTextWithFootnotes(features=['h1', 'h2', 'h3', 'h4', 'bold', 'underscore', 'italic', 'link', 'ul', 'ol', 'footnotes'])
@@ -70,7 +72,7 @@ class PillarBlock(StreamBlock):
         icon="envelope-open-text",
         template="patterns/components/streamfields/sign_up_form_block/sign_up_form_block.html",
     )"""
-    
+    diagram = DiagramBlock(required=False)
       
 # ✅ Special HomePage StreamBlock (Includes Wagtail.io Blocks)
 class HomePageStoryBlock(StreamBlock):

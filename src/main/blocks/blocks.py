@@ -170,7 +170,7 @@ class ConceptTaggedRichTextWithFootnotes(RichTextBlockWithFootnotes):
 
     class Meta:
         icon = "doc-full"
-        label = "Concept Tagged Rich Text With Footnotes"
+        label = "Paragraph"
 
 ## collapsible block for complex srtuct block:
 
@@ -971,4 +971,29 @@ class SpreadsheetBlock(blocks.StructBlock):
     class Meta:
         icon = "doc-full"
         label = "Spreadsheet Upload"
+        form_classname = "collapsible collapsed"
+
+class DiagramBlock(StructBlock):
+    """
+    Inline SVG diagram block. Upload the SVG via Documents, then reference it here.
+    Exposes { url, title, caption } to the frontend.
+    """
+    diagram = DocumentChooserBlock(
+        help_text="Upload an SVG file via Documents, then select it here."
+    )
+    caption = CharBlock(required=False, help_text="Optional caption shown below the diagram.")
+
+    def get_api_representation(self, value, context=None):
+        doc = value.get('diagram')
+        if not doc:
+            return None
+        return {
+            'url': doc.file.url,
+            'title': doc.title,
+            'caption': value.get('caption', ''),
+        }
+
+    class Meta:
+        icon = "image"
+        label = "Diagram"
         form_classname = "collapsible collapsed"
