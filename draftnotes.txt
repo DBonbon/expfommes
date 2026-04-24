@@ -1,4 +1,4 @@
-./.githooks/deploy-release.sh "add models by to concept relations list" "add models by to concept relations list"
+./.githooks/deploy-release.sh "add spreadhseet tabs selection to doc upload" "add spreadhseet tabs selection to doc upload"
 
 and if from the frontend :
 ../.githooks/deploy-release.sh "concept page, modal for conceptpage links, and initail sigma mappingg"" "concept page, modal for conceptpage links, and initail sigma mappingg""
