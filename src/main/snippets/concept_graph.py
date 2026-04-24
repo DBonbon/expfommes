@@ -42,6 +42,8 @@ RELATION_TYPES = [
     ("similar_to",      _("Similar to")),
     ("contrasts_with",  _("Contrasts with")),
     ("co_occurs_with",  _("Co-occurs with")),
+    ("modeled_by",      _("Modeled by")),
+    ("models",          _("Models")),
 ]
 
 SYMMETRIC_RELATIONS = {"similar_to", "contrasts_with", "co_occurs_with"}
@@ -80,6 +82,8 @@ INVERSE_RELATIONS = {
     "similar_to":           "similar_to",
     "contrasts_with":       "contrasts_with",
     "co_occurs_with":       "co_occurs_with",
+    "modeled_by":           "models",
+    "models":               "modeled_by",
 }
 
 CONFIDENCE_LEVELS = [
