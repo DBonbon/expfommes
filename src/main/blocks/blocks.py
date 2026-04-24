@@ -902,6 +902,10 @@ class SpreadsheetBlock(blocks.StructBlock):
     file = DocumentChooserBlock(
         help_text="Upload a .csv or .xlsx file via the Documents section first"
     )
+    sheet_name = blocks.CharBlock(
+        required=False,
+        help_text="Sheet/tab name to display (leave empty for first sheet)"
+    )
     headers = blocks.ListBlock(
         blocks.CharBlock(label="Column header"),
         help_text="Enter column headers — these define the columns shown to the frontend"
@@ -919,6 +923,7 @@ class SpreadsheetBlock(blocks.StructBlock):
         caption = value.get('caption', '')
         custom_headers = list(value.get('headers') or [])
         data_start = int(value.get('data_start_row') or 1) - 1
+        sheet = value.get('sheet_name') or None
 
         if not doc:
             return {'caption': caption, 'headers': custom_headers, 'rows': []}
@@ -935,7 +940,7 @@ class SpreadsheetBlock(blocks.StructBlock):
                 elif file_name.endswith('.xlsx'):
                     import openpyxl
                     wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
-                    ws = wb.active
+                    ws = wb[sheet] if sheet and sheet in wb.sheetnames else wb.active
                     all_rows = [
                         [str(c) if c is not None else '' for c in row]
                         for row in ws.iter_rows(values_only=True)
@@ -948,7 +953,7 @@ class SpreadsheetBlock(blocks.StructBlock):
                 elif file_name.endswith('.xlsx'):
                     import openpyxl
                     wb = openpyxl.load_workbook(io.BytesIO(raw), read_only=True, data_only=True)
-                    ws = wb.active
+                    ws = wb[sheet] if sheet and sheet in wb.sheetnames else wb.active
                     all_rows = [
                         [str(c) if c is not None else '' for c in row]
                         for row in ws.iter_rows(values_only=True)
