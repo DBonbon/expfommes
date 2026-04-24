@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "add spreadhseet tabs selection to doc upload" "add spreadhseet tabs selection to doc upload"
+./.githooks/deploy-release.sh "add diagram to pillar and article blocks" "add diagram to pillar and article blocks"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "concept page, modal for conceptpage links, and initail sigma mappingg"" "concept page, modal for conceptpage links, and initail sigma mappingg""
+../.githooks/deploy-release.sh "sadd diagram to pillar and article blocks"" "sadd diagram to pillar and article blocks""
 
 docker-compose exec python python manage.py makemigrations
 docker-compose exec python python manage.py migrate
