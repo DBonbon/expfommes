@@ -27,6 +27,7 @@ class SectionContentPage(HeadlessPreviewMixin, BasePage):
     subpage_types = [
         'SectionContentPage',
         'SectionIndexPage',
+        'ConceptPage',
     ]
 
     serializer_class = "main.pages.SectionContentPageSerializer"
