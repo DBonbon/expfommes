@@ -13,7 +13,7 @@ from main.blocks.page_blocks import PillarBlock
 
 
 class ConceptPage(HeadlessPreviewMixin, BasePage):
-    parent_page_types = ['SectionLandingPage']
+    parent_page_types = ['SectionLandingPage', 'SectionContentPage']
     subpage_types = []
 
     summary = RichTextField(

@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "add diagram to pillar and article blocks" "add diagram to pillar and article blocks"
+./.githooks/deploy-release.sh "add conceptpage to sub-pages of contentpage" "add conceptpage to sub-pages of contentpage"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "sadd diagram to pillar and article blocks"" "sadd diagram to pillar and article blocks""
+../.githooks/deploy-release.sh "fix atoms/modal to Atoms/modal"" "fix atoms/modal to Atoms/modal""
 
 docker-compose exec python python manage.py makemigrations
 docker-compose exec python python manage.py migrate
