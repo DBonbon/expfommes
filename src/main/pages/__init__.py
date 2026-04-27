@@ -52,5 +52,5 @@ from .project_index_serializer import *  # NOQA
 from .project import *  # NOQA
 from .project_serializer import *  # NOQA
 
-from .concept import *  # NOQA
-from .concept_serializer import *  # NOQA
+from .topic import *  # NOQA
+from .topic_serializer import *  # NOQA

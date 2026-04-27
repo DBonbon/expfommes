@@ -20,6 +20,8 @@ from modelcluster.contrib.taggit import ClusterTaggableManager
 from wagtail.snippets.models import register_snippet
 from django.conf import settings
 from django_extensions.db.fields import AutoSlugField
+from django.forms import CheckboxSelectMultiple
+
 
 class ArticlePage(HeadlessPreviewMixin, BasePage):
     parent_page_types = ['MemberArticleIndexPage']
@@ -28,7 +30,6 @@ class ArticlePage(HeadlessPreviewMixin, BasePage):
     intro = RichTextField(blank=True, null=True, verbose_name=_("Intro"))
     body = StreamField(ArticleBlock(), use_json_field=True, default=list)
     
-    # New cover_image field
     cover_image = models.ForeignKey(
         'wagtailimages.Image',
         null=True,
@@ -49,16 +50,30 @@ class ArticlePage(HeadlessPreviewMixin, BasePage):
         default=datetime.datetime.today
     )
     featured = models.BooleanField(default=False)
+
+    topics = ParentalManyToManyField(
+        'main.TopicPage',
+        blank=True,
+        related_name='articlepage_set',
+    )
+
+    draft = RichTextField(
+        blank=True,
+        verbose_name="Draft",
+        help_text="Add here your draft notes – this field will not be published online. This field is optional and can remain blank.",
+    )
     
     content_panels = BasePage.content_panels + [
         FieldPanel("intro"),
         FieldPanel('body'),
-        FieldPanel('cover_image'),  # Add cover_image to content panels
+        FieldPanel('cover_image'),
         FieldPanel('language', help_text='original language of the article'),
         InlinePanel("categories", label="Select from Fommes predefined categories"),
         FieldPanel("tags"),
         InlinePanel('footnotes', label='Footnotes'),
         FieldPanel('featured'),
+        FieldPanel("topics", widget=CheckboxSelectMultiple),
+        FieldPanel("draft"),
     ]
     
     settings_panels = Page.settings_panels + [
@@ -75,11 +90,6 @@ class ArticlePage(HeadlessPreviewMixin, BasePage):
     objects: PageManager
     
     def get_first_image(self):
-        """
-        Returns the first image found in the article body, or cover_image as fallback.
-        Returns a dictionary with image data, or None if no image is found.
-        """
-        # First, try to find an image in the body StreamField
         for block in self.body:
             if block.block_type == 'image_text':
                 image = block.value.get('image')
@@ -160,7 +170,6 @@ class ArticlePage(HeadlessPreviewMixin, BasePage):
                         'height': image.height
                     }
         
-        # If no image found in body, use cover_image as fallback
         if self.cover_image:
             return {
                 'url': self.cover_image.file.url,
@@ -170,13 +179,12 @@ class ArticlePage(HeadlessPreviewMixin, BasePage):
                 'height': self.cover_image.height
             }
         
-        # No image found at all
         return None
     
     class Meta:
         verbose_name = _("Article")
 
-# Tags
+
 class ArticlePageTag(TaggedItemBase):
     content_object = ParentalKey(
         'ArticlePage', 

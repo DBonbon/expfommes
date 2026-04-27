@@ -1,23 +1,20 @@
+# teki/wagtail_hooks.py
 from django.templatetags.static import static
 from django.utils.html import format_html
 from wagtail import hooks
 from wagtail.admin.rich_text.editors.draftail import features as draftail_features
 from wagtail.admin.rich_text.converters.html_to_contentstate import InlineStyleElementHandler
-from wagtail.admin.menu import MenuItem
-from django.conf import settings
 from django.db.models import Q
 from wagtail.models import GroupPagePermission
 from wagtail.snippets.models import register_snippet
 from wagtail.snippets.views.snippets import SnippetViewSet, SnippetViewSetGroup
 from wagtail.admin.panels import FieldPanel, MultiFieldPanel
-from main.models import ConceptRelationship, RelationshipScope
-
+from main.snippets.topic_graph import TopicRelationship, RelationshipScope
 
 try:
     import customuser.signals  # noqa
 except ImportError:
     pass
-
 try:
     import main.signals  # noqa
 except ImportError:
@@ -37,18 +34,15 @@ def register_underscore_feature(features):
     feature_name = 'underscore'
     type_ = 'UNDERLINE'
     tag = 'u'
-
     control = {
         'type': type_,
         'label': '_',
         'description': 'Underscore',
         'style': {'textDecoration': 'underline'},
     }
-
     features.register_editor_plugin(
         'draftail', feature_name, draftail_features.InlineStyleFeature(control)
     )
-
     features.register_converter_rule('contentstate', feature_name, {
         'from_database_format': {
             tag: InlineStyleElementHandler(type_),
@@ -57,7 +51,6 @@ def register_underscore_feature(features):
             'style_map': {type_: tag},
         },
     })
-
     if feature_name not in features.default_features:
         features.default_features.append(feature_name)
 
@@ -65,15 +58,12 @@ def register_underscore_feature(features):
 @hooks.register('construct_explorer_page_queryset')
 def show_only_own_pages(parent_page, pages, request):
     user = request.user
-
     if user.is_superuser:
         return pages
-
     add_permission_pages = GroupPagePermission.objects.filter(
         group__in=user.groups.all(),
         permission__codename='add_page'
     ).values_list('page_id', flat=True)
-
     return pages.filter(
         Q(owner=user) |
         Q(id__in=add_permission_pages) |
@@ -93,17 +83,17 @@ class RelationshipScopeViewSet(SnippetViewSet):
     ]
 
 
-class ConceptRelationshipViewSet(SnippetViewSet):
-    model = ConceptRelationship
+class TopicRelationshipViewSet(SnippetViewSet):
+    model = TopicRelationship
     icon = "link"
     list_display = ["__str__", "relation_type", "confidence", "is_user_hypothesis"]
     list_filter = ["relation_type", "confidence", "is_user_hypothesis", "scope"]
-    search_fields = ["from_concept__title", "to_concept__title", "note"]
+    search_fields = ["from_topic__title", "to_topic__title", "note"]
     panels = [
         MultiFieldPanel([
-            FieldPanel("from_concept"),
+            FieldPanel("from_topic"),
             FieldPanel("relation_type"),
-            FieldPanel("to_concept"),
+            FieldPanel("to_topic"),
         ], heading="Relationship"),
         MultiFieldPanel([
             FieldPanel("confidence"),
@@ -114,10 +104,10 @@ class ConceptRelationshipViewSet(SnippetViewSet):
     ]
 
 
-class ConceptGraphGroup(SnippetViewSetGroup):
-    menu_label = "Concept graph"
+class TopicGraphGroup(SnippetViewSetGroup):
+    menu_label = "Topic graph"
     icon = "diagram"
-    items = [RelationshipScopeViewSet, ConceptRelationshipViewSet]
+    items = [RelationshipScopeViewSet, TopicRelationshipViewSet]
 
 
-register_snippet(ConceptGraphGroup)
+register_snippet(TopicGraphGroup)

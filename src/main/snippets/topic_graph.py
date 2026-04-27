@@ -1,10 +1,9 @@
-# src/main/concept_graph.py
+# main/snippets/topic_graph.py
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 
 RELATION_TYPES = [
-    # Causal / Mechanistic
     ("causes",          _("Causes")),
     ("caused_by",       _("Caused by")),
     ("reinforces",      _("Reinforces")),
@@ -13,7 +12,6 @@ RELATION_TYPES = [
     ("enabled_by",      _("Enabled by")),
     ("inhibits",        _("Inhibits")),
     ("inhibited_by",    _("Inhibited by")),
-    # Logical / Argumentative
     ("supports",        _("Supports")),
     ("supported_by",    _("Supported by")),
     ("contradicts",     _("Contradicts")),
@@ -24,21 +22,18 @@ RELATION_TYPES = [
     ("exemplified_by",  _("Exemplified by")),
     ("is_exception_to", _("Is exception to")),
     ("has_exception",   _("Has exception")),
-    # Structural / Compositional
     ("part_of",         _("Part of")),
     ("contains",        _("Contains")),
     ("derived_from",    _("Derived from")),
     ("source_of",       _("Source of")),
     ("generalizes",     _("Generalizes")),
     ("specializes",     _("Specializes")),
-    # Social / Systemic
     ("legitimizes",     _("Legitimizes")),
     ("legitimized_by",  _("Legitimized by")),
     ("normalizes",      _("Normalizes")),
     ("normalized_by",   _("Normalized by")),
     ("challenges",      _("Challenges")),
     ("challenged_by",   _("Challenged by")),
-    # Symmetric
     ("similar_to",      _("Similar to")),
     ("contrasts_with",  _("Contrasts with")),
     ("co_occurs_with",  _("Co-occurs with")),
@@ -87,26 +82,22 @@ INVERSE_RELATIONS = {
 }
 
 CONFIDENCE_LEVELS = [
-    ("established",       _("Established")),
+    ("established",        _("Established")),
     ("working_hypothesis", _("Working hypothesis")),
-    ("speculative",       _("Speculative")),
+    ("speculative",        _("Speculative")),
 ]
 
 SCOPE_DOMAINS = [
-    ("legal",        _("Legal")),
-    ("social",       _("Social")),
+    ("legal",         _("Legal")),
+    ("social",        _("Social")),
     ("psychological", _("Psychological")),
-    ("economic",     _("Economic")),
-    ("linguistic",   _("Linguistic")),
-    ("cross_domain", _("Cross-domain")),
+    ("economic",      _("Economic")),
+    ("linguistic",    _("Linguistic")),
+    ("cross_domain",  _("Cross-domain")),
 ]
 
 
 class RelationshipScope(models.Model):
-    """
-    Optional context boundary for a relationship.
-    Example: 'French constitutional law', 'Anglophone feminist theory'
-    """
     name = models.CharField(max_length=200, unique=True)
     domain = models.CharField(
         max_length=30,
@@ -123,19 +114,18 @@ class RelationshipScope(models.Model):
     def __str__(self):
         return f"{self.get_domain_display()} — {self.name}"
 
-class ConceptRelationship(models.Model):
+
+class TopicRelationship(models.Model):
     """
-    A single directed claim: from_concept → [relation_type] → to_concept.
-    Inverse direction is derived at query time using INVERSE_RELATIONS.
-    Symmetric types are stored once and served in both directions.
+    A single directed claim: from_topic → [relation_type] → to_topic.
     """
-    from_concept = models.ForeignKey(
-        "main.ConceptPage",
+    from_topic = models.ForeignKey(
+        "main.TopicPage",
         on_delete=models.CASCADE,
         related_name="outgoing_relationships",
     )
-    to_concept = models.ForeignKey(
-        "main.ConceptPage",
+    to_topic = models.ForeignKey(
+        "main.TopicPage",
         on_delete=models.CASCADE,
         related_name="incoming_relationships",
     )
@@ -169,28 +159,28 @@ class ConceptRelationship(models.Model):
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=["from_concept", "to_concept", "relation_type"],
-                name="unique_concept_relationship",
+                fields=["from_topic", "to_topic", "relation_type"],
+                name="unique_topic_relationship",
             )
         ]
-        ordering = ["relation_type", "from_concept"]
-        verbose_name = _("Concept relationship")
-        verbose_name_plural = _("Concept relationships")
+        ordering = ["relation_type", "from_topic"]
+        verbose_name = _("Topic relationship")
+        verbose_name_plural = _("Topic relationships")
 
     def __str__(self):
         return (
-            f"{self.from_concept.title} "
+            f"{self.from_topic.title} "
             f"—[{self.get_relation_type_display()}]→ "
-            f"{self.to_concept.title}"
+            f"{self.to_topic.title}"
         )
 
     def clean(self):
         from django.core.exceptions import ValidationError
         if (
-            self.from_concept_id
-            and self.to_concept_id
-            and self.from_concept_id == self.to_concept_id
+            self.from_topic_id
+            and self.to_topic_id
+            and self.from_topic_id == self.to_topic_id
         ):
             raise ValidationError(
-                {"to_concept": _("A concept cannot be related to itself.")}
+                {"to_topic": _("A topic cannot be related to itself.")}
             )

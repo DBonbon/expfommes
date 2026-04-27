@@ -1,4 +1,3 @@
-# src/main/pages/project.py
 from django.utils.translation import gettext_lazy as _
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
@@ -10,9 +9,10 @@ from main.blocks.page_blocks import DevPageBlock
 from django.db import models
 from django.conf import settings
 from .base import BasePage
+from modelcluster.fields import ParentalManyToManyField
+from django.forms import CheckboxSelectMultiple
 
-
-class ProjectPage(HeadlessPreviewMixin, BasePage):  # ← Add mixin FIRST
+class ProjectPage(HeadlessPreviewMixin, BasePage):
     intro = models.CharField(max_length=255, blank=True, null=True)
     body = StreamField(DevPageBlock(), use_json_field=True, default=list, blank=True)
     meta = StreamField(
@@ -34,19 +34,25 @@ class ProjectPage(HeadlessPreviewMixin, BasePage):  # ← Add mixin FIRST
         verbose_name="Draft",
         help_text="Add here your draft notes – this field will not be published online. This field is optional and can remain blank.",
     )
-    
+    topics = ParentalManyToManyField(
+        'main.TopicPage',
+        blank=True,
+        related_name='projectpage_set',
+    )
+
     content_panels = BasePage.content_panels + [
         FieldPanel("intro"),
         FieldPanel("body"),
         FieldPanel("meta"),
         FieldPanel("author"),
+        FieldPanel("topics", widget=CheckboxSelectMultiple),
         FieldPanel("draft"),
     ]
-    
+
     parent_page_types = ['SectionLandingPage']
     extra_panels = BasePage.extra_panels
     serializer_class = "main.pages.ProjectPageSerializer"
     objects: PageManager
-    
+
     class Meta:
         verbose_name = _("Project")

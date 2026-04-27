@@ -4,7 +4,8 @@ from wagtail_headless_preview.models import HeadlessPreviewMixin
 from main.blocks.blocks import FictionaryItemBlock
 from wagtail.fields import RichTextField, StreamField
 from wagtail.admin.panels import FieldPanel, InlinePanel, MultiFieldPanel, FieldRowPanel
-
+from modelcluster.fields import ParentalManyToManyField
+from django.forms import CheckboxSelectMultiple
 from .base import BasePage
 
 
@@ -18,6 +19,11 @@ class FictionaryPage(HeadlessPreviewMixin, BasePage):
         blank=True,
         default=list,
     )
+    topics = ParentalManyToManyField(
+        'main.TopicPage',
+        blank=True,
+        related_name='fictionarypage_set',
+    )
     draft = RichTextField(
         blank=True,
         verbose_name="Draft",
@@ -26,6 +32,7 @@ class FictionaryPage(HeadlessPreviewMixin, BasePage):
     
     content_panels = BasePage.content_panels + [
         FieldPanel('body'),
+        FieldPanel("topics", widget=CheckboxSelectMultiple),
         FieldPanel("draft"),
     ]
 
