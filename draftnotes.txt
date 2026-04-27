@@ -1,4 +1,4 @@
-./.githooks/deploy-release.sh "test" "test"
+./.githooks/deploy-release.sh "fix topic page link to expose topicpage with a modal" "fix topic page link to expose topicpage with a modal"
 
 and if from the frontend :
 ../.githooks/deploy-release.sh "fix atoms/modal to Atoms/modal"" "fix atoms/modal to Atoms/modal""
@@ -50,11 +50,11 @@ namecheap password: T4rl
 
 
 
-run test for email:
+run fix topic page link to expose topicpage with a modal for email:
 from django.core.mail import send_mail
 
 sent = send_mail(
-    subject="SMTP test",
+    subject="SMTP fix topic page link to expose topicpage with a modal",
     message="Hello from Django via Namecheap Private Email.",
     from_email="contat@fommes.org",          # or omit to use DEFAULT_FROM_EMAIL
     recipient_list=["yrfriedman@gmail.com"],   # <-- change to an inbox you can check
@@ -63,8 +63,8 @@ sent = send_mail(
 print(sent)
 
 cp docker/config/python.example.env docker/config/python.env
-echo 127.0.0.1 fommes.org.test >> c:\windows\System32\drivers\etc\hosts
-mkcert --cert-file docker/files/certs/cert.pem --key-file docker/files/certs/cert-key.pem fommes.org.test
+echo 127.0.0.1 fommes.org.fix topic page link to expose topicpage with a modal >> c:\windows\System32\drivers\etc\hosts
+mkcert --cert-file docker/files/certs/cert.pem --key-file docker/files/certs/cert-key.pem fommes.org.fix topic page link to expose topicpage with a modal
 sed -i.bak 's/\#mkcert\ //g' docker/files/config/nginx.conf.template
     rm -f docker/files/config/nginx.conf.template.bak
 docker-compose up -d
@@ -141,7 +141,7 @@ SENTRY_ENVIRONMENT=prod
 
 docker-compose exec python python manage.py makemigrations && docker-compose exec python python manage.py migrate && docker-compose restart && docker-compose up -d
 
-python3 test-utils/gather_main_js.py \
+python3 fix topic page link to expose topicpage with a modal-utils/gather_main_js.py \
   --frontend-dir ./ \
   --roots components containers \
   --out combined_main_js.md

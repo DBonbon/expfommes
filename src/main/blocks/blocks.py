@@ -122,7 +122,7 @@ class ConceptTaggedRichTextWithFootnotes(RichTextBlockWithFootnotes):
         for pid in set(page_ids):
             try:
                 page = Page.objects.get(id=pid).specific
-                if page.content_type.model == "conceptpage" and page.url:
+                if page.content_type.model == "topicpage" and page.url:
                     concept_urls.append((str(page.id), page.url))
             except Exception:
                 pass
@@ -134,7 +134,7 @@ class ConceptTaggedRichTextWithFootnotes(RichTextBlockWithFootnotes):
         for concept_id, url in concept_urls:
             html = html.replace(
                 f'href="{url}"',
-                f'href="{url}" data-concept-page="1" data-concept-id="{concept_id}"'
+                f'href="{url}" data-topic-page="1" data-topic-id="{concept_id}"'
             )
 
 
@@ -152,7 +152,7 @@ class ConceptTaggedRichTextWithFootnotes(RichTextBlockWithFootnotes):
         for pid in set(page_ids):
             try:
                 page = Page.objects.get(id=pid).specific
-                if page.content_type.model == "conceptpage" and page.url:
+                if page.content_type.model == "topicpage" and page.url:
                     concept_urls.append((str(page.id), page.url))
             except Exception:
                 pass
@@ -163,7 +163,7 @@ class ConceptTaggedRichTextWithFootnotes(RichTextBlockWithFootnotes):
         for concept_id, url in concept_urls:
             html = html.replace(
                 f'href="{url}"',
-                f'href="{url}" data-concept-page="1" data-concept-id="{concept_id}"'
+                f'href="{url}" data-topic-page="1" data-topic-id="{concept_id}"'
             )
 
         return html
