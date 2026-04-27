@@ -5,6 +5,9 @@ from wagtail.fields import RichTextField, StreamField
 from wagtail.admin.panels import FieldPanel
 from main.blocks.page_blocks import PillarBlock
 from main.pages.base import BasePage
+from modelcluster.fields import ParentalManyToManyField
+from django.forms import CheckboxSelectMultiple
+from main.forms import TopicsFilteredForm
 
 
 class SectionContentPage(HeadlessPreviewMixin, BasePage):
@@ -15,21 +18,27 @@ class SectionContentPage(HeadlessPreviewMixin, BasePage):
         verbose_name="Draft",
         help_text="Add here your draft notes – this field will not be published online. This field is optional and can remain blank.",
     )
+    topics = ParentalManyToManyField(
+        'main.TopicPage',
+        blank=True,
+        related_name='sectioncontentpage_set',
+    )
+
+    base_form_class = TopicsFilteredForm
 
     content_panels = BasePage.content_panels + [
         FieldPanel("intro"),
         FieldPanel("body"),
+        FieldPanel("topics", widget=CheckboxSelectMultiple),
         FieldPanel("draft"),
     ]
     extra_panels = BasePage.extra_panels
-
     parent_page_types = ['SectionLandingPage', 'SectionContentPage']
     subpage_types = [
         'SectionContentPage',
         'SectionIndexPage',
-        'ConceptPage',
+        'TopicPage',
     ]
-
     serializer_class = "main.pages.SectionContentPageSerializer"
     objects: PageManager
 

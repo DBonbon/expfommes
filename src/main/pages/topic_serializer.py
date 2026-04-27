@@ -1,15 +1,16 @@
+# main/pages/topic_serializer.py
 from rest_framework import serializers
 from wagtail.rich_text import expand_db_html
 from .base_serializer import BasePageSerializer
-from . import ConceptPage
-from main.snippets.concept_graph import ConceptRelationship, INVERSE_RELATIONS, SYMMETRIC_RELATIONS
+from . import TopicPage
+from main.snippets.topic_graph import TopicRelationship, INVERSE_RELATIONS, SYMMETRIC_RELATIONS
 
 
-class ConceptNodeSerializer(serializers.ModelSerializer):
+class TopicNodeSerializer(serializers.ModelSerializer):
     url = serializers.SerializerMethodField()
 
     class Meta:
-        model = ConceptPage
+        model = TopicPage
         fields = ['id', 'title', 'url']
 
     def get_url(self, obj):
@@ -17,13 +18,13 @@ class ConceptNodeSerializer(serializers.ModelSerializer):
 
 
 class OutgoingRelationshipSerializer(serializers.ModelSerializer):
-    to_concept = ConceptNodeSerializer(read_only=True)
+    to_topic = TopicNodeSerializer(read_only=True)
     scope = serializers.SerializerMethodField()
 
     class Meta:
-        model = ConceptRelationship
+        model = TopicRelationship
         fields = [
-            'id', 'relation_type', 'to_concept',
+            'id', 'relation_type', 'to_topic',
             'confidence', 'scope', 'note', 'is_user_hypothesis',
         ]
 
@@ -34,14 +35,14 @@ class OutgoingRelationshipSerializer(serializers.ModelSerializer):
 
 
 class IncomingRelationshipSerializer(serializers.ModelSerializer):
-    from_concept = ConceptNodeSerializer(read_only=True)
+    from_topic = TopicNodeSerializer(read_only=True)
     relation_type = serializers.SerializerMethodField()
     scope = serializers.SerializerMethodField()
 
     class Meta:
-        model = ConceptRelationship
+        model = TopicRelationship
         fields = [
-            'id', 'relation_type', 'from_concept',
+            'id', 'relation_type', 'from_topic',
             'confidence', 'scope', 'note', 'is_user_hypothesis',
         ]
 
@@ -54,7 +55,7 @@ class IncomingRelationshipSerializer(serializers.ModelSerializer):
         return None
 
 
-class ConceptPageSerializer(BasePageSerializer):
+class TopicPageSerializer(BasePageSerializer):
     summary = serializers.SerializerMethodField()
     group = serializers.SerializerMethodField()
     diagram = serializers.SerializerMethodField()
@@ -62,7 +63,7 @@ class ConceptPageSerializer(BasePageSerializer):
     incoming = serializers.SerializerMethodField()
 
     class Meta:
-        model = ConceptPage
+        model = TopicPage
         fields = [
             'summary', 'body', 'group',
             'diagram', 'outgoing', 'incoming',
@@ -88,14 +89,13 @@ class ConceptPageSerializer(BasePageSerializer):
 
     def get_outgoing(self, obj):
         qs = obj.outgoing_relationships.select_related(
-            'to_concept', 'scope'
+            'to_topic', 'scope'
         ).all()
         return OutgoingRelationshipSerializer(qs, many=True).data
 
     def get_incoming(self, obj):
         qs = obj.incoming_relationships.select_related(
-            'from_concept', 'scope'
+            'from_topic', 'scope'
         ).all()
-        # Exclude symmetric types from incoming — they are already in outgoing
         qs = qs.exclude(relation_type__in=SYMMETRIC_RELATIONS)
         return IncomingRelationshipSerializer(qs, many=True).data

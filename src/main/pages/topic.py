@@ -1,21 +1,33 @@
+# main/pages/topic.py
 from django.utils.translation import gettext_lazy as _
-from wagtail.models import PageManager, Orderable
+from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtail.fields import RichTextField, StreamField
-from wagtail.admin.panels import FieldPanel, InlinePanel
+from wagtail.admin.panels import FieldPanel
 from wagtail.search import index
 from django.db import models
-from django.core.exceptions import ValidationError
-from modelcluster.fields import ParentalKey
-
 from .base import BasePage
 from main.blocks.page_blocks import PillarBlock
 
 
-class ConceptPage(HeadlessPreviewMixin, BasePage):
-    parent_page_types = ['SectionLandingPage', 'SectionContentPage']
+TOPIC_TYPES = [
+    ("concept",     _("Concept")),
+    ("application", _("Application")),
+    ("discussion",  _("Discussion")),
+]
+
+
+class TopicPage(HeadlessPreviewMixin, BasePage):
+    parent_page_types = ['main.SectionLandingPage']
     subpage_types = []
 
+    topic_type = models.CharField(
+        max_length=20,
+        choices=TOPIC_TYPES,
+        blank=False,
+        default="concept",
+        help_text=_("Type of topic: concept, application, or discussion.")
+    )
     summary = RichTextField(
         blank=True,
         help_text="2-4 sentences. Used in modal and inline previews."
@@ -32,10 +44,11 @@ class ConceptPage(HeadlessPreviewMixin, BasePage):
         'main.TaxonomyGroup',
         null=True, blank=True,
         on_delete=models.SET_NULL,
-        related_name='concept_pages'
+        related_name='topic_pages'
     )
 
     content_panels = BasePage.content_panels + [
+        FieldPanel('topic_type'),
         FieldPanel('group'),
         FieldPanel('summary'),
         FieldPanel('body'),
@@ -48,9 +61,11 @@ class ConceptPage(HeadlessPreviewMixin, BasePage):
     ]
 
     extra_panels = BasePage.extra_panels
-    serializer_class = "main.pages.ConceptPageSerializer"
+
+    serializer_class = "main.pages.TopicPageSerializer"
+
     objects: PageManager
 
     class Meta:
-        verbose_name = _("Concept")
-        verbose_name_plural = _("Concepts")
+        verbose_name = _("Topic")
+        verbose_name_plural = _("Topics")
