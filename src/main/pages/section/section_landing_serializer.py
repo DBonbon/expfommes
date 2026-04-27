@@ -12,6 +12,7 @@ class ChildPageSerializer(serializers.ModelSerializer):
 
 class SectionLandingPageSerializer(BasePageSerializer):
     children = serializers.SerializerMethodField()
+    topics = serializers.SerializerMethodField()
 
     class Meta:
         model = SectionLandingPage
@@ -19,8 +20,15 @@ class SectionLandingPageSerializer(BasePageSerializer):
             'intro',
             'body',
             'children',
+            "topics",
         ]
 
     def get_children(self, obj):
         children = obj.get_children().live().in_menu()
         return ChildPageSerializer(children, many=True).data
+    
+    def get_topics(self, obj):
+        return [
+            {'id': t.id, 'title': t.title, 'url': t.get_url(), 'topic_type': t.topic_type}
+            for t in obj.topics.filter(live=True)
+        ]

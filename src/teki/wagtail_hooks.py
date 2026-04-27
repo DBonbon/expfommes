@@ -111,3 +111,36 @@ class TopicGraphGroup(SnippetViewSetGroup):
 
 
 register_snippet(TopicGraphGroup)
+
+from wagtail.admin.rich_text.editors.draftail.features import InlineStyleFeature
+from wagtail import hooks
+
+@hooks.register('register_rich_text_features')
+def register_superscript_feature(features):
+    features.register_editor_plugin(
+        'draftail', 'superscript',
+        draftail_features.InlineStyleFeature({
+            'type': 'SUPERSCRIPT',
+            'label': 'x²',
+            'description': 'Superscript',
+        })
+    )
+    features.register_converter_rule('contentstate', 'superscript', {
+        'from_database_format': {'sup': InlineStyleElementHandler('SUPERSCRIPT')},
+        'to_database_format': {'style_map': {'SUPERSCRIPT': 'sup'}},
+    })
+
+@hooks.register('register_rich_text_features')
+def register_subscript_feature(features):
+    features.register_editor_plugin(
+        'draftail', 'subscript',
+        draftail_features.InlineStyleFeature({
+            'type': 'SUBSCRIPT',
+            'label': 'x₂',
+            'description': 'Subscript',
+        })
+    )
+    features.register_converter_rule('contentstate', 'subscript', {
+        'from_database_format': {'sub': InlineStyleElementHandler('SUBSCRIPT')},
+        'to_database_format': {'style_map': {'SUBSCRIPT': 'sub'}},
+    })

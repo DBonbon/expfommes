@@ -23,6 +23,7 @@ class ArticlePageSerializer(BasePageSerializer):
     children = serializers.SerializerMethodField()
     footnotes = serializers.SerializerMethodField()
     first_image = serializers.SerializerMethodField()
+    topics = serializers.SerializerMethodField()
     
     class Meta:
         model = ArticlePage
@@ -32,6 +33,7 @@ class ArticlePageSerializer(BasePageSerializer):
             "children",
             "tags",
             "categories",
+            "topics",
             "footnotes",
             "first_image",
         ]
@@ -49,3 +51,9 @@ class ArticlePageSerializer(BasePageSerializer):
         """ Returns the footnotes associated with the article page """
         footnotes = obj.footnotes.all()
         return FootnoteSerializer(footnotes, many=True).data
+    
+    def get_topics(self, obj):
+        return [
+            {'id': t.id, 'title': t.title, 'url': t.get_url(), 'topic_type': t.topic_type}
+            for t in obj.topics.filter(live=True)
+        ]

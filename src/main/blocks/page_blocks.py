@@ -39,7 +39,7 @@ from django.conf import settings
 class ArticleBlock(StreamBlock):
     h1 = CharBlock()
     h2 = CharBlock()
-    paragraph = ConceptTaggedRichTextWithFootnotes(features=['h1', 'h2', 'h3', 'h4', 'bold', 'underscore', 'italic', 'link', 'ul', 'ol', 'footnotes'])
+    paragraph = ConceptTaggedRichTextWithFootnotes(features=['h1', 'h2', 'h3', 'h4', 'bold', 'underscore', 'italic', 'link', 'ul', 'ol', 'footnotes', 'superscript', 'subscript', 'superscript', 'subscript'])
     image_text = ImageText()
     #image_carousel = CarouselBlock()
     carousel_image = CarouselBlock()
@@ -50,7 +50,7 @@ class ArticleBlock(StreamBlock):
     diagram = DiagramBlock(required=False)
 
 class PillarBlock(StreamBlock):
-    paragraph = ConceptTaggedRichTextWithFootnotes(features=['h1', 'h2', 'h3', 'h4', 'bold', 'underscore', 'italic', 'link', 'ul', 'ol', 'footnotes'])
+    paragraph = ConceptTaggedRichTextWithFootnotes(features=['h1', 'h2', 'h3', 'h4', 'bold', 'underscore', 'italic', 'link', 'ul', 'ol', 'footnotes', 'superscript', 'subscript'])
     headline = HeadlineBlock()
     highlight = HighlightBlock()
     teaser = TeaserBlock()
