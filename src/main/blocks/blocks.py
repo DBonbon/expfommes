@@ -104,41 +104,7 @@ class CustomImageChooserBlock(ImageChooserBlock):
 
 
 # test block
-import re
-from wagtail.models import Page
 
-class ConceptTaggedRichTextWithFootnotes(RichTextBlockWithFootnotes):
-    def get_api_representation(self, value, context=None):
-        raw = value.source
-        html = expand_db_html(raw)
-
-        # 1. find internal page-link ids from raw wagtail rich text
-        page_ids = re.findall(r'linktype="page" id="(\d+)"', raw)
-        if not page_ids:
-            return html
-
-        # 2. load matching pages and keep only ConceptPage targets
-        concept_urls = []
-        for pid in set(page_ids):
-            try:
-                page = Page.objects.get(id=pid).specific
-                if page.content_type.model == "topicpage" and page.url:
-                    concept_urls.append((str(page.id), page.url))
-            except Exception:
-                pass
-
-        if not concept_urls:
-            return html
-
-        # 3. keep output as HTML string, only add marker to concept links
-        for concept_id, url in concept_urls:
-            html = html.replace(
-                f'href="{url}"',
-                f'href="{url}" data-topic-page="1" data-topic-id="{concept_id}"'
-            )
-
-
-# richtextblock with concept tagging for pillar streamfield, to be used in article streamfield as well
 class ConceptTaggedRichTextWithFootnotes(RichTextBlockWithFootnotes):
     def get_api_representation(self, value, context=None):
         raw = value.source
@@ -148,22 +114,22 @@ class ConceptTaggedRichTextWithFootnotes(RichTextBlockWithFootnotes):
         if not page_ids:
             return html
 
-        concept_urls = []
+        topic_urls = []
         for pid in set(page_ids):
             try:
                 page = Page.objects.get(id=pid).specific
                 if page.content_type.model == "topicpage" and page.url:
-                    concept_urls.append((str(page.id), page.url))
+                    topic_urls.append((str(page.id), page.url))
             except Exception:
                 pass
 
-        if not concept_urls:
+        if not topic_urls:
             return html
 
-        for concept_id, url in concept_urls:
+        for topic_id, url in topic_urls:
             html = html.replace(
                 f'href="{url}"',
-                f'href="{url}" data-topic-page="1" data-topic-id="{concept_id}"'
+                f'href="{url}" data-topic-page="1" data-topic-id="{topic_id}"'
             )
 
         return html
@@ -171,7 +137,6 @@ class ConceptTaggedRichTextWithFootnotes(RichTextBlockWithFootnotes):
     class Meta:
         icon = "doc-full"
         label = "Paragraph"
-
 ## collapsible block for complex srtuct block:
 
 ##Blocks
