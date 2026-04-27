@@ -12,11 +12,12 @@ class ChildPageSerializer(serializers.ModelSerializer):
 class ToolPageSerializer(BasePageSerializer):
     children = serializers.SerializerMethodField()
     taxonomy = serializers.SerializerMethodField()
+    topics = serializers.SerializerMethodField()
 
     class Meta:
         model = ToolPage
         fields = [
-            "intro", "body", "meta", "children", "taxonomy",  # taxonomy added
+            "intro", "body", "meta", "children", "taxonomy", "topics",  # taxonomy and topics added
         ] + BasePageSerializer.Meta.fields
 
     def get_children(self, obj):
@@ -28,3 +29,9 @@ class ToolPageSerializer(BasePageSerializer):
             obj.taxonomy.select_related('group').all(),
             many=True
         ).data
+
+    def get_topics(self, obj):
+        return [
+            {'id': t.id, 'title': t.title, 'url': t.get_url(), 'topic_type': t.topic_type}
+            for t in obj.topics.filter(live=True)
+        ]

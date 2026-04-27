@@ -5,7 +5,13 @@ from wagtail.rich_text import expand_db_html
 
 class FictionaryPageSerializer(BasePageSerializer):
     #children = serializers.SerializerMethodField()
+    topics = serializers.SerializerMethodField()
     class Meta:
         model = FictionaryPage
         fields = BasePageSerializer.Meta.fields + ['body',]
 
+    def get_topics(self, obj):
+        return [
+            {'id': t.id, 'title': t.title, 'url': t.get_url(), 'topic_type': t.topic_type}
+            for t in obj.topics.filter(live=True)
+        ]

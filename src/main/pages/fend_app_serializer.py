@@ -12,15 +12,23 @@ class ChildPageSerializer(serializers.ModelSerializer):
   
 class FendAppPageSerializer(BasePageSerializer):
     children = serializers.SerializerMethodField()
+    topics = serializers.SerializerMethodField()
     
     class Meta:
         model = FendAppPage
         fields = BasePageSerializer.Meta.fields + [
             'body',
             'children',  # Add 'children' to fields
+            'topics',  # Add 'topics' to fields
         ]
 
     def get_children(self, obj):
         """ Returns the child pages of the dev index page, including first_image """
         children = obj.get_children().live().in_menu()
         return ChildPageSerializer(children, many=True).data
+    
+    def get_topics(self, obj):
+        return [
+            {'id': t.id, 'title': t.title, 'url': t.get_url(), 'topic_type': t.topic_type}
+            for t in obj.topics.filter(live=True)
+        ]
