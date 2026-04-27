@@ -1,4 +1,4 @@
-./.githooks/deploy-release.sh "add topics to serializers pages, add substript and upscripts to richtextblock" "add topics to serializers pages, add substript and upscripts to richtextblock"
+./.githooks/deploy-release.sh "test" "test"
 
 and if from the frontend :
 ../.githooks/deploy-release.sh "fix atoms/modal to Atoms/modal"" "fix atoms/modal to Atoms/modal""

@@ -18,7 +18,7 @@ TOPIC_TYPES = [
 
 
 class TopicPage(HeadlessPreviewMixin, BasePage):
-    parent_page_types = ['main.SectionLandingPage']
+    parent_page_types = ['main.SectionLandingPage', 'main.SectionContentPage']
     subpage_types = []
 
     topic_type = models.CharField(
