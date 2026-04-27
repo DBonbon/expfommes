@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "fix topic page link to expose topicpage with a modal" "fix topic page link to expose topicpage with a modal"
+./.githooks/deploy-release.sh "fix topic page link to expose topicpage with a modal2" "fix topic page link to expose topicpage with a modal2"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "fix atoms/modal to Atoms/modal"" "fix atoms/modal to Atoms/modal""
+../.githooks/deploy-release.sh "rename conceptpage and concept comp to topicpage,, topic items, and adding topics to relvant pages"" "rename conceptpage and concept comp to topicpage,, topic items, and adding topics to relvant pages""
 
 docker-compose exec python python manage.py makemigrations
 docker-compose exec python python manage.py migrate
