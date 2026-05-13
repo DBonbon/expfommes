@@ -20,6 +20,9 @@ class AuthorPage(HeadlessPreviewMixin, BasePage):
         'MemberAboutPage',
         'MemberArticleIndexPage',
         'MemberContactPage',
+        'SectionLandingPage',
+        'SectionIndexPage',
+        'SectionContentPage',
         ]
     
     is_sidebar_root = True

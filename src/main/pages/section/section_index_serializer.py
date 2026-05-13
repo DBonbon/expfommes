@@ -1,4 +1,3 @@
-# /src/main/pages/section/section_index_serializer.py
 from main.pages.section.section_index import SectionIndexPage
 from main.pages.base_serializer import BasePageSerializer
 from wagtail.models import Page
@@ -27,6 +26,8 @@ class ChildPageSerializer(serializers.ModelSerializer):
     def get_first_image(self, obj):
         specific = obj.specific
         image = specific.get_first_image() if hasattr(specific, 'get_first_image') else None
+        if isinstance(image, dict):
+            return image
         if image:
             return {
                 'url': image.file.url,
@@ -64,12 +65,54 @@ class SectionIndexPageSerializer(BasePageSerializer):
         model = SectionIndexPage
         fields = BasePageSerializer.Meta.fields + [
             'intro',
+            'show_author_articles',
+            'filter_topics',
             'children',
         ]
 
     def get_children(self, obj):
+        from main.pages.article import ArticlePage
+        from main.pages.tool import ToolPage
+        from main.pages.project import ProjectPage
+        from main.pages.topic import TopicPage
+        from main.pages.author import AuthorPage  # adjust import if needed
+
+        PAGE_TYPE_MAP = {
+            'article': ArticlePage,
+            'tool': ToolPage,
+            'project': ProjectPage,
+            'topic': TopicPage,
+        }
+
+        page_type = obj.page_type
+        topic_ids = list(obj.filter_topics.values_list("id", flat=True))
+        if not page_type:
+            return []
+
+        page_class = PAGE_TYPE_MAP.get(page_type)
+        if not page_class:
+            return []
+
+        # Mode 1: author's own articles — walk up to find the AuthorPage ancestor
+        if page_type == 'article' and obj.show_author_articles:
+            author_page = (
+                obj.get_ancestors()
+                .type(AuthorPage)
+                .last()
+            )
+            if not author_page:
+                return []
+            qs = ArticlePage.objects.live().descendant_of(author_page).filter(locale=obj.locale)
+            return ChildPageSerializer(qs, many=True).data
+
+        # Mode 2: topic-filtered articles
+        if page_type == 'article' and topic_ids:
+            qs = ArticlePage.objects.live().filter(topics__id__in=topic_ids, locale=obj.locale).distinct()
+            return ChildPageSerializer(qs, many=True).data
+
+        # Mode 3: fallback — original tree-walk (siblings under same parent)
         parent = obj.get_parent()
         if not parent:
             return []
-        siblings = parent.get_children().live().in_menu().exclude(id=obj.id)
-        return ChildPageSerializer(siblings, many=True).data
+        qs = parent.get_descendants().live().type(page_class).filter(locale=obj.locale).exclude(id=obj.id)
+        return ChildPageSerializer(qs, many=True).data
