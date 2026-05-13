@@ -631,7 +631,7 @@ class FeatureBlock(StructBlock):
     title = CharBlock(required=True, help_text="Title of the feature section")
     description = TextBlock(required=False, help_text="Short description")
     image = CustomImageChooserBlock(required=False, help_text="Feature image")
-    
+   
     # Button settings
     button_text = CharBlock(required=False, help_text="Text for the button")
     button_url = URLBlock(required=False, help_text="Link for the button")
@@ -706,67 +706,14 @@ class ContentStoryBlock(blocks.StreamBlock):
     #comparison_table = ComparisonTableBlock()
     #logos = LogoBlock(group="Logos")
 
-class JoinUsBlock(blocks.StructBlock):
-    """Join Us section with intro, benefits, CTA, and FAQ"""
-    
+class FAQItemsBlock(blocks.StructBlock):
     heading = blocks.CharBlock(
-        required=False, 
-        help_text="Main heading (e.g., 'Join the Fumanist Movement')",
-        default="Join the Fumanist Movement"
-    )
-    intro = blocks.TextBlock(
-        required=False, 
-        help_text="Introduction text describing the community"
-    )
-    
-    # What You Get Section
-    benefits_title = blocks.CharBlock(
-        default="What You Get", 
         required=False,
-        help_text="Title for the benefits section"
+        help_text="Section heading"
     )
-    benefits = blocks.ListBlock(
-        blocks.StructBlock([
-            ("title", blocks.CharBlock(max_length=255, help_text="Benefit title")),
-            ("description", blocks.TextBlock(required=False, help_text="Optional description")),
-        ]),
-        help_text="List of benefits/features users get by joining"
-    )
-    
-    # Get Started / CTA Section
-    cta_title = blocks.CharBlock(
-        default="Get Started", 
+    sub_heading = blocks.CharBlock(
         required=False,
-        help_text="Title for the call-to-action section"
-    )
-    cta_description = blocks.TextBlock(
-        required=False,
-        help_text="Description text before the CTA button"
-    )
-    cta = blocks.StructBlock([
-        ("text", blocks.CharBlock(
-            label="CTA text", 
-            max_length=255, 
-            required=False,
-            default="Join Fommes"
-        )),
-        ("cta_page", blocks.PageChooserBlock(
-            label="CTA page", 
-            required=False,
-            help_text="Internal page to link to"
-        )),
-        ("cta_url", blocks.URLBlock(
-            label="CTA URL", 
-            required=False,
-            help_text="External URL to link to"
-        )),
-    ], required=False)
-    
-    # FAQ Section
-    faq_title = blocks.CharBlock(
-        default="Getting Started Guide & FAQ", 
-        required=False,
-        help_text="Title for the FAQ section"
+        help_text="Section subheading"
     )
     faqs = blocks.ListBlock(
         blocks.StructBlock([
@@ -775,11 +722,10 @@ class JoinUsBlock(blocks.StructBlock):
         ]),
         help_text="Frequently asked questions and answers"
     )
-    
+
     class Meta:
-        template = "blocks/join_us_block.html"
-        icon = "group"
-        label = "Join Us Section"
+        icon = "help"
+        label = "FAQ Items"
     
 class FictionaryItemBlock(blocks.StructBlock):
     pos = blocks.ChoiceBlock(
