@@ -1,4 +1,4 @@
-./.githooks/deploy-release.sh "refractoring legacy pages, removing cateories page, member and knowledge pages and clean respective diredctories" "refractoring legacy pages, removing cateories page, member and knowledge pages and clean respective diredctories"
+./.githooks/deploy-release.sh "add sectionindexpage as child to homepage" "add sectionindexpage as child to homepage"
 
 and if from the frontend :
 ../.githooks/deploy-release.sh "add faq component instead of joinus component""" "add faq component instead of joinus component"""
