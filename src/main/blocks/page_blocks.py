@@ -82,7 +82,7 @@ class HomePageStoryBlock(StreamBlock):
             'join_us': {'max_num': 1},
         }
 
-class DevPageBlock(StreamBlock):
+class DevBlock(StreamBlock):
     hero = HeroBlock(required=False, group="Text")
     headline = HeadlineBlock(required=False, group="Text")
     highlight = HighlightBlock(required=False, group="Text")

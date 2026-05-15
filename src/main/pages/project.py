@@ -5,7 +5,7 @@ from wagtail.fields import StreamField
 from wagtail.admin.panels import FieldPanel
 from main.blocks.blocks import AppMetaBlock
 from wagtail.fields import RichTextField
-from main.blocks.page_blocks import DevPageBlock
+from main.blocks.page_blocks import DevBlock
 from django.db import models
 from django.conf import settings
 from .base import BasePage
@@ -14,7 +14,7 @@ from django.forms import CheckboxSelectMultiple
 
 class ProjectPage(HeadlessPreviewMixin, BasePage):
     intro = models.CharField(max_length=255, blank=True, null=True)
-    body = StreamField(DevPageBlock(), use_json_field=True, default=list, blank=True)
+    body = StreamField(DevBlock(), use_json_field=True, default=list, blank=True)
     meta = StreamField(
         [("meta", AppMetaBlock())],
         use_json_field=True,

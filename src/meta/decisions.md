@@ -1,2 +1,300 @@
-a. change joinus block to faq block. with title and faq items only. remove the rest
-b. add icon to iconbullets in the admin. so it appears not only with the title. 
+# Project Decisions Log — Fommes / Teki
+
+> **Purpose**: Record architectural and implementation decisions to avoid reinventing the wheel, provide rationale for future contributors, and serve as a reference when evaluating similar future work.
+>
+> **How to use**: Add this file to the project's shared files so Claude can read and update it at the start of each session.
+
+---
+
+## Index
+
+| ID | Area | Decision | Status |
+|----|------|----------|--------|
+| D-001 | Architecture | Headless CMS: Wagtail backend + Next.js frontend | ✅ Active |
+| D-002 | Infrastructure | Backend runs in Docker (nginx + db + python); frontend runs outside Docker | ✅ Active |
+| D-003 | API | All data exposed via REST through `nextjs/api.py` (WagtailAPIRouter) | ✅ Active |
+| D-004 | Auth | Custom user model (`customuser.User`) extending Django's AbstractUser | ✅ Active |
+| D-005 | Auth | Django Allauth integrated for email-based auth + social (Google) | ✅ Active |
+| D-006 | Auth | Email-only login (no username); mandatory email verification | ✅ Active |
+| D-007 | Auth | Allauth URLs mounted at `/wt/accounts/`; custom auth API at `/wt/api/auth/` | ✅ Active |
+| D-008 | Auth | Allauth default templates used initially; custom templates deferred | ⏳ Pending |
+| D-009 | Database | PostGIS (GeoDjango) as the database backend | ✅ Active |
+| D-010 | Content | All pages extend `BasePage` from `main/pages/base.py` | ✅ Active |
+| D-011 | Content | Each page model has a paired serializer in the same directory | ✅ Active |
+| D-012 | Content | Wagtail i18n enabled; 5 languages: en, fr, he, de, jp | ✅ Active |
+| D-013 | Blocks | Custom `CustomImageChooserBlock` with full responsive srcset + WebP | ✅ Active |
+| D-014 | Blocks | App-specific blocks separated into `blocks_app.py` (FendApp/quiz blocks) | ✅ Active |
+| D-015 | Blocks | Page-level StreamBlocks defined in `page_blocks.py` (separate from component blocks) | ✅ Active |
+| D-016 | Blocks | CTA blocks enforce mutual exclusivity: page OR URL, not both | ✅ Active |
+| D-017 | Media | Static at `/wt/static/`, media at `/wt/media/`, admin at `wt/admin/` | ✅ Active |
+| D-018 | Security | CORS, CSRF, and session settings configurable via env vars | ✅ Active |
+| D-019 | Workflow | Git flow with GitHub Actions CI/CD | ✅ Active |
+| D-020 | Research | Academic umbrella model for unpaid student/researcher collaboration | 🔍 Exploring |
+| D-021 | Scripting | Production content scripting via SSH + Django shell (no deploy needed) | ✅ Active |
+| D-022 | Scripting | SSH key for Render: `render_ed25519` at `~/.ssh/`; alias `ssh render` configured | ✅ Active |
+| D-023 | Content | Page 234 (`website`, slug) is `SectionContentPage`, not `SectionLandingPage` | ✅ Confirmed |
+| D-024 | Content | `SectionContentPage` import path: `main.pages.section.section_content` | ✅ Confirmed |
+| D-025 | Scripting | Revalidation 500 errors on every publish are a known Next.js cache issue — ignore | ✅ Known |
+
+---
+
+## Decisions
+
+---
+
+### D-001 — Headless CMS: Wagtail + Next.js
+
+- **Date**: Project inception
+- **Decision**: Use Wagtail as headless CMS (backend) and Next.js as the frontend.
+- **Rationale**: Wagtail provides a mature content editing experience and flexible page/block system. Next.js enables SSR/SSG and a modern React frontend. Decoupling allows independent deployment and scaling.
+
+---
+
+### D-002 — Infrastructure Split
+
+- **Date**: Project inception
+- **Decision**: Backend (Django/Wagtail) runs inside Docker Compose (nginx + db + python containers). Frontend (Next.js) runs outside Docker, directly on PowerShell.
+- **Rationale**: Simplifies local frontend development; avoids Docker overhead for hot-reload. Backend containerised for consistency with production.
+
+---
+
+### D-003 — REST API via nextjs/api.py
+
+- **Date**: Project inception
+- **Decision**: All data exposed via REST through `nextjs/api.py` using `WagtailAPIRouter`. All views live in that single file.
+- **Rationale**: Centralised API surface. Wagtail's API router handles routing, pagination, and filtering out of the box.
+
+---
+
+### D-004 — Custom User Model
+
+- **Date**: Early project
+- **Decision**: Custom user model `customuser.User` extending Django's `AbstractUser`. Lives in `customuser/` with its own `views.py`, `urls.py`, `serializers.py`, `signals.py`.
+- **Rationale**: Allows future user profile extension without migration pain. Django best practice to set this at project start.
+
+---
+
+### D-005 — Django Allauth for Auth
+
+- **Date**: 2025-10
+- **Decision**: Integrate `django-allauth` for email-based login + Google OAuth.
+- **Files modified**: `settings/base.py` (31 lines), `urls.py` (1 line).
+- **Rationale**: Mature, battle-tested auth package. Handles email verification, password reset, and social auth in one library.
+
+---
+
+### D-006 — Email-only Login
+
+- **Date**: 2025-10
+- **Decision**: `ACCOUNT_AUTHENTICATION_METHOD = 'email'`. No username. Mandatory email verification. Email uniqueness enforced.
+- **Rationale**: Simpler UX. Users don't need to remember a username separate from their email.
+
+---
+
+### D-007 — Auth URL Conventions
+
+- **Date**: 2025-10
+- **Decision**: Allauth URLs at `/wt/accounts/`. Custom auth API at `/wt/api/auth/`. Login redirect to `/wt/api/auth/google/callback/`.
+- **Rationale**: All backend URLs under `/wt/` prefix to avoid clashes with Next.js frontend routes.
+
+---
+
+### D-008 — Allauth Templates Deferred
+
+- **Date**: 2025-10
+- **Status**: ⏳ Pending
+- **Decision**: Using allauth default templates initially. Custom templates to match site design are a future task.
+- **Known issue**: Deprecation warnings for `ACCOUNT_AUTHENTICATION_METHOD` etc. — new format available but not yet migrated.
+
+---
+
+### D-009 — PostGIS Database
+
+- **Date**: Project inception
+- **Decision**: `django.contrib.gis.db.backends.postgis` as database engine.
+- **Rationale**: Geo-capable from the start. Required for any location-based features. Small overhead vs standard PostgreSQL.
+
+---
+
+### D-010 — BasePage Pattern
+
+- **Date**: Project inception
+- **Decision**: All page models extend `BasePage` from `main/pages/base.py`.
+- **Rationale**: Centralises common fields (SEO, locale, etc.) and shared panel configuration. Single point of change for all pages.
+
+---
+
+### D-011 — Co-located Serializers
+
+- **Date**: Project inception
+- **Decision**: Each page model has a paired serializer in the same directory (e.g. `section_content.py` / `section_content_serializer.py`).
+- **Rationale**: Keeps model and its API representation together. Easier to find and maintain.
+
+---
+
+### D-012 — Wagtail i18n
+
+- **Date**: Early project
+- **Decision**: `WAGTAIL_I18N_ENABLED = True`. Five languages: `en`, `fr`, `he`, `de`, `jp`.
+- **Rationale**: Platform designed for multilingual feminist content. Translation via `wagtail_localize`.
+
+---
+
+### D-013 — CustomImageChooserBlock
+
+- **Date**: Early project
+- **Decision**: Custom `CustomImageChooserBlock` that returns full responsive srcset (480, 768, 1024, 1200px), WebP variants, and focal point data via `get_api_representation`.
+- **Rationale**: Frontend needs structured image data, not just an ID. Avoids repeated serialisation logic across blocks.
+
+---
+
+### D-014 — App Blocks Separated
+
+- **Date**: Mid project
+- **Decision**: FendApp/quiz-specific blocks live in `blocks_app.py`, separate from `blocks.py`.
+- **Rationale**: `blocks.py` was growing large. App-specific interactive blocks (QuizBlock, FendAppStreamBlock) have a different lifecycle from content blocks.
+
+---
+
+### D-015 — Page StreamBlocks in page_blocks.py
+
+- **Date**: Mid project
+- **Decision**: Page-level StreamBlock definitions (`ArticleBlock`, `PillarBlock`, `HomePageStoryBlock`, `DevPageBlock`, etc.) live in `page_blocks.py`, not in `blocks.py`.
+- **Rationale**: `blocks.py` contains reusable component blocks. `page_blocks.py` assembles them into page-specific StreamBlocks. Clear separation of concerns.
+
+---
+
+### D-016 — CTA Mutual Exclusivity
+
+- **Date**: Mid project
+- **Decision**: `CTABlock` uses `CTALinkMixin.clean()` to enforce: either `cta_page` OR `cta_url`, never both. Text required if either is set.
+- **Rationale**: Prevents broken links. Editor must make an explicit choice.
+
+---
+
+### D-017 — URL Namespace
+
+- **Date**: Project inception
+- **Decision**: All backend URLs prefixed with `/wt/`: static at `/wt/static/`, media at `/wt/media/`, admin at `wt/admin/`, API at `/wt/api/`.
+- **Rationale**: Clean separation from Next.js frontend routes. All Django traffic identifiable at the proxy level.
+
+---
+
+### D-018 — Env-driven CORS/CSRF/Session Config
+
+- **Date**: During security hardening
+- **Decision**: `CORS_ALLOWED_ORIGINS`, `CSRF_TRUSTED_ORIGINS`, `CSRF_COOKIE_SAMESITE`, `SESSION_COOKIE_SAMESITE` all configurable via environment variables.
+- **Production guard**: `CSRF_COOKIE_SECURE` and `SESSION_COOKIE_SECURE` forced to `True` when `DEBUG=False`.
+- **Rationale**: Local, staging, and production have different origin requirements. Avoids hardcoding domains.
+
+---
+
+### D-019 — Git Flow + GitHub Actions
+
+- **Date**: Project inception
+- **Decision**: Git flow branching model; CI/CD via GitHub Actions.
+- **Implication**: Feature branches → develop → staging → main/prod. Hotfixes branch from main.
+
+---
+
+### D-020 — Academic Umbrella Model
+
+- **Date**: Ongoing — **Status**: 🔍 Exploring
+- **Decision**: Investigating a collaboration model where students/researchers work on Fommes research projects (linguistics, economics, sociology, gender studies, etc.) in exchange for academic credit, not monetary compensation.
+- **What Fommes offers**: Research structure, IT infrastructure, guidance/mentorship, publication acknowledgment.
+- **Open questions**: Minimum conditions universities require for academic credit; how to formalise the arrangement.
+
+---
+
+### D-021 — Production Content Scripting via SSH + Django Shell
+
+- **Date**: 2026-04-28
+- **Decision**: Content creation and page updates on production are done by pasting Python scripts directly into `python manage.py shell` over SSH. No management commands, no deploy cycle needed.
+- **How**: `ssh render` → `cd src/src` → `python manage.py shell` → paste script at `>>>` prompt.
+- **Rationale**: Avoids deploy delay for content-only changes. Local SSH shell allows large pastes without Render's web shell paste limit.
+- **Pattern confirmed working**:
+  - Fetch page: `Page.objects.get(id=X).specific`
+  - Update: set fields + `save_revision()` + `publish()`
+  - Create child: `parent.add_child(instance=page)` + `save_revision()` + `publish()`
+  - Slug guard: `Page.objects.filter(slug="x", locale=locale).exists()`
+
+---
+
+### D-022 — SSH Key and Config for Render
+
+- **Date**: 2026-04-28
+- **Decision**: SSH key for Render is `~/.ssh/render_ed25519`. Configured in `~/.ssh/config` as alias `render`.
+- **Connect command**: `ssh render` (or explicit: `ssh -i ~/.ssh/render_ed25519 srv-d0vnjbgdl3ps73ft30gg@ssh.frankfurt.render.com`)
+- **Config entry**:
+  ```
+  Host render
+    HostName ssh.frankfurt.render.com
+    User srv-d0vnjbgdl3ps73ft30gg
+    IdentityFile ~/.ssh/render_ed25519
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null
+  ```
+
+---
+
+### D-023 — Page 234 is SectionContentPage
+
+- **Date**: 2026-04-28
+- **Decision/Finding**: Page id=234, slug=`website`, under main homepage, locale=English is a `SectionContentPage` — not a `SectionLandingPage` as initially assumed.
+- **URL**: `http://fommes.onrender.com/en/tools/out-of-the-box/website/`
+- **Implication**: Children created under it are also `SectionContentPage`.
+
+---
+
+### D-024 — SectionContentPage Import Path
+
+- **Date**: 2026-04-28
+- **Decision/Finding**: Confirmed import path for scripting:
+  ```python
+  from main.pages.section.section_content import SectionContentPage
+  ```
+- **How confirmed**: `print(type(p).__module__)` on production shell returned `main.pages.section.section_content`.
+
+---
+
+### D-025 — Revalidation 500s on Publish Are a Known Issue
+
+- **Date**: 2026-04-28
+- **Finding**: Every `revision.publish()` call triggers a Next.js revalidation webhook that returns 500. Example:
+  ```
+  ❌ Revalidation failed for /en/tools/out-of-the-box/website/: 500
+  ```
+- **Impact**: None on the page save itself — page is correctly saved and published. The 500 is a frontend cache invalidation failure only.
+- **Action**: Ignore during scripting sessions. Address as a separate frontend task.
+
+---
+
+*Last updated: 2026-04-28*
+
+### D-026 — Legacy Page Cleanup
+
+- **Date**: 2026-05
+- **Status**: ✅ Active
+- **Decision**: Removed 32 legacy page models and serializers that had no live instances in the database, along with their factories, tests, and all references across the codebase.
+
+**Pages removed:**
+- `AboutPage`, `ArticleIndexPage`, `CategoriesPage`, `ContactPage`
+- `DevPage`, `DevIndexPage`
+- `KnowledgePage` + full `knowledge_section/` (4 sub-types)
+- Full `member_section/` (3 sub-types)
+- `PlatformPage`, `ProjectIndexPage`, `ToolIndexPage`, `UtilityPage`
+
+**Also removed:**
+- `TaxonomyGroup` / `TaxonomyItem` models and serializers — replaced by `TopicPage`
+- `DevPageBlock` renamed to `DevBlock`
+
+**Migrations:** Single migration `0194` generated and applied cleanly.
+
+**Collateral changes:**
+- `Category` snippet moved from `categories.py` to `main/snippets/category.py`
+- Footer API (`FooterAPIViewSet`) switched from `UtilityPage` to `SectionContentPage`
+- `fend_app.py` parent changed from `ToolIndexPage` to `SectionLandingPage`
+- `article.py` parent changed from `MemberArticleIndexPage` to `SectionLandingPage` / `SectionContentPage`
+
+**Rationale**: Reduce codebase complexity, remove dead models, eliminate migration noise, and align code with actual content structure in production.
+

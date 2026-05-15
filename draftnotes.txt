@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "standardize pages models, sectionindexpage modeled to serve all page-type and articles by author or topic" "standardize pages models, sectionindexpage modeled to serve all page-type and articles by author or topic"
+./.githooks/deploy-release.sh "refractoring legacy pages, removing cateories page, member and knowledge pages and clean respective diredctories" "refractoring legacy pages, removing cateories page, member and knowledge pages and clean respective diredctories"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "downgrade html-react-parser@5.2.7""" "downgrade html-react-parser@5.2.7"""
+../.githooks/deploy-release.sh "add faq component instead of joinus component""" "add faq component instead of joinus component"""
 
 docker-compose exec python python manage.py makemigrations
 docker-compose exec python python manage.py migrate

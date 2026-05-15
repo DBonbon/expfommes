@@ -17,12 +17,11 @@ class AuthorPage(HeadlessPreviewMixin, BasePage):
     parent_page_types = ['AuthorsPage']
     subpage_types = [
         'FictionaryPage',
-        'MemberAboutPage',
-        'MemberArticleIndexPage',
-        'MemberContactPage',
         'SectionLandingPage',
         'SectionIndexPage',
         'SectionContentPage',
+        'TopicPage',
+        'ArticlePage',
         ]
     
     is_sidebar_root = True

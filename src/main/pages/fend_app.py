@@ -11,7 +11,7 @@ from modelcluster.fields import ParentalManyToManyField
 from django.forms import CheckboxSelectMultiple
 
 class FendAppPage(ToolItemMixin, HeadlessPreviewMixin, BasePage):
-    parent_page_types = ['ToolIndexPage']
+    parent_page_types = ['SectionLandingPage']
 
     body = StreamField(
         FendAppStreamBlock,

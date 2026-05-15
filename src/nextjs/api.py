@@ -470,8 +470,8 @@ class FooterAPIViewSet(BaseAPIViewSet):
 
         locale = request.GET.get("locale")
 
-        from main.models import UtilityPage  # adjust to your app name
-        pages = UtilityPage.objects.live().filter(show_in_menus=True)
+        from main.pages.section.section_content import SectionContentPage
+        pages = SectionContentPage.objects.live().filter(show_in_menus=True)
 
         if locale:
             pages = pages.filter(locale__language_code=locale)

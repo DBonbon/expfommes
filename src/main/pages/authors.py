@@ -8,7 +8,12 @@ from .base import BasePage
 
 class AuthorsPage(HeadlessPreviewMixin, BasePage):
     parent_page_types = ['HomePage']
-    subpage_types = ["AuthorPage"]
+    subpage_types = [
+        "AuthorPage",
+        "SectionLandingPage",
+        "SectionIndexPage",
+        "SectionContentPage",
+        ]
 
     intro = RichTextField(blank=True, null=True, verbose_name=_("Intro"))
 
