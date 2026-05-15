@@ -28,6 +28,7 @@ class HomePage(HeadlessPreviewMixin, BasePage):
         'AuthorsPage',
         'DirectoryPage',
         'SectionLandingPage',
+        'SectionIndexPage',
         ]
     extra_panels = BasePage.extra_panels
     serializer_class = "main.pages.HomePageSerializer"
