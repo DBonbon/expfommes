@@ -18,7 +18,7 @@ TOPIC_TYPES = [
 
 
 class TopicPage(HeadlessPreviewMixin, BasePage):
-    parent_page_types = ['main.SectionLandingPage', 'main.SectionContentPage']
+    parent_page_types = ['main.SectionLandingPage', 'main.SectionContentPage', 'main.AuthorPage']
     subpage_types = []
 
     topic_type = models.CharField(
@@ -40,16 +40,9 @@ class TopicPage(HeadlessPreviewMixin, BasePage):
         related_name='+',
         help_text="Optional SVG diagram. Upload via Documents."
     )
-    group = models.ForeignKey(
-        'main.TaxonomyGroup',
-        null=True, blank=True,
-        on_delete=models.SET_NULL,
-        related_name='topic_pages'
-    )
 
     content_panels = BasePage.content_panels + [
         FieldPanel('topic_type'),
-        FieldPanel('group'),
         FieldPanel('summary'),
         FieldPanel('body'),
         FieldPanel('diagram'),
