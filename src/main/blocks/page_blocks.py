@@ -79,7 +79,6 @@ class HomePageStoryBlock(StreamBlock):
         block_counts={
             'hero': {'max_num': 1},
             'teaser': {'max_num': 6},
-            'join_us': {'max_num': 1},
         }
 
 class DevBlock(StreamBlock):
