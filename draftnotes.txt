@@ -1,7 +1,7 @@
 ./.githooks/deploy-release.sh "add media block, adding it to highlight, sould replace gradually the image block and diagram block" "add media block, adding it to highlight, sould replace gradually the image block and diagram block"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "add label-heading to iconbullet block""" "add label-heading to iconbullet block"""
+../.githooks/deploy-release.sh "add media block, adding it to highlight, sould replace gradually the image block and diagram block""" "add media block, adding it to highlight, sould replace gradually the image block and diagram block"""
 
 docker-compose exec python python manage.py makemigrations
 docker-compose exec python python manage.py migrate
