@@ -102,6 +102,63 @@ class CustomImageChooserBlock(ImageChooserBlock):
                 } if value.has_focal_point() else None
             }
 
+class MediaBlock(blocks.StructBlock):
+    image = CustomImageChooserBlock(
+        required=False,
+        help_text="⚠️ Use this OR Diagram below — not both.",
+    )
+    diagram = DocumentChooserBlock(
+        required=False,
+        help_text="⚠️ Use this OR Diagram below — not both.",
+    )
+    caption = blocks.CharBlock(
+        required=False,
+        help_text="Optional caption.",
+    )
+
+    def clean(self, value):
+        struct_value = super().clean(value)
+        errors = {}
+
+        image = value.get("image")
+        diagram = value.get("diagram")
+
+        if image and diagram:
+            error = ErrorList([ValidationError("Please fill either Image or Diagram, not both.")])
+            errors["image"] = error
+            errors["diagram"] = error
+
+        if errors:
+            raise StructBlockValidationError(errors)
+
+        return struct_value
+
+    def get_api_representation(self, value, context=None):
+        caption = value.get("caption", "")
+
+        diagram = value.get("diagram")
+        if diagram:
+            return {
+                "type": "diagram",
+                "url": diagram.file.url,
+                "title": diagram.title,
+                "caption": caption,
+            }
+
+        image = value.get("image")
+        if image:
+            image_data = CustomImageChooserBlock().get_api_representation(image, context)
+            if image_data:
+                image_data["type"] = "image"
+                image_data["caption"] = caption
+            return image_data
+
+        return None
+
+    class Meta:
+        icon = "image"
+        label = "Media"
+        form_classname = "collapsible collapsed"
 
 # test block
 
@@ -137,6 +194,7 @@ class ConceptTaggedRichTextWithFootnotes(RichTextBlockWithFootnotes):
     class Meta:
         icon = "doc-full"
         label = "Paragraph"
+
 ## collapsible block for complex srtuct block:
 
 ##Blocks
@@ -359,6 +417,7 @@ class HighlightBlock(blocks.StructBlock):
     sub_heading = blocks.CharBlock(required=False, help_text="Heading of the highlighted section")
     intro = blocks.TextBlock(required=False, help_text="Short descriptive text")
     image = CustomImageChooserBlock(required=False, help_text="Optional teaser image")
+    media = MediaBlock(required=False)
     image_on_right = blocks.BooleanBlock(required=False, default=False)
     cta = OptionalCTABlock(required=False)
 
