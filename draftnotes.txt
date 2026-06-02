@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "fix homepagestoryblock meta remove join-us that bugs it" "fix homepagestoryblock meta remove join-us that bugs it"
+./.githooks/deploy-release.sh "add label-heading to icon bullets block" "add label-heading to icon bullets block"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "add faq component instead of joinus component""" "add faq component instead of joinus component"""
+../.githooks/deploy-release.sh "add label-heading to headline and iconbullets blocks""" "add label-heading to headline and iconbullets blocks"""
 
 docker-compose exec python python manage.py makemigrations
 docker-compose exec python python manage.py migrate
