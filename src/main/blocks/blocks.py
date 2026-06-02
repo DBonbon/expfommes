@@ -341,7 +341,7 @@ class AppMetaBlock(StructBlock):
         label = "App Meta"
 
 class HeadlineBlock(blocks.StructBlock):
-    heading_label = blocks.CharBlock(max_length=255)
+    heading_label = blocks.CharBlock(max_length=255, required=False)
     heading = blocks.CharBlock(max_length=255)
     sub_heading = blocks.TextBlock(required=False)
     intro = blocks.TextBlock(required=False)
@@ -592,6 +592,7 @@ class LogoGridBlock(blocks.StructBlock):
 
 class IconBulletBlock(blocks.StructBlock):
     icon = IconBlock()
+    heading_label = blocks.CharBlock(max_length=255, required=False)
     heading = blocks.CharBlock(max_length=255)
     description = blocks.RichTextBlock(
         required=False,
@@ -605,6 +606,7 @@ class IconBulletBlock(blocks.StructBlock):
         
 
 class IconBulletsBlock(blocks.StructBlock):
+    heading_label = blocks.CharBlock(max_length=255, required=False)
     heading = blocks.CharBlock(max_length=255)
     sub_heading = blocks.TextBlock(required=False)
     intro = blocks.TextBlock(required=False, help_text="Short descriptive text")
