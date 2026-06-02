@@ -341,6 +341,7 @@ class AppMetaBlock(StructBlock):
         label = "App Meta"
 
 class HeadlineBlock(blocks.StructBlock):
+    heading_label = blocks.CharBlock(max_length=255)
     heading = blocks.CharBlock(max_length=255)
     sub_heading = blocks.TextBlock(required=False)
     intro = blocks.TextBlock(required=False)

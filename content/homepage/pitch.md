@@ -27,3 +27,5 @@ But the larger logic is this: when enough feminists join, connect, and collabora
 The tools are the entry point. The global movement is the destination.
 
 
+
+philossophy - 
