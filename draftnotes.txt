@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "modify standalonecta to work with 1 or two cta calls" "modify standalonecta to work with 1 or two cta calls"
+./.githooks/deploy-release.sh "add headinglabel to hightlight block" "add headinglabel to hightlight block"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "modify standalonecta to work with 1 or two cta calls""" "modify standalonecta to work with 1 or two cta calls"""
+../.githooks/deploy-release.sh "add headinglabel to hightlight block""" "add headinglabel to hightlight block"""
 
 docker-compose exec python python manage.py makemigrations
 docker-compose exec python python manage.py migrate
