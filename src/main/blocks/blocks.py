@@ -494,12 +494,11 @@ class HeroBlock(blocks.StructBlock):
     cta = CTABlock(required=False, group="Call to action")
     icon = IconBlock(required=False)
     
-class StandaloneCTABlock(blocks.StructBlock):
-    
-    heading = blocks.CharBlock(required=False)
-    sub_heading = blocks.CharBlock(required=False)
-    intro = blocks.TextBlock(required=False, help_text="Short descriptive text")
-    cta = CTABlock(required=False, group="Call to action")
+class CTAItemBlock(blocks.StructBlock):
+    """A single CTA card used inside the dual-CTA layout."""
+    heading = blocks.CharBlock(required=False, help_text="Heading for this CTA card")
+    intro = blocks.TextBlock(required=False, help_text="Description for this CTA card")
+    cta = CTABlock(required=False)
     button_style = blocks.ChoiceBlock(
         choices=[
             ("primary", "Primary Button"),
@@ -508,7 +507,49 @@ class StandaloneCTABlock(blocks.StructBlock):
         ],
         default="primary",
         required=False,
-        help_text="Style of the CTA button")
+        help_text="Style of the CTA button",
+    )
+
+    class Meta:
+        form_classname = "collapsible collapsed"
+        label = "CTA Card"
+
+
+class StandaloneCTABlock(blocks.StructBlock):
+
+    heading = blocks.CharBlock(required=False)
+    sub_heading = blocks.CharBlock(required=False)
+    intro = blocks.TextBlock(required=False, help_text="Short descriptive text")
+    # Used only when cta_items is empty (single-CTA case)
+    cta = OptionalCTABlock(group="Call to action")
+    button_style = blocks.ChoiceBlock(
+        choices=[
+            ("primary", "Primary Button"),
+            ("secondary", "Secondary Button"),
+            ("outline", "Outline Button"),
+        ],
+        default="primary",
+        required=False,
+        help_text="Style of the CTA button — used only when no CTA cards are added below",
+    )
+    # Dual-CTA case: must be exactly 0 or 2 items
+    cta_items = blocks.ListBlock(
+        CTAItemBlock(),
+        required=False,
+        help_text="Add exactly 2 CTA cards for a dual-CTA layout, or leave empty to use the single CTA above.",
+    )
+
+    def clean(self, value):
+        cleaned = super().clean(value)
+        items = cleaned.get("cta_items") or []
+        if len(items) == 1:
+            raise StructBlockValidationError(
+                block_errors={},
+                non_block_errors=ErrorList([
+                    ValidationError("CTA cards: add either 0 (single CTA) or 2 cards. Exactly 1 is not allowed.")
+                ]),
+            )
+        return cleaned
 
     class Meta:
         form_classname = "collapsible collapsed"
