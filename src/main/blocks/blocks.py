@@ -413,6 +413,7 @@ class HeadlineBlock(blocks.StructBlock):
 
 class HighlightBlock(blocks.StructBlock):
     """Block for highlighted sections with a heading and description."""
+    heading_label = blocks.CharBlock(max_length=255, required=False)
     heading = blocks.CharBlock(required=True, help_text="Heading of the highlighted section")
     sub_heading = blocks.CharBlock(required=False, help_text="Heading of the highlighted section")
     intro = blocks.TextBlock(required=False, help_text="Short descriptive text")
