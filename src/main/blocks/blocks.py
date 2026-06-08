@@ -491,6 +491,7 @@ class HeroBlock(blocks.StructBlock):
     sub_heading = blocks.CharBlock(required=False)
     intro = blocks.TextBlock(required=False, help_text="Short descriptive text")
     image = CustomImageChooserBlock(required=False, help_text="Hero image (desktop)")
+    media = MediaBlock(required=False)
     mobile_image = CustomImageChooserBlock(required=False, help_text="Hero image (mobile)")
     cta = CTABlock(required=False, group="Call to action")
     icon = IconBlock(required=False)

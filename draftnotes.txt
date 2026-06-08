@@ -1,4 +1,4 @@
-./.githooks/deploy-release.sh "change cors settings in aws and adjust prod.py to cache them" "change cors settings in aws and adjust prod.py to cache them"
+./.githooks/deploy-release.sh "add mediablock to heroblock" "add mediablock to heroblock"
 
 and if from the frontend :
 ../.githooks/deploy-release.sh "styling iconbullets""" "styling iconbullets"""
