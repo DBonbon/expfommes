@@ -1,4 +1,4 @@
-./.githooks/deploy-release.sh "add mediablock to heroblock" "add mediablock to heroblock"
+./.githooks/deploy-release.sh "add mediablock to heroblock image position" "add mediablock to heroblock image position"
 
 and if from the frontend :
 ../.githooks/deploy-release.sh "styling iconbullets""" "styling iconbullets"""
