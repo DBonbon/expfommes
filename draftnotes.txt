@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "add mediablock to heroblock image position" "add mediablock to heroblock image position"
+./.githooks/deploy-release.sh "hero block add optional mobile  mediablock" "hero block add optional mobile  mediablock"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "styling iconbullets""" "styling iconbullets"""
+../.githooks/deploy-release.sh "hero block styling for dedicated oiptional mobile image""" "hero block styling for dedicated oiptional mobile image"""
 
 docker-compose exec python python manage.py makemigrations
 docker-compose exec python python manage.py migrate
