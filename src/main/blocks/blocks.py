@@ -492,12 +492,12 @@ class HeroBlock(blocks.StructBlock):
     intro = blocks.TextBlock(required=False, help_text="Short descriptive text")
     image = CustomImageChooserBlock(required=False, help_text="Hero image (desktop)")
     media = MediaBlock(required=False)
+    mobile_image = MediaBlock(required=False, help_text="Hero image (mobile)")
     image_position = blocks.BooleanBlock(
         required=False,
         default=False,
         help_text="Tick to place image BELOW the text (default: image covers the full container as background)"
     )
-    #mobile_image = CustomImageChooserBlock(required=False, help_text="Hero image (mobile)")
     cta = CTABlock(required=False, group="Call to action")
     icon = IconBlock(required=False)
     
@@ -718,6 +718,11 @@ class IconBulletsBlock(blocks.StructBlock):
     sub_heading = blocks.TextBlock(required=False)
     intro = blocks.TextBlock(required=False, help_text="Short descriptive text")
     icon_bullets = blocks.ListBlock(IconBulletBlock())
+    horizontal_layout = blocks.BooleanBlock(
+        required=False,
+        default=False,
+        help_text="Tick to display icon bullets horizontally (default: vertical)"
+    )
 
     class Meta:
         form_classname = "collapsible collapsed"
