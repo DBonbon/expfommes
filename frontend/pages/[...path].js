@@ -31,7 +31,7 @@ export default function CatchAllPage({ componentName, componentProps, shellProps
             componentProps={componentProps}
             primaryPages={shellProps?.primaryPages || []}
             locales={shellProps?.locales || []}
-            footerPages={shellProps?.footerPages || []}
+            footerPages={shellProps?.footerPages || { columns: [], copyright: '' }}
             taxonomyGroups={shellProps?.taxonomyGroups || []}
         >
             <BasePage
@@ -61,7 +61,7 @@ export async function getStaticProps({ params }) {
     ] = await Promise.all([
       getPage(path, {}, {}),
       getNavigation(localeCode).catch(() => ({ primaryPages: [], navGroupMap: {} })),
-      getFooterPages(localeCode).catch(() => []),
+      getFooterPages(localeCode).catch(() => ({ columns: [], copyright: '' })),
       getLocales().catch(() => []),
       getTaxonomy().catch(() => []),
     ]);
@@ -102,7 +102,7 @@ export async function getStaticProps({ params }) {
         shellProps: {
           primaryPages: navData?.primaryPages || [],
           locales: localesData || [],
-          footerPages: footerData || [],
+          footerPages: footerData || { columns: [], copyright: '' },
           taxonomyGroups: taxonomyGroups || [],
         },
       },

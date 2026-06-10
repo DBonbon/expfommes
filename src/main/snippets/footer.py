@@ -59,6 +59,12 @@ class FooterMenu(models.Model):
         default="Main Footer",
         help_text="Internal name — not shown on frontend"
     )
+    copyright = models.CharField(
+        max_length=255,
+        blank=True,
+        default="© 2024 Fommes",
+        help_text="Copyright notice shown at the bottom of the footer"
+    )
     columns = StreamField(
         [("column", FooterColumnBlock())],
         use_json_field=True,
@@ -68,6 +74,7 @@ class FooterMenu(models.Model):
     panels = [
         FieldPanel("name"),
         FieldPanel("columns"),
+        FieldPanel("copyright"),
     ]
 
     def __str__(self):

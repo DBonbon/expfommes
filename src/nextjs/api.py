@@ -521,7 +521,10 @@ class FooterAPIViewSet(BaseAPIViewSet):
                 "links": links,
             })
 
-        return Response({"columns": columns})
+        return Response({
+            "columns": columns,
+            "copyright": footer.copyright
+        })
 
     @classmethod
     def get_urlpatterns(cls):
