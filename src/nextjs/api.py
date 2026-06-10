@@ -463,39 +463,72 @@ api_router.register_endpoint("navigation", NavigationAPIViewSet)
 
 
 class FooterAPIViewSet(BaseAPIViewSet):
-
     known_query_parameters = BaseAPIViewSet.known_query_parameters.union(["locale"])
 
     def listing_view(self, request):
+        from main.snippets.footer import FooterMenu
 
-        locale = request.GET.get("locale")
+        footer = FooterMenu.objects.first()
+        if not footer:
+            return Response({"columns": []})
 
-        from main.pages.section.section_content import SectionContentPage
-        pages = SectionContentPage.objects.live().filter(show_in_menus=True)
+        locale_code = request.GET.get("locale")
+        columns = []
 
-        if locale:
-            pages = pages.filter(locale__language_code=locale)
-
-        items = []
-
-        for page in pages:
-            url = page.url
-            if not url:
+        for block in footer.columns:
+            if block.block_type != "column":
                 continue
-            items.append({
-                "title": page.title,
-                "url": url,
+
+            links = []
+            for link_block in block.value["links"]:
+                if link_block.block_type != "link":
+                    continue
+                link_value = link_block.value
+                final_url = None
+
+                if link_value.get("url"):
+                    final_url = link_value["url"]
+                elif link_value.get("page"):
+                    try:
+                        page = link_value["page"]
+                        # respect locale if provided
+                        if locale_code:
+                            from wagtail.models import Locale
+                            locale = Locale.objects.filter(
+                                language_code=locale_code
+                            ).first()
+                            if locale:
+                                translated = page.get_translations(
+                                    inclusive=True
+                                ).filter(locale=locale).first()
+                                if translated:
+                                    page = translated
+                        final_url = page.get_url()
+                    except Exception:
+                        pass
+
+                if not final_url:
+                    continue
+
+                links.append({
+                    "label": link_value.get("label", ""),
+                    "url": final_url,
+                    "icon": link_value.get("icon") or None,
+                })
+
+            columns.append({
+                "heading": block.value.get("heading", ""),
+                "links": links,
             })
 
-        return Response({
-            "items": items
-        })
+        return Response({"columns": columns})
 
     @classmethod
     def get_urlpatterns(cls):
         return [
             path("", cls.as_view({"get": "listing_view"}), name="listing"),
         ]
+
 
 api_router.register_endpoint("footer", FooterAPIViewSet)
 

@@ -1,4 +1,4 @@
-./.githooks/deploy-release.sh "hero block add optional mobile  mediablock" "hero block add optional mobile  mediablock"
+./.githooks/deploy-release.sh "footer snippet and api" "footer snippet and api"
 
 and if from the frontend :
 ../.githooks/deploy-release.sh "hero block styling for dedicated oiptional mobile image""" "hero block styling for dedicated oiptional mobile image"""
