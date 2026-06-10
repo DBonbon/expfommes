@@ -35,7 +35,7 @@
 | D-023 | Content | Page 234 (`website`, slug) is `SectionContentPage`, not `SectionLandingPage` | ✅ Confirmed |
 | D-024 | Content | `SectionContentPage` import path: `main.pages.section.section_content` | ✅ Confirmed |
 | D-025 | Scripting | Revalidation 500 errors on every publish are a known Next.js cache issue — ignore | ✅ Known |
-
+| D-027 | Content | SectionIndexPage article filtering by author/topic | 🔍 In Progress |
 ---
 
 ## Decisions
@@ -298,3 +298,88 @@
 
 **Rationale**: Reduce codebase complexity, remove dead models, eliminate migration noise, and align code with actual content structure in production.
 
+### D-027 — SectionIndexPage Article Filtering by Author/Topic
+
+- **Date**: 2026-06
+- **Status**: 🔍 In Progress
+- **Thread**: https://claude.ai/chat/4d9fed4d-8f63-4288-86c7-80bd46b6aa83
+
+**What was done:**
+- Added `show_author_articles` (BooleanField) and `filter_topics` (ParentalManyToManyField to TopicPage) to `SectionIndexPage`
+- Migration ran cleanly
+- API correctly exposes both fields: `show_author_articles: false`, `filter_topics: [406]`
+
+**Three filtering modes in `get_children`:**
+1. `show_author_articles=True` → walk up tree to nearest `AuthorPage` ancestor, return its descendant articles ✅ works
+2. `filter_topics` set → return site-wide articles tagged with those topics ❌ blanks the page
+3. Fallback → original tree-walk by `page_type` ✅ works
+
+**Open problem:**
+Any access to `obj.filter_topics` inside `get_children` blanks the page. Exact cause not identified. The field is correctly exposed in the API (`filter_topics: [406]`) so the M2M and migration are fine.
+
+**Next to try:**
+Access `filter_topics` via a fresh queryset bypassing `obj`:
+```python
+
+
+### D-028 — Async Revalidation to Fix Slow Admin Publish
+- **Date**: 2026-06
+- **Status**: 🔄 Pending implementation
+- **Ref**: https://claude.ai/chat/07a8ffe0-eea4-4ccf-976c-9e8d72f17933
+
+**Problem**: Wagtail admin publish/save is slow on Render (production) but fast locally.
+
+**Root cause (high confidence)**: `main/signals.py` fires synchronous HTTP POST requests to the Next.js revalidation endpoint inside the admin save request cycle. Each call has a 10s timeout; nav-relevant changes trigger one call per locale in addition to the page path call. Locally, `NEXTJS_REVALIDATE_URL` is likely unset, so the function exits early — explaining why the issue doesn't reproduce locally.
+
+**Fix**: Collect all paths to revalidate, then dispatch them in a `daemon=True` background thread (`threading.Thread`). Admin save returns immediately; revalidation runs in the background. No additional dependencies required.
+
+**Files to change**: `src/main/signals.py` only.
+
+**Confidence**: High — the blocking network call pattern is directly visible in the signal handler, and the local-vs-production discrepancy matches exactly.
+
+---
+
+### D-029 — SVG Support via Wagtail Images Library
+
+- **Date**: 2026-06
+- **Status**: 🔄 Pending implementation
+- **Ref**: https://claude.ai/chat/73721ff7-0a78-47df-a251-bbe59377e3b7
+
+**Decision**: Move SVG asset handling from the Documents library to the Images library.
+
+**Rationale**: Wagtail officially supports SVG in the Images library since v5.0 via `WAGTAILIMAGES_EXTENSIONS`. The `preserve-svg` directive safely skips non-SVG-safe rendition operations. This simplifies the editor experience — one library for all visual assets, with thumbnail previews in the chooser.
+
+**What needs to be done**:
+
+1. **`settings/base.py`** — add `"svg"` to `WAGTAILIMAGES_EXTENSIONS`:
+   ```python
+   WAGTAILIMAGES_EXTENSIONS = ["gif", "jpg", "jpeg", "png", "webp", "svg"]
+   ```
+
+2. **`main/blocks/blocks.py`** — update `CustomImageChooserBlock.get_api_representation` to detect SVG and return a simplified payload (no renditions, no srcset):
+   ```python
+   if value.filename.endswith('.svg'):
+       return {
+           "type": "svg",
+           "url": value.file.url,
+           "title": value.title,
+       }
+   # else existing rendition logic unchanged
+   ```
+
+3. **`main/blocks/blocks.py`** — remove `MediaBlock` entirely. All blocks that were updated to use `MediaBlock` (e.g. `HighlightBlock`) revert to using `CustomImageChooserBlock` directly — which now handles SVG cleanly via the branch above.
+
+4. **`main/blocks/blocks.py`** — review `DiagramBlock`. If it only existed to handle SVG-via-Documents, it can be removed. If it is in active use on any live page, deprecate gracefully.
+
+5. **Any block that has an SVG-specific condition** (e.g. a `diagram` field or SVG check) — audit and simplify now that `CustomImageChooserBlock` handles SVG natively.
+
+6. **Frontend (Next.js)** — update image rendering components to handle the `type: "svg"` response shape: skip `srcset`, render as plain `<img src={url} />`. Ensure no component assumes rendition keys are always present.
+
+**Files to change**:
+- `src/teki/settings/base.py`
+- `src/main/blocks/blocks.py`
+- Frontend image components (Next.js)
+
+**Note**: No migration needed — StreamField block data is JSON. Existing Documents-based SVGs will need to be re-uploaded to the Images library by the editor.
+
+---

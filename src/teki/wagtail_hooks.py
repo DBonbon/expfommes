@@ -123,6 +123,7 @@ class FooterMenuViewSet(SnippetViewSet):
     panels = [
         FieldPanel("name"),
         FieldPanel("columns"),
+        FieldPanel("copyright"),
     ]
 
 register_snippet(FooterMenuViewSet)
