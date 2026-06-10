@@ -10,6 +10,9 @@ from wagtail.snippets.models import register_snippet
 from wagtail.snippets.views.snippets import SnippetViewSet, SnippetViewSetGroup
 from wagtail.admin.panels import FieldPanel, MultiFieldPanel
 from main.snippets.topic_graph import TopicRelationship, RelationshipScope
+from main.snippets.footer import FooterMenu
+from wagtail.admin.rich_text.editors.draftail.features import InlineStyleFeature
+from wagtail import hooks
 
 try:
     import customuser.signals  # noqa
@@ -112,8 +115,18 @@ class TopicGraphGroup(SnippetViewSetGroup):
 
 register_snippet(TopicGraphGroup)
 
-from wagtail.admin.rich_text.editors.draftail.features import InlineStyleFeature
-from wagtail import hooks
+class FooterMenuViewSet(SnippetViewSet):
+    model = FooterMenu
+    icon = "list-ul"
+    menu_label = "Footer"
+    list_display = ["name"]
+    panels = [
+        FieldPanel("name"),
+        FieldPanel("columns"),
+    ]
+
+register_snippet(FooterMenuViewSet)
+
 
 @hooks.register('register_rich_text_features')
 def register_superscript_feature(features):
