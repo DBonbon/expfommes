@@ -402,7 +402,11 @@ class HeadlineBlock(blocks.StructBlock):
     heading_label = blocks.CharBlock(max_length=255, required=False)
     heading = blocks.CharBlock(max_length=255)
     sub_heading = blocks.TextBlock(required=False)
-    intro = blocks.TextBlock(required=False)
+    intro = blocks.RichTextBlock(
+        required=False,
+        features=["bold", "italic", "link", "ul", "ol"],
+        help_text="Short descriptive text"
+    )
     cta = OptionalCTABlock()
     icon = IconBlock(required=False)
     dark_background = blocks.BooleanBlock(required=False, default=False)
@@ -416,7 +420,10 @@ class HighlightBlock(blocks.StructBlock):
     heading_label = blocks.CharBlock(max_length=255, required=False)
     heading = blocks.CharBlock(required=True, help_text="Heading of the highlighted section")
     sub_heading = blocks.CharBlock(required=False, help_text="Heading of the highlighted section")
-    intro = blocks.TextBlock(required=False, help_text="Short descriptive text")
+    intro = blocks.RichTextBlock(
+        required=False,
+        features=["bold", "italic", "link", "ul", "ol"]
+    )
     image = CustomImageChooserBlock(required=False, help_text="Optional teaser image")
     media = MediaBlock(required=False)
     image_on_right = blocks.BooleanBlock(required=False, default=False)
@@ -489,7 +496,11 @@ class ToolsShowcaseBlock(blocks.StructBlock):
 class HeroBlock(blocks.StructBlock):
     heading = blocks.CharBlock(required=False)
     sub_heading = blocks.CharBlock(required=False)
-    intro = blocks.TextBlock(required=False, help_text="Short descriptive text")
+    intro = blocks.RichTextBlock(
+        required=False,
+        features=["bold", "italic", "link", "ul", "ol"],
+        help_text="Short descriptive text"
+    )
     image = CustomImageChooserBlock(required=False, help_text="Hero image (desktop)")
     media = MediaBlock(required=False)
     mobile_image = MediaBlock(required=False, help_text="Hero image (mobile)")
@@ -526,7 +537,11 @@ class StandaloneCTABlock(blocks.StructBlock):
 
     heading = blocks.CharBlock(required=False)
     sub_heading = blocks.CharBlock(required=False)
-    intro = blocks.TextBlock(required=False, help_text="Short descriptive text")
+    intro = blocks.RichTextBlock(
+        required=False,
+        features=["bold", "italic", "link", "ul", "ol"],
+        help_text="Short descriptive text"
+    )
     # Used only when cta_items is empty (single-CTA case)
     cta = OptionalCTABlock(group="Call to action")
     button_style = blocks.ChoiceBlock(
@@ -716,7 +731,11 @@ class IconBulletsBlock(blocks.StructBlock):
     heading_label = blocks.CharBlock(max_length=255, required=False)
     heading = blocks.CharBlock(max_length=255)
     sub_heading = blocks.TextBlock(required=False)
-    intro = blocks.TextBlock(required=False, help_text="Short descriptive text")
+    intro = blocks.RichTextBlock(
+        required=False,
+        features=["bold", "italic", "link", "ul", "ol"],
+        help_text="Short descriptive text"
+    )
     icon_bullets = blocks.ListBlock(IconBulletBlock())
     horizontal_layout = blocks.BooleanBlock(
         required=False,

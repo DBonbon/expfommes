@@ -225,3 +225,239 @@ To be actioned before recruiting any leadership candidate. Feeds directly into t
 - To be filed under: `/about/manas` → `governance` → `leadership`
 - Sources: Baum, Locke & Kirkpatrick (1998), *Journal of Applied Psychology* · Deci & Ryan, Self-Determination Theory · NASA TRL Best Practices Guide · EU Horizon Europe TRL matrix · First Round Review — co-founder and executive hiring · Steve Blank, *The Startup Owner's Manual*
 
+
+## Decision 006 — 2026-06-11 — Fommes Core Definition: The Feminist Organism
+
+**Status:** Active
+
+**Open thread:** https://claude.ai/chat/[current]
+
+---
+
+### Decision
+
+Fommes is defined as a **feminist organism** — a purposeful system composed of two interdependent layers that together make feminist progress irreversible.
+
+---
+
+### The pitch
+
+> Fommes is a feminist organism — built to make equality irreversible.
+
+### The description
+
+> A purposeful system with an architecture designed to make progress irreversible, and a movement engine that keeps it alive and growing.
+
+---
+
+### The two layers
+
+**Layer 1 — The Feminist Architecture** (the body)
+The purposeful design of the platform: memory, knowledge space, mapping of systemic bias, voices, the controller. Built to address the specific structural failures that make feminist progress reverse — fragmentation, the reset problem, epistemic invisibility, backlash. This layer preserves progress.
+
+**Layer 2 — The Movement Engine** (the metabolism)
+The activation layer: governance, moderation, community building mechanisms, member incentives, collective identity. Built to populate the architecture and sustain it at the scale the problem requires — a global social movement, because gender bias is a global structural condition that no smaller form of collective action can permanently close. This layer produces and sustains progress.
+
+---
+
+### Why both layers are necessary
+
+Layer 1 alone is an empty architecture — correct in design, inert in practice.
+Layer 2 alone is a social network — active, but without a structural purpose that makes collective action compound toward anything permanent.
+Together they form the organism: the architecture creates the conditions for growth; the movement engine is the living force that continually regenerates and expands it.
+
+---
+
+### Content implications
+
+- **Pitch / hero pages / outreach:** use the one-line pitch as the anchor statement.
+- **Homepage:** the description (two layers) should be reflected across sections 2, 3, and 4 — the problem section maps to why each layer is needed; the solution section names the two layers explicitly.
+- **About pages:** two dedicated sections — one for the Feminist Architecture, one for the Movement Engine — each explaining its specific components, purpose, and role within the organism.
+
+---
+
+### Dependencies
+
+- D-003 Homepage — sections 2, 3, 4 to be revised to reflect this two-layer model
+- D-004 Article: How fommes addresses control theory flaws — Section 1 (statement of intent) to open with this definition
+- Irreversibility branch (site tree) — landing page to make the Layer 1 / Layer 2 sequence visible
+
+
+Good. That's D-006 resolved.
+
+Let me draft the decision log entry.
+
+---
+
+## Decision 007 — 2026-06-11 — Feminist Architecture vs Movement Engine: Content Mapping
+
+**Status:** Active
+
+**Current state**
+
+Two distinct concerns now have clear separation — in theory, in content, and in navigation.
+
+**The feminist architecture (controller)** — the argument for why feminism fails and how fommes is designed to make progress irreversible. Lives in the Irreversibility branch. Closes with a reference to Manas for implementation.
+
+**The movement engine (metabolism)** — how the community forms, functions, leads itself, and persists. Lives in Manas/Community.
+
+**Governance splits as follows:**
+- The *argument* for continuity governance (why institutional memory and non-resetting structure matter) → Irreversibility branch, as the closing node of the arc
+- The *protocols* for both movement governance and continuity governance → Manas/Community, one place, user-facing
+
+Continuity governance protocols do not exist yet as operational content. The node exists now as design intent and honest placeholder. Protocols to be added as they are developed.
+
+**The five CC categories map as:**
+
+| Category | Branch | Note |
+|---|---|---|
+| Individual empowerment | Manas → Community → how it functions | Metabolism |
+| Community formation | Manas → Community → how it functions | Metabolism |
+| Leadership emergence | Manas → Community → how it evolves | Metabolism |
+| Collective action | Manas → Community → how it evolves | Metabolism |
+| Governance as continuity | Irreversibility (argument) + Manas (protocols) | Bridge |
+
+**Dependencies**
+- Irreversibility branch closing node to be written — design intent framing, cross-reference to Manas
+- Manas/Community governance node to be expanded with continuity layer
+
+**Related items**
+- This chat — current
+- D-004: Article on how fommes addresses control theory flaws — feeds directly into Irreversibility closing node
+- D-005: Co-founder conditions — TRL framing applies to continuity governance placeholder
+
+---
+
+Want this as a file to add to the project, or copy to paste manually into decisions.md?
+
+
+---
+
+## Decision 008 — 2026-06-12 — Term Validation Protocol
+
+**Status:** Active — general protocol, applies across all projects
+
+---
+
+### Purpose
+
+A reusable algorithm for finding, validating, and locking in any term before it is used in content, argument, or naming. Prevents invented reality — terms that sound established but aren't, or terms whose properties (especially trajectory) are assumed rather than verified.
+
+---
+
+### The algorithm
+
+**Step 0 — Provenance**
+Where did this term come from? Did we coin it, borrow it, or find it in a source?
+Coined terms require more scrutiny. Sourced terms start with more credit. One line. Sets the right level of suspicion before validation begins.
+
+**Step 1 — Ontology**
+What is this term academically? What kind of thing is it?
+
+**Step 2 — Status**
+How accepted is it? Established, contested, emerging, marginal?
+
+**Step 3 — Structure**
+Does it contain stages, progression, or dynamics — or is it flat?
+
+**Step 4 — Trajectory** *(conditional)*
+Only if what we are trying to establish is a trajectory or developmental pattern: does this term describe a direction or arc? If the term lands as a model or framework, trajectory may be noted as a secondary property but does not drive the validation.
+
+---
+
+### Diagnostic question set
+
+**For ontology (Step 1):**
+- Is this a recognized field of study?
+- Is it a theory?
+- Is it a family of theories?
+- Is it a literature?
+- Is it a framework?
+- Is it merely a topic researchers investigate?
+- Does it have canonical models?
+- Do any of those models contain developmental patterns?
+
+**For structure (Step 3):**
+- Is it a formal model?
+- A theory?
+- A conceptual framework?
+- A case-study-derived explanation?
+- Has it been generalized beyond the original case?
+- Does it contain a developmental sequence, or merely explain a phenomenon?
+
+**For trajectory (Step 4 — only if triggered):**
+- Does the term describe a direction, arc, or endpoint?
+- Is the trajectory inherent to the concept, or are we projecting it?
+
+---
+
+### Required output
+
+Before the term is used, produce one closing classification statement:
+
+> *"This is a [type], [status], [with / without] a developmental sequence."*
+
+Example: *"This is a conceptual framework, moderately established, with no inherent developmental sequence."*
+
+This statement is the validation record. If it cannot be written confidently, the term is not ready to use.
+
+---
+
+**Dependencies:** none — general protocol
+**Related items:** this chat — https://claude.ai/chat/[current]
+
+---
+
+## Decision 009 — 2026-05 — Voice and Writing Register
+
+**Status:** Active
+
+**Open thread:** https://claude.ai/chat/503b9f70-d691-4e88-849c-844c8d675806
+
+---
+
+**Label:** Collaborative systems-builder
+
+**Register:** Intellectual-public. Rigorous enough for academics and serious activists, accessible enough for an engaged general reader. Infrastructure-oriented — the language of building, not campaigning.
+
+**Tone:** Direct, credible, respectful, ambitious. Never preachy, never defensive, never utopian. States difficult things plainly without softening them into slogans.
+
+**Argument style:** Recognition → observation → structural hypothesis → proposal → invitation. Applied as directional guidance, not a rigid per-paragraph template. The elements are qualities to convey across a page, adjusted with judgment during drafting.
+
+**Sentence style:** Concise as default. Occasional deeper explanation when the concept requires it — not to demonstrate complexity, but to earn clarity. No padding, no repetition for emphasis.
+
+**Relationship to reader:** Collaborator. Fommes is not explaining down or recruiting up — it is thinking alongside an intelligent peer.
+
+**Desired emotion:** Possibility, intellectual excitement, and confidence that meaningful progress is achievable — without dismissing existing work or making the goal feel easy.
+
+---
+
+**Dependencies:** Applies to all site content. Cross-reference on any drafting decision.
+
+
+## Decision 010 — 2026-06-18 — Homepage & Landing Page Media Guide
+
+**Status:** Active — in progress
+
+**Open thread:** [this chat]
+
+**Scope:**
+Establishing a media/image framework for the fommes.org homepage, with the output serving as a reusable guide for all landing pages on the site. Images on fommes are content-supportive, not content-carrying. Custom images can be produced. The guide governs placement, role, rhythm, and decision rules — not individual image briefs.
+
+**Current known state (homepage):**
+- Section 1 (Hero) — background image. Confirmed and locked.
+- Section 2 (Problem) — highlight image, positioned right on desktop / top on mobile. Live.
+- Sections 3–7 — media presence not yet defined.
+
+**In progress:**
+1. Industry standards for homepage/landing page media — rules, patterns, principles
+2. Review of current homepage content section by section
+3. Gap analysis — what is missing, what is optional, what should not exist
+4. Output: media guide applicable to all landing pages
+
+**Dependencies:**
+- D-003 Homepage — section content and status
+- D-006 / D-007 — two-layer model (Feminist Architecture / Movement Engine) informs image tone and subject matter
+
+**Related items:**
+- Image consistency principles session: https://claude.ai/chat/a63e76dc-4abf-433a-925f-fd239eccd7e4
