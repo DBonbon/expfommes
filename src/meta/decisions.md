@@ -383,3 +383,55 @@ Access `filter_topics` via a fresh queryset bypassing `obj`:
 **Note**: No migration needed — StreamField block data is JSON. Existing Documents-based SVGs will need to be re-uploaded to the Images library by the editor.
 
 ---
+
+### D-030 — Email Forwarding: contact@fommes.org → Gmail
+
+- **Date**: 2026-06-29
+- **Status**: ✅ Active
+- **Decision**: Replaced Gmail POP3 polling with server-side forwarding rule on privateemail.com.
+
+**Problem**: Inbound emails to `contact@fommes.org` were not arriving in Gmail in real time.
+Gmail's POP3 "Check mail from other accounts" feature polls on an irregular schedule (slows down for inactive accounts), causing delays of hours or more for cold inbound mail. Replies to sent mail appeared fine because Gmail fetched on activity.
+
+**Solution**: Created a Filter Rule in privateemail.com (Mail → Filter Rules) that redirects all incoming messages to the personal Gmail address, with no conditions (applies to all messages).
+
+**Settings**:
+- Rule name: "forward to gmail"
+- Conditions: none (all messages)
+- Action: Redirect to → yrfriedman@gmail.com
+- POP3 entry in Gmail retained for sending as contact@fommes.org
+
+**Result**: Inbound mail now pushed instantly from Namecheap's server to Gmail on arrival.
+
+---
+
+**D-031 — Page Tree Extraction Utility**
+
+- **Date**: 2026-06-29
+- **Status**: ✅ Active
+- **Script location on remote**: `~/project/src/scripts/extract_page_tree.py`
+- **Script location on local**: `C:\Users\yrfri\pycharmProjects\fommes\scripts\extract_page_tree.py`
+
+**Usage** (from inside SSH session):
+```bash
+cd src && python manage.py shell < ../scripts/extract_page_tree.py
+```
+
+Or to write output to file:
+```bash
+cd src && python manage.py shell < ../scripts/extract_page_tree.py > /tmp/output.json
+```
+
+Then from local PowerShell:
+```powershell
+scp render:/tmp/output.json C:\Users\yrfri\pycharmProjects\fommes\scripts\output.json
+```
+
+**Script accepts a page id argument** — edit the default in the script or pass it via `sys.argv`.
+
+**Remote directory structure**:
+```
+~/project/src/
+  scripts/          ← utility scripts live here
+  src/              ← Django app, manage.py lives here
+```
