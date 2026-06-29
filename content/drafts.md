@@ -211,3 +211,10 @@ The website builds the shared lens through which reality is interpreted.
 The civic tech tools make that reality personally undeniable and collectively visible - the make the lens transparent.  — this is when readers turned into participants, actors. 
 
 
+
+
+Fommes is a feminist organism — built to close the gender gap for good.
+our online platform has two distinct functions - it creates domains for a coordination body to maps inequality, acts on it, and corrects resistance — running a continuous loop that compounds progress over time. And a social movement that fuels it: the larger it grows, the more leadership it produces, the more the loop runs without interruption.
+The design is such that past a certain threshold, the organism sustains itself. The movement recruits its own next leaders. The loop never stops. The gap closes.
+We are early — that threshold is what we are building toward. The people who join now are building the engine.
+

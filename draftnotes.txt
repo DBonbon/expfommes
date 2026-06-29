@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "modify homepage block intro from textblock to richtextblock" "modify homepage block intro from textblock to richtextblock"
+./.githooks/deploy-release.sh "add extract tree data script" "add extract tree data script"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "footer scripts modif consume to work with new api""" "footer scripts modif consume to work with new api"""
+../.githooks/deploy-release.sh "add extract tree data script""" "add extract tree data script"""
 
 docker-compose exec python python manage.py makemigrations
 docker-compose exec python python manage.py migrate
@@ -257,3 +257,7 @@ building continuously on what came before.
 That body is the confederation — composed and led by its members. Local feminist initiatives, working together under shared protocols, shaping the direction from within. A global body that exists to strengthen local action, not replace it.
 
 One body. One movement. Compounding toward the same outcome.
+
+
+
+Get-Content C:\Users\yrfri\pycharmProjects\fommes\scripts\extract.py | ssh render "cd src/src && python manage.py shell" > C:\Users\yrfri\pycharmProjects\fommes\scripts\pages_output.txt

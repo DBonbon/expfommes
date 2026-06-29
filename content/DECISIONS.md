@@ -461,3 +461,75 @@ Establishing a media/image framework for the fommes.org homepage, with the outpu
 
 **Related items:**
 - Image consistency principles session: https://claude.ai/chat/a63e76dc-4abf-433a-925f-fd239eccd7e4
+
+
+## Decision 011 — 2026-06-22 — Job Posting Template: Adoption and Usage Protocol
+
+**Status:** Active
+
+**Open thread:** current
+
+---
+
+### Decision
+
+Adopt the 12-section candidate-centric job posting template (SHRM / LinkedIn / candidate-centric recruiting practice) as the standard format for all Fommes job postings, going forward. The template file lives alongside `decisions.md` in the local project folder (same directory level), not inside this log itself.
+
+**File:** `job-posting-template.md` (or equivalent name) — local folder, sibling to `decisions.md`.
+
+---
+
+### Why this template, why now
+
+The template treats each section as the answer to a specific candidate question (why should I read this, why are you hiring, what does success look like, who will I work with, etc.), rather than as a list of company requirements. This matches the candidate-confidence problem already mapped in D-005: a no-salary, no-team, beyond-prototype startup has to earn trust section by section, not assert it. The template gives that earning-trust structure a repeatable shape.
+
+---
+
+### How the template's sections map to existing Fommes decisions
+
+Several sections should not be drafted from a blank page — they should pull directly from material already resolved elsewhere in this log. Treat the following as fixed inputs, not open questions, each time a posting is drafted:
+
+| Template section | Pulls from | Note |
+|---|---|---|
+| §1 Title & Hook (mission line) | D-006 — the pitch | *"Fommes is a feminist organism — built to make equality irreversible."* Use as-is or lightly adapted, not rewritten per posting |
+| §2 Why This Role Exists | D-006 (two-layer model), D-007 (architecture vs. movement engine split) | Frame the role's problem/opportunity in terms of which layer it serves — architecture (body) or movement engine (metabolism) |
+| §6 Must-Have Qualifications (leadership/co-founder roles only) | D-005 — three conditions (product, vision, role confidence) | D-005 governs *how Fommes itself must be ready* to approach a candidate, not what to ask of the candidate. Do not merge these into one set of bullets — see Dependencies below |
+| §8 Why Join Us | D-006 (organism framing), D-005 (vision confidence attributes — brevity, clarity, future-orientation, etc.) | Vision statement used here must already have passed the 7-attribute check from D-005 before it is reused in a posting |
+| §10 Company & Mission | D-006 (pitch + description), D-003 Homepage (once sections 2–4 revision lands) | Keep to the 100–150 word limit the template specifies — do not paste the full organism description |
+
+Sections with no current Fommes-specific source material (§3 What Success Looks Like, §4 What You'll Do, §5 Who You'll Work With, §7 Nice-to-Have, §9 Compensation & Benefits, §11 Application Process, §12 Encouragement to Apply) are drafted fresh per role. They are role-specific by design and the template's own guidance for each applies directly.
+
+---
+
+### Relationship to D-005 (co-founder/executive conditions)
+
+D-005 is **not superseded** by this template. The two serve different purposes:
+
+- D-005 = readiness gate. Determines whether Fommes is in a position to approach a co-founder/exec candidate at all (TRL evidence, vision validation, written role definition with SDT mapping). This work happens *before* a posting is drafted.
+- This template = the posting itself, used once the D-005 gate is cleared for leadership roles, or directly (without the D-005 gate) for non-leadership roles.
+
+For any co-founder/executive-level posting, §6 Must-Have Qualifications should reflect the written role definition produced under D-005's sequenced checklist (item 4), not be drafted independently.
+
+---
+
+### Update protocol
+
+This is a living template, not a one-time artifact. When a revised version is uploaded:
+
+1. The new version replaces the file in place at the same directory level.
+2. If section structure changes materially (sections added, removed, or renumbered), this decision log entry should be revised to keep the mapping table above accurate — log the change as a dated addendum under this same decision number rather than opening a new decision, unless the change is substantial enough to warrant its own entry.
+3. Minor wording/example edits to the template do not require a decision log update.
+
+---
+
+### Dependencies
+
+- D-005 — Co-founder/executive conditions: gates §6 for leadership roles; vision statement (validated) feeds §8
+- D-006 — Feminist organism definition: source for §1, §2, §8, §10
+- D-007 — Architecture vs. Movement Engine mapping: determines which "layer" framing a given role belongs to in §2
+- D-003 Homepage: once sections 2–4 are revised to reflect the two-layer model, §10 should be checked against the updated homepage language for consistency
+
+### Related items
+
+- Template source: job posting template document (SHRM, LinkedIn, candidate-centric recruiting practice) — uploaded 2026-06-22
+- To be filed under: `/about/manas` → `governance` → `leadership` (cross-reference with D-005 filing location) for leadership roles; general roles filed under careers/hiring section once that branch exists in the site tree
