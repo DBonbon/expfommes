@@ -2,7 +2,7 @@ from django.utils.translation import gettext_lazy as _
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtail.fields import RichTextField, StreamField
-from wagtail.admin.panels import FieldPanel
+from wagtail.admin.panels import FieldPanel, InlinePanel
 from main.blocks.page_blocks import PillarBlock
 from main.pages.base import BasePage
 from modelcluster.fields import ParentalManyToManyField
@@ -29,6 +29,7 @@ class SectionContentPage(HeadlessPreviewMixin, BasePage):
     content_panels = BasePage.content_panels + [
         FieldPanel("intro"),
         FieldPanel("body"),
+        InlinePanel('footnotes', label='Footnotes'),
         FieldPanel("topics", widget=CheckboxSelectMultiple),
         FieldPanel("draft"),
     ]

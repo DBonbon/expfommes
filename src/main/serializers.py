@@ -1,11 +1,46 @@
 # src/main/serializers.py
+import re
 from rest_framework import serializers
 from wagtail.models import Site
-
 from sitesettings.models import SiteSetting
 from sitesettings.serializers import SiteSettingSerializer
-
 from .pages import BasePage
+
+
+FOOTNOTE_TAG_RE = re.compile(r'<footnote id="([0-9a-f-]{36})">')
+
+
+class FootnotesSerializerMixin(serializers.Serializer):
+    """
+    Adds a `footnotes` field, numbered by order of first appearance in
+    `body`, to any page serializer whose model has a `body` StreamField
+    using RichTextBlockWithFootnotes (or a subclass of it).
+    """
+    footnotes = serializers.SerializerMethodField()
+
+    def get_footnotes(self, obj):
+        ordered_uuids = []
+        seen = set()
+        for block in obj.body:
+            source = getattr(block.value, "source", None)
+            if not source:
+                continue
+            for match in FOOTNOTE_TAG_RE.findall(source):
+                if match not in seen:
+                    seen.add(match)
+                    ordered_uuids.append(match)
+
+        footnotes_by_uuid = {str(fn.uuid): fn for fn in obj.footnotes.all()}
+
+        return [
+            {
+                "uuid": str(footnotes_by_uuid[uid].uuid),
+                "text": footnotes_by_uuid[uid].text,
+                "index": i,
+            }
+            for i, uid in enumerate(ordered_uuids, start=1)
+            if uid in footnotes_by_uuid
+        ]
 
 
 class NotFoundPageSerializer(serializers.Serializer):
@@ -43,17 +78,13 @@ class SeoSerializer(serializers.ModelSerializer):
     def get_seo_og_image(self, page):
         root_url = page.get_site().root_url
         image = page.seo_og_image
-
         if not image:
             return None
-
         return f"{root_url}{image}"
 
     def get_seo_twitter_image(self, page):
         root_url = page.get_site().root_url
         image = page.seo_twitter_image
-
         if not image:
             return None
-
         return f"{root_url}{image}"

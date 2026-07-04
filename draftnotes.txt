@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "add extract tree data script" "add extract tree data script"
+./.githooks/deploy-release.sh "footnotes serialization, script to upload body +fb to pade id" "footnotes serialization, script to upload body +fb to pade id"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "add extract tree data script""" "add extract tree data script"""
+../.githooks/deploy-release.sh "footnotes comp and css rulss,, paragraph comp and styling for articlepage and sectioncontentpage""" "footnotes comp and css rulss,, paragraph comp and styling for articlepage and sectioncontentpage"""
 
 docker-compose exec python python manage.py makemigrations
 docker-compose exec python python manage.py migrate
@@ -260,4 +260,42 @@ One body. One movement. Compounding toward the same outcome.
 
 
 
-Get-Content C:\Users\yrfri\pycharmProjects\fommes\scripts\extract.py | ssh render "cd src/src && python manage.py shell" > C:\Users\yrfri\pycharmProjects\fommes\scripts\pages_output.txt
+
+
+i already have a chosen technical solution: Wagtail + Next.js, decoupled backend/frontend. i also havea specifications, specific
+decision i made - about fommes, as a plateform as a social movement - etc'
+i know what i want to achieve, and i know what i want to build, 
+but i have not yet translated that into a clear set of requirements.
+
+i also have some constraints. budget, time and resources. I need to be able to explain why I made the choices I did, and how they serve the goals of the project.
+
+there are design constraints, and there are operational constraints. I need to be able to explain how the design and operational choices serve the goals of the project.
+So the goal is reverse requirements engineering:
+
+Given the implementation/specification, reconstruct the requirements that would make this implementation the right answer.
+
+But you do not want the requirements stated as technology choices or operational constraints. 
+i want to make this exercise as if i state to to a large organisation. which doesn't 
+have a tech knowledge, they don't care about the technical specs. 
+
+for example if i use  “Wagtail,” “Next.js,” or “decoupled architecture.” 
+It cares about capabilities and outcomes:
+
+i wish to provide you with some input, i don't even clearly know what imput is a requirement, specification, constraints
+build, and under which category it falls example, operational, technical, business, editorial, organizational, etc.
+So the real task is to translate the technical architecture into business, editorial, organizational, and operational requirements/specs/constraints.
+are they are general or for both the plateform and the movement? are they for the platform only, or for the movement only? 
+are they for both? are they for the platform and the movement together? are they for the platform and the movement separately? are they for the platform and the movement together, but with different requirements/specs/constraints?
+
+In my case, this is also personal/practical: i already built or selected the tech, design, some ideas. even if not all are specifided...
+but now you need to formulate the deeper logic behind it so you can explain what you built, why it exists, and what needs it answers.
+
+Your initial question is therefore not yet: “What are the requirements?”
+It is: How do I frame the question so that the reverse-engineered requirements reveal the real architecture behind the technical choices?
+
+
+basically, to make reverse engineered from the build or specs to the requirement and the constraints. 
+
+
+at first i need a model to handle this. at first i need to clearify the quesstion, the quest what
+are we trying toe achieve. once we have a clean question, we can start to reverse engineer the requirements and constraints from the implementation and specifications.
