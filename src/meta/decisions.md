@@ -435,3 +435,34 @@ scp render:/tmp/output.json C:\Users\yrfri\pycharmProjects\fommes\scripts\output
   scripts/          ← utility scripts live here
   src/              ← Django app, manage.py lives here
 ```
+---
+
+### D-032 — Footnote Model Is Not Revision-Versioned
+
+- **Date**: 2026-07
+- **Finding**: `wagtail_footnotes.models.Footnote` has `page = ParentalKey("wagtailcore.Page", related_name="footnotes")` — a direct FK to the live `Page` row, not part of the StreamField/revision JSON. Creating a `Footnote` via `Footnote.objects.create(page=page, uuid=..., text=..., locale=page.locale)` takes effect immediately, independent of `save_revision()`/`publish()`.
+- **Implication**: Footnotes can be created/edited programmatically (SSH + Django shell on production, or `docker-compose exec python python /home/app/web/manage.py shell` locally) without touching the page's draft/live state. Only the `<footnote id="...">` reference embedded in a rich text block's source is part of the versioned StreamField content and needs `save_revision()` to persist as a draft.
+- **Gotcha confirmed**: `locale` has no default on `Footnote` (inherited from `TranslatableMixin`) — must be set explicitly (`page.locale`) or creation fails.
+- **Gotcha confirmed**: `Footnote` is `Orderable`, ordered by `sort_order` (`Meta.ordering = ["sort_order"]`, inherited, nullable, no default). Rows created via the admin's `InlinePanel` formset get `sort_order` assigned automatically; rows created via direct script (`.objects.create()`) do not, leaving `sort_order=NULL` and producing unreliable list order when mixed with admin-created rows on the same page. This affects `Footnote.objects.all()` ordering only — not the API's `index` field (see D-034), which is computed independently from actual appearance in `body`.
+
+---
+
+### D-033 — SectionContentPage Footnote Wiring Added
+
+- **Date**: 2026-07
+- **Finding**: `ArticlePage.content_panels` included `InlinePanel('footnotes', label='Footnotes')` and `ArticlePageSerializer` exposed footnotes via a `get_footnotes()` method; `SectionContentPage` and `SectionContentPageSerializer` had neither, despite both page types using `RichTextBlockWithFootnotes`-backed blocks (`ConceptTaggedRichTextWithFootnotes`, confirmed via live block introspection) in `body`.
+- **Decision**: Added `InlinePanel('footnotes', label='Footnotes')` to `SectionContentPage.content_panels`. No migration required — the panel only exposes the existing `page.footnotes` related manager in the admin form.
+- **Status**: Applied and verified locally (docker-compose, page 375/459). **Not yet applied to production** (page 410 still on the pre-fix version).
+
+---
+
+### D-034 — Footnote Numbering Computed Server-Side, Not by the Package
+
+- **Date**: 2026-07
+- **Finding**: `wagtail_footnotes`'s only numbering mechanism is a Django-template context variable (`index`, passed to `WAGTAIL_FOOTNOTES_REFERENCE_TEMPLATE`), confirmed via the package's own README. This never executes on a headless site (D-001) — content is served via `get_api_representation()`, not `render()`.
+- **Decision**: Added `FootnotesSerializerMixin` to `main/serializers.py` (co-located with the existing `SeoSerializer`, per D-011). It scans every block in `body` for `<footnote id="uuid">` tags, in document order, with one running counter across the whole StreamField (not reset per block — so a page with footnotes split across multiple `paragraph` blocks numbers continuously, e.g. 1–4 then 5–8), assigns each unique `uuid` a 1-based `index` by order of first appearance (deduplicating repeat references to the same footnote), and returns `{uuid, text, index}` per footnote — replacing the previous ad hoc `FootnoteSerializer` that exposed the raw, page-agnostic DB `id` instead.
+- **Applied to**: `SectionContentPageSerializer` (verified via live API response, page 459 — order-of-appearance matched `index` exactly). `ArticlePageSerializer` (mixin applied, not yet independently verified against a live response).
+- **Explicitly out of scope**: `Footnote` rows that exist on a page but are never referenced in `body` are silently excluded from the returned list — treated as a backend content-hygiene issue, not something this mixin resolves.
+- **Frontend implication (advised, not implemented in this codebase)**: the inline `<footnote id="uuid">` tag carries no number — the frontend must resolve `uuid → index` via the `footnotes` array (explicit lookup), not via CSS `counter-increment` on DOM order, since a repeated reference to the same footnote would double-count under pure DOM-order counting while the backend's `index` correctly assigns one number per unique `uuid`.
+
+---
