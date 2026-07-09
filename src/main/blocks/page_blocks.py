@@ -97,11 +97,3 @@ class DevBlock(StreamBlock):
         block_counts={
             'hero': {'max_num': 1},
         }
-
-class AboutBlock(StreamBlock):
-    headline = HeadlineBlock(required=False, group="Text")
-    highlight = HighlightBlock(required=False, group="Text")
-    standalone_cta = StandaloneCTABlock(required=False, group="Call to action")
-
-    class Meta:
-        block_counts={}
