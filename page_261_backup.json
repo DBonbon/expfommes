@@ -1,0 +1,238 @@
+{
+  "base": {
+    "id": 261,
+    "title": "language hub",
+    "slug": "language-hub",
+    "path": "0001000200040003",
+    "depth": 4,
+    "url_path": "/home-page/knowledge/language-hub/",
+    "live": true,
+    "has_unpublished_changes": true,
+    "locked": false,
+    "locale": "English",
+    "content_type": "main.sectionlandingpage",
+    "first_published_at": "2026-04-13T09:13:18.188125+00:00",
+    "last_published_at": "2026-05-11T13:14:40.814410+00:00",
+    "latest_revision_id": 739,
+    "owner": null,
+    "alias_of_id": null,
+    "translation_key": "02ed3358-4098-401b-8263-d5f46bba47b4",
+    "url": "/en/knowledge/language-hub/"
+  },
+  "parent": {
+    "id": 255,
+    "title": "knowledge",
+    "slug": "knowledge",
+    "locale": "English",
+    "live": true
+  },
+  "siblings": [
+    {
+      "id": 256,
+      "title": "about",
+      "slug": "about-knowledge",
+      "live": true
+    },
+    {
+      "id": 260,
+      "title": "be real",
+      "slug": "be-real",
+      "live": true
+    },
+    {
+      "id": 265,
+      "title": "media hub",
+      "slug": "media-hub",
+      "live": true
+    },
+    {
+      "id": 269,
+      "title": "financial hub",
+      "slug": "financial-hub",
+      "live": true
+    },
+    {
+      "id": 369,
+      "title": "harassement hub",
+      "slug": "harassement-hub",
+      "live": false
+    },
+    {
+      "id": 395,
+      "title": "note before resolving bug with landingpage",
+      "slug": "note-before-resolving-bug-with-landingpage",
+      "live": false
+    }
+  ],
+  "children": [
+    {
+      "id": 262,
+      "title": "Why it Matters",
+      "slug": "language-why-it-matters",
+      "live": false
+    },
+    {
+      "id": 263,
+      "title": "How it Works",
+      "slug": "language-how-it-works",
+      "live": true
+    },
+    {
+      "id": 264,
+      "title": "Take Action",
+      "slug": "language-take-action",
+      "live": true
+    },
+    {
+      "id": 352,
+      "title": "About",
+      "slug": "about",
+      "live": false
+    },
+    {
+      "id": 356,
+      "title": "Why it Works",
+      "slug": "why-it-works",
+      "live": true
+    },
+    {
+      "id": 360,
+      "title": "Motivation, Awareness",
+      "slug": "motivation-awareness",
+      "live": true
+    },
+    {
+      "id": 361,
+      "title": "Opportunity",
+      "slug": "opportunity",
+      "live": true
+    }
+  ],
+  "specific_class": "main.pages.section.section_landing.SectionLandingPage",
+  "fields": {
+    "id": "261",
+    "path": "0001000200040003",
+    "depth": "4",
+    "numchild": "7",
+    "translation_key": "02ed3358-4098-401b-8263-d5f46bba47b4",
+    "locale": "1",
+    "latest_revision": "739",
+    "live": "True",
+    "has_unpublished_changes": "True",
+    "first_published_at": "2026-04-13T09:13:18.188125+00:00",
+    "last_published_at": "2026-05-11T13:14:40.814410+00:00",
+    "live_revision": "702",
+    "go_live_at": "None",
+    "expire_at": "None",
+    "expired": "False",
+    "locked": "False",
+    "locked_at": "None",
+    "locked_by": "None",
+    "title": "language hub",
+    "draft_title": "language hub",
+    "slug": "language-hub",
+    "content_type": "124",
+    "url_path": "/home-page/knowledge/language-hub/",
+    "owner": "None",
+    "seo_title": "",
+    "show_in_menus": "True",
+    "search_description": "",
+    "latest_revision_created_at": "2026-05-12T12:05:02.973040+00:00",
+    "alias_of": "None",
+    "page_ptr": "261",
+    "og_title": "None",
+    "og_description": "None",
+    "og_image": "None",
+    "twitter_title": "None",
+    "twitter_description": "None",
+    "twitter_image": "None",
+    "robot_noindex": "False",
+    "robot_nofollow": "False",
+    "canonical_link": "None",
+    "is_nav_group": "False",
+    "basepage_ptr": "261",
+    "intro": "",
+    "body": "[{'id': '532d74a4-4bde-42aa-979f-b3dfa6f661a7', 'type': 'hero', 'value': {'cta': {'text': 'Join-Us', 'cta_url': '', 'cta_page': 51}, 'icon': {'icon_name': ''}, 'image': 17, 'intro': 'Complete creator platform for influencers to share, motivate, and inspire the organic transformation that makes people think and speak about women and men as truly equal—in mind and heart.', 'heading': 'Fommes', 'sub_heading': 'Accelerate the transition to Gender-Equal Languages, worldwide', 'mobile_image': None}}, {'id': '020eab36-bc92-4e6a-b33f-19460c67d7aa', 'type': 'video', 'value': {'video': 1, 'heading': 'How does this work', 'sub_heading': ''}}, {'id': '6d8f7794-40b8-4f4c-bde4-8675b95c2920', 'type': 'icon_bullets', 'value': {'intro': 'Instead of language academies telling people how to speak, we make people the language academy. Our tools and influencers show why gender-free language benefits everyone. Motivation, not oppression. An organic design that makes gender-free language not a matter of if, but when.', 'heading': 'Why This Will Work', 'sub_heading': 'We reverse the perspective and respect organic flow', 'icon_bullets': [{'id': '66562510-ee48-4743-a957-6d668c0f0eb5', 'type': 'item', 'value': {'cta': {'text': '', 'cta_url': '', 'cta_page': None}, 'icon': {'icon_name': 'SiOrganicmaps'}, 'heading': 'We align with how language actually evolves.', 'description': '<p data-block-key=\"ds3ay\">Language changes when people want it to change. We don\\'t fight this—we harness it. Our tools make gender-free language easy, viral, and rewarding to adopt.</p>'}}, {'id': '09fed813-13c2-4f0c-bcfb-91bc5ce511b2', 'type': 'item', 'value': {'cta': {'text': '', 'cta_url': '', 'cta_page': None}, 'icon': {'icon_name': 'BsRocketTakeoff'}, 'heading': 'We inject technology into a neglected niche.', 'description': '<p data-block-key=\"9yc4a\">Feminist language has been stuck in academic circles for decades. We bring innovation: AI tools, gamification, influencer networks, viral-ready content. We make it future-proof.</p>'}}, {'id': '46527a33-4ee1-4827-b400-2ba57d8c4cad', 'type': 'item', 'value': {'cta': {'text': '', 'cta_url': '', 'cta_page': None}, 'icon': {'icon_name': 'IoSparkles'}, 'heading': 'We make it about self-interest, not sacrifice.', 'description': '<p data-block-key=\"9yc4a\">People won\\'t adopt gender-free language because they care about equality—they\\'ll adopt it because it serves them. Our influencers show exactly this: how it improves not just language and communication, but life quality. Better connections. Less conflict. More opportunities.</p>'}}, {'id': 'ab8ed28a-3e93-4723-871d-ab00ac1843c0', 'type': 'item', 'value': {'cta': {'text': '', 'cta_url': '', 'cta_page': None}, 'icon': {'icon_name': 'LuReplace'}, 'heading': 'We shift the question entirely.', 'description': '<p data-block-key=\"9yc4a\">We don\\'t ask: \"Do you want to change your language?\"<br/>We ask: <b>\"Are women really equal?\"</b><br/>That\\'s the real question. And once people see the contradiction, the rest follows naturally.</p>'}}]}}, {'id': 'd43a86c8-ca28-4a60-9bf4-5ada301fb4ca', 'type': 'highlight', 'value': {'cta': {'text': '', 'cta_url': '', 'cta_page': None}, 'image': 29, 'intro': \"Gendered language isn't neutral—it shapes how we think about women's capabilities, value, and safety. When language treats women as secondary, it legitimizes treating them as secondary. We're offering a democratic choice: speak equality and mean it, or keep gendered language and be honest about the hierarchy it represents. Either way, let's stop hiding discrimination behind grammar.\", 'heading': 'The deeper why', 'sub_heading': \"This Is About Women's Equality, Not Grammar\", 'image_on_right': False}}, {'id': 'f1c7c899-7ba5-4f11-886b-9de9860961a3', 'type': 'standalone_cta', 'value': {'cta': {'text': 'Start Creating Today', 'cta_url': '', 'cta_page': 51}, 'intro': \"It's 2026. Gendered language perpetuates bias against women and limits how we all think. We provide the tools and platform to create content, express your creativity, and amplify your reach. Ready to use, now. Join us and meet the time as it seeks us.\", 'heading': \"Without Language That Speaks Equality, We'll Never Achieve It.\", 'sub_heading': 'We need you. The tools are ready. The moment is now.', 'button_style': 'primary'}}]",
+    "draft": ""
+  },
+  "revisions": [
+    {
+      "id": 739,
+      "created_at": "2026-05-12T12:05:02.973040+00:00",
+      "user": "admin:  "
+    },
+    {
+      "id": 702,
+      "created_at": "2026-05-11T13:14:40.662634+00:00",
+      "user": "admin:  "
+    },
+    {
+      "id": 500,
+      "created_at": "2026-04-13T09:13:18.131788+00:00",
+      "user": null
+    }
+  ],
+  "latest_revision_content": {
+    "pk": 261,
+    "body": "[{\"type\": \"hero\", \"value\": {\"heading\": \"Fommes\", \"sub_heading\": \"Accelerate the transition to Gender-Equal Languages, worldwide\", \"intro\": \"Complete creator platform for influencers to share, motivate, and inspire the organic transformation that makes people think and speak about women and men as truly equal\\u2014in mind and heart.\", \"image\": 17, \"mobile_image\": null, \"cta\": {\"text\": \"Join-Us\", \"cta_page\": 51, \"cta_url\": \"\"}, \"icon\": {\"icon_name\": \"\"}}, \"id\": \"532d74a4-4bde-42aa-979f-b3dfa6f661a7\"}, {\"type\": \"video\", \"value\": {\"heading\": \"How does this work\", \"sub_heading\": \"\", \"video\": 1}, \"id\": \"020eab36-bc92-4e6a-b33f-19460c67d7aa\"}, {\"type\": \"icon_bullets\", \"value\": {\"heading\": \"Why This Will Work\", \"sub_heading\": \"We reverse the perspective and respect organic flow\", \"intro\": \"Instead of language academies telling people how to speak, we make people the language academy. Our tools and influencers show why gender-free language benefits everyone. Motivation, not oppression. An organic design that makes gender-free language not a matter of if, but when.\", \"icon_bullets\": [{\"type\": \"item\", \"value\": {\"icon\": {\"icon_name\": \"SiOrganicmaps\"}, \"heading\": \"We align with how language actually evolves.\", \"description\": \"<p data-block-key=\\\"ds3ay\\\">Language changes when people want it to change. We don't fight this\\u2014we harness it. Our tools make gender-free language easy, viral, and rewarding to adopt.</p>\", \"cta\": {\"text\": \"\", \"cta_page\": null, \"cta_url\": \"\"}}, \"id\": \"66562510-ee48-4743-a957-6d668c0f0eb5\"}, {\"type\": \"item\", \"value\": {\"icon\": {\"icon_name\": \"BsRocketTakeoff\"}, \"heading\": \"We inject technology into a neglected niche.\", \"description\": \"<p data-block-key=\\\"9yc4a\\\">Feminist language has been stuck in academic circles for decades. We bring innovation: AI tools, gamification, influencer networks, viral-ready content. We make it future-proof.</p>\", \"cta\": {\"text\": \"\", \"cta_page\": null, \"cta_url\": \"\"}}, \"id\": \"09fed813-13c2-4f0c-bcfb-91bc5ce511b2\"}, {\"type\": \"item\", \"value\": {\"icon\": {\"icon_name\": \"IoSparkles\"}, \"heading\": \"We make it about self-interest, not sacrifice.\", \"description\": \"<p data-block-key=\\\"9yc4a\\\">People won't adopt gender-free language because they care about equality\\u2014they'll adopt it because it serves them. Our influencers show exactly this: how it improves not just language and communication, but life quality. Better connections. Less conflict. More opportunities.</p>\", \"cta\": {\"text\": \"\", \"cta_page\": null, \"cta_url\": \"\"}}, \"id\": \"46527a33-4ee1-4827-b400-2ba57d8c4cad\"}, {\"type\": \"item\", \"value\": {\"icon\": {\"icon_name\": \"LuReplace\"}, \"heading\": \"We shift the question entirely.\", \"description\": \"<p data-block-key=\\\"9yc4a\\\">We don't ask: \\\"Do you want to change your language?\\\"<br/>We ask: <b>\\\"Are women really equal?\\\"</b><br/>That's the real question. And once people see the contradiction, the rest follows naturally.</p>\", \"cta\": {\"text\": \"\", \"cta_page\": null, \"cta_url\": \"\"}}, \"id\": \"ab8ed28a-3e93-4723-871d-ab00ac1843c0\"}]}, \"id\": \"6d8f7794-40b8-4f4c-bde4-8675b95c2920\"}, {\"type\": \"highlight\", \"value\": {\"heading\": \"The deeper why\", \"sub_heading\": \"This Is About Women's Equality, Not Grammar\", \"intro\": \"Gendered language isn't neutral\\u2014it shapes how we think about women's capabilities, value, and safety. When language treats women as secondary, it legitimizes treating them as secondary. We're offering a democratic choice: speak equality and mean it, or keep gendered language and be honest about the hierarchy it represents. Either way, let's stop hiding discrimination behind grammar.\", \"image\": 29, \"image_on_right\": false, \"cta\": {\"text\": \"\", \"cta_page\": null, \"cta_url\": \"\"}}, \"id\": \"d43a86c8-ca28-4a60-9bf4-5ada301fb4ca\"}, {\"type\": \"standalone_cta\", \"value\": {\"heading\": \"Without Language That Speaks Equality, We'll Never Achieve It.\", \"sub_heading\": \"We need you. The tools are ready. The moment is now.\", \"intro\": \"It's 2026. Gendered language perpetuates bias against women and limits how we all think. We provide the tools and platform to create content, express your creativity, and amplify your reach. Ready to use, now. Join us and meet the time as it seeks us.\", \"cta\": {\"text\": \"Start Creating Today\", \"cta_page\": 51, \"cta_url\": \"\"}, \"button_style\": \"primary\"}, \"id\": \"f1c7c899-7ba5-4f11-886b-9de9860961a3\"}]",
+    "live": true,
+    "path": "00010002000L0003",
+    "slug": "language-hub",
+    "depth": 4,
+    "draft": "<p data-block-key=\"9zxim\">Fommes is a platform to experiment a fumenist language. The \\u2018fumeniste\\u2019 aims to inject to our language the words and syntax that will allow us to express our identify and form our community in coherent with our values of gender equality.<br/><br/>It is inclusive language V. 3.0. It aims to provide a more extensive &amp; user-friendly solution. It is the understanding, that if we aim to tackle all the discriminations and stereotype in our language, we need to go beyond inclusive language. We also need to make it user friendly, if we want it to last, it has to answer people needs - that is, simplify the communication, convey clearer and be eloquent.<br/><br/>Placing gender at the center of our discussion it very illogical to say the least. Semantically, and linguistically wise, it creates contradiction and structure inherent semantic deficiencies.. kind of problems that language should resolve rather than create.<br/><br/>Since language and culture are interrelated, this isn\\u2019t only a technical problems. Our language discriminates against women and perpetuates gender stereotypes. As always it has consequences: it steers confusion, frustration and violence.<br/><br/>While a language is just sounds that represent a meaning, it is neutral. Yet, the manner that we use it isn't. It is a fact that gender discrimination are so deeply encoded in and constantly transmitted through language.<br/><br/>This means ridiculous moral, social, political and economical costs\\u2026 which are totally avoidable. With very little we can gain so much.<br/></p><p data-block-key=\"c11ap\">Fuminist language means a language that treats all being by their spirit, values, not by the form of the genita organ. It is to be created language, or better say an improvement of of each language. it isn't a new language, it isn't how we tell you to speak, you invent it, create it.</p><p data-block-key=\"bjlj9\">It is the statement that we can adjust our language to be more concise, more fun, more efficient, so it reflects who we are and what we aim.</p><p data-block-key=\"bskia\">Gender-free language isn't a question of wok or polittically correct, it is about equality yes or no. Without words to express gender-equality, women will never be treated equally. As long as we hail current language as tradutional heritage, we are bound to accept another tradition of discreminating women. Logically, and conceptually, a gender free language is a cine qua nom to equality. Without this, the curlture of rape, abuse, endangering, law salaries is here to rest.</p><p data-block-key=\"f1shs\">If gender seems to you too far-fetched and over-rated issue, consider the following. Gender-equality, climate-change, global wars, crime rate, goveremental curroption, are directly correlated effected by gender-inequality. In other words, even if you are a misogenist, gender-equality, and thus, gender-free language will drastically improve your quality of life.</p><p data-block-key=\"bahkl\"></p><p data-block-key=\"8i87d\">Changing language has a price, it requires some effort, will and thought. \"Most people would rather die than think, actually this is what they are doing right now\".</p><p data-block-key=\"9t8tv\"><br/>That applies that the real question is not if but when the language is changed. The bad news, it requires some effort and thinking power. The good news, as gender is a pure fiction, it is also much simpler and quicker than one can imagine.<br/><br/>We assume that:<br/><br/>Word changes when a critical mass apply it. They apply it if it simplifies their communication and better expresses their values vision of the world.<br/><br/>People are cautious or even fearful about a change being imposed upon them. Yet, people don\\u2019t resist a change that they believe is in their best interests.<br/><br/>The fumenist drastically improves every aspect of our live.</p><p data-block-key=\"7ufs0\"></p><p data-block-key=\"2vnc2\">Gender free language is essential to our social susteinability, yet it is perceived as wok culture, a position of radical feminist, left wing communiste whick lost detached from reality to be mentally unstable.</p><p data-block-key=\"9k1gm\">But, people reacted the same to Drawin eveolution theory, Galileo was house banned, women which requested working rights in 1905, were imprisoned and their children were expelled from school. Do you really want to follow this line?</p><p data-block-key=\"7op5e\">Also, set aside moral issues - Do you accept to live in a culture that bannes usage of Alzheimer, Perkinson, Covid, because flew is the tradictional word - even if that means that no cure can be searched for these, because they aren't real. And what do you think on a language that obliges using the work book, and rejects tecnological changes like telephone, fax, mobile-phone, computer in the sake of tradition? The answer is no. So why changing a language is still considered as mentally-distrube initiative of radical feminists? Because, unsruprisingly, those who opposed gender-free language are simply using language to hide their misogeny.</p><p data-block-key=\"82hd2\">Sounds extreme? take this quick quiz, and find out what are your values.<br/><br/>Accordingly, our mission is to stimulate the what and why? Raise awareness to make you burn with motivation, awareness and conviction to climb this mountain. Creativity thrives when you decide how to climb the mountain.<br/><br/>As the information exists our role is to serve make it accessible and captivating. Informing people that regardless their gender they are affected by the cause and how to fumenist would make them better off.<br/><br/>When people feel concerned they are motivated to engage their surroundings. When a critical mass experiment the fumenist it offer a dynamics of exchange and creativity. The solution, then is just around the corner.<br/><br/>Fommes is designed by this vision. An open source and free that offers an elegant blog to share information and a platform to develop interactive tools - all that is needed to engage the public with a content that is informative, deep but also captivating and fun.<br/><br/>As a word, female has a single meaning - an individual who is at high risk of being discriminated because of the form of her genitals'. Erecting this gender category at the center of our language only helps to hide women and legitimate their abuse. Yet, if our language is a tool to hide reality, it is nothing more than a Fake News.</p><p data-block-key=\"apefs\"></p><p data-block-key=\"60q5l\">As the fumenist language is just around the corner, the question is when not if. Let\\u2019s meet the time when it seeks us.</p><p data-block-key=\"3noim\"></p><p data-block-key=\"8mqhr\">Si on voulait vraiment r\\u00e9gler le probl\\u00e8me, faudrait aller jusque-l\\u00e0.</p><p data-block-key=\"bk7f5\"></p><p data-block-key=\"fekh7\">La question, c'est: est-ce qu'on veut vraiment ?</p><p data-block-key=\"9rlru\"></p><p data-block-key=\"72btn\">Blanche Gardin</p><p data-block-key=\"83r5q\"></p><p data-block-key=\"2483f\">Building a heart, one layer at a time.</p><p data-block-key=\"8idk1\"></p>",
+    "intro": "",
+    "owner": null,
+    "title": "language hub",
+    "locale": 1,
+    "locked": false,
+    "topics": [],
+    "expired": false,
+    "alias_of": null,
+    "numchild": 7,
+    "og_image": null,
+    "og_title": null,
+    "url_path": "/home-page/knowledge/language-hub/",
+    "expire_at": null,
+    "footnotes": [],
+    "locked_at": null,
+    "locked_by": null,
+    "seo_title": "",
+    "go_live_at": null,
+    "draft_title": "language hub",
+    "content_type": 124,
+    "is_nav_group": false,
+    "live_revision": 702,
+    "robot_noindex": false,
+    "show_in_menus": true,
+    "twitter_image": null,
+    "twitter_title": null,
+    "canonical_link": null,
+    "og_description": null,
+    "robot_nofollow": false,
+    "latest_revision": 702,
+    "translation_key": "02ed3358-4098-401b-8263-d5f46bba47b4",
+    "last_published_at": "2026-05-11T13:14:40.814Z",
+    "first_published_at": "2026-04-13T09:13:18.188Z",
+    "search_description": "",
+    "twitter_description": null,
+    "wagtail_admin_comments": [],
+    "has_unpublished_changes": false,
+    "latest_revision_created_at": "2026-05-11T13:14:40.662Z"
+  },
+  "translations": [
+    {
+      "id": 354,
+      "locale": "French",
+      "title": "language hub",
+      "live": true
+    }
+  ],
+  "aliases_pointing_here": [
+    {
+      "id": 354,
+      "title": "language hub",
+      "locale": "French"
+    }
+  ],
+  "view_restrictions": []
+}
