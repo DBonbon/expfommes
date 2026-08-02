@@ -57,7 +57,6 @@ class IncomingRelationshipSerializer(serializers.ModelSerializer):
 
 class TopicPageSerializer(BasePageSerializer):
     summary = serializers.SerializerMethodField()
-    group = serializers.SerializerMethodField()
     diagram = serializers.SerializerMethodField()
     outgoing = serializers.SerializerMethodField()
     incoming = serializers.SerializerMethodField()
@@ -65,7 +64,7 @@ class TopicPageSerializer(BasePageSerializer):
     class Meta:
         model = TopicPage
         fields = [
-            'summary', 'body', 'group',
+            'summary', 'body',
             'diagram', 'outgoing', 'incoming',
         ] + BasePageSerializer.Meta.fields
 
@@ -73,11 +72,6 @@ class TopicPageSerializer(BasePageSerializer):
         if obj.summary:
             return expand_db_html(obj.summary)
         return ''
-
-    def get_group(self, obj):
-        if obj.group:
-            return {'id': obj.group.id, 'name': obj.group.name, 'slug': obj.group.slug}
-        return None
 
     def get_diagram(self, obj):
         if obj.diagram:

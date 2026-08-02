@@ -1,4 +1,4 @@
-./.githooks/deploy-release.sh "delete test text and test concept pages" "delete test text and test concept pages"
+./.githooks/deploy-release.sh "add  text-help fields to ssh title, discrip & remove group from topicpage serializer" "add  text-help fields to ssh title, discrip & remove group from topicpage serializer"
 
 and if from the frontend :
 ../.githooks/deploy-release.sh "footnotes comp and css rulss,, paragraph comp and styling for articlepage and sectioncontentpage""" "footnotes comp and css rulss,, paragraph comp and styling for articlepage and sectioncontentpage"""
@@ -273,3 +273,4 @@ FOOTNOTE_PAGE_ID=414 FOOTNOTE_MD_PATH=/tmp/why-this-goal-fommes.md python manage
 rm /tmp/article-a-why-organizations-need-one-goal.md
 
 
+Move-Item "$env:C:\Users\Downloads\audience-declaration.md" "codebase-dna\governance\audience-declaration.md"

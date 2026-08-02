@@ -119,8 +119,21 @@ class SeoMixin(Page):
         FieldPanel("slug", widget=SlugInput),
         GoogleFieldPreviewPanel(
             [
-                FieldPanel("seo_title"),
-                FieldPanel("search_description"),
+                FieldPanel(
+                    "seo_title",
+                    help_text=_(
+                        "A short, compelling headline for this page, under 70 "
+                        "characters. Don't repeat the site name — it's added "
+                        "automatically."
+                    )
+                ),
+                FieldPanel(
+                    "search_description",
+                    help_text=_(
+                        "1–2 sentences (under ~160 characters) describing what "
+                        "this page is about and why someone should read it."
+                    ),
+                ),
             ],
             heading=_("Google"),
         ),
