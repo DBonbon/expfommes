@@ -466,3 +466,31 @@ scp render:/tmp/output.json C:\Users\yrfri\pycharmProjects\fommes\scripts\output
 - **Frontend implication (advised, not implemented in this codebase)**: the inline `<footnote id="uuid">` tag carries no number — the frontend must resolve `uuid → index` via the `footnotes` array (explicit lookup), not via CSS `counter-increment` on DOM order, since a repeated reference to the same footnote would double-count under pure DOM-order counting while the backend's `index` correctly assigns one number per unique `uuid`.
 
 ---
+### D-035 — TopicPage Blank/500 Page: Root Cause Confirmed
+**Date**: 2026-08-02/03
+**Status**: ✅ Confirmed (fix drafted, not yet deployed via Git as of this entry)
+**Finding**: TopicPage detail views (and the /wt/api/nextjs/v1/taxonomy/-adjacent page_by_path calls hitting them) returned a 500/blank page. Production traceback:
+  File ".../main/pages/topic_serializer.py", line 78, in get_group
+      if obj.group:
+  AttributeError: 'TopicPage' object has no attribute 'group'
+
+Root cause: TopicPageSerializer (in main/pages/topic_serializer.py) defines a group SerializerMethodField and get_group() method referencing obj.group. The TopicPage model (main/pages/topic.py) has no group field or relation — likely a leftover from before D-026 (TaxonomyGroup/TaxonomyItem removal), never cleaned out of the serializer when TopicPage replaced them.
+
+Fix: Remove group = serializers.SerializerMethodField(), the get_group() method, and 'group' from Meta.fields in TopicPageSerializer. No model change, no migration needed — group was never a real DB field.
+
+Verification method: ast.parse() confirms syntax validity of the edited file; full confirmation requires the fix to be live through an actual Git-deployed build (see D-028 — in-place shell edits do not persist).
+---
+### D-036 — Render Restarts Rebuild From Git; In-Place Shell Edits Are Non-Durable
+**Date**: 2026-08-03
+**Status**: ✅ Confirmed
+**Finding**: A topic_serializer.py fix applied directly via Render's web/SSH shell (nano, saved, verified with ast.parse) was lost the moment the service was restarted from the Render dashboard. Post-restart traceback showed the original, unedited get_group code (if obj.group:) — not even the interim broken edit — confirming the running container was recreated from the last deployed Git image, discarding all shell-made filesystem changes.
+Timeline evidence:
+  22:17:46 — Handling signal: term / Worker exiting
+  22:17:48 — Shutting down: Master
+  22:18:11 — Fresh traceback showing original `if obj.group:` code
+  
+  Implication: On this Render setup, SSH/web-shell edits to application code are not durable and must never be treated as the actual fix — they vanish on any restart, redeploy, or scaling event. Only changes committed to Git and deployed through the normal pipeline (D-019 git flow + GitHub Actions) persist.
+
+  Action: Any code-level bugfix (as opposed to one-off content edits per D-021, which only touch DB rows and are unaffected by this) must go through: local edit → commit → push → PR → CI → merge → deploy. SSH shell may be used only for quick verification/diagnosis, never as the deployment mechanism for code changes.
+
+---
