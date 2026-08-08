@@ -81,6 +81,7 @@ docker-compose exec python python manage.py migrate wagtailusers
 
 docker-compose exec python ./manage.py new_page --name=KnowledgeAbout --dir=knwoledge_section
 
+docker-compose exec python ./manage.py new_page --name=RuleIndexPage --dir=rules
 
 
 
