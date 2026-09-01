@@ -1,7 +1,7 @@
-./.githooks/deploy-release.sh "add  text-help fields to ssh title, discrip & remove group from topicpage serializer" "add  text-help fields to ssh title, discrip & remove group from topicpage serializer"
+./.githooks/deploy-release.sh "gov pages, rules and govunit, with scripts to upload and test data, also, setting clean structure between pages" "gov pages, rules and govunit, with scripts to upload and test data, also, setting clean structure between pages"
 
 and if from the frontend :
-../.githooks/deploy-release.sh "footnotes comp and css rulss,, paragraph comp and styling for articlepage and sectioncontentpage""" "footnotes comp and css rulss,, paragraph comp and styling for articlepage and sectioncontentpage"""
+    ../.githooks/deploy-release.sh "footnotes comp and css rulss,, paragraph comp and styling for articlepage and sectioncontentpage""" "footnotes comp and css rulss,, paragraph comp and styling for articlepage and sectioncontentpage"""
 
 docker-compose exec python python manage.py makemigrations
 docker-compose exec python python manage.py migrate
@@ -274,3 +274,6 @@ rm /tmp/article-a-why-organizations-need-one-goal.md
 
 
 Move-Item "$env:C:\Users\Downloads\audience-declaration.md" "codebase-dna\governance\audience-declaration.md"
+
+
+

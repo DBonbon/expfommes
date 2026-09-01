@@ -3,5 +3,4 @@ from .category import *  # NOQA
 from .topic_link import *  # NOQA
 from .topic_graph import *  # NOQA
 from .sanction_rung import *  # NOQA
-from .rule_category import *  # NOQA
-from .rule_subsection import *  # NOQA
+from .decision_rule_relationship import *  # NOQA

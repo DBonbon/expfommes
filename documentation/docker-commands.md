@@ -4,11 +4,26 @@
 migrations: 
 
 
-    docker-compose exec python python manage.py makemigrations && docker-compose exec python python manage.py migrate
+docker-compose exec python python manage.py makemigrations && docker-compose exec python python manage.py migrate
 
     
     docker-compose exec python python manage.py makemigrations
     docker-compose exec python python manage.py migrate
+
+logs:
+docker-compose logs -f --since 0s python
+rebuilding docker:
+docker-compose build
+docker-compose up -d
+
+
+docker system prune
+
+
+
+
+new packages.
+add package to requirements, and settings if needed, run a build then af
 
     docker-compose exec <your_service_name> pip install django-extensions
     c pip install django-extensions
@@ -25,7 +40,7 @@ migrations:
     login as app user:
     docker-compose exec python bash
     pip install PyJWT>=2.12.1
-
+    pip install wagtail-autocomplete
     or run it from with:
 
     sudo docker-compose exec python pip install PyJWT>=2.12.1
@@ -81,7 +96,7 @@ docker-compose exec python python manage.py migrate wagtailusers
 
 docker-compose exec python ./manage.py new_page --name=KnowledgeAbout --dir=knwoledge_section
 
-docker-compose exec python ./manage.py new_page --name=RuleIndexPage --dir=rules
+docker-compose exec python ./manage.py new_page --name=gov_uniPage --dir=gov
 
 
 

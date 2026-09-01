@@ -25,3 +25,4 @@ PyJWT>=2.12.1
 cryptography
 openpyxl
 cffi
+wagtail-autocomplete

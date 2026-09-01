@@ -3,7 +3,7 @@ from django.utils.translation import gettext_lazy as _
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtail.fields import RichTextField, StreamField
-from wagtail.admin.panels import FieldPanel
+from wagtail.admin.panels import FieldPanel, InlinePanel
 from wagtail.search import index
 from django.db import models
 from .base import BasePage
@@ -46,6 +46,7 @@ class TopicPage(HeadlessPreviewMixin, BasePage):
         FieldPanel('summary'),
         FieldPanel('body'),
         FieldPanel('diagram'),
+        InlinePanel('footnotes', label='Footnotes'),
     ]
 
     search_fields = BasePage.search_fields + [

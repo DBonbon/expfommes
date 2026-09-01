@@ -533,3 +533,354 @@ This is a living template, not a one-time artifact. When a revised version is up
 
 - Template source: job posting template document (SHRM, LinkedIn, candidate-centric recruiting practice) — uploaded 2026-06-22
 - To be filed under: `/about/manas` → `governance` → `leadership` (cross-reference with D-005 filing location) for leadership roles; general roles filed under careers/hiring section once that branch exists in the site tree
+
+---
+Here's the decision entry, matching the format and level of detail used in the log.
+
+---
+
+## Decision 012 — 2026-08-13 — Irreversibility Branch: Structure and Content Mapping
+
+**Status:** Active — in progress, paused mid-way through Node 6
+
+**Open thread:** : https://claude.ai/chat/c366b500-ce45-40b4-bed5-020674d4a2f3
+---
+
+### Purpose
+
+The irreversibility branch had grown organically across many sessions into an irregular structure — pages filed by when they were written, not by the logic of the argument. This decision establishes the target structure (built from the argument itself, independent of current placement) and records the mapping of existing content to it, page by page, as completed so far.
+
+---
+
+### The argument's spine
+
+Five/six logical moves, established before content-mapping began:
+
+1. **Diagnosis** — feminism fails for structural reasons (fragmentation, reset problem, epistemic invisibility, backlash), not effort or conviction failures.
+2. **Framework** — control theory names why: a system without a controller has no feedback loop, no retention, no correction mechanism.
+3. **Pivot** — the diagnosis maps precisely onto CT's failure modes; a controller is shown to resolve them.
+4. **Requirements** — what any controller for feminism must be capable of, derived (not asserted) from the CT requirements plus the actual feminist landscape (autonomous, fragmented, locally-scoped actors who cannot cede local control).
+5. **Build** — the platform (feminist architecture) as one derived component.
+6. **Sustaining** — the social movement (movement engine) as the second derived component, co-equal with the platform, not downstream of it.
+
+### Content-type distinction established
+
+Three levels apply within the design portion of the argument (nodes 4–6):
+
+- **Requirements** — what the system must be capable of, and why. Technology-agnostic, derived from the problem.
+- **Specifications** — how those requirements are interpreted into design decisions specific to fommes. Still abstract, but no longer generic.
+- **Build** — the concrete instantiation: actual components, features, platform structure.
+
+Requirements precede specs precede build. A build with no traceable requirement is arbitrary; a requirement with no eventual spec was never real.
+
+---
+
+### Target tree — nodes 1 through 7
+
+| Node | Name | Status |
+|---|---|---|
+| — | Hub (irreversibility landing) | Not yet drafted |
+| 1 | Why feminism stalls (diagnosis) | Structure locked, content mapped, two symptoms unwritten |
+| 2 | Control theory (framework) | Structure locked, content mapped, integration pending |
+| 3 | Closing the gap (pivot: problems + solution mapped onto CT) | Structure locked (3.1 problems / 3.2 solution, mirrored), content mapped, one placement question open (310) |
+| 4 | What the controller must be (requirements: platform + movement, derived) | Structure locked (5 sub-nodes), content thin/vague, flagged for sharpening once Node 5/6 specs exist |
+| 5 | The feminist architecture (platform specs) | Not yet started — almost no existing content |
+| 6 | The movement engine (movement specs) | In progress — content pulled, sorting into requirements/specs/build in progress, paused |
+| 7 | Governance as continuity | Confirmed empty — no source content exists anywhere in the export |
+
+**Parked, not in the 1–7 sequence:** Node "initial fortune" (290 + children 324, 326, 328, 330) — the axioms/quantification-of-damage cluster. Conceptually this is "current assets" as a mirror to Node 1's "current problems," but formalizing it as its own node is deliberately deferred. Stays at branch root for now.
+
+---
+
+### Node 1 — locked detail
+
+Landing page: two parts — scope-framing (why a structural lens), then overview (syndrome logic, map of symptoms, non-independence of symptoms).
+
+Child pages, one per symptom:
+- **Fragmentation** (source: 350) — ready, needs one added line distinguishing fragmentation-as-isolation from healthy internal plurality/disagreement (see below).
+- **Hidden bias** (source: 218, to be written; note — do NOT merge with "stability," these are the same symptom under CT vocabulary, hidden bias is the plain-language name to use)
+- **Backlash** (source: 219 canonical + 320) — robustness/resistance symptom, narrative-gravity mechanism.
+- **Lack of resources** (source: 221, empty) — **open question, unresolved**: possibly a fourth distinct symptom, possibly a restatement of fragmentation.
+
+Relocated out of Node 1: intersectionality / internal-divisions content (from 215 and 275) moves to the parked "initial fortune" node, reframed as a strength (healthy plurality/critique), not a structural failure — this was a mislabeling in the original draft (215) that conflated disagreement with isolation.
+
+Retired/absorbed: 287 (inventory) absorbed into the landing-page overview, not a standalone page. 215 (biased state) superseded by 287 for landing-page content; salvage only unique items (economic dependency, political representation gaps, global variation) if wanted later.
+
+---
+
+### Node 2 — locked detail
+
+- **316 (Control Theory)** — primary, live, stays as-is, to be expanded.
+- **346 (Organizational Theory), 348 (Systems Theory)** — supporting concept pages, unchanged.
+- **406's draft dissolves entirely**, redistributed four ways:
+  - Loop-convergence explanation ("why looping closes the gap") → integrated into or as a child of 316.
+  - Four-requirement breakdown (reference signal, sensor, comparator, actuator) → merge into 316's six-element table after a diff check (needs to happen — not yet done).
+  - Three/four-layer model (idea → requirements → specifications → build) → new child page of 316, general structural-flow concept.
+  - Scaling/responsiveness conditions (capacity, legibility, tunability) → **relocated to Node 4**, since these are controller-design-for-a-social-system content, not generic CT. Node 2 instead names "responsiveness" as an abstract property only, unpacked concretely later in Node 4.
+
+---
+
+### Node 3 — locked detail
+
+Landing page: states the mapping exercise — feminism's problems and the CT-derived solution, shown to correspond precisely.
+
+**3.1 — Problems** (mirrors 3.2): landing page (syndrome/compounding logic, sourced from 397 + 287's inventory note) + four child pages, one per break (fragmentation, hidden bias, reset, backlash), each showing the CT mapping specifically — not re-explaining the problem (that's Node 1) or the framework (Node 2), but making the correspondence explicit.
+
+**3.2 — Solution** (mirrors 3.1): landing page (the controller as root fix — one root failure, one root fix — sourced from 397 section 5) + four child pages, how a controller addresses each break specifically.
+
+Canonical sources: **397** (Feminism in a Control Theory Lens) canonical over 318 — same article, 397 wins on ID rule despite 318 being the live/polished copy; content diff needed before deleting 318 to ensure no live-only polish (working links, diagram refs) is lost. **219** (fragility) canonical over 283 (robustness) — same content, same diff-before-delete caution applies.
+
+285 (stability) — folds in as the hidden-bias/stability child page content, not a separate special-case page (resolved — earlier suggestion to keep it standalone was wrong and corrected).
+
+280 (fixing the controller) — largely superseded by 397/310, retire after confirming no unique content is lost.
+
+**Open/unresolved:** placement of **310** (fommes and the controller) — likely the closing piece of 3.2, bridging into Node 4, but whether it's a separate page or folds into the 3.2 solution landing page as a closing section is undecided, deferred until Node 3 is actually drafted.
+
+---
+
+### Node 4 — locked structure, content still thin
+
+Landing page: full derivation, compressed — CT controller requirements + the actual feminist landscape (autonomous, fragmented, locally-scoped, cannot cede local control) together rule out a conventional centralised organisation and derive the two-component form.
+
+Sub-nodes:
+- **4.1** — CT controller requirements (abstract, technology-agnostic, from Node 2+3)
+- **4.2** — The feminist landscape (the reality constraint)
+- **4.3** — Why a platform (engine derivation)
+- **4.4** — Why a social movement (fuel derivation)
+- **4.5** — Requirements for each component (the five-layer model from 408 — blueprint, build, operating conditions, population conditions, actuator conditions — arrived at as the *conclusion* of the derivation, not the opening premise as originally drafted in 408)
+
+**Open/unresolved, explicitly flagged as unsatisfying in current form:** the requirements in 4.5 remain too vague to be useful as stated. Resolution deferred until Node 5 and Node 6 specs are drafted — a requirement should be sharpened by what specifically satisfies it; if a requirement can't be traced to a concrete spec, it likely wasn't precise enough as a requirement.
+
+**Key correction made during this session:** 408's five-layer model was originally going to be used as Node 4's opening content. This was identified as a structural error — it stated the conclusion (platform + movement, and their sub-layers) without deriving it from the CT requirements and the feminist landscape first. The derivation was reconstructed and now precedes the five-layer model rather than being replaced by it.
+
+---
+
+### Node 5 — not started
+
+No content mapping done yet. Only 229 (it tools) exists, empty. Confirmed as the largest content gap in the branch.
+
+---
+
+### Node 6 — in progress, paused here
+
+Source pages identified and pulled:
+
+**402 (community)** — growth-stages argument (offer → cohort → visible proof → scale), what the platform actively does at each stage, leadership-emergence argument (leaders grow from actuators, not imported).
+
+**404 (community design)** — three distinct sections:
+1. Four conditions for a lasting social movement (controller serves visibly; common cause holds across divergent action; movement remembers even when people change — continuity is structural; leaders grow from the ground up)
+2. The population problem (purpose legible before participation; roles visible and enterable; entry gradual, proportionate to trust)
+3. The actuator problem (gap visible to them; their action produces legible feedback; their role has real scope)
+
+**Working hypothesis, not yet confirmed:** these four layers of 402/404 sort as — (1) the four conditions = requirements; (2) population problem = specs; (3) actuator problem = specs; (4) 402's growth-stages = build logic (the sequence the platform actively executes). This sort was proposed and the conversation paused before confirmation.
+
+---
+
+### Dependencies
+
+- D-006 — organism definition (two-layer model): Node 4's platform/movement derivation arrives at this same conclusion independently, from the argument rather than asserting it — worth cross-checking for consistency once Node 4 is drafted.
+- D-007 — architecture vs. movement engine content mapping: largely superseded by this more granular derivation; D-007 should be revisited once Nodes 4–6 are finalized to confirm it still holds or needs updating.
+- D-008 — Term Validation Protocol: relevant if/when "controller," "actuator," or other CT-borrowed terms need formal validation before wider site use.
+
+### Related items
+
+- This chat — current, contains the full page-by-page content mapping reasoning not reproduced in full here
+- Prior Feminism-in-CT-lens research chat: https://claude.ai/chat/cb16a09e-f7c4-4633-86c5-17f6326f35b9
+- Narrative gravity / robustness research chat: https://claude.ai/chat/cb6ac24f-7b25-4f60-bbd9-78affd0fd0c3
+- Coordination/fragmentation limits chat: https://claude.ai/chat/90dd347b-34a1-4e5a-9c5d-ea94d3e35ddf
+
+
+## Decision 013 — 2026-08-13 — Reverse-Engineered Requirements: Wagtail/Next.js Tech Stack
+
+**Status:** Active — exploratory, to be developed into a page
+
+**Open thread:** https://claude.ai/chat/adb1f235-c372-4fb1-87eb-103d368f5d79
+
+**Current state**
+
+Exercise run in two passes:
+1. Reverse requirements engineering from the chosen spec (Wagtail + Next.js, decoupled backend/frontend) — reconstructed functional, non-functional, organizational requirements and constraints that make this architecture the right answer, plus the implicit non-requirements it reveals.
+2. Same reconstruction translated into non-technical, capability/outcome language for a content organization audience — governance, editorial control, speed, multi-language reach, cross-team collaboration, reliability, growth headroom, cost/pace — with a suggested one-line answer for "how does it do that" without derailing into architecture.
+
+Not yet placed in the site tree. To become a page once branch is decided — likely candidate: technology/platform rationale page under Manas or an About/Governance branch, or a standalone stakeholder-facing brief.
+
+**Dependencies**
+- Related prior session: tech stack cost/deployment estimation — https://claude.ai/chat/5484274a-6d5d-4947-9146-5efaf8422d87
+- D-006/D-007 (organism, two-layer model) — may inform how "architecture vs movement engine" framing maps onto this tech rationale when drafted
+
+**Related items**
+- This chat: https://claude.ai/chat/adb1f235-c372-4fb1-87eb-103d368f5d79
+
+---
+
+Here is Decision 014.
+
+---
+
+## Decision 014 — 2026-08-13 — Community Formation and Leadership Emergence: Conceptual Foundation
+
+**Status:** Active
+
+**Open thread:** current
+
+---
+
+### What was established
+
+This session built the conceptual foundation for how Fommes forms a community, populates the platform with actuators, and grows leadership from inside. It is the underlying thinking for the Manas/Community branch — the movement engine side of the organism defined in D-006 and D-007.
+
+---
+
+### The framework built
+
+A five-layer framework for any functional system that operates through human force, derived from control theory principles.
+
+| Layer | Plain name | What it means |
+|---|---|---|
+| 1 | The blueprint | What the system needs to do, described as functions |
+| 2 | The build | The real constructed infrastructure that makes those functions operable |
+| 3 | Operating conditions | Room to grow / Built to be handed over / Change the rules without breaking the building |
+| 4 | Population conditions | They know what it's for / There is something specific they can do / The door opens before the commitment is asked |
+| 5 | Actuator conditions | They can see what is broken / They can see that what they did changed something / Their action actually matters |
+
+---
+
+### The Fommes-specific configuration established
+
+The platform instantiates a controller — a collective coordinating body that sits above the local level without directing it. Local agents (activists, organisations) are simultaneously users of what the controller provides, actuators who act on the real system, and the source of future leadership for the controller itself.
+
+Four conditions specific to this structure were identified for it to become a lasting social movement:
+
+| Plain name | What it means |
+|---|---|
+| The controller serves, visibly | Service is structural, not just stated |
+| Every local action is legibly part of the same thing | Common cause holds across divergent methods and terrains |
+| The movement remembers even when the people change | Continuity is held by structure, not persons |
+| Leaders grow from the ground up | Leadership pathway runs from local actuator to collective body |
+
+---
+
+### The community and leadership strategy
+
+Three moves, in sequence:
+
+**Move 1 — Start with the convinced**
+Find and activate a small founding base — people who already carry the cause and are willing to act before the network exists. Their role is not just to participate. It is to make the platform real.
+
+**Move 2 — Show it works**
+Turn the founding base's activity into visible proof. Not a promise that the platform works — evidence that it already does, for people like the next person considering joining.
+
+**Move 3 — Leaders come from the ground**
+The people who act consistently, stay, and develop ownership become the leadership of the collective body. The pathway for this is built into the platform from the start — so the movement outlasts its founders.
+
+---
+
+### The refined strategy statement
+
+> Building this community requires three deliberate moves, executed in sequence.
+>
+> The first is to find and activate a founding base — a small group of people who already carry the cause and are willing to act before the network exists. Their role is not just to participate. It is to make the platform real.
+>
+> The second is to make their activity visible and legible — to turn what the founding base does into evidence that others can read. Not a promise that the platform works. Proof that it already does, for people like them.
+>
+> The third is to grow leadership from inside. The people who act consistently, stay, and develop ownership become the leadership of the collective body. This is not a separate recruitment process. It is a designed pathway — built into how the platform recognises and develops contribution from the start.
+>
+> The movement does not depend on its founders to survive. That is the point.
+
+---
+
+### What this session did not resolve
+
+- The exact site location of this material within Manas/Community is not yet determined — branch structure for Manas not yet mapped
+- The five-layer framework has not yet been reviewed against the existing control theory content (D-002, D-004) to confirm there is no overlap or contradiction
+- The community strategy statement is draft quality — not yet reviewed against D-009 voice and register before publication
+
+---
+
+### Dependencies
+
+- D-006 — Feminist organism definition: the movement engine this session grounds is Layer 2 of the organism
+- D-007 — Architecture vs. Movement Engine mapping: Manas/Community is the designated home for this material
+- D-004 — Article on how Fommes addresses control theory flaws: the controller concept used here derives from that article's framing
+- D-009 — Voice and register: applies to all drafted content before it goes live
+
+### Related items
+
+- D-006: organism definition and two-layer model
+- D-007: content mapping — what lives in Manas vs Irreversibility branch
+- D-004: control theory article — source of the controller concept applied here
+
+
+## Decision 015    — 2026-08-13 — Article-Writing Workflow: Baseline Reference (With and Without AI)
+
+**Status:** Active — reference protocol, use as background for any future article-writing task
+
+**Open thread:** https://claude.ai/chat/4ac09765-1a57-4f4c-8df1-ae9420afdbfe
+
+---
+
+### Purpose
+
+A verified, source-checked baseline of the professional article-writing workflow — established by cross-checking three independent AI-generated outputs against each other and against primary sources (SPJ Code of Ethics, Kovach & Rosenstiel, Poynter) — to use as a starting reference before drafting any article, rather than reconstructing the process from scratch each time.
+
+---
+
+### The baseline workflow (phase order)
+
+1. Idea generation / pitching
+2. Research / background gathering
+3. Source identification and outreach
+4. Reporting / interviewing / verification-in-the-field
+5. Focus / angle development
+6. Structuring / outlining
+7. Drafting
+8. Self-revision
+9. Editorial review / line editing
+10. Fact-checking / verification (pre-publication)
+11. Copyediting / style editing
+12. Legal / standards review *(conditional — high-risk or investigative content only)*
+13. Headline / packaging
+14. Final sign-off and publication
+15. Post-publication correction / updates
+
+**Confidence:** High on the existence and order of phases 1–4, 6–8, 13–15. Medium on exact granularity of 5, 9, 11, 12 (real, but no single canonical source enumerates their sub-steps — see full thread for per-phase reference audit).
+
+---
+
+### Verified sourcing (checkable, not just attributed)
+
+- SPJ Code of Ethics (2014), p.1 lines 15–16, 20, 22–23; p.4 line 87 — governs source use, verification, corrections. https://www.spj.org/wp-content/uploads/2024/08/spj-code-of-ethics-draft-final-2014sep6.pdf
+- Kovach & Rosenstiel, *The Elements of Journalism* — "discipline of verification" (transparency, humility, originality) — restated at https://www.tomrosenstiel.com/essential/journalism-as-a-discipline-of-verification/ (book page number not independently confirmed by me — check 3rd ed. directly if quoting).
+- Chip Scanlan, "The Hourglass," Poynter, June 18, 2003 — structuring/hourglass form. https://www.poynter.org/reporting-editing/2003/the-hourglass-serving-the-news-serving-the-reader/
+- MIT Writing and Communication Center — general prewriting/drafting/revising/editing model underlying phases 7–8. https://www.montclair.edu/center-for-writing-excellence/digitaldashboard/resources-for-writers/the-writing-process/
+
+---
+
+### Without AI — how the workflow runs
+
+Each phase executed manually by the reporter/editor as described above; verification (phases 3, 4, 10) requires direct contact with primary sources or original documents — this cannot be delegated.
+
+### With AI — where it fits and where it doesn't
+
+| Phase | AI-assist appropriate? | Note |
+|---|---|---|
+| 1–2 Idea, research | Yes — compiling background, prior coverage | Human still checks currency/accuracy of AI-surfaced material |
+| 3–4 Source ID, reporting | **No** | Verification against a live, primary, or original source cannot be AI-substituted — this is the phase D-008's Term Validation Protocol and the SPJ "use original sources" clause both bear on |
+| 5–6 Focus, structuring | Yes | AI can propose angle/structure options for human selection |
+| 7 Drafting | Yes, with D-009 (Voice and Writing Register) applied as the style constraint | |
+| 8–9 Revision, editorial review | Yes, as a first pass | Human editorial judgment (fairness, gaps, legal risk) remains final |
+| 10 Fact-checking | **AI-assisted, not AI-replaced** | AI can flag claims needing verification; cannot itself verify against primary sources |
+| 11 Copyediting | Yes | |
+| 12 Legal/standards | **No** | |
+| 13–15 Headline, sign-off, publication, corrections | Mixed | AI can draft headline options; sign-off and correction judgment stay human |
+
+---
+
+### Dependencies
+
+- D-008 — Term Validation Protocol (applies to any claim/term used in phase 5–6 before it's locked into a draft)
+- D-009 — Voice and Writing Register (governs phase 7 drafting for all Fommes content)
+
+### Related items
+
+- Full workflow research + phase-by-phase source audit: this chat — https://claude.ai/chat/4ac09765-1a57-4f4c-8df1-ae9420afdbfe
