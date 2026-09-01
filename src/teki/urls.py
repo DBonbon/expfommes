@@ -9,6 +9,7 @@ from wagtail import urls as wagtail_urls
 from wagtail.admin import urls as wagtailadmin_urls
 from wagtail.contrib.sitemaps.views import sitemap
 from wagtail.documents import urls as wagtaildocs_urls
+from wagtailautocomplete.urls.admin import urlpatterns as autocomplete_admin_urls
 
 from main.views.error_500 import error_500_view
 from main.views.page_not_found import PageNotFoundView
@@ -60,7 +61,6 @@ def health_check(request):
 
     return HttpResponse("Its alive")
 
-
 urlpatterns += [
     path("wt/sentry-debug/", trigger_error),
     path(settings.ADMIN_URL, admin.site.urls),
@@ -73,6 +73,7 @@ urlpatterns += [
     path("footnotes/", include(footnotes_urls)),
     path("wt/api/auth/", include("customuser.urls")),
     path("wt/accounts/", include("allauth.urls")),
+    path("wt/admin/autocomplete/", include(autocomplete_admin_urls)),
 ]
 
 urlpatterns += i18n_patterns(

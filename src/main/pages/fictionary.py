@@ -10,7 +10,7 @@ from .base import BasePage
 
 
 class FictionaryPage(HeadlessPreviewMixin, BasePage):
-    parent_page_types = ['FictionaryIndexPage']
+    parent_page_types = ['FictionaryIndexPage', 'main.AuthorPage']
     subpage_types = []
 
     body = StreamField(

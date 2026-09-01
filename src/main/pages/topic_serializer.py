@@ -4,6 +4,7 @@ from wagtail.rich_text import expand_db_html
 from .base_serializer import BasePageSerializer
 from . import TopicPage
 from main.snippets.topic_graph import TopicRelationship, INVERSE_RELATIONS, SYMMETRIC_RELATIONS
+from main.serializers import FootnotesSerializerMixin
 
 
 class TopicNodeSerializer(serializers.ModelSerializer):
@@ -55,7 +56,7 @@ class IncomingRelationshipSerializer(serializers.ModelSerializer):
         return None
 
 
-class TopicPageSerializer(BasePageSerializer):
+class TopicPageSerializer(FootnotesSerializerMixin, BasePageSerializer):
     summary = serializers.SerializerMethodField()
     diagram = serializers.SerializerMethodField()
     outgoing = serializers.SerializerMethodField()
@@ -65,7 +66,7 @@ class TopicPageSerializer(BasePageSerializer):
         model = TopicPage
         fields = [
             'summary', 'body',
-            'diagram', 'outgoing', 'incoming',
+            'diagram', 'outgoing', 'incoming', 'footnotes',
         ] + BasePageSerializer.Meta.fields
 
     def get_summary(self, obj):

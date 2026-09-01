@@ -36,7 +36,8 @@ services:
     env_file: ./docker/config/python.env
     environment:
       - PYTHONPATH=/home/app/web
-      - DJANGO_SETTINGS_MODULE=teki.settings.test  # For testing
+      - DJANGO_SETTINGS_MODULE=teki.settings.local  # For testing
+      - PYTHONUNBUFFERED=1
 
   db:
     image: postgis/postgis:12-2.5-alpine

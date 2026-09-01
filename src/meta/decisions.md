@@ -494,3 +494,431 @@ Timeline evidence:
   Action: Any code-level bugfix (as opposed to one-off content edits per D-021, which only touch DB rows and are unaffected by this) must go through: local edit → commit → push → PR → CI → merge → deploy. SSH shell may be used only for quick verification/diagnosis, never as the deployment mechanism for code changes.
 
 ---
+
+---
+
+### D-037 — SEO System: SeoMixin + wagtail_meta_preview
+
+- **Date**: 2026-08-13
+- **Decision**: Confirmed and documented the project's SEO implementation.
+  `BasePage` inherits `SeoMixin` (`main/mixins.py`), which is a **custom
+  mixin** — not the third-party `wagtail-seo` package. It only borrows the
+  admin preview panels (Google/Facebook/Twitter live previews) from
+  `wagtail_meta_preview`, and defines its own fields (`og_title`,
+  `og_description`, `og_image`, `twitter_title`, `twitter_description`,
+  `twitter_image`, `robot_noindex`, `robot_nofollow`, `canonical_link`) and
+  fallback logic on top of core Wagtail's `seo_title` / `search_description`.
+- **Fallback chain**: resolved via `GoogleSettings` / `FacebookSettings` /
+  `TwitterSettings` from `wagtail_meta_preview.utils`, using the library's
+  **default** field-priority settings (no `META_PREVIEW_*` overrides
+  currently set in `base.py`). Chain: Twitter → Facebook → Google → page
+  title, cascading down through blank fields.
+- **API surface**: `SeoSerializer` (`main/serializers.py`) reads the
+  *computed* `seo_*` properties (not the raw fields), and is exposed to the
+  frontend via `BasePageSerializer.get_seo()` as the `seo` key. Verified
+  against the actual installed package source
+  (`wagtail_meta_preview/utils.py`) — `get_image()` already returns an
+  absolute-ready rendition URL string, so the serializer's
+  `f"{root_url}{image}"` concatenation is correct, not a bug.
+- **Admin UX change**: Added custom `help_text=` overrides on the
+  `seo_title` / `search_description` `FieldPanel`s in `SeoMixin.promote_panels`,
+  instructing editors to fill in just those two fields (title < 70 chars, no
+  site name; description 1–2 sentences, < 160 chars) since they seed the
+  entire fallback chain. No migration required — display-only change.
+- **Open / unresolved**:
+  - `seo_og_type` always returns `None` — confirm Next.js frontend defaults
+    this to `"website"` rather than sending nothing.
+  - `seo_twitter_url` (defined on the mixin) is not included in
+    `SeoSerializer` output — confirm intentional (Twitter Cards don't
+    strictly require it).
+  - Known upstream quirk (not this project's bug): `wagtail_meta_preview`'s
+    default `META_PREVIEW_TWITTER_DEFAULT_IMAGE` setting reads the
+    `META_PREVIEW_FACEBOOK_DEFAULT_IMAGE` name. Only relevant if a
+    project-wide fallback image is configured later.
+- **Reference**: Full investigation and admin documentation written up in
+  chat: https://claude.ai/chat/4fc2b484-a96e-464d-9ac0-a91701ac02b1
+
+### D-038 — Rules Registry Redesign: DomainPage Tree Replaces RuleCategory Snippets
+
+- **Date**: 2026-08-20
+- **Status**: ✅ Active (local, migrated and seeded — not yet deployed to production)
+- **Thread**: (this conversation)
+
+**Problem**: The original `RulePage` design classified rules via two flat snippet
+FKs (`RuleCategory`, `RuleSubsection`), with all `RulePage` instances
+(Constitution items, Principles, and Rules alike) living as **direct,
+flat children of one `RuleIndexPage`** (`subpage_types = []` on
+`RulePage`). This meant the Wagtail admin page-tree/explorer showed every
+single rule as a flat sibling list under "Registry" — unworkable for
+content editors past a handful of entries, and structurally opposite of
+how any CMS content tree is expected to browse.
+
+**Decision**: Replaced the flat snippet-classification model with a
+generic, self-nesting `DomainPage` model that forms a real, multi-level
+Wagtail page tree. Classification is now expressed by **where a Rule
+sits in the tree**, not by a field.
+
+**New tree shape**:
+```
+Registry (RuleIndexPage)
+ ├── Constitution (DomainPage, is_folder=True)
+ │     ├── Article 1 (RulePage, tier=0)
+ │     └── ...
+ ├── Principles (DomainPage, is_folder=True)
+ │     ├── Membership — Core Principle (RulePage, tier=1, legal_ref → Article X)
+ │     └── ...
+ ├── Membership (DomainPage, is_folder=False, legal_ref → [Principle])
+ │     ├── Admission & Eligibility (DomainPage, legal_ref → [Principle])
+ │     │     └── [RulePage, tier=2/3, legal_ref optional]
+ │     └── ...
+ └── ... (6 more top-level Domains)
+```
+
+**Model changes**:
+
+1. **`RuleCategory` and `RuleSubsection` snippets deleted entirely.**
+   Replaced by `DomainPage` (new file, `main/pages/rules/domain.py`) —
+   a `BasePage` subclass, self-nesting (`subpage_types = ["main.DomainPage", "main.RulePage"]`,
+   `parent_page_types = ["main.RuleIndexPage", "main.DomainPage"]`).
+
+2. **`DomainPage` fields**: `subtitle`, `is_folder` (BooleanField — marks
+   pure organizational containers like "Constitution"/"Principles" folders,
+   exempt from the grounding requirement below), `show_in_frontend`
+   (BooleanField — admin-only organisation vs. public-rendered), and
+   `legal_ref` (ManyToManyField → `RulePage`, `limit_choices_to={"tier": 1}`).
+   `clean()` requires `legal_ref` to be non-empty **unless** `is_folder=True`.
+
+3. **`RulePage` relationship fields collapsed into one generic M2M.**
+   Previously three separate fields (`principle_refs` M2M limited to
+   tier=1, `legal_ref` FK limited to tier=3, `constitution_ref` FK
+   limited to tier=0 — the last of these was added and then superseded
+   within this same redesign). All three replaced by a single:
+   ```python
+   legal_ref = models.ManyToManyField(
+       "self", symmetrical=False, blank=True, related_name="grounds_norms",
+   )
+   ```
+   No tier restriction on the target — a Tier 1 Principle can point at a
+   Constitution item *or* another Principle; a Rule can optionally point
+   at anything. Required only for Tier 1 on publish (`clean()`); optional
+   at every other tier, since a Rule's grounding is normally satisfied by
+   its Domain ancestor's own `legal_ref`, not by a field on the Rule
+   itself.
+
+4. **`RulePage.category` field removed** (was: FK to `RuleCategory`).
+   Classification is now purely positional — see `domain_path` in the
+   serializer, below.
+
+5. **Content field consolidation**: `summary_short` (CharField) removed
+   — was a near-duplicate of `body_what`. `body_what` renamed to
+   `content` (`RenameField` migration). `body_why`/`body_how` unchanged
+   as fields, but relabelled in the admin: "Why (Rationale)" — *"answers
+   what purpose does this rule serve"* — and "How (Application)" —
+   *"answers what does this look like in practice"*.
+
+6. **`display_order`** (PositiveIntegerField, default `10`) retained
+   unchanged — gap-based sibling ordering (10, 20, 30…) for citation
+   numbering, independent of page-tree browsing order. No combined
+   citation-number method (e.g. `1.2.4`) has been written yet; this
+   would need to walk `get_ancestors()` for `DomainPage` instances plus
+   this field — deferred, not yet requested.
+
+7. **`RulePage.parent_page_types`** changed from `["main.RuleIndexPage"]`
+   to `["main.RuleIndexPage", "main.DomainPage"]` — a Rule may sit
+   directly under Registry (Constitution/Principles folders) or nested
+   under a Domain.
+
+**Admin UX — `wagtail-autocomplete` added**: The Wagtail tree-based page
+chooser was unworkable for `legal_ref` (opens at the site root, requires
+manual navigation through ~5 levels for every selection). Replaced with
+`AutocompletePanel` (package: `wagtail-autocomplete`) — type-ahead search
+by title instead of tree browsing. Registered via
+`wagtailautocomplete.urls.admin` in `teki/urls.py`. Not yet filtered by
+tier (e.g. `legal_ref` on a Tier 1 page will show all `RulePage`
+instances, not just Tier 0/1) — a tier-scoped `AutocompleteView` subclass
+would close this gap, not yet built.
+
+**Serializer changes** (`rule_serializer.py`): `get_category`/
+`get_subsection`/`get_principle_refs`/`get_constitution_ref`/
+`get_number_label` all removed. Replaced by `get_domain_path()`, which
+walks `page.get_ancestors().type(DomainPage)` and returns an ordered,
+root-first breadcrumb (`[{id, title, url}, ...]`) — this is the frontend's
+replacement for the old category/subsection grouping. `get_legal_ref()`
+now returns a list (was: single object or null), matching the M2M change.
+`get_footnotes()` updated to scan `content` instead of `body_what`.
+
+**Migration path**: No production data existed at time of this change
+(confirmed empty `RulePage`/`RuleCategory`/`RuleSubsection` tables) — all
+schema changes applied as a clean migration sequence with no data
+migration required. A `fixtree` run was needed mid-process after a
+queryset `.delete()` on `RuleIndexPage` left the parent page's `numchild`
+out of sync with actual child rows (treebeard bookkeeping issue, not a
+schema issue) — `python manage.py fixtree` resolved it; worth remembering
+if `add_child()` on an existing parent throws
+`AttributeError: 'NoneType' object has no attribute '_inc_path'` in future.
+
+**Explicitly deferred / open**:
+- Tier-filtered `AutocompleteView` for `legal_ref` (currently shows all tiers)
+- Combined citation-number method (`1.2.4`-style) — `display_order` alone
+  doesn't compute this yet
+- `RuleIndexPageSerializer.get_categories()` — the old category-grouping
+  serializer method on `RuleIndexPage` is now dead code (referenced
+  `RuleCategory`, which no longer exists) and needs either removal or a
+  full rewrite to walk the new `DomainPage` tree via `get_children()`
+  recursively. **Not yet fixed — will currently error if called.**
+- `DomainPage` has a `serializer_class` pointing at
+  `domain_serializer.DomainPageSerializer`, a minimal serializer exposing
+  only `subtitle`/`is_folder`/`show_in_frontend` — no domain-specific
+  rollup (e.g. "all rules beneath me") has been added to it yet.
+
+**Rationale**: The flat model was chosen initially to minimize rebuild
+risk against already-working code (see prior exploration in this thread).
+In practice, flat-under-one-container proved unworkable in the Wagtail
+admin the moment real content was seeded — confirmed directly by testing
+with real domain/subdomain content (7 domains, 21 subdomains, several
+dozen rules expected at maturity). The tree-based redesign trades a
+larger one-time migration for an admin experience that scales the way
+Wagtail's explorer is designed to be browsed, and additionally lets
+grounding (`legal_ref`) be decoupled from nesting — a Domain's tree
+position is purely organizational, while its legal justification is an
+explicit, auditable field, at every level, independently settable.
+
+---
+do you find any chat in this project where we reducted an article about opistemologic-legitmacy and on legitimacy?
+*Last updated: 2026-08-20*
+
+---
+
+### D-039 — DecisionPage / DecisionIndexPage / GovUnitPage / GovUnitIndexPage Built
+
+- **Date**: 2026-08-26
+- **Status**: 🔄 Partial — core build complete, several fields/mechanisms still open (see below)
+- **Thread**: (this conversation)
+
+**What was built:**
+
+1. Four new page types under `main/pages/gov/` — consolidated from two earlier
+   working names (`rules/` → `gov/` for Decision*, `orgs/` → `gov/` for GovUnit*;
+   both now co-located in one directory, no separate Django app):
+   - `DecisionPage` / `DecisionPageSerializer`
+   - `DecisionIndexPage` / `DecisionIndexPageSerializer`
+   - `GovUnitPage` / `GovUnitPageSerializer`
+   - `GovUnitIndexPage` / `GovUnitIndexPageSerializer`
+
+2. `GovUnitPage.code` — stable, unique identifier (e.g. `MANAS`, `BOARD`, `DOC`),
+   distinct from the editable page title. Intended as the issuing-body component
+   of decision reference numbers (see open items).
+
+3. `DecisionPage` fielded out per spec:
+   - **Identity**: `decision_type`, `issuing_body` (FK → `GovUnitPage`),
+     `decision_date`, `summary_short`, `public_summary`
+   - **Decision content**: `decision_text`, `reasons`, `alternatives_considered`,
+     `objections_or_conflicts` (all `RichTextField`)
+   - **Decision process**: `decision_method`, `process_note`, `source_url`,
+     `attachments` (M2M → `CustomDocument`)
+   - **Authority/rule relationships**: `authority_refs` (M2M → `RulePage`);
+     `affected_rules` via new `DecisionRuleRelationship` through-model
+   - **Institutional status**: `status`, `effective_date` (auto-filled from
+     `decision_date` in `clean()` if blank), `expiry_date`, `superseded_by`/
+     `revoked_by` (self-FK, conditionally required by `status` via `clean()`,
+     same pattern as `DomainPage.clean()` in D-038), `status_note`
+   - **Implementation**: `implementation_status`, `implementation_note`,
+     `implementation_due_date`, `implementation_completed_date`
+
+4. `DecisionRuleRelationship` (new, `main/snippets/decision_rule_relationship.py`)
+   — typed through-model (`decision`, `rule`, `relationship_type`: adopts/
+   approves/amends/repeals, `note`), structurally following the
+   `TopicRelationship`/`topic_graph.py` pattern rather than a new shape.
+
+5. `issuing_body`, `authority_refs`, and `superseded_by`/`revoked_by` all use
+   `wagtail-autocomplete`'s `AutocompletePanel`, following the D-038 precedent
+   for `legal_ref`. Confirmed against the installed package's changelog that
+   `is_single` was deprecated and later removed as a breaking change —
+   `AutocompletePanel` now derives single-vs-multiple from the field type
+   automatically; only `target_model` is passed.
+
+6. Tree placement set: `DecisionPage` under `DecisionIndexPage`; `GovUnitPage`
+   under `GovUnitIndexPage`. Both pairs are flat (index → leaf), not
+   recursive/nested — provisional, see open items.
+
+7. `GovUnitPageSerializer` exposes `decisions`: each unit's own decisions,
+   filtered by the `issuing_body` FK (`obj.decisions.live().order_by(...)`) —
+   independent of tree structure, unaffected by how the nesting question
+   below eventually resolves.
+
+**Naming note**: an early file-naming typo (`gov_uni_*.py` instead of
+`gov_unit_*.py`, plus a matching typo in one import statement) caused two
+`ModuleNotFoundError` failures at `makemigrations`. Fixed via manual rename +
+a scripted regex correction (`gov_uni(?!t)` → `gov_unit`, negative-lookahead
+to avoid corrupting already-correct occurrences). Resolved; migrations clean.
+
+**Migration status**: Applied cleanly — both tables were empty at migration
+time, so the several new required/non-nullable fields triggered no
+default-value prompts.
+
+**Explicitly deferred / open:**
+
+- `reference_number` — format decided (`ISSUER-DEC-YEAR-NUMBER`, e.g.
+  `MANAS-DEC-2026-0001`, reading `issuing_body.code` dynamically), generated
+  on publish, never reused. **Not yet implemented.** Counter mechanism
+  undecided: dedicated per-`(issuing_body, year)` counter row vs. simple
+  `max(sequence)+1` — cancellation being revoke-not-delete lowers the risk of
+  the latter but doesn't code-enforce it against a manual page deletion.
+- `visibility` + `restriction_reason` — not built. `permitted_groups` —
+  target model undecided; Wagtail's existing `PageViewRestriction`
+  (`GROUPS` type, already used in `nextjs/api.py`'s `PageByPathAPIViewSet`,
+  backed by plain `auth.Group`) may make a custom field unnecessary — worth
+  checking before building one.
+- Permission-aware `summary_short`/`public_summary` display logic — depends
+  on the above, not started.
+- `topic_tags` — parked, no model decision made.
+- `DecisionRuleRelationship` has no admin UI wiring (no `InlinePanel`/snippet
+  registration) — precedent for how `TopicRelationship` itself is exposed in
+  the admin wasn't available to confirm the pattern to mirror.
+- `AttachmentSerializer.get_url` assumes standard Wagtail `Document.file.url`
+  on `CustomDocument` — unverified against the actual model.
+- `DecisionIndexPage` — no fields, no filtering/search logic built.
+- `GovUnitPage`'s broader field set from an earlier design session
+  (`unit_type`, `purpose`, `mandate_summary`, `constituting_ref`,
+  `lifecycle_status`, dates) — status unknown, not confirmed either way.
+- Tree structure for `GovUnitPage`/indexes left flat/provisional: a richer
+  design (units nesting their own decision index; a `SectionLandingPage`
+  conditionally nesting the Rules Registry only when under a `GovUnitPage`)
+  was proposed and self-corrected as "not good" mid-discussion — parked for
+  a dedicated design pass.
+- Group-restricted page creation for the `gov` tree — mechanism explained
+  (Wagtail `GroupPagePermission`, tree-location-scoped, natively filters the
+  "add child page" UI by permission) but nothing configured. To be walked
+  through together for one concrete example before generalizing.
+
+**Rationale**: Built every field with no attached open design question in
+one pass, to avoid repeated back-and-forth on settled ground. Every
+field/mechanism with a genuine open question (reference number counter,
+permitted_groups target, topic_tags, visibility logic, tree nesting,
+group permissions) was left out rather than guessed at — consistent with
+not assuming behavior without a clear code indication.
+
+---
+---
+
+### D-040 — Governance Tree Finalized: Registry-Domain Per GovUnit, Self-Nesting Bodies, Decision Nests Under Domain
+
+- **Date**: 2026-08-31
+- **Status**: 🔄 Pending implementation — design settled, file-level fixes applied, two open bugs surfaced during verification (see below)
+- **Thread**: (this conversation)
+- **Resolves**: the "Tree structure for GovUnitPage/indexes left flat/provisional" open item in D-039.
+
+**Final tree shape**:
+
+```
+GovUnit (e.g. "Abuse")
+ └── Registry (DomainPage — structurally the "registry root": is_folder=True, no legal_ref needed)
+      ├── Decisions (DomainPage, is_folder=True)
+      │    ├── Appointments (DomainPage, is_folder=True)
+      │    │    └── [DecisionPage, ...]
+      │    ├── Mandates (DomainPage, is_folder=True)
+      │    │    └── [DecisionPage, ...]
+      │    └── General (DomainPage, is_folder=True)
+      │         └── [DecisionPage, ...]
+      └── Rules (DomainPage, is_folder=True)
+           ├── [optional further sub-domains, legal_ref required if not is_folder]
+           └── [RulePage, ...]
+
+ ├── Mandate1 (GovUnitPage — self-nested; created via a "mandate" Decision above)
+ │    └── Registry (DomainPage)  → same shape, recursively
+ └── Mandate2 (GovUnitPage)
+      └── Registry (DomainPage)  → same shape
+
+RuleIndexPage (site root, max_count=1)
+├── Constitution (DomainPage, is_folder=True, parent=RuleIndexPage — explicit exception,
+│                 supreme/amended by supermajority, not owned by any GovUnit)
+├── Principles (DomainPage, is_folder=True, parent=RuleIndexPage — same exception,
+│                 body ownership deferred, not urgent)
+└── [serializer-only: flat GovUnitPage.objects.live() query — every body,
+     any depth, independent of tree position]
+```
+
+**Key structural decisions**:
+
+1. **`DecisionPage` nests under `DomainPage` only** (`parent_page_types = ["main.DomainPage"]`) — not directly under `GovUnitPage`. Both Decisions and further Domains/Rules organize under a body's own "Registry" Domain, editorially split into sub-domains (Decisions/Rules → Appointments/Mandates/General etc.) — ordinary `DomainPage` self-nesting, no new field or enforcement.
+2. **Payoff of this shape**: "which Decisions relate to this Domain" becomes a plain tree descendant query (`get_descendants().type(RulePage, DecisionPage)`), not a relationship-graph join through `authority_refs`/`affected_rules`.
+3. **`GovUnitPage` is self-nesting** — a body's mandate-type Decision can create a child `GovUnitPage`, which gets its own independent Registry, recursively. `parent_page_types` gains `main.GovUnitPage`; `subpage_types` gains `main.DomainPage`, `main.GovUnitPage`, `main.SectionContentPage`, `main.SectionIndexPage` — drops `main.DecisionPage` as a direct child.
+4. **Registry-root identification is derived, not stored** — no new boolean field. A `DomainPage` is structurally a body's "Registry root" iff its immediate parent is a `GovUnitPage`; ordinary topical sub-domains are always at least one level deeper. Used to gate a `sub_units` serializer field (only populates on that one Domain per body), avoiding state that could drift from actual position.
+5. **Own-body Decision rollup (`GovUnitPage.decisions`) reads the `issuing_body` FK, not tree position** — unaffected by nesting depth or Registry sub-structure.
+6. **Top-level `RuleIndexPage.bodies` (flat, all bodies, any depth) is intentionally different in scope from a Domain's `sub_units`** (one body's immediate child bodies only) — both correct for their respective callers.
+7. **Constitution stays parentless in the body sense, by design** — it's supreme, amended by supermajority vote, not authored by ordinary body decision-making. Principles inherit the same treatment for now; whether they're eventually body-owned (Council, DG, or M2M across several) is explicitly deferred, not urgent.
+
+**File-level fixes applied** (found via full review of `main/pages/gov/`, several weeks' drift from what D-039 documented):
+
+- **Stale `serializer_class` import paths** corrected on `rule.py`, `rule_index.py`, `gov_unit.py`, `gov_unit_index.py` — pre-consolidation `main.pages.rules`/`main.pages.orgs` paths updated to `main.pages.gov`.
+- **`domain_serializer.py` contained a misplaced `DecisionPageSerializer`**, silently shadowing the real (stub) one via import order — moved to `decision_serializer.py`; `domain_serializer.py` rebuilt with actual `DomainPage` rollup logic; `DomainPage.serializer_class` (previously unset) now points at it.
+- **`DecisionIndexPage`/`DecisionIndexPageSerializer` removed entirely** — confirmed dead (no fields, no logic ever built), Decisions no longer parent under an index page at all.
+- **`rule_index_serializer.py`'s `get_categories` removed** — referenced `rule.category`/`subsection_ref`/`summary_short`, none of which exist on `RulePage` post-D-038 (already flagged there as dead, never fixed). Replaced by `get_domains` + `get_bodies`.
+- **`DecisionPage` fields renamed**: `summary_short` → `summary`, `public_summary` → `public_notice`.
+- **`RuleIndexPage.max_count = 1`, `GovUnitIndexPage.max_count = 1`** — both as class-level Wagtail attributes (not nested in `class Meta` — that placement throws `TypeError: 'class Meta' got invalid attribute(s): max_count` on `makemigrations`; corrected).
+- **`RuleIndexPage.parent_page_types` / `GovUnitIndexPage.parent_page_types`** both set to `["main.SectionContentPage", "main.SectionLandingPage"]` — exact placement under Governance not yet decided, both allowed until it is.
+- **`DomainPageSerializer` rebuilt**: direct-children rollup (filterable by `?type=`) plus `sub_units` (registry-root-only, reference-only listing of a body's own child GovUnits).
+- **`GovUnitPageSerializer.decisions` field added** — documented as built in D-039 but actually absent from the real file; now present, reading `issuing_body.decisions.live()`.
+
+**Bugs found during verification, not yet fixed**:
+
+1. **`DomainPage.clean()`'s `legal_ref` requirement surfaces as a raw, unhandled 500** instead of Wagtail's normal inline form error. Reproduced directly via shell: creating a non-folder `DomainPage` with no `legal_ref` throws `ValidationError` from `full_clean()`, uncaught. Suspected (not confirmed) cause: `clean()` calls `self.legal_ref.exists()`, an M2M query, and this may be evaluated at a point in the admin create-flow before the M2M through-rows are committed — worth checking against an edit of an *existing* Domain with `legal_ref` already set, to confirm timing vs. logic as the root cause.
+2. **`GovUnitPage` publish produces a blank page in the browser despite the underlying save succeeding correctly** — reproduced as user-reported, but **not yet reproduced via direct shell** (`add_child` + `save_revision().publish()` completes with zero exception). This means the bug is not in the model/`clean()` layer, unlike bug #1. Root cause not identified — investigation was interrupted before completion. One lead worth checking first, not confirmed: D-028's synchronous revalidation call in `main/signals.py` fires on every publish and could plausibly blank the response post-save without affecting the DB write, matching the observed symptom, but this was never actually checked against this specific case.
+3. **`wagtailautocomplete`'s admin AJAX endpoint is not registered in `urls.py`** — `AutocompletePanel` widgets (e.g. `RulePage.legal_ref`) have no backing search endpoint, so nothing is selectable. Fix identified, not yet applied: add `path("wt/cms/autocomplete/", include(wagtailautocomplete_admin_urls))`, matching the pattern from `wagtailautocomplete.urls.admin`.
+
+**Rationale**: Authorship is expressed by literal page parentage rather than an ad hoc permissions/exclusion layer on `SectionContentPage` (flagged as hard to maintain). The single Registry stays unified by querying across bodies rather than containing them — same "tree position ≠ what gets displayed" principle as `SectionIndexPage` (D-027) and `NavigationAPIViewSet`.
+
+**Explicitly still open**:
+- Bugs #1–#3 above.
+- Whether Principles are authored by a specific body or stay body-agnostic — deferred by choice.
+- `registry_items`/`get_domains` pagination — confirmed additive, not structural, deliberately parked.
+- `SectionContentPage`/`SectionIndexPage` need `main.GovUnitPage` added to their own `parent_page_types` — files not available in this session to edit.
+- Consistency between a Decision's tree ancestry and its `issuing_body` FK is not enforced — nothing guarantees they refer to the same body.
+- All prior D-039 open items untouched: `reference_number` generation, `permitted_groups`, `DecisionRuleRelationship` admin wiring, group-restricted page creation for the `gov` tree, `GovUnitPage`'s broader deferred field set.
+
+---
+
+### D-041 — Docker Local Dev Silent Logging Traced to `DJANGO_SETTINGS_MODULE=teki.settings.test`
+
+**Date**: 2026-08-31
+**Status**: ✅ Resolved
+
+**Finding**: The `python` service in `docker-compose.yml` had `DJANGO_SETTINGS_MODULE=teki.settings.test` (comment: `# For testing`). `teki/settings/test.py` explicitly disables all logging — `logging.disable(logging.CRITICAL)` plus `LOGGING: Dict[str, Any] = {}` — which silences Django's request logger that `runserver` normally prints through. Independently, `web` (nginx) has `access_log off;` in `nginx.conf.template`. Both containers therefore appeared silent simultaneously, making it look like a single Docker-level logging bug (buffering, log driver, container recreation) when it was actually two unrelated, service-level causes.
+
+**Decision**: Local dev `python` service must run under `teki.settings.local`, not `.test`. Changed in `docker-compose.yml`:
+```yaml
+- DJANGO_SETTINGS_MODULE=teki.settings.local
+```
+
+**Rationale**: `.test` is reserved for CI/pytest (`docker-entrypoint.sh`'s `test`/`coverage` cases explicitly pass `--ds=teki.settings.test`). It should never back the interactive `runserver` command.
+
+**Debugging method established** (why this went unsolved for a while): logs from a single service being empty is not sufficient evidence of a Docker logging bug. Before assuming a Docker-layer problem: (1) check whether the request reaches the stack at all by tailing **both** `web` and `python` together, not one in isolation; (2) if both are silent, check the active `DJANGO_SETTINGS_MODULE` and its `LOGGING` / `logging.disable()` config before touching Docker log drivers, buffering flags, or container recreation.
+
+**Open**: audit `docker-compose.yml` / `python.env` for any other service or command still defaulting to `.test` outside CI.
+
+---
+
+### D-042 — `unique=True` on Wagtail Page Fields Breaks Under wagtail_localize Aliasing; Composite Constraint With `locale` Not Possible via MTI
+
+**Date**: 2026-08-31
+**Status**: ✅ Resolved for `GovUnitPage`; pattern documented for reuse
+
+**Finding**: `GovUnitPage.code` had a bare `unique=True` (global, locale-unaware). D-012's wagtail_localize setup auto-creates a translated alias of every new page in each of the 5 configured locales (`after_create_page` → `copy_for_translation` → `create_alias` → `add_child().save()` → `full_clean()`). Each alias carries the same `code` as the original, so the DB-level unique constraint failed the moment the first non-English alias was created — **after** the primary page had already saved and published successfully. The resulting 500 is a genuine exception, not a false log, but it fires on the localization step, making it look like the save itself failed.
+
+**Attempted fix that failed**: `Meta.constraints = [UniqueConstraint(fields=["code", "locale"])]` on the child model → `models.E016`. Cause: Wagtail's `Page` uses multi-table inheritance — `locale` lives on the parent `Page` table, `code` lives on the child table. Django does not support a single UniqueConstraint spanning parent+child MTI tables.
+
+**Decision / reusable pattern**: any Wagtail page field that must be unique *per locale* (not globally) should **not** use `unique=True` and should **not** attempt a `Meta.constraints` UniqueConstraint referencing `locale`. Instead, override `clean()` and check manually, scoped to `locale`, excluding `self.pk`:
+```python
+def clean(self):
+    super().clean()
+    qs = ModelName.objects.filter(code=self.code, locale=self.locale)
+    if self.pk:
+        qs = qs.exclude(pk=self.pk)
+    if qs.exists():
+        raise ValidationError({"code": _("... already exists for this locale.")})
+```
+This works because Wagtail already calls `full_clean()` on every `save()`, including alias creation via treebeard's `add_child()` — the same point that originally raised the bug now applies the correctly-scoped check. No DB constraint needed.
+
+**Rationale**: Flagged as a recurring risk, not a one-off — with 5 locales project-wide (D-012), any future "business key" field (codes, reference numbers, slugs) on a page model will pass initial testing (single locale) and only fail the first time Localize actually creates an alias for it. The bug is dormant until localization runs, not until save.
+
+**Open**: audit other page models for `unique=True` fields that are conceptually per-locale rather than truly global — they'll work silently until their first non-English alias is created.

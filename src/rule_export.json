@@ -1,0 +1,47 @@
+[
+  {
+    "id": 468,
+    "title": "No Harassment",
+    "slug": "no-harassment",
+    "tier": 2,
+    "status": "draft",
+    "summary_short": "Harassment of other users is not permitted.",
+    "body_what": "<p data-block-key=\"8grye\">Harassment includes<footnote id=\"5f69d2d1-45e6-495d-99ed-c0fa67da76b5\">[5f69d2]</footnote>repeated unwanted contact, threats, or targeted insults directed at another user, whether in comments, articles, or private messages.</p>",
+    "body_why": "<p data-block-key=\"uefy7\">A platform where contributors fear retaliation cannot sustain honest, good-faith participation.</p>",
+    "body_how": "<p data-block-key=\"jedsk\">First confirmed instanc<footnote id=\"b78bdbbc-57a0-4d1e-99c8-9a6bad830411\">[b78bdb]</footnote>: formal warning issued and logged. Repeat instances escalate per the sanctions ladder.</p>",
+    "category": "Conduct",
+    "subsection_ref": null,
+    "bindingness": "must",
+    "display_order": 10
+  },
+  {
+    "id": 469,
+    "title": "Plagiarism & Attribution",
+    "slug": "plagiarism-attribution",
+    "tier": 2,
+    "status": "draft",
+    "summary_short": "Published work must be your own or properly attributed.",
+    "body_what": "<p data-block-key=\"oy7td\">Direct reuse of another author's text, data, or structure without clear citation is not permitted, regardless of intent.</p>",
+    "body_why": "<p data-block-key=\"kk10r\">Readers and fellow authors rely on bylines meaning what they say.</p>",
+    "body_how": "<p data-block-key=\"ddgg0\">First confirmed instance: content de-listed, correction notice attached. Repeat: graduated sanctions ladder applies.</p>",
+    "category": "Conduct",
+    "subsection_ref": null,
+    "bindingness": "must",
+    "display_order": 30
+  },
+  {
+    "id": 470,
+    "title": "Fair Attribution & Originality",
+    "slug": "fair-attribution-originality",
+    "tier": 1,
+    "status": "draft",
+    "summary_short": "Readers and authors rely on bylines meaning what they say.",
+    "body_what": "<p data-block-key=\"6f7y6\">Original work and clear attribution are foundational to trust between authors and readers.</p>",
+    "body_why": "<p data-block-key=\"wmrqb\">This principle underlies all Tier 2 rules in the Intellectual Property category.</p>",
+    "body_how": "<p data-block-key=\"5xwie\">Not directly enforced — implemented via linked Tier 2/3 rules.</p>",
+    "category": null,
+    "subsection_ref": null,
+    "bindingness": "",
+    "display_order": 20
+  }
+]

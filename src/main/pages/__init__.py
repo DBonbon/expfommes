@@ -29,4 +29,4 @@ from .project_serializer import *  # NOQA
 
 from .topic import *  # NOQA
 from .topic_serializer import *  # NOQA
-from .rules import *  # NOQA
+from .gov import *  # NOQA
