@@ -1,0 +1,141 @@
+{
+  "topics": [
+    {
+      "id": 316,
+      "title": "Control Theory",
+      "slug": "control-theory",
+      "live": true,
+      "topic_type": "concept",
+      "summary": "<p data-block-key=\"c4ws7\">A framework for understanding how any system closes the distance between what is and what should be.</p>"
+    },
+    {
+      "id": 318,
+      "title": "Feminism in Control Theory Lens",
+      "slug": "feminism-in-control-theory-lens",
+      "live": true,
+      "topic_type": "concept",
+      "summary": "<p data-block-key=\"v8drz\">jus - asdfhjk ghjkl\u00e9 l\u00e9\u00e0\u00e0 kkllo</p>"
+    },
+    {
+      "id": 320,
+      "title": "why feminism is attackable",
+      "slug": "why-feminism-is-attackable",
+      "live": false,
+      "topic_type": "concept",
+      "summary": ""
+    },
+    {
+      "id": 324,
+      "title": "Difficulty to Quantify Discrimination",
+      "slug": "difficulty-to-quantify-discrimination",
+      "live": false,
+      "topic_type": "concept",
+      "summary": "<ul><li data-block-key=\"6z83h\">There is no single quantitative index of \u201csocial damage\u201d or belief embedding.</li><li data-block-key=\"7saer\">There is evidence that discriminatory beliefs accumulate and persist over time.</li><li data-block-key=\"7iptt\">But there is no empirical function that maps exposure duration to a fixed level of impact or to a predictable recovery time.</li><li data-block-key=\"5vknh\">Measuring discrimination in this context means:<br/><b>assessing the depth, persistence, and resistance of beliefs\u2014not their immediate severity or violence.</b></li></ul>"
+    },
+    {
+      "id": 326,
+      "title": "Quantifying Lasting Damage",
+      "slug": "quantifying-lasting-damage",
+      "live": false,
+      "topic_type": "concept",
+      "summary": "<p data-block-key=\"c5zfr\">Lasting damage is not just about how much harm occurs\u2014<br/>it is about how harm <b>changes the system\u2019s ability to resist, absorb, and recover</b>.</p><p data-block-key=\"1e4cq\">If you want, we can now apply this framework to a <b>specific domain</b> (legal harm, psychological damage, infrastructure, financial systems). That\u2019s where it becomes very concrete and even more powerful.</p>"
+    },
+    {
+      "id": 328,
+      "title": "Quantifying the Persistence of Discrimination",
+      "slug": "quantifying-the-persistence-of-discrimination",
+      "live": true,
+      "topic_type": "concept",
+      "summary": ""
+    },
+    {
+      "id": 330,
+      "title": "Quantifying Feminist Breakthrough",
+      "slug": "quantifying-feminist-breakthrough",
+      "live": false,
+      "topic_type": "concept",
+      "summary": ""
+    },
+    {
+      "id": 346,
+      "title": "Organizational Theory",
+      "slug": "organizational-theory",
+      "live": true,
+      "topic_type": "concept",
+      "summary": "<p data-block-key=\"abyv8\">Organizational theory is the academic study of how organizations are structured, coordinated, and managed to achieve goals. It examines formal and informal systems, leadership,  communication, and culture within organizations. The field is central to understanding efficiency, innovation, and adaptation in business, government, and nonprofit settings.</p>"
+    },
+    {
+      "id": 348,
+      "title": "Systems Theory",
+      "slug": "systems-theory",
+      "live": true,
+      "topic_type": "concept",
+      "summary": "<p data-block-key=\"zgkgy\">Systems theory is an interdisciplinary academic field that studies how  parts of a system interact to form complex wholes. It provides  frameworks for analyzing interdependent components in organizational,  social, ecological, or technological contexts. The theory emphasizes  feedback, adaptation, and equilibrium, shaping modern approaches to  management, cybernetics, and complex systems analysis. </p>"
+    },
+    {
+      "id": 350,
+      "title": "Fragmentation",
+      "slug": "fragmentation",
+      "live": true,
+      "topic_type": "concept",
+      "summary": "<p data-block-key=\"j7cuq\">In fragmented ecosystems composed primarily of independent frontline actors \u2014 activists, local organizations, volunteers, small teams, or isolated professionals \u2014 a large portion of collective energy is consumed not by the mission itself, but by the necessity of organizational self-maintenance. </p>"
+    },
+    {
+      "id": 397,
+      "title": "Feminism in a Control Theory Lens",
+      "slug": "feminism-in-a-control-theory-lens",
+      "live": false,
+      "topic_type": "concept",
+      "summary": ""
+    },
+    {
+      "id": 416,
+      "title": "Legitimacy",
+      "slug": "legitimacy",
+      "live": true,
+      "topic_type": "concept",
+      "summary": "<p data-block-key=\"1umhv\"><b>Legitimacy (online) = a trust shortcut that lets claims bypass individual verification.</b><br/>It presents an online 'capital' because it converts into attention, access, immunity from scrutiny \u2014 and, through visibility and followers, into social, political, and economic capital.</p>"
+    },
+    {
+      "id": 418,
+      "title": "Epistemic Legitimacy",
+      "slug": "epistemic-legitimacy",
+      "live": true,
+      "topic_type": "concept",
+      "summary": "<p data-block-key=\"orvm7\">Epistemic legitimacy = the specific claim to trust that rests on how a claim was produced and vetted, not on how visible, credentialed, or widely shared it is. It's the term that still discriminates between sources now that anyone can publish \u2014 because \"allowed to speak\" no longer implies \"worth believing.\"</p>"
+    },
+    {
+      "id": 554,
+      "title": "Constitution",
+      "slug": "constitution",
+      "live": true,
+      "topic_type": "concept",
+      "summary": ""
+    },
+    {
+      "id": 555,
+      "title": "Social Contract",
+      "slug": "social-contract",
+      "live": true,
+      "topic_type": "concept",
+      "summary": ""
+    },
+    {
+      "id": 556,
+      "title": "Principles",
+      "slug": "principles",
+      "live": true,
+      "topic_type": "concept",
+      "summary": ""
+    },
+    {
+      "id": 557,
+      "title": "Stewardship",
+      "slug": "stewardship",
+      "live": true,
+      "topic_type": "concept",
+      "summary": ""
+    }
+  ],
+  "relationships": []
+}

@@ -4,7 +4,7 @@ import { StreamField } from '../../components/Utilities';
 
 const ArticlePage = ({ title, intro, body = [] }) => (
   
-  <PageBody title={title} intro={intro}>
+  <PageBody title={title} intro={intro} variant="article">
     <StreamField streamField={body} />
   </PageBody>
 

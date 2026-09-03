@@ -1,4 +1,4 @@
-./.githooks/deploy-release.sh "gov pages, rules and govunit, with scripts to upload and test data, also, setting clean structure between pages" "gov pages, rules and govunit, with scripts to upload and test data, also, setting clean structure between pages"
+./.githooks/deploy-release.sh "topic graph relations snippet updave " "topic graph relations snippet updave "
 
 and if from the frontend :
     ../.githooks/deploy-release.sh "footnotes comp and css rulss,, paragraph comp and styling for articlepage and sectioncontentpage""" "footnotes comp and css rulss,, paragraph comp and styling for articlepage and sectioncontentpage"""
@@ -46,6 +46,9 @@ DEFAULT_FROM_EMAIL = "contact@fommes.org"
 namecheap password: T4rl
 
 
+scp C:\Users\yrfri\pycharmProjects\fommes\scripts\extract_topic_pages.py render:~/project/src/src/scripts/extract_topic_pages.py
+
+ssh render "cd src/src && python manage.py shell < ../src/scripts/extract_topic_pages.py > /tmp/topic_pages_output.json"
 
 
 The strongest confederation is the one that remove burdon from local actors, not controlling them. 
