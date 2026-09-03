@@ -876,6 +876,16 @@ RuleIndexPage (site root, max_count=1)
 - Consistency between a Decision's tree ancestry and its `issuing_body` FK is not enforced — nothing guarantees they refer to the same body.
 - All prior D-039 open items untouched: `reference_number` generation, `permitted_groups`, `DecisionRuleRelationship` admin wiring, group-restricted page creation for the `gov` tree, `GovUnitPage`'s broader deferred field set.
 
+- **Reviewed 2026-09-01**: Confirmed via direct code review that `DomainPage.clean()`
+  and `RulePage.clean()` each use a single independent gating condition
+  (is_folder / tier respectively) — no combined-condition bug exists; tier=0
+  Rules and is_folder Domains already save without `legal_ref` as designed.
+  Root cause of the 500 remains the suspected M2M-timing issue, still not
+  confirmed. Note: `RulePage.clean()`'s tier==1 branch uses the identical
+  `self.pk and not self.legal_ref.exists()` pattern as DomainPage — if
+  reproducible, likely shares the same root cause and same fix, not a
+  separate bug.
+
 ---
 
 ### D-041 — Docker Local Dev Silent Logging Traced to `DJANGO_SETTINGS_MODULE=teki.settings.test`
@@ -922,3 +932,76 @@ This works because Wagtail already calls `full_clean()` on every `save()`, inclu
 **Rationale**: Flagged as a recurring risk, not a one-off — with 5 locales project-wide (D-012), any future "business key" field (codes, reference numbers, slugs) on a page model will pass initial testing (single locale) and only fail the first time Localize actually creates an alias for it. The bug is dormant until localization runs, not until save.
 
 **Open**: audit other page models for `unique=True` fields that are conceptually per-locale rather than truly global — they'll work silently until their first non-English alias is created.
+
+
+### D-043 — Bulk Page-Creation Pipeline: Split Into Small, Composable Scripts
+
+**Date**: 2026-09-02
+**Status**: ✅ Active — first script confirmed working (50/50 on production)
+
+**Decision**: Scale content loading as a family of small scripts against one JSON contract (`key`/`title`/`page_type`/`parent_id`|`parent_key`/`fields`), not one monolithic script. Planned stages, run in sequence: (1) create tree, (2) link relations (M2M/FK), (3) ensure media/snippets. Each independently dry-run-able.
+
+**Reference implementation**: `governance_branch_run_v0.py` — the "create tree" stage. Confirmed working end-to-end on production (50/50, zero failures). Its ordering/savepoint/publish pattern is the template for stage (1) of any future run.
+
+**Points to consider when building stages (2) and (3)**:
+- M2M fields (e.g. `legal_ref`) aren't handled by stage (1) — target rows may not exist yet in the same run. Needs a relation-linker script that runs after all pages exist.
+- Image/document/snippet references and internal rich-text page links are untested — likely need a "media ensure" script before stage (1), so `fields` can reference them by a stable key.
+- `save_revision().publish()` must sit inside the same per-page try/savepoint as `add_child()` — a `clean()` failure can fire again inside `save_revision()`, not just `add_child()`; if it's outside the savepoint it kills the whole batch (this bit us this session).
+- Whether to keep `manage.py shell < file` or move to a real management command (`manage.py run_pipeline file.json --root-id ID --dry-run`) — worth deciding before stage (2) is built, since the shell-pipe path/paste fragility will otherwise repeat.
+
+
+---
+
+### D-044 — Celery for Async Tasks / Scheduled Jobs — Evaluated, Deferred
+
+**Date**: 2026-09-02
+**Status**: 🔍 Exploring — not implemented, revisit when justified
+
+**Context**: Considered as a more robust replacement for D-028's `threading.Thread` daemon workaround around the synchronous Next.js revalidation webhook call in `main/signals.py`, and as a general mechanism for scheduled/cron-style jobs (e.g. bulk revalidation, report generation), instead of paying separately for Render Cron Jobs.
+
+**What it would add over the current threading approach**:
+- Retries with backoff on the revalidation call (currently: fire-and-forget, no retry, silent failure on thread death).
+- A task queue with visibility/logging instead of an untracked daemon thread.
+- `Celery Beat` for periodic jobs, running inside the existing Django process — avoids Render's separate paid Cron Job service ($1/mo+).
+
+**Cost/complexity findings**:
+- Celery itself (the library) is free and open source — no account, no paid tier.
+- Requires two additional infrastructure pieces: a message broker (Redis) and a long-running worker process. Both need to be added to `docker-compose.yml` locally and provisioned as separate services on Render.
+- Render offers a free Key-Value (Redis-compatible) instance (25MB, non-persistent — acceptable for a broker, queue contents are transient anyway).
+- Render **background worker** pricing was unclear from available sources at review time — most pricing breakdowns show workers starting at $7/month (Starter tier), same as web services; a few sources suggested free-tier workers exist. Not confirmed either way — needs a direct check against Render's pricing page before committing, since this is the one piece that may not be free.
+- No indication Celery or Render's Redis/worker offerings require a credit card just to provision on free tier.
+
+**Estimated effort if implemented** (from this session's discussion, not yet verified against actual files):
+- Local: new `teki/celery.py`, settings additions, converting `signals.py`'s thread call to a `@shared_task`, adding `redis` + `celery worker` services to `docker-compose.yml` — roughly half a day, most of it infra setup rather than code.
+- Production: provisioning the Render Key-Value instance + Background Worker service, wiring env vars (broker URL, existing DB vars) — another 1–2 hours, mostly first-deploy debugging.
+- Beat (scheduled jobs) on top of the above: another hour or two.
+
+**Decision**: Deferred. Not urgent enough to justify the added infra (broker + worker, in both docker-compose and Render) and the likely ~$7/mo cost, versus the current D-028 threading workaround, which works today. Revisit if: (a) the threading approach causes a reproducible failure (lost revalidation, thread death), (b) a genuine need for scheduled/periodic jobs emerges, or (c) traffic/volume grows enough that a paid worker is justified anyway.
+
+**Open**:
+- Confirm Render's actual current background-worker free-tier status (conflicting info as of this session).
+- If/when revisited: get `docker-compose.yml` and `main/signals.py` in front of Claude to draft the actual diffs, rather than the abstract plan above.
+
+
+### D-045 — TopicPage Relationship Sequencing: `topic_key` Field Planned, Pending-Relationship Model Designed But Not Built
+
+- **Date**: 2026-09-02
+- **Status**: 🔍 Exploring — design agreed, nothing implemented yet
+- **Thread**: https://claude.ai/chat/d56e8a4c-3ecc-43e3-80a3-fbd137ca893c
+
+**Context**: `TopicPage`s are created independently of each other and often in sequence; a known relationship (e.g. "A causes B") can exist before both topics do. `TopicRelationship` (see `topic_graph.py`) requires two real FKs, so it cannot express a claim where one side doesn't exist yet.
+
+**Design agreed (not yet built)**:
+1. All topics for a given batch/cluster should be created first, before attempting any relationship linking, wherever practical.
+2. For the general forward-reference case: a separate `PendingTopicRelationship`-style model, keyed by a stable text identifier rather than a FK, to hold relationship claims until both topics exist. A periodic resolver (piggybacking on existing Render cron per D-021/D-044) would promote resolvable pending claims into real `TopicRelationship` rows. **Conceptual only — model not created, resolver not written, admin/script entry point undecided.**
+3. New field planned on `TopicPage`: `topic_key` — `CharField(unique=True)`, auto-suggested from title (Wagtail-slug-style UX) but editable, needed because Wagtail slugs are only unique within a parent, not project-wide, and `TopicPage` can live under multiple different parent types. **Not yet migrated.**
+4. **Immediate next step, in place of building the above right away**: test relationship-creation mechanics using only topics that already exist — user supplies a list of existing `TopicPage`s plus the relationships between them, Claude drafts a script creating the corresponding `TopicRelationship` rows. This does not require `topic_key` yet.
+
+**Parked within this thread** (not urgent, noted for later):
+- `TopicRelationship` admin UX is cumbersome for pages with 6+ relationships — no fix designed.
+- `wagtail-autocomplete` (already installed per D-038) as a likely improvement to the `TopicRelationship` page-picker.
+- Point 2 of the original ask — a cron job to scan article body content for curated trigger terms and auto-insert topic links — not started; explicitly deferred until point 1 (relationships) is settled. Requires a curated per-topic trigger-term list (to avoid over-linking common words) rather than raw string matching.
+
+**Rationale**: Mirrors D-043's own finding for the governance pipeline (M2M/relation linking must be a separate stage from tree creation) — same principle, independently arrived at for `TopicPage`, before D-043 was cross-referenced.
+
+---

@@ -4,6 +4,9 @@ from django.utils.translation import gettext_lazy as _
 
 
 RELATION_TYPES = [
+    ("broader", _("Broader")),
+    ("narrower", _("Narrower")),
+    ("related", _("Related")),
     ("causes",          _("Causes")),
     ("caused_by",       _("Caused by")),
     ("reinforces",      _("Reinforces")),
@@ -41,9 +44,12 @@ RELATION_TYPES = [
     ("models",          _("Models")),
 ]
 
-SYMMETRIC_RELATIONS = {"similar_to", "contrasts_with", "co_occurs_with"}
+SYMMETRIC_RELATIONS = {"similar_to", "contrasts_with", "co_occurs_with", "related",}
 
 INVERSE_RELATIONS = {
+    "broader": "narrower",
+    "narrower": "broader",
+    "related": "related",
     "causes":               "caused_by",
     "caused_by":            "causes",
     "reinforces":           "reinforced_by",
