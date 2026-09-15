@@ -1,3 +1,4 @@
+# src/customdocument/models.py
 from wagtail.documents.models import AbstractDocument, Document
 
 

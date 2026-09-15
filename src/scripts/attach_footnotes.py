@@ -1,3 +1,4 @@
+# src/scripts/attach_footnotes.py
 """
 scripts/attach_footnotes.py
 

@@ -93,6 +93,48 @@ def revalidate_page(sender, instance, **kwargs):
             nav_path = f"/{locale.language_code}/"
             revalidate_path(nextjs_url, secret, nav_path)
 
+def _deactivate_unit_and_descendants(unit, mandate):
+    """
+    Deactivate a GovUnitPage and cascade through all its descendant
+    GovUnitPages (self-nested bodies), since their authority derives
+    from this unit. Each one is marked with the same originating
+    Mandate and republished.
+    """
+    from main.pages.gov.gov_unit import GovUnitPage
+
+    if not unit.is_active:
+        return
+    unit.is_active = False
+    unit.deactivated_by = mandate
+    unit.save_revision().publish()
+
+    for child in unit.get_children().type(GovUnitPage).specific():
+        _deactivate_unit_and_descendants(child, mandate)
+
+
+def deactivate_revoked_mandate_unit(sender, instance, **kwargs):
+    """
+    When a Delegation-type Mandate is marked revoked, deactivate the
+    GovUnitPage it created and cascade through all its descendant
+    GovUnitPages, noting which Mandate caused it, then publish each
+    so the change is visible/audited.
+    """
+    if instance.record_type != "delegation" or instance.status != "revoked":
+        return
+    unit = instance.mandated_units.first()
+    if not unit:
+        return
+    _deactivate_unit_and_descendants(unit, instance)
+
+
 # Connect signals
 page_published.connect(revalidate_page)
+
+def _connect_mandate_signal():
+    from django.apps import apps
+    MandatePage = apps.get_model("main", "MandatePage")
+    page_published.connect(deactivate_revoked_mandate_unit, sender=MandatePage)
+
+_connect_mandate_signal()
+
 page_unpublished.connect(revalidate_page)

@@ -1,3 +1,4 @@
+# src/main/pages/auth/email_verification_serializer.py
 from . import EmailVerificationPage
 from ..base_serializer import BasePageSerializer
 

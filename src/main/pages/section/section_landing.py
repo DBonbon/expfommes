@@ -1,3 +1,4 @@
+# src/main/pages/section/section_landing.py
 from django.utils.translation import gettext_lazy as _
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
@@ -40,7 +41,7 @@ class SectionLandingPage(HeadlessPreviewMixin, BasePage):
         'ProjectPage',
         'ToolPage',
         'TopicPage',
-        'main.RuleIndexPage',
+        'main.PolicyIndexPage',
         'main.GovUnitIndexPage',
     ]
     serializer_class = "main.pages.SectionLandingPageSerializer"

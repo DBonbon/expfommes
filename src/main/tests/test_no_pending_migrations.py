@@ -1,3 +1,4 @@
+# src/main/tests/test_no_pending_migrations.py
 from io import StringIO
 
 from django.core.management import call_command

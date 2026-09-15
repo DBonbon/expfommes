@@ -1,3 +1,4 @@
+# src/fields/fields.py
 # Custom fields for Wagtail API serialization
 # ./fields.py
 from collections import OrderedDict

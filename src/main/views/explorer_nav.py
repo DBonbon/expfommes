@@ -1,3 +1,4 @@
+# src/main/views/explorer_nav.py
 from django.shortcuts import render
 from wagtail.models import Page, GroupPagePermission
 from django.db.models import Q

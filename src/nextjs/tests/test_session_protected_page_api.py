@@ -1,3 +1,4 @@
+# src/nextjs/tests/test_session_protected_page_api.py
 from django.urls import reverse
 from wagtail.models import BaseViewRestriction, Site
 from wagtail.test.utils import WagtailPageTests

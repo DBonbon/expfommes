@@ -1,3 +1,4 @@
+# src/main/pages/directory_serializer.py
 from .base_serializer import BasePageSerializer
 from . import HomePage
 from wagtail.models import Page

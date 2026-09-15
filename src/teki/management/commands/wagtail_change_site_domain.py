@@ -1,3 +1,4 @@
+# src/teki/management/commands/wagtail_change_site_domain.py
 from django.core.management.base import BaseCommand
 from wagtail.models import Site
 

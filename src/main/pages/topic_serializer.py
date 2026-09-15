@@ -1,3 +1,4 @@
+# src/main/pages/topic_serializer.py
 # main/pages/topic_serializer.py
 from rest_framework import serializers
 from wagtail.rich_text import expand_db_html

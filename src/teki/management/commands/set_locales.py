@@ -1,3 +1,4 @@
+# src/teki/management/commands/set_locales.py
 from django.core.management.base import BaseCommand
 from wagtail.models import Locale, Site, Page
 

@@ -1,3 +1,4 @@
+# src/main/pages/article_serializer.py
 from rest_framework import serializers
 from fields.fields import TagField, CategoryField
 from .base_serializer import BasePageSerializer

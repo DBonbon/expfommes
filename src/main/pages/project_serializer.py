@@ -1,3 +1,4 @@
+# src/main/pages/project_serializer.py
 # /src/main/pages/project_serializer.py
 from . import ProjectPage
 from .base_serializer import BasePageSerializer

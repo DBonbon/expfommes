@@ -1,3 +1,4 @@
+# src/scripts/populate_interactive_page.py
 # populate_interactive_page.py
 from wagtail.models import Page
 from main.pages.platform import PlatformPage

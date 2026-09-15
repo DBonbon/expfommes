@@ -1,3 +1,4 @@
+# src/main/pages/fend_app_serializer.py
 from . import FendAppPage
 from .base_serializer import BasePageSerializer
 from rest_framework import serializers

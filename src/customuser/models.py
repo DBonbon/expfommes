@@ -1,3 +1,4 @@
+# src/customuser/models.py
 # main/customuser/models.py
 from django.contrib.auth.models import AbstractUser
 from django.core.validators import RegexValidator

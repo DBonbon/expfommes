@@ -1,3 +1,4 @@
+# src/scripts/import_notes_to_drafts.py
 """
 Standalone production script: import_notes_to_drafts.py
 ========================================================

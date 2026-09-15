@@ -1,3 +1,4 @@
+# src/main/snippets/footer.py
 from django.db import models
 from wagtail.models import TranslatableMixin
 from wagtail.snippets.models import register_snippet

@@ -1,3 +1,4 @@
+# src/main/pages/auth/login_serializer.py
 from . import LoginPage
 from ..base_serializer import BasePageSerializer
 

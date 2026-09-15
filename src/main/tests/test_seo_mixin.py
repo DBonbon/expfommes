@@ -1,3 +1,4 @@
+# src/main/tests/test_seo_mixin.py
 import wagtail_factories
 from django.test.client import RequestFactory
 from wagtail.test.utils import WagtailPageTests

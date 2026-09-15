@@ -1,3 +1,4 @@
+# src/main/pages/base_serializer.py
 from typing import List
 from rest_framework import serializers
 from wagtail import fields

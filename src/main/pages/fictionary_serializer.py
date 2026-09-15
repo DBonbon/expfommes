@@ -1,3 +1,4 @@
+# src/main/pages/fictionary_serializer.py
 from . import FictionaryPage
 from .base_serializer import BasePageSerializer
 from rest_framework import serializers

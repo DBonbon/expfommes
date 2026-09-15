@@ -1,4 +1,4 @@
-# src/main/pages/rules/rule.py
+# src/main/pages/gov/policy.py
 from django.db import models
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
@@ -12,11 +12,15 @@ from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtailautocomplete.edit_handlers import AutocompletePanel
 from main.pages.base import BasePage
 from main.snippets.sanction_rung import SanctionRung
-from main.blocks.rule_blocks import CrossLinkBlock, RuleExampleBlock, PublicCommentPeriodBlock
+from main.blocks.policy_blocks import CrossLinkBlock, RuleExampleBlock, PublicCommentPeriodBlock
 from wagtail_footnotes.blocks import RichTextBlockWithFootnotes
 
 
-TIER_CHOICES = [(0, "0 — Constitutive"), (1, "1 — Principle"), (2, "2 — Rule"), (3, "Rule (Legal Basis)"), (4, "4 — Guideline / Procedure")]
+TIER_CHOICES = [
+    (0, "0 — Constitutive"),
+    (1, "1 — Principle"),
+    (2, "2 — Rule"),
+]
 BINDINGNESS_CHOICES = [("must", "Must"), ("should", "Should"), ("may", "May")]
 APPLIES_TO_CHOICES = [
     ("article", "Article"), ("comment", "Comment"), ("image", "Image"),
@@ -27,11 +31,11 @@ AUDIENCE_SCOPE_CHOICES = [
     ("editors", "Editors"), ("moderators", "Moderators"),
 ]
 STATUS_CHOICES = [
-    ("draft", "Draft"), ("internal_review", "Internal Review"),
-    ("published", "Published"), ("deprecated", "Deprecated"), ("superseded", "Superseded"),
+    ("draft", "Draft"),
+    ("published", "Published"),
+    ("superseded", "Superseded"),
 ]
 REVIEW_CYCLE_CHOICES = [("annual", "Annual"), ("on_trigger", "On Trigger"), ("none", "None")]
-DISCLOSURE_STATE_CHOICES = [("collapsed", "Collapsed"), ("expanded", "Expanded")]
 
 
 def default_applies_to():
@@ -46,12 +50,12 @@ def default_jurisdiction():
     return ["global"]
 
 
-class RuleTag(TaggedItemBase):
-    content_object = ParentalKey("main.RulePage", on_delete=models.CASCADE, related_name="tagged_items")
+class PolicyTag(TaggedItemBase):
+    content_object = ParentalKey("main.PolicyPage", on_delete=models.CASCADE, related_name="tagged_items")
 
 
-class RulePage(HeadlessPreviewMixin, BasePage):
-    parent_page_types = ["main.RuleIndexPage", "main.DomainPage"]
+class PolicyPage(HeadlessPreviewMixin, BasePage):
+    parent_page_types = ["main.PolicyIndexPage", "main.DomainPage"]
     subpage_types = []
 
     # ----------------------------------------
@@ -62,29 +66,35 @@ class RulePage(HeadlessPreviewMixin, BasePage):
         help_text="Gap-based (10, 20, 30...) — determines this rule's citation number among its siblings "
                    "(e.g. the '4' in '1.2.4'). Independent of its position in the page tree/explorer."
     )
-    tier = models.IntegerField(choices=TIER_CHOICES, default=2, help_text="Normative level of this entry")
-    topic_tags = ClusterTaggableManager(through=RuleTag, blank=True)
+    tier = models.IntegerField(
+        choices=TIER_CHOICES, default=2,
+        help_text="Hierarchy level: 0 = Constitutive (highest authority), 1 = Principle, 2 = Rule. "
+                   "0-indexed to match numbering used elsewhere in the system."
+    )
+    topic_tags = ClusterTaggableManager(through=PolicyTag, blank=True)
     bindingness = models.CharField(max_length=10, choices=BINDINGNESS_CHOICES, blank=True, default="must",
-        help_text="How strictly this is enforced. Not applicable for Guidelines/Procedures (tier 4) — leave as default.")
+        help_text="How strictly this is enforced.")
     applies_to = models.JSONField(default=default_applies_to, blank=True,
-        help_text="Content types this rule governs, e.g. articles, comments, images")
+        help_text="Which CONTENT TYPES this rule governs (e.g. articles, comments, images). "
+                   "Distinct from audience_scope, which is about WHO the rule applies to, not what it applies to.")
     audience_scope = models.JSONField(default=default_audience_scope, blank=True,
-        help_text="Which user groups this rule applies to")
+        help_text="Which USER GROUPS this rule applies to (e.g. all users, verified authors, editors). "
+                   "Distinct from applies_to, which is about WHAT CONTENT the rule governs, not who it applies to.")
     jurisdiction = models.JSONField(default=default_jurisdiction, blank=True,
-        help_text="Geographic or organizational scope, if limited")
+        help_text="Geographic or organizational scope, if this rule is limited to one region or "
+                   "sub-community. On a single online platform this is rarely needed — leave as "
+                   "default ('global') unless there's a genuine regional/organizational limitation.")
 
     # ----------------------------------------
     # Relationships
     # ----------------------------------------
     legal_ref = models.ManyToManyField(
         "self", symmetrical=False, blank=True, related_name="grounds_norms",
-        help_text="Norm(s) this derives its authority from. Required for Tier 1 Principles once published. "
-                "For Guidelines/Procedures (tier 4): link the Rule this explains if it's a Procedure, "
-                "or leave blank if it's general advisory content (Guideline)."
+        help_text="Norm(s) this derives its authority from. Required for Tier 1 Principles once published."
     )
     cross_links = StreamField([("cross_link", CrossLinkBlock())], blank=True, use_json_field=True)
     enforcement_ref = models.ForeignKey(
-        SanctionRung, null=True, blank=True, on_delete=models.SET_NULL, related_name="rules",
+        SanctionRung, null=True, blank=True, on_delete=models.SET_NULL, related_name="policies",
         help_text="Default sanction level if this rule is violated"
     )
 
@@ -126,40 +136,34 @@ class RulePage(HeadlessPreviewMixin, BasePage):
         SanctionRung, null=True, blank=True, on_delete=models.SET_NULL, related_name="++",
         help_text="Sanction applied on repeat violations"
     )
-    appealable = models.BooleanField(default=True, help_text="Whether a sanction under this rule can be appealed")
-    auto_detectable = models.BooleanField(default=False, help_text="Whether violations can be flagged automatically")
+    appealable = models.BooleanField(default=True,
+        help_text="If checked, a sanction issued under this rule can be appealed by the sanctioned user. "
+                   "Default (checked) reflects a general presumption of appeal rights.")
+    auto_detectable = models.BooleanField(default=False,
+        help_text="Whether violations of this rule are the kind an automated system could flag on its "
+                   "own (e.g. a content filter), as opposed to requiring human review. Only meaningful "
+                   "once/if automated moderation tooling exists.")
 
     # ----------------------------------------
     # Governance
     # ----------------------------------------
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="draft",
-        help_text="Governance state — affects publish-time validation")
+        help_text="Automatically derived — Draft while unpublished, Published once live, Superseded "
+                   "when Superseded By is set below. Not directly editable.")
     superseded_by = models.ForeignKey(
         "self", null=True, blank=True, on_delete=models.SET_NULL, related_name="supersedes",
-        help_text="If deprecated, the rule that replaces this one"
+        help_text="If this Rule has been replaced, the Rule that replaces it. Setting this "
+                   "automatically marks this Rule's status as Superseded on save."
     )
-    change_reason = models.CharField(max_length=255, blank=True, help_text="Why this version was changed")
     review_cycle = models.CharField(max_length=20, blank=True, choices=REVIEW_CYCLE_CHOICES, default="none",
         help_text="How often this rule should be reviewed")
     next_review_date = models.DateField(null=True, blank=True, help_text="Scheduled next review date")
     public_comment_period = StreamField([("period", PublicCommentPeriodBlock())], blank=True, use_json_field=True)
-    translated_from = models.ForeignKey(
-        "self", null=True, blank=True, on_delete=models.SET_NULL, related_name="translations"
-    )
-
-    # ----------------------------------------
-    # Display
-    # ----------------------------------------
-    default_disclosure_state = models.CharField(
-        max_length=10, blank=True, choices=DISCLOSURE_STATE_CHOICES, default="collapsed",
-        help_text="Whether this rule is shown expanded or collapsed by default in listings"
-    )
 
     objects: PageManager
 
     content_panels = BasePage.content_panels + [
         FieldPanel("display_order"),
-        FieldPanel("default_disclosure_state"),
         FieldPanel("tier", heading=_("Normative Level")),
         FieldPanel("content", heading=_("Content")),
         FieldPanel("body_why", heading=_("Why (Rationale)")),
@@ -178,7 +182,7 @@ class RulePage(HeadlessPreviewMixin, BasePage):
     ]
 
     relationships_panels = [
-        AutocompletePanel("legal_ref", target_model="main.RulePage"),
+        AutocompletePanel("legal_ref", target_model="main.PolicyPage"),
         FieldPanel("cross_links"),
         FieldPanel("enforcement_ref"),
     ]
@@ -192,9 +196,7 @@ class RulePage(HeadlessPreviewMixin, BasePage):
     ]
 
     governance_panels = [
-        FieldPanel("status"),
-        FieldPanel("superseded_by"),
-        FieldPanel("change_reason"),
+        AutocompletePanel("superseded_by", target_model="main.PolicyPage"),
         FieldPanel("review_cycle"),
         FieldPanel("next_review_date"),
         FieldPanel("public_comment_period"),
@@ -208,22 +210,32 @@ class RulePage(HeadlessPreviewMixin, BasePage):
         ("governance_panels", _("Governance")),
     ]
 
-    serializer_class = "main.pages.gov.rule_serializer.RulePageSerializer"
+    serializer_class = "main.pages.gov.policy_serializer.PolicyPageSerializer"
 
     class Meta:
-        verbose_name = _("Rule")
+        verbose_name = _("Policy Page")
+        verbose_name_plural = _("Policy Pages")
 
     def clean(self):
         super().clean()
-        if self.status != "draft" and self.tier == 1:
-            if self.pk and not self.legal_ref.exists():
+        if self.live and self.tier == 1:
+            if not self._state.adding and not self.legal_ref.exists():
                 raise ValidationError({
                     "legal_ref": _("Required once published for Tier 1 principles.")
                 })
 
+    def save(self, *args, **kwargs):
+        if self.superseded_by_id:
+            self.status = "superseded"
+        elif self.live:
+            self.status = "published"
+        else:
+            self.status = "draft"
+        super().save(*args, **kwargs)
 
-class RuleChangelogEntry(models.Model):
-    rule = ParentalKey(RulePage, on_delete=models.CASCADE, related_name="changelog_entries")
+
+class PolicyChangelogEntry(models.Model):
+    policy = ParentalKey(PolicyPage, on_delete=models.CASCADE, related_name="changelog_entries")
     version = models.IntegerField()
     date = models.DateField(auto_now_add=True)
     editor = models.ForeignKey("customuser.User", null=True, on_delete=models.SET_NULL, related_name="+")

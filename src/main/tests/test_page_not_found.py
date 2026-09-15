@@ -1,3 +1,4 @@
+# src/main/tests/test_page_not_found.py
 from django.test import TestCase, override_settings
 # Add this temporarily at the top of test_page_not_found.py
 from django.conf import settings

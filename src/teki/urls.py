@@ -1,3 +1,4 @@
+# src/teki/urls.py
 import typing
 
 from django.conf import settings
@@ -66,6 +67,7 @@ urlpatterns += [
     path(settings.ADMIN_URL, admin.site.urls),
     path("wt/api/nextjs/v1/", api_router.urls),
     path("wt/cms/explorer-nav/", explorer_nav, name='wagtailadmin_explorer_nav'),
+    path("wt/cms/autocomplete/", include(autocomplete_admin_urls)),
     path("wt/cms/", include(wagtailadmin_urls)),
     path("wt/documents/", include(wagtaildocs_urls)),
     path("wt/sitemap.xml", sitemap, name="sitemap"),
@@ -73,7 +75,6 @@ urlpatterns += [
     path("footnotes/", include(footnotes_urls)),
     path("wt/api/auth/", include("customuser.urls")),
     path("wt/accounts/", include("allauth.urls")),
-    path("wt/admin/autocomplete/", include(autocomplete_admin_urls)),
 ]
 
 urlpatterns += i18n_patterns(

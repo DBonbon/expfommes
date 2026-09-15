@@ -1,3 +1,4 @@
+# src/main/factories/_page.py
 from wagtail_factories import PageFactory
 from ..pages.article import ArticlePage
 from ..pages.author import AuthorPage

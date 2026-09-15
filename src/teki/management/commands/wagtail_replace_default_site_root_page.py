@@ -1,3 +1,4 @@
+# src/teki/management/commands/wagtail_replace_default_site_root_page.py
 from django.core.management.base import BaseCommand
 from wagtail.models import Page, Site
 

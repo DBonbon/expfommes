@@ -1,3 +1,4 @@
+# src/main/pages/section/section_index_serializer.py
 from main.pages.section.section_index import SectionIndexPage
 from main.pages.base_serializer import BasePageSerializer
 from wagtail.models import Page

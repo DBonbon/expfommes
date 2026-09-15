@@ -1,3 +1,4 @@
+# src/customimage/models.py
 from django.conf import settings
 from wagtail.images.models import AbstractImage, AbstractRendition, Image
 from django.db import models
