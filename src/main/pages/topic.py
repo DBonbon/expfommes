@@ -1,3 +1,4 @@
+# src/main/pages/topic.py
 # main/pages/topic.py
 from django.utils.translation import gettext_lazy as _
 from wagtail.models import PageManager

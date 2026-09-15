@@ -1,0 +1,32 @@
+{
+  "pages": [
+    {
+      "operation": "create",
+      "ref": "example-topic",
+      "parent_id": 601,
+      "page_type": "TopicPage",
+      "title": "Example Topic",
+      "slug": "example-topic",
+      "topic_type": "concept",
+      "summary": "<p>Short summary.</p>",
+      "body": [
+        {
+          "type": "paragraph",
+          "value": "<h2>What Example Topic Is</h2><p>Example body.</p>"
+        }
+      ]
+    },
+    {
+      "operation": "update",
+      "ref": "existing-topic",
+      "id": 123
+    }
+  ],
+  "relationships": [
+    {
+      "from_ref": "example-topic",
+      "relation_type": "related",
+      "to_ref": "existing-topic"
+    }
+  ]
+}

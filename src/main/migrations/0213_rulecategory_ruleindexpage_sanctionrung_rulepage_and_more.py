@@ -153,7 +153,7 @@ class Migration(migrations.Migration):
                                         (
                                             "rule",
                                             wagtail.blocks.PageChooserBlock(
-                                                page_type=["main.RulePage"]
+                                                page_type=["main.PolicyPage"]
                                             ),
                                         ),
                                         (

@@ -1,3 +1,4 @@
+# src/main/factories/base_page.py
 from wagtail_factories import PageFactory
 
 from ..pages.base import BasePage

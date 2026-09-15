@@ -11,8 +11,7 @@ docker-compose exec python python manage.py makemigrations && docker-compose exe
     docker-compose exec python python manage.py migrate
 
 logs:
-docker-compose logs -f --since 0s python
-rebuilding docker:
+עכrebuilding docker:
 docker-compose build
 docker-compose up -d
 
@@ -69,7 +68,7 @@ add package to requirements, and settings if needed, run a build then af
     logs:
 
     docker-compose logs 
-
+    docker-compose logs -f --tail=0 python
 
 to enter db container shell:
 
@@ -96,7 +95,7 @@ docker-compose exec python python manage.py migrate wagtailusers
 
 docker-compose exec python ./manage.py new_page --name=KnowledgeAbout --dir=knwoledge_section
 
-docker-compose exec python ./manage.py new_page --name=gov_uniPage --dir=gov
+docker-compose exec python ./manage.py new_page --name=Mandate --dir=gov
 
 
 
@@ -125,34 +124,3 @@ remove permission:
 then:
 
     exit()
-
-
-shell:
-docker-compose exec python python manage.py shell
-
-from wagtail_footnotes.models import Footnote
-from main.pages.article import ArticlePage
-from main.article import *
-
-footnote = Footnote.objects.first()
-print(footnote)
-page = ArticlePage.objects.first()
-print(page)
-
-
-https://fommes.onrender.com
-
-curl -o /dev/null -s -w "DNS: %{time_namelookup}s | Connect: %{time_connect}s | TTFB: %{time_starttransfer}s | Total: %{time_total}s\n" https://fommes.onrender.com/api/v2/navigation/
-
-
-
-
-./components/Apps/Quiz/BooleanAnswerOptions.js
-./components/Apps/Quiz/DualScaleAnswerOptions.js
-./components/Apps/Quiz/MultipleChoiceAnswerOptions.js
-./components/Apps/Quiz/Quiz.js
-./components/Apps/Quiz/QuizMeta.js
-./components/Apps/Quiz/QuizNavigation.js
-./components/Apps/Quiz/QuizProgress.js
-./components/Apps/Quiz/QuizQuestion.js
-./components/Apps/Quiz/ScaleAnswerOptions.js

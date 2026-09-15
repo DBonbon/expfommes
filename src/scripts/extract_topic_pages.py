@@ -1,3 +1,4 @@
+# src/scripts/extract_topic_pages.py
 # scripts/extract_topic_pages.py
 #
 # Fetches every TopicPage on the site (draft or published), with its path

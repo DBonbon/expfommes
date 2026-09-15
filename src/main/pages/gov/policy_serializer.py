@@ -1,8 +1,9 @@
+# src/main/pages/gov/policy_serializer.py
 import re
 from rest_framework import serializers
 from main.pages.base_serializer import BasePageSerializer
 from main.serializers import FootnotesSerializerMixin
-from main.pages.gov.rule import RulePage
+from main.pages.gov.policy import PolicyPage
 
 
 BADGE_COLOR_MAP = {"must": "red", "should": "amber", "may": "gray"}
@@ -10,9 +11,32 @@ BADGE_COLOR_MAP = {"must": "red", "should": "amber", "may": "gray"}
 FOOTNOTE_TAG_RE = re.compile(r'<footnote id="([0-9a-f-]{36})">')
 
 
-class RulePageSerializer(FootnotesSerializerMixin, BasePageSerializer):
+def _gov_unit_code(page):
+    """Nearest GovUnitPage ancestor's `code`, or None if this page has no
+    such ancestor (e.g. Constitution/Principles sitting directly under
+    PolicyIndexPage — those stay unprefixed)."""
+    from main.pages.gov.gov_unit import GovUnitPage
+    ancestor = page.get_ancestors().type(GovUnitPage).specific().last()
+    return ancestor.code if ancestor else None
+
+
+def _sibling_rank(page):
+    """1-based rank of `page` among same-type siblings, ordered by
+    display_order (pk as a stable tiebreak for equal values). Both
+    DomainPage and PolicyPage carry display_order, so this works for either."""
+    model_class = type(page)
+    siblings = page.get_siblings(inclusive=True).type(model_class).specific()
+    ordered = sorted(siblings, key=lambda p: (p.display_order, p.pk))
+    for idx, p in enumerate(ordered, start=1):
+        if p.pk == page.pk:
+            return idx
+    return None  # shouldn't happen — page wasn't found among its own siblings
+
+
+class PolicyPageSerializer(FootnotesSerializerMixin, BasePageSerializer):
     tier = serializers.IntegerField()
     domain_path = serializers.SerializerMethodField()
+    reference = serializers.SerializerMethodField()
     topic_tags = serializers.SerializerMethodField()
     bindingness = serializers.CharField()
     badge_color = serializers.SerializerMethodField()
@@ -23,9 +47,10 @@ class RulePageSerializer(FootnotesSerializerMixin, BasePageSerializer):
     status = serializers.CharField()
 
     class Meta(BasePageSerializer.Meta):
-        model = RulePage
+        model = PolicyPage
         fields = BasePageSerializer.Meta.fields + [
-            "tier", "domain_path", "topic_tags", "bindingness", "badge_color",
+            "tier", "domain_path", "reference", "display_order",
+            "topic_tags", "bindingness", "badge_color",
             "applies_to", "audience_scope",
             "content", "body_why", "body_how", "examples",
             "legal_ref", "cross_links", "status",
@@ -37,12 +62,20 @@ class RulePageSerializer(FootnotesSerializerMixin, BasePageSerializer):
         ancestors = page.get_ancestors().type(DomainPage).specific()
         return [{"id": d.id, "title": d.title, "url": d.get_url()} for d in ancestors]
 
+    def get_reference(self, page):
+        from main.pages.gov.domain import DomainPage
+        ancestors = page.get_ancestors().type(DomainPage).specific()
+        numbered_ancestors = [d for d in ancestors if not d.is_constitutional_level]
+        parts = [str(_sibling_rank(d)) for d in numbered_ancestors]
+        parts.append(str(_sibling_rank(page)))
+        chain = ".".join(parts)
+        gov_unit_code = _gov_unit_code(page)
+        return f"{gov_unit_code}-{chain}" if gov_unit_code else chain
+
     def get_topic_tags(self, page):
         return list(page.topic_tags.names())
 
     def get_badge_color(self, page):
-        if page.tier == 4:
-            return "blue"
         return BADGE_COLOR_MAP.get(page.bindingness)
 
     def get_legal_ref(self, page):
@@ -54,7 +87,7 @@ class RulePageSerializer(FootnotesSerializerMixin, BasePageSerializer):
     def get_cross_links(self, page):
         return [
             {
-                "rule": {"id": b.value["rule"].id, "title": b.value["rule"].title, "url": b.value["rule"].get_url()},
+                "policy": {"id": b.value["rule"].id, "title": b.value["rule"].title, "url": b.value["rule"].get_url()},
                 "relation_type": b.value["relation_type"],
             }
             for b in page.cross_links if b.value.get("rule")

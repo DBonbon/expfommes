@@ -1,3 +1,4 @@
+# src/scripts/fix_motivation_icons.py
 # ==== imports ====
 from django.core.serializers.json import DjangoJSONEncoder
 from django.utils.timezone import now

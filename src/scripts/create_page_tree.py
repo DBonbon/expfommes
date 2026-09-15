@@ -1,3 +1,4 @@
+# src/scripts/create_page_tree.py
 """
 Ad-hoc content creation script — Fommes page tree
 Location: src/scripts/content/create_page_tree.py

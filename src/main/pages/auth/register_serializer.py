@@ -1,3 +1,4 @@
+# src/main/pages/auth/register_serializer.py
 from . import RegisterPage
 from ..base_serializer import BasePageSerializer
 

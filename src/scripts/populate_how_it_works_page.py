@@ -1,3 +1,4 @@
+# src/scripts/populate_how_it_works_page.py
 # scripts/populate_how_it_works_page.py
 from wagtail.models import Page
 from main.pages.platform import PlatformPage

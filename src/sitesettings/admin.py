@@ -1,3 +1,4 @@
+# src/sitesettings/admin.py
 from django.contrib import admin
 
 from sitesettings.models import SiteSetting

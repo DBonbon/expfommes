@@ -1,3 +1,4 @@
+# src/teki/management/commands/new_page.py
 import os
 import re
 

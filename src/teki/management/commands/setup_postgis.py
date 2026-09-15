@@ -1,3 +1,4 @@
+# src/teki/management/commands/setup_postgis.py
 # Create this file: src/teki/management/commands/setup_postgis.py
 
 from django.core.management.base import BaseCommand

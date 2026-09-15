@@ -1,3 +1,4 @@
+# src/teki/settings/stage.py
 """
 Write stage settings here, or override base settings
 """

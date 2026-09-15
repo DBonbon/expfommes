@@ -1,3 +1,4 @@
+# src/main/pages/auth/verification_sent_serializer.py
 from . import VerificationSentPage
 from ..base_serializer import BasePageSerializer
 

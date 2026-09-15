@@ -1,3 +1,4 @@
+# src/main/pages/tool_serializer.py
 from . import ToolPage
 from .base_serializer import BasePageSerializer
 from rest_framework import serializers

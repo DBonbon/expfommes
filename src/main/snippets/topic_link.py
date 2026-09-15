@@ -1,3 +1,4 @@
+# src/main/snippets/topic_link.py
 # main/snippets/topic_link.py
 from wagtail.rich_text import LinkHandler
 from wagtail.models import Page

@@ -1,4 +1,4 @@
-./.githooks/deploy-release.sh "topic graph relations snippet updave " "topic graph relations snippet updave "
+./.githooks/deploy-release.sh "gov records modified, policy overtakes rule" "gov records modified, policy overtakes rule"
 
 and if from the frontend :
     ../.githooks/deploy-release.sh "footnotes comp and css rulss,, paragraph comp and styling for articlepage and sectioncontentpage""" "footnotes comp and css rulss,, paragraph comp and styling for articlepage and sectioncontentpage"""
@@ -27,12 +27,19 @@ docker-compose exec python ./manage.py new_page --name=KnowledgeAbout --dir=knwo
 
 docker-compose exec python ./manage.py new_page --name=FendApp
 
-npm run new:container FendAppPage
+npm run new:container MandatePage
 
 npm run new Button
 
 
+scp "C:\Users\yrfri\pycharmProjects\fommes\src\scripts\tmp\fommes_topics_import_v1.json" render:src/scripts/tmp/
+scp "C:\Users\yrfri\pycharmProjects\fommes\src\scripts\tmp\import_topics.py" render:src/scripts/tmp/
 
+ssh render "cd ~/project/src/src && python manage.py shell -c \"from main.pages.topic import TopicPage; [print(p.id, p.get_parent().id if p.get_parent() else None, p.title) for p in TopicPage.objects.all().order_by('id')]\""
+
+IMPORT_DRY_RUN=1 IMPORT_JSON_PATH=scripts/tmp/fommes_topics_import_v1.json python manage.py shell < scripts/tmp/import_topics.py
+
+IMPORT_JSON_PATH=scripts/tmp/fommes_topics_import_v1.json python manage.py shell < scripts/tmp/import_topics.py
 # settings.py
 
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
@@ -45,10 +52,30 @@ DEFAULT_FROM_EMAIL = "contact@fommes.org"
 
 namecheap password: T4rl
 
+python3 - << 'EOF'
+import subprocess, os
 
-scp C:\Users\yrfri\pycharmProjects\fommes\scripts\extract_topic_pages.py render:~/project/src/src/scripts/extract_topic_pages.py
+# Step 1: find every file mentioning DecisionIndexPage anywhere under main/
+result = subprocess.run(
+    ["grep", "-rl", "DecisionIndexPage", "src/main/"],
+    capture_output=True, text=True
+)
+hits = [line for line in result.stdout.splitlines() if line]
+print("Files referencing DecisionIndexPage:")
+for h in hits:
+    print(" -", h)
 
-ssh render "cd src/src && python manage.py shell < ../src/scripts/extract_topic_pages.py > /tmp/topic_pages_output.json"
+if not hits:
+    print("\nNo references found — DecisionIndexPage is already fully absent from src/main/. Nothing to do.")
+EOF
+
+
+wsl --shutdown
+Restart-Service LxssManager -ErrorAction SilentlyContinue
+Restart-Service WslService -ErrorAction SilentlyContinue
+wsl
+
+
 
 
 The strongest confederation is the one that remove burdon from local actors, not controlling them. 
@@ -280,3 +307,4 @@ Move-Item "$env:C:\Users\Downloads\audience-declaration.md" "codebase-dna\govern
 
 
 
+python add_path_headers.py src/scripts/tnp --dry-run

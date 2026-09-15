@@ -1,4 +1,5 @@
 #!/usr/bin/env python
+# src/manage.py
 
 import os
 import sys

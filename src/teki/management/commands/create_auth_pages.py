@@ -1,3 +1,4 @@
+# src/teki/management/commands/create_auth_pages.py
 # commands/create_auth_pages.py
 import importlib
 from django.core.management.base import BaseCommand

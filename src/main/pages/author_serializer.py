@@ -1,3 +1,4 @@
+# src/main/pages/author_serializer.py
 from main.pages.author import AuthorPage
 from main.pages.article import ArticlePage
 from .base_serializer import BasePageSerializer

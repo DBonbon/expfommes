@@ -1,3 +1,4 @@
+# src/main/pages/fictionary_index_serializer.py
 # src/main/pages/home_serializer.py
 from . import FictionaryIndexPage
 from .base_serializer import BasePageSerializer

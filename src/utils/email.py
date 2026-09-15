@@ -1,3 +1,4 @@
+# src/utils/email.py
 from typing import Dict, List, Optional
 
 from django.core import mail

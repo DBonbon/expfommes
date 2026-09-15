@@ -1,3 +1,4 @@
+# src/main/factories/policy_index_page.py
 from .base_page import BasePageFactory
 from ..pages. import rule_indexPage
 

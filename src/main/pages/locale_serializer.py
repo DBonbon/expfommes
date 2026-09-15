@@ -1,3 +1,4 @@
+# src/main/pages/locale_serializer.py
 # serializers/locale_serializer.py
 from rest_framework import serializers
 from wagtail.models import Locale

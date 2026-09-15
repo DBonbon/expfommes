@@ -1,3 +1,4 @@
+# src/nextjs/factories.py
 import factory
 from wagtail.models import BaseViewRestriction, PageViewRestriction
 from wagtail_factories import PageFactory

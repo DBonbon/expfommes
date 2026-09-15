@@ -1,3 +1,4 @@
+# src/main/pages/section/section_landing_serializer.py
 # /src/main/pages/section/section_landing_serializer.py
 from main.pages.section.section_landing import SectionLandingPage
 from main.pages.base_serializer import BasePageSerializer

@@ -1,3 +1,4 @@
+# src/teki/settings/test.py
 """
 Write test settings here (for ci environment), or override base settings
 """

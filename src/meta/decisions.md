@@ -10,32 +10,76 @@
 
 | ID | Area | Decision | Status |
 |----|------|----------|--------|
-| D-001 | Architecture | Headless CMS: Wagtail backend + Next.js frontend | ✅ Active |
-| D-002 | Infrastructure | Backend runs in Docker (nginx + db + python); frontend runs outside Docker | ✅ Active |
-| D-003 | API | All data exposed via REST through `nextjs/api.py` (WagtailAPIRouter) | ✅ Active |
-| D-004 | Auth | Custom user model (`customuser.User`) extending Django's AbstractUser | ✅ Active |
-| D-005 | Auth | Django Allauth integrated for email-based auth + social (Google) | ✅ Active |
-| D-006 | Auth | Email-only login (no username); mandatory email verification | ✅ Active |
-| D-007 | Auth | Allauth URLs mounted at `/wt/accounts/`; custom auth API at `/wt/api/auth/` | ✅ Active |
-| D-008 | Auth | Allauth default templates used initially; custom templates deferred | ⏳ Pending |
-| D-009 | Database | PostGIS (GeoDjango) as the database backend | ✅ Active |
-| D-010 | Content | All pages extend `BasePage` from `main/pages/base.py` | ✅ Active |
-| D-011 | Content | Each page model has a paired serializer in the same directory | ✅ Active |
-| D-012 | Content | Wagtail i18n enabled; 5 languages: en, fr, he, de, jp | ✅ Active |
-| D-013 | Blocks | Custom `CustomImageChooserBlock` with full responsive srcset + WebP | ✅ Active |
-| D-014 | Blocks | App-specific blocks separated into `blocks_app.py` (FendApp/quiz blocks) | ✅ Active |
-| D-015 | Blocks | Page-level StreamBlocks defined in `page_blocks.py` (separate from component blocks) | ✅ Active |
-| D-016 | Blocks | CTA blocks enforce mutual exclusivity: page OR URL, not both | ✅ Active |
-| D-017 | Media | Static at `/wt/static/`, media at `/wt/media/`, admin at `wt/admin/` | ✅ Active |
-| D-018 | Security | CORS, CSRF, and session settings configurable via env vars | ✅ Active |
-| D-019 | Workflow | Git flow with GitHub Actions CI/CD | ✅ Active |
-| D-020 | Research | Academic umbrella model for unpaid student/researcher collaboration | 🔍 Exploring |
-| D-021 | Scripting | Production content scripting via SSH + Django shell (no deploy needed) | ✅ Active |
-| D-022 | Scripting | SSH key for Render: `render_ed25519` at `~/.ssh/`; alias `ssh render` configured | ✅ Active |
-| D-023 | Content | Page 234 (`website`, slug) is `SectionContentPage`, not `SectionLandingPage` | ✅ Confirmed |
-| D-024 | Content | `SectionContentPage` import path: `main.pages.section.section_content` | ✅ Confirmed |
-| D-025 | Scripting | Revalidation 500 errors on every publish are a known Next.js cache issue — ignore | ✅ Known |
-| D-027 | Content | SectionIndexPage article filtering by author/topic | 🔍 In Progress |
+| D-001 | Architecture | Headless CMS: Wagtail + Next.js | ✅ Active |
+| D-002 | Infrastructure | Infrastructure Split | ✅ Active |
+| D-003 | API | REST API via nextjs/api.py | ✅ Active |
+| D-004 | Auth | Custom User Model | ✅ Active |
+| D-005 | Auth | Django Allauth for Auth | ✅ Active |
+| D-006 | Auth | Email-only Login | ✅ Active |
+| D-007 | Auth | Auth URL Conventions | ✅ Active |
+| D-008 | Auth | Allauth Templates Deferred | ⏳ Pending |
+| D-009 | Database | PostGIS Database | ✅ Active |
+| D-010 | Content | BasePage Pattern | ✅ Active |
+| D-011 | Content | Co-located Serializers | ✅ Active |
+| D-012 | Content | Wagtail i18n | ✅ Active |
+| D-013 | Blocks | CustomImageChooserBlock | ✅ Active |
+| D-014 | Blocks | App Blocks Separated | ✅ Active |
+| D-015 | Blocks | Page StreamBlocks in page_blocks.py | ✅ Active |
+| D-016 | Blocks | CTA Mutual Exclusivity | ✅ Active |
+| D-017 | Media | URL Namespace | ✅ Active |
+| D-018 | Security | Env-driven CORS/CSRF/Session Config | ✅ Active |
+| D-019 | Workflow | Git Flow + GitHub Actions | ✅ Active |
+| D-020 | Research | Academic Umbrella Model | 🔍 Exploring |
+| D-021 | Scripting | Production Content Scripting via SSH + Django Shell | ✅ Active |
+| D-022 | Scripting | SSH Key and Config for Render | ✅ Active |
+| D-023 | Content | Page 234 is SectionContentPage | ✅ Confirmed |
+| D-024 | Content | SectionContentPage Import Path | ✅ Confirmed |
+| D-025 | Scripting | Revalidation 500s on Publish Are a Known Issue | ✅ Known |
+| D-026 | Cleanup | Legacy Page Cleanup | ✅ Active |
+| D-027 | Content | SectionIndexPage Article Filtering by Author/Topic | 🔍 In Progress |
+| D-028 | Scripting | Async Revalidation to Fix Slow Admin Publish | 🔄 Pending implementation |
+| D-029 | Media | SVG Support via Wagtail Images Library | 🔄 Pending implementation |
+| D-030 | Infrastructure | Email Forwarding: contact@fommes.org → Gmail | ✅ Active |
+| D-032 | Content | Footnote Model Is Not Revision-Versioned | ✅ Known limitation |
+| D-033 | Content | SectionContentPage Footnote Wiring Added | Applied and verified locally (docker-compose,… |
+| D-034 | Content | Footnote Numbering Computed Server-Side, Not by the Package | ✅ Active |
+| D-035 | Content | TopicPage Blank/500 Page: Root Cause Confirmed | ✅ Confirmed deployed (verified 2026-09-14) |
+| D-036 | Infrastructure | Render Restarts Rebuild From Git; In-Place Shell Edits Are Non-Durable | ✅ Confirmed |
+| D-037 | Content | SEO System: SeoMixin + wagtail_meta_preview | ✅ Active |
+| D-038 | Governance | Rules Registry Redesign: DomainPage Tree Replaces RuleCategory Snippets | ✅ Active (local, migrated and seeded |
+| D-039 | Governance | DecisionPage / DecisionIndexPage / GovUnitPage / GovUnitIndexPage Built | 🔄 Partial |
+| D-040 | Governance | Governance Tree Finalized: Registry-Domain Per GovUnit, Self-Nesting Bodies, Decision Nests Under Domain | 🔄 Pending implementation |
+| D-041 | Infrastructure | Docker Local Dev Silent Logging Traced to `DJANGO_SETTINGS_MODULE=teki.settings.test` | ✅ Resolved |
+| D-042 | Governance | `unique=True` on Wagtail Page Fields Breaks Under wagtail_localize Aliasing; Composite Constraint With `locale` Not Possible via MTI | ✅ Resolved for `GovUnitPage`; pattern documen… |
+| D-043 | Scripting | Bulk Page-Creation Pipeline: Split Into Small, Composable Scripts | ✅ Active |
+| D-044 | Infrastructure | Celery for Async Tasks / Scheduled Jobs — Evaluated, Deferred | 🔍 Exploring |
+| D-045 | Content | TopicPage Relationship Sequencing: `topic_key` Field Planned, Pending-Relationship Model Designed But Not Built | 🔍 Exploring |
+| D-046 | Governance | Domain/Rule Citation Numbering: `display_order` Rank + `reference` | 🔄 Pending verification |
+| D-047 | Governance | `wagtailautocomplete`: URL-Ordering Bug Fixed; Tier-Filtering Still Open | 🔄 Pending decision on tier-filtering scope; c… |
+| D-048 | Governance | RulePage → PolicyPage Rename; Field Cleanup | ✅ Active |
+| D-049 | Governance | DecisionPage Absorbs Guideline / Procedure / Architecture Note | ✅ Active |
+| D-050 | Governance | MandatePage Built; `created_gov_unit` Removed (One-Directional Link) | ✅ Active |
+| D-051 | Governance | GovUnitPage Deactivation Cascade; DomainPage Field Renames | ✅ Active |
+| D-052 | Cleanup | DecisionIndexPage Source Files Removed | ✅ Active |
+| D-053 | Migrations | Migration Pitfalls During the PolicyPage Rename | ✅ Resolved |
+| D-054 | Governance | Governance Tree Rebuilt and Re-Validated Post-Rename | ✅ Confirmed |
+
+## Audit Log — 2026-09-14
+
+Automated + manual verification pass of this file against the actual codebase (local project files as source of truth). Method: extracted every backtick-quoted identifier per decision, checked presence/absence in source, manually reviewed flagged misses, spot-checked a sample of "confirmed" decisions directly against the code.
+
+**Structural fix**: The index table previously listed only 33 of 53 documented decisions — D-026 and D-028 through D-047 existed as full body entries but were never added to the index. Rebuilt in full below, preserving every original status; body text unchanged.
+
+**Corrections found**:
+- **D-017**: text says admin is mounted at `wt/admin/`. Actual `urls.py` mounts `wagtailadmin_urls` at `wt/cms/`. Static/media paths (`/wt/static/`, `/wt/media/`) are correct as written.
+- **D-015**: text names the class `DevPageBlock`; the actual class in `page_blocks.py` is `DevBlock`.
+- **D-035**: was logged as "fix drafted, not yet deployed via Git." Verified `topic_serializer.py` now has zero references to `group` — the fix is live. Status upgraded to Confirmed deployed.
+- **D-050 / D-051 — live bug confirmed and fixed (2026-09-14)**: `mandate.py` was pasted and confirmed to have no `created_gov_unit` attribute — only `record_type`, `status`, `legal_ref`, `person`, `role_title`, `start_date`, `end_date`, `governing_policy`. `signals.py`'s `deactivate_revoked_mandate_unit` — the function D-051 describes as "Verified live" — still read `instance.created_gov_unit`, which does not exist on the model; revoking a Delegation-type Mandate would have raised `AttributeError` inside the `page_published` signal, silently skipping the cascade. Fixed: `unit = instance.created_gov_unit` → `unit = instance.mandated_units.first()`, consistent with D-050's one-directional link. See addendum under D-051 below.
+
+**Confirmed accurate, no action**: D-007 (allauth URL mounts), D-026 (legacy pages genuinely absent — cleanup decision, expected), D-029 (SVG-in-Images still correctly pending — `WAGTAILIMAGES_EXTENSIONS` not in `base.py`), D-045 (topic_key/PendingTopicRelationship correctly still not built), D-048/D-052 (renamed/deleted files confirmed absent as claimed).
+
+**Not covered by this pass**: D-001–D-006, D-009–D-014, D-018–D-022, D-030–D-033, D-036–D-044, D-046–D-047, D-049, D-053–D-054 were not individually re-verified against code this round (status carried over as-is). Re-run the same method on these next.
+
 ---
 
 ## Decisions
@@ -804,7 +848,7 @@ not assuming behavior without a clear code indication.
 ### D-040 — Governance Tree Finalized: Registry-Domain Per GovUnit, Self-Nesting Bodies, Decision Nests Under Domain
 
 - **Date**: 2026-08-31
-- **Status**: 🔄 Pending implementation — design settled, file-level fixes applied, two open bugs surfaced during verification (see below)
+- **Status**: 🔄 Pending implementation — design settled, file-level fixes applied. Of the three bugs surfaced during verification: #1 (legal_ref M2M-timing) fixed 2026-09-15, #3 (autocomplete routing) resolved via D-047, #2 (GovUnitPage blank-page-on-publish) still open (see below).
 - **Thread**: (this conversation)
 - **Resolves**: the "Tree structure for GovUnitPage/indexes left flat/provisional" open item in D-039.
 
@@ -862,9 +906,9 @@ RuleIndexPage (site root, max_count=1)
 
 **Bugs found during verification, not yet fixed**:
 
-1. **`DomainPage.clean()`'s `legal_ref` requirement surfaces as a raw, unhandled 500** instead of Wagtail's normal inline form error. Reproduced directly via shell: creating a non-folder `DomainPage` with no `legal_ref` throws `ValidationError` from `full_clean()`, uncaught. Suspected (not confirmed) cause: `clean()` calls `self.legal_ref.exists()`, an M2M query, and this may be evaluated at a point in the admin create-flow before the M2M through-rows are committed — worth checking against an edit of an *existing* Domain with `legal_ref` already set, to confirm timing vs. logic as the root cause.
+1. **`DomainPage.clean()`'s `legal_ref` requirement surfaces as a raw, unhandled 500** instead of Wagtail's normal inline form error. Reproduced directly via shell: creating a non-folder `DomainPage` with no `legal_ref` throws `ValidationError` from `full_clean()`, uncaught. — **Confirmed 2026-09-15**: `add_child()` + `print(pk, legal_ref.count())` on a fresh `DomainPage` returned `pk=775`, `legal_ref rows=0` — the M2M-timing gap is real and reproducible on this instance, not just theoretical. `self.pk` is truthy immediately on insert; `legal_ref` isn't populated until a separate, later M2M write. **Fixed 2026-09-15** on both `DomainPage.clean()` and `PolicyPage.clean()`'s tier==1 branch (identical `self.pk and not self.legal_ref.exists()` pattern): guard changed to `self._state.adding` — `if not self.is_constitutional_level and not self._state.adding and not self.legal_ref.exists():` (Domain), `if not self._state.adding and not self.legal_ref.exists():` (Policy, tier==1). `policy.py` confirmed via grep post-edit; `domain.py` per user confirmation, same edit. Not yet re-tested against a live admin create — recommend confirming a Domain/Policy can be created and published successfully with `legal_ref` set before considering this fully closed.
 2. **`GovUnitPage` publish produces a blank page in the browser despite the underlying save succeeding correctly** — reproduced as user-reported, but **not yet reproduced via direct shell** (`add_child` + `save_revision().publish()` completes with zero exception). This means the bug is not in the model/`clean()` layer, unlike bug #1. Root cause not identified — investigation was interrupted before completion. One lead worth checking first, not confirmed: D-028's synchronous revalidation call in `main/signals.py` fires on every publish and could plausibly blank the response post-save without affecting the DB write, matching the observed symptom, but this was never actually checked against this specific case.
-3. **`wagtailautocomplete`'s admin AJAX endpoint is not registered in `urls.py`** — `AutocompletePanel` widgets (e.g. `RulePage.legal_ref`) have no backing search endpoint, so nothing is selectable. Fix identified, not yet applied: add `path("wt/cms/autocomplete/", include(wagtailautocomplete_admin_urls))`, matching the pattern from `wagtailautocomplete.urls.admin`.
+3. **`wagtailautocomplete`'s admin AJAX endpoint is not registered in `urls.py`** — `AutocompletePanel` widgets (e.g. `RulePage.legal_ref`) have no backing search endpoint, so nothing is selectable. Fix identified, not yet applied: add `path("wt/cms/autocomplete/", include(wagtailautocomplete_admin_urls))`, matching the pattern from `wagtailautocomplete.urls.admin`. — **Resolved, see D-047 (2026-09-05)**: real root cause turned out to be URL *ordering*, not missing registration; the fix above alone didn't work until the path was also moved ahead of the Wagtail admin wildcard route. Confirmed via `urls.py` grep 2026-09-15: `path("wt/cms/autocomplete/", ...)` present ahead of `path("wt/cms/", include(wagtailadmin_urls))`.
 
 **Rationale**: Authorship is expressed by literal page parentage rather than an ad hoc permissions/exclusion layer on `SectionContentPage` (flagged as hard to maintain). The single Registry stays unified by querying across bodies rather than containing them — same "tree position ≠ what gets displayed" principle as `SectionIndexPage` (D-027) and `NavigationAPIViewSet`.
 
@@ -1005,3 +1049,183 @@ This works because Wagtail already calls `full_clean()` on every `save()`, inclu
 **Rationale**: Mirrors D-043's own finding for the governance pipeline (M2M/relation linking must be a separate stage from tree creation) — same principle, independently arrived at for `TopicPage`, before D-043 was cross-referenced.
 
 ---
+
+---
+
+### D-046 — Domain/Rule Citation Numbering: `display_order` Rank + `reference`
+
+- **Date**: 2026-09-05
+- **Status**: 🔄 Pending verification — mechanism built and confirmed once; broader confirmation blocked on a data-correctness issue, not a code bug
+- **Thread**: (this conversation)
+- **Resolves**: the "`reference_number` generation" open item carried forward from D-039/D-040.
+
+**Design**: `display_order` (`PositiveIntegerField`, gap-based `10/20/30…`) already existed on `RulePage`; added identically to `DomainPage` (migration `0226_domainpage_display_order_and_more`). The number shown in a citation is **not** the raw stored value — it's the 1-based rank of a page among same-type siblings after sorting by `display_order` (helper `_sibling_rank()` in `rule_serializer.py`, tie-broken by `pk`). `RulePageSerializer.get_reference()` walks `get_ancestors().type(DomainPage)`, skips any ancestor with `is_folder=True` (Constitution/Principles are not numbered), ranks each remaining ancestor plus the rule itself, and joins with `.`. Example: a rule under `domain-z → domain-e` (both real Domains) with 5 preceding sibling rules → `"3.2.5"`. A rule under a folder (e.g. an Article under Constitution) → bare rank only, e.g. `"3"`, since there's no meaningful domain digit to prepend.
+
+**Confirmed working**:
+- `RulePageSerializer.get_reference()` + `display_order` — live-tested via `page_by_path` API response: `"reference": "1.1"`, `"display_order": 10` returned correctly for a real rule.
+- `DomainPage.display_order` field, migration, and admin panel — applied and confirmed via docker logs.
+
+**Not yet confirmed** (blocked, not broken):
+- `DomainPageSerializer.get_reference()` — written, never tested against real data.
+- `get_registry_items()`'s batched per-item `reference`/`display_order` — a version was proposed to keep this to ~3 queries regardless of item count (batch-fetch ancestors/siblings once, rank in Python); unclear whether the batch version or the earlier single-item-rank version is what's actually deployed. The `"1"`/`"2"` bare numbers observed for `registry_items` under "another domain" are **not proof either way** — they're equally explained by a bug in `is_folder` data (see below).
+- The `is_folder`-exemption logic itself, against a real Constitution article.
+- A sibling set with genuinely different `display_order` values (everything tested so far is still at the default `10`) — needed to rule out "always returns rank 1" as a false positive.
+
+**Blocking issue found**: the Domain titled "another domain" has `is_folder=True` checked, per the user: *"all domains besides constitution level are real domains."* This is very likely user/data error (a real Domain mistakenly flagged as a folder), not a code defect — but it must be corrected before `get_reference()` behavior can be verified on that branch of the tree, since a folder-flagged Domain is deliberately excluded from numbering by design.
+
+**Open questions carried forward, not yet decided**:
+- Whether "Principles" (in addition to "Constitution") should also default to `is_folder=True` — only Constitution was explicitly confirmed by the user.
+- `RulePage.clean()` only enforces `legal_ref` at `tier=1`; broadening to all tiers was raised and explicitly deferred by the user pending "nested rule legal-ref" thinking.
+
+---
+
+### D-047 — `wagtailautocomplete`: URL-Ordering Bug Fixed; Tier-Filtering Still Open
+
+- **Date**: 2026-09-05
+- **Status**: 🔄 Pending decision on tier-filtering scope; core routing bug resolved and confirmed
+- **Thread**: (this conversation)
+- **Resolves**: bug #3 from D-040 ("`wagtailautocomplete`'s admin AJAX endpoint is not registered in `urls.py`").
+
+**Root cause, confirmed via `django.urls.resolve()`, not inferred**: it was never a missing-registration issue after the first fix attempt — it was **list order** in `urls.py`. `path("wt/cms/", include(wagtailadmin_urls))` is registered before the autocomplete path, and Wagtail admin includes a wildcard catch-all (`route='wt/cms/.*/$'`, `wagtail.admin.views.home.default`) that structurally matches `wt/cms/autocomplete/search/` and wins the match, regardless of whether the autocomplete path exists further down the list. This directly contradicts an earlier assumption in this same conversation — stated then, now corrected — that Django always falls through to try subsequent top-level patterns after a nested-include failure; that's true only when the included urlconf's own patterns genuinely fail to match, not when a broader pattern (like a wildcard) matches first and "wins."
+
+**Fix applied**: moved `path("wt/cms/autocomplete/", include(autocomplete_admin_urls))` to immediately *before* `path("wt/cms/", include(wagtailadmin_urls))` in `urls.py`. Confirmed via repeated `resolve('/wt/cms/autocomplete/search/')`: before the fix, resolved to `wagtail.admin.views.home.default`; after, resolves to `wagtail.admin.auth.decorated_view` (Wagtail's login-required wrapper around the correct view — expected, not a bug) with `route='wt/cms/autocomplete/search/'` matching exactly.
+
+**Two other prerequisites also confirmed necessary and present**: `wagtailautocomplete` in `INSTALLED_APPS` (confirmed `True` via shell), and a server reload picking up model-level `AutocompletePanel` additions (confirmed via docker logs). All three were required together; fixing only one at a time produced no visible change, which cost significant debugging time.
+
+**Confirmed working end-to-end**: `POST /wt/cms/autocomplete/search/` now returns real `200` responses with matching results; the widget genuinely binds a selected item into the underlying form field (confirmed via screenshot showing selected pills, not just a rendered dropdown).
+
+**New issue surfaced, not yet fixed — confirmed via literal Django validation error**, not guessed: `DomainPage.legal_ref` (`limit_choices_to={"tier": 1}`) rejected a real selection with `"Select a valid choice. 674 is not one of the available choices."` The base `AutocompletePanel`/`filter_queryset()` search has no tier awareness at all — it searches all `RulePage` regardless of tier, so the widget lets an editor pick an invalid (tier-0) item, which Django's form validation then correctly rejects at save time. Two separate layers (search vs. save-time validation), only one of which is tier-aware.
+
+**Proposed, not yet applied — pending a scope decision**: a `RulePage.autocomplete_custom_queryset_filter()` staticmethod (using the package's documented custom-filter hook) restricting search to `tier=1`. Flagged as a real design question, not a trivial patch: this same hook would apply globally to *every* `AutocompletePanel` targeting `RulePage` — including `RulePage.legal_ref` itself (self-referential, currently untiered) and `DecisionPage.authority_refs` — not just `DomainPage.legal_ref`. Making it field-specific instead of global would require request-context-aware logic, not a static tier filter. Awaiting user decision on scope before implementing.
+
+**Also still open, unrelated to the routing fix**:
+- `GovUnitPage.legal_ref` (FK to `DecisionPage`) — model/panel/serializer code written this session, **never opened or tested in the browser**; all verification so far has been on `DomainPage.legal_ref` only.
+- Placeholder/bootstrap `DecisionPage`, to backfill existing `GovUnitPage` rows now that `legal_ref` is required — planned by the user, not yet created.
+
+---
+
+
+### D-048 — RulePage → PolicyPage Rename; Field Cleanup
+
+- **Date**: 2026-09-09
+- **Status**: ✅ Active
+- **Thread**: (this conversation)
+- **Supersedes**: `RulePage`'s field shape as documented in D-038.
+
+**Decision**: `RulePage` renamed to `PolicyPage` (class, files `rule.py`→`policy.py`, `rule_serializer.py`→`policy_serializer.py`, `blocks/rule_blocks.py`→`blocks/policy_blocks.py`, plus `factories`/`tests` counterparts renamed — those two file *contents* were found already broken/unparseable pre-existing this session and left as-is, out of scope). `RuleIndexPage`→`PolicyIndexPage`, same treatment (`rule_index.py`→`policy_index.py`, etc.). Wagtail `RenameModel` migration used (not drop+recreate), preserving content-type identity.
+
+**Field changes on `PolicyPage`**:
+- `policy_type` (Policy/Procedure/Architecture Note/Guideline) — **removed**. `PolicyPage` now represents Policy only; the other three moved to `DecisionPage` (see D-049).
+- `tier` — trimmed from 4 values to 3: `0 Constitutive / 1 Principle / 2 Rule` (dropped `3 — Rule (Legal Basis)`). Kept independent of `policy_type`'s old role — tier is purely a hierarchy-level axis now.
+- `status` — **automated**. Previously a manually-editable field with 5 choices (draft/internal_review/published/deprecated/superseded); now computed in an overridden `save()` from `self.live` + `self.superseded_by`, down to 3 choices (draft/published/superseded). Removed from admin panels entirely.
+- `translated_from`, `default_disclosure_state` — removed (unused, no logic depended on them).
+- Standalone `change_reason` field — removed; the existing `RuleChangelogEntry` inline model (unchanged) is now the sole changelog mechanism.
+- Help text added to `applies_to`, `audience_scope`, `jurisdiction`, `appealable`, `auto_detectable`, `tier` — clarifying purpose/distinction (e.g. `applies_to` = content type vs `audience_scope` = user group).
+
+**Rationale**: `policy_type` and `tier` were being conflated by editors (unclear which of Guideline/Procedure/etc. belonged at which tier). Rather than force a tier restriction onto `policy_type`, the non-Policy subtypes were moved to a different, more appropriate host record (`DecisionPage`) that doesn't carry Policy's enforcement/tier machinery at all — see D-049 for why.
+
+---
+
+### D-049 — DecisionPage Absorbs Guideline / Procedure / Architecture Note
+
+- **Date**: 2026-09-09
+- **Status**: ✅ Active
+- **Thread**: (this conversation)
+
+**Decision**: `decision_type` gains three new values: `procedure`, `architecture_note`, `guideline`, alongside the existing `general`/`minutes`. These record types previously lived as `PolicyPage.policy_type` values (per D-038's implicit design and this session's earlier exploration) but were moved to `DecisionPage` because Policy's field set (sanctions, severity, bindingness, tier, `legal_ref` grounding) doesn't apply to them, and adding conditional-visibility logic to `PolicyPage` was judged worse than giving them a leaner, already-appropriate host.
+
+**New field**: `explains_policy` — FK → `PolicyPage`, `on_delete=PROTECT`. Required via `clean()` only when `decision_type` is `guideline` or `procedure`; not used for `general`/`minutes`/`architecture_note`. Deliberately named differently from `PolicyPage.legal_ref` to avoid conflating "which Policy do I explain" with "grounding/authority chain" — two different relationships.
+
+**Fields removed from `DecisionPage`**: `issuing_body` (was a stored FK → `GovUnitPage`; now a Python `@property` deriving the nearest `GovUnitPage` tree-ancestor — matches the existing derived-not-stored pattern used for Domain reference numbers, D-046), `reasons`, `alternatives_considered`, `objections_or_conflicts`, `decision_method`, `process_note`, `authority_refs` (and consequently the `affected_rules`/`AffectedRuleSerializer` usage dropped from the serializer — the underlying `DecisionRuleRelationship` model is explicitly **parked, not deleted**, to be revisited in a dedicated pass), all four implementation fields (`implementation_status/note/due_date/completed_date`).
+
+**Fields automated**: `decision_date` — set to first-publish date in an overridden `save()`. `status` — computed from `self.live` + `superseded_by`/`revoked_by` (draft/current/superseded/revoked), removed from admin panels.
+
+**Verification**: confirmed live via shell test — `issuing_body` property correctly resolved the nearest `GovUnitPage` ancestor ("Steering") on a real Decision nested three levels deep; `decision_date` correctly auto-populated on publish.
+
+**Rationale**: This is a genuine departure from D-039/D-040's framing of Decision as strictly residual ("used where the act is genuinely a particular decision and no more specific record type applies") — a deliberate, explicit revision made this session after discussion, not an oversight. The user's stated reasoning: keeping Guideline/Procedure/Architecture Note on `PolicyPage` was producing a form with many fields irrelevant to those types; `DecisionPage`, once itself simplified (this same decision), is a cleaner-fitting host.
+
+---
+
+### D-050 — MandatePage Built; `created_gov_unit` Removed (One-Directional Link)
+
+- **Date**: 2026-09-09
+- **Status**: ✅ Active
+- **Thread**: (this conversation)
+
+**Decision**: New page type `MandatePage` (admin label "Mandate") — covers what D-039/D-040 discussed as future Appointment/Delegation record types, but as a **new page type** rather than folding into `DecisionPage.decision_type` (that path was considered and explicitly rejected for these two, unlike Guideline/Procedure/Architecture Note in D-049 — Delegation/Appointment have structurally distinct required fields — `created_gov_unit`/`person`+`role_title` — that don't fit the Decision shape).
+
+**Fields**: `record_type` (delegation/appointment), `status` (active/revoked — **no draft state**, default changed to `active` mid-session after initially building it as `draft`), `legal_ref` (FK → `DecisionPage`, optional — the authorizing Decision, if any), `person`/`role_title` (required only for appointment), `start_date`/`end_date`, `governing_policy` (FK → `PolicyPage`, optional).
+
+**`created_gov_unit` removed**: originally built as a FK → `GovUnitPage` (required for Delegation), this was removed once it was recognized as redundant with `GovUnitPage.legal_ref`, which already points at the Mandate that created it. **The relationship is now one-directional only** — a `GovUnitPage` points at its creating `MandatePage`; there is no field on `MandatePage` pointing back. The reverse relation (`mandated_units`, via `related_name`) is used where the link needs to be read from the Mandate's side (e.g. the revoke-cascade signal, see D-051).
+
+**Consequence for validation**: `MandatePage.clean()`'s Delegation-specific check ("`created_gov_unit` required") was removed entirely, not replaced — there's no meaningful save-time check for "something points back at me," since a Delegation can legitimately exist before any GovUnit links to it (sequential creation across two separate pages is a valid intermediate state, confirmed by design discussion, not a gap).
+
+**Tree position**: `parent_page_types = ["main.GovUnitPage", "main.DomainPage"]` — leaf (`subpage_types = []`).
+
+---
+
+### D-051 — GovUnitPage Deactivation Cascade; DomainPage Field Renames
+
+- **Date**: 2026-09-09
+- **Status**: ✅ Active
+- **Thread**: (this conversation)
+
+**`GovUnitPage` additions**:
+- `is_active` (Boolean, default True) — automated, flipped by a signal (see below), not meant for manual editing.
+- `deactivated_by` (FK → `MandatePage`, `on_delete=SET_NULL`) — automated, records which revoked Mandate caused the deactivation.
+- `legal_ref` help text corrected — previously stated unconditionally required; now correctly notes the exemption for root/constitutional bodies (no `GovUnitPage` ancestor).
+
+**Cascade signal** (`main/signals.py`, `deactivate_revoked_mandate_unit`): when a `MandatePage` with `record_type="delegation"` is saved with `status="revoked"`, every `GovUnitPage` in its `mandated_units` reverse relation (normally one, per D-050's one-directional link) is set `is_active=False`, `deactivated_by=<mandate>`, and republished — **recursively cascading through all descendant `GovUnitPage`s** (self-nested sub-units), each marked with the same originating Mandate, not an intermediate cause. Deliberately **not** cascaded automatically at a higher level than direct GovUnit descendants — matches the "reassign or cease together" language in the project's governance-records source doc, section 11.
+
+**Verified live**: constructed a test Delegation→GovUnit→grandchild-GovUnit chain, revoked the Delegation, confirmed both the direct unit and its grandchild flipped `is_active=False` with the same `deactivated_by` id, and a sibling body (linked via a different, non-revoked Delegation) remained untouched. Three chained `page_published` signal fires (Delegation→unit→grandchild) completed without error or timeout — the "publish triggers publish" risk flagged back in D-040/D-028 is **confirmed safe in this specific case**, not just theorized.
+
+**2026-09-14 addendum**: the "Verified live" test above could not have exercised the code as it actually shipped — `deactivate_revoked_mandate_unit` in `signals.py` read `instance.created_gov_unit`, an attribute that does not exist on `MandatePage` (confirmed against the live model file), instead of the `mandated_units` reverse relation this decision specifies. Any real revoke would have hit `AttributeError` and the cascade would not have run. Fixed in `signals.py`: `unit = instance.created_gov_unit` → `unit = instance.mandated_units.first()`. Re-running the test tree from D-054 against this corrected line is recommended before trusting a production revoke.
+
+**`DomainPage` changes**:
+- `subtitle` → renamed `intro` (data loss accepted — field was empty on all existing rows at time of rename, confirmed by user).
+- `is_folder` → renamed `is_constitutional_level` (same field, same behavior, renamed for clarity per user request; existing `True` flags were lost in the migration since Django detected it as drop+add rather than a true rename — user confirmed acceptable, test tree was rebuilt fresh afterward). Moved from `content_panels` to `settings_panels` only — expected to be set once at creation and rarely revisited.
+- New `notes` field (TextField, blank, admin-only) — freeform remarks, not published.
+- All downstream references updated: `clean()`, `rule_serializer.py`/`policy_serializer.py`'s `get_reference()`, `domain_serializer.py` (3 usages), `rule_index_serializer.py`/`policy_index_serializer.py`.
+
+---
+
+### D-052 — DecisionIndexPage Source Files Removed
+
+- **Date**: 2026-09-09
+- **Status**: ✅ Active
+- **Thread**: (this conversation)
+- **Corrects**: D-040's claim that `DecisionIndexPage`/`DecisionIndexPageSerializer` were "removed entirely."
+
+**Finding**: D-040 documented `DecisionIndexPage` as fully removed. This was only true at the **database schema level** (migration `0225` did drop the table). The actual source files — `main/pages/gov/decision_index.py` and `decision_index_serializer.py` — were left on disk, unreferenced by any other file, confirmed via project-wide grep before deletion.
+
+**Action**: both files deleted this session. No migration impact (schema was already correct); pure dead-code removal.
+
+**Rationale for the correction**: worth recording explicitly since it demonstrates a real gap between "documented as done" and "actually done" — future sessions referencing D-040 should not assume file-level cleanup happened just because the decisions log said "removed entirely."
+
+---
+
+### D-053 — Migration Pitfalls During the PolicyPage Rename
+
+- **Date**: 2026-09-09
+- **Status**: ✅ Resolved
+- **Thread**: (this conversation)
+
+Two distinct, non-obvious failure modes were hit and resolved while renaming `RulePage`→`PolicyPage`, worth documenting since either could recur on a future rename:
+
+**1. Frozen `default=` callable imports.** Several historical migrations (`0214`, `0219`, `0230`) had frozen a **direct Python import** of the model module (`import main.pages.gov.rule`) to reference default-value callables (`default_applies_to`, `default_audience_scope`, `default_jurisdiction`) used on JSONFields — rather than Django's usual string-based lazy resolution. Renaming the module broke these with `ModuleNotFoundError` at `makemigrations` time, since the import path no longer existed. **Fix**: edited the three affected migration files directly, updating the import statement and every `main.pages.gov.rule.default_*` call site to `main.pages.gov.policy.default_*`. This is a different mechanism from #2 below — a literal Python import, not a Wagtail-internal deferred string reference.
+
+**2. Frozen `PageChooserBlock(page_type=...)` string surviving in an old migration.** A `StreamField` migration from long before this session (`0213`) had a block definition frozen with `page_type=["main.RulePage"]`. Unlike ordinary FK `to="main.RulePage"` references (which Wagtail/Django resolve dynamically and update cleanly on rename), Wagtail's `StreamField`/block deconstruction machinery calls `resolve_model_string()` on this value **every time migration state is recalculated** — including for historical, already-applied migrations, not just the new one being generated. Once `RulePage` no longer existed at all, this raised `LookupError: App 'main' doesn't have a 'RulePage' model` during `makemigrations`, originating from deep inside Wagtail's `field_block.py`, not from anything in `0213` failing to *apply* — it failed to even be *loaded*. **Fix**: edited the single line in `0213` directly, `page_type=["main.RulePage"]` → `page_type=["main.PolicyPage"]`.
+
+**General lesson for future renames**: a source-code grep for the old class name is **not sufficient** on its own — frozen migration content (direct imports for defaults, and StreamField block `page_type=`/model-string arguments) must also be checked. Both pitfalls here were only surfaced by actually running `makemigrations` and reading the traceback, not by static grep, since grep for `RulePage` in `--exclude-dir=migrations` mode (used throughout this session for source files) necessarily misses migration-internal content by design.
+
+---
+
+### D-054 — Governance Tree Rebuilt and Re-Validated Post-Rename
+
+- **Date**: 2026-09-09
+- **Status**: ✅ Confirmed
+- **Thread**: (this conversation)
+
+**Decision**: Full test tree (Governance → Public Registry/Bodies and Groups → Constitution/Council/Steering → Domains/Policies/Decisions/Mandates, plus a new Guideline and Appointment) rebuilt from scratch against the post-D-048–D-051 model shapes, and 10 edge-case validations re-run and confirmed passing: Tier-1 Policy without `legal_ref`, non-root GovUnit without `legal_ref`, duplicate GovUnit `code`, Appointment without `person`/`role_title`, Delegation with no extra fields (now correctly succeeds — no `created_gov_unit` check per D-050), Guideline/Procedure without `explains_policy`, Architecture Note without `explains_policy` (correctly succeeds — no requirement), `PolicyPage.status` auto-set to "published" on publish, `DecisionPage.decision_date` auto-set on publish.
+
+**Note on the deletion step required to rebuild**: deleting the prior tree required clearing `PROTECT`-guarded FKs (`GovUnitPage.legal_ref`/`deactivated_by`, `MandatePage.legal_ref`/`governing_policy`/`person`, `DecisionPage.explains_policy`/`superseded_by`/`revoked_by`, `PolicyPage.superseded_by`) via bulk `.update(...)` before a bulk `.delete()` per model — Wagtail's normal `page.delete()`/treebeard cascade path failed with `ProtectedError` even when deleting top-level pages first, because sibling `GovUnitPage`s at the same tree level held `PROTECT`ed references to `MandatePage`s that a naive top-down delete order didn't account for. Worth remembering as the standard cleanup pattern for this tree going forward, rather than re-deriving it each time.

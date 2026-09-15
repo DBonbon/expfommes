@@ -1,3 +1,4 @@
+# src/scripts/seed_rules.py
 from main.pages.gov.rule import RulePage
 from main.pages.gov.rule_index import RuleIndexPage
 from main.pages.gov.domain import DomainPage

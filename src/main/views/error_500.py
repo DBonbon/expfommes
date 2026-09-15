@@ -1,3 +1,4 @@
+# src/main/views/error_500.py
 from django.shortcuts import render
 from sentry_sdk import last_event_id
 

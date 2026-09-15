@@ -1,3 +1,4 @@
+# src/scripts/populate_self_interest_page.py
 # scripts/populate_self_interest_page.py
 from wagtail.models import Page
 from main.pages.platform import PlatformPage

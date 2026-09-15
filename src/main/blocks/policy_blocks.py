@@ -1,7 +1,8 @@
+# src/main/blocks/policy_blocks.py
 from wagtail import blocks
 
 class CrossLinkBlock(blocks.StructBlock):
-    rule = blocks.PageChooserBlock(page_type="main.RulePage")
+    rule = blocks.PageChooserBlock(page_type="main.PolicyPage")
     relation_type = blocks.ChoiceBlock(choices=[
         ("related", "Related"),
         ("overlaps", "Overlaps"),

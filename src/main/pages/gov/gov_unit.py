@@ -1,9 +1,11 @@
-from django.db import models
+# src/main/pages/gov/gov_unit.py
 from django.core.exceptions import ValidationError
+from django.db import models
 from django.utils.translation import gettext_lazy as _
 from wagtail.admin.panels import FieldPanel
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
+from wagtailautocomplete.edit_handlers import AutocompletePanel
 from main.blocks.page_blocks import PillarBlock
 from wagtail.fields import RichTextField, StreamField
 from main.pages.base import BasePage
@@ -12,7 +14,7 @@ from main.pages.base import BasePage
 class GovUnitPage(HeadlessPreviewMixin, BasePage):
     parent_page_types = ["main.GovUnitIndexPage", "main.GovUnitPage"]
     subpage_types = [
-        "main.DomainPage", "main.SectionContentPage", 
+        "main.DomainPage", "main.SectionContentPage",
         "main.SectionIndexPage", "main.GovUnitPage",
     ]
     code = models.CharField(
@@ -22,16 +24,37 @@ class GovUnitPage(HeadlessPreviewMixin, BasePage):
             "Keep this fixed even if the unit's title changes later."
         ),
     )
+    legal_ref = models.ForeignKey(
+        "main.MandatePage", null=True, blank=True, on_delete=models.PROTECT,
+        related_name="mandated_units",
+        help_text=_(
+            "The Delegation (Mandate) record that establishes this Governmental Unit. "
+            "Required unless this is a constitutional/root body (e.g. Council, Steering) "
+            "with no GovUnitPage ancestor — such bodies are exempt."
+        ),
+    )
+    is_active = models.BooleanField(
+        default=True,
+        help_text=_("Unchecked automatically if the Delegation/Mandate that created this unit is revoked."),
+    )
+    deactivated_by = models.ForeignKey(
+        "main.MandatePage", null=True, blank=True, on_delete=models.SET_NULL,
+        related_name="deactivated_units",
+        help_text=_("The Mandate record whose revocation deactivated this unit, if any."),
+    )
     intro = RichTextField(blank=True, null=True, verbose_name=_("Intro"))
     body = StreamField(PillarBlock(), use_json_field=True, default=list, blank=True, collapsed=True)
     draft = RichTextField(
-            blank=True,
-            verbose_name="Draft",
-            help_text="Add here your draft notes – this field will not be published online. This field is optional and can remain blank.",
-        )
+        blank=True,
+        verbose_name="Draft",
+        help_text="Add here your draft notes – this field will not be published online. This field is optional and can remain blank.",
+    )
 
     content_panels = BasePage.content_panels + [
         FieldPanel("code"),
+        AutocompletePanel("legal_ref", target_model="main.MandatePage"),
+        FieldPanel("is_active"),
+        FieldPanel("deactivated_by"),
         FieldPanel("intro"),
         FieldPanel("body"),
         FieldPanel("draft"),
@@ -51,6 +74,12 @@ class GovUnitPage(HeadlessPreviewMixin, BasePage):
             raise ValidationError(
                 {"code": _("A Governmental Unit with this code already exists for this locale.")}
             )
+        if self.pk and not self.legal_ref_id:
+            has_parent_unit = self.get_ancestors().type(GovUnitPage).exists()
+            if has_parent_unit:
+                raise ValidationError(
+                    {"legal_ref": _("Required — every non-root Governmental Unit must reference the Mandate that created it.")}
+                )
 
     class Meta:
         verbose_name = _("Governmental Unit")

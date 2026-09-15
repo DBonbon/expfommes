@@ -1,3 +1,4 @@
+# src/main/snippets/topic_graph_serializers.py
 # main/snippets/topic_graph_serializers.py
 from rest_framework import serializers
 from main.snippets.topic_graph import TopicRelationship, RelationshipScope

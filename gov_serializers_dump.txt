@@ -1,0 +1,386 @@
+===== FILE: src/main/pages/gov/policy_serializer.py =====
+import re
+from rest_framework import serializers
+from main.pages.base_serializer import BasePageSerializer
+from main.serializers import FootnotesSerializerMixin
+from main.pages.gov.policy import PolicyPage
+
+
+BADGE_COLOR_MAP = {"must": "red", "should": "amber", "may": "gray"}
+
+FOOTNOTE_TAG_RE = re.compile(r'<footnote id="([0-9a-f-]{36})">')
+
+
+def _sibling_rank(page):
+    """1-based rank of `page` among same-type siblings, ordered by
+    display_order (pk as a stable tiebreak for equal values). Both
+    DomainPage and PolicyPage carry display_order, so this works for either."""
+    model_class = type(page)
+    siblings = page.get_siblings(inclusive=True).type(model_class).specific()
+    ordered = sorted(siblings, key=lambda p: (p.display_order, p.pk))
+    for idx, p in enumerate(ordered, start=1):
+        if p.pk == page.pk:
+            return idx
+    return None  # shouldn't happen — page wasn't found among its own siblings
+
+
+class PolicyPageSerializer(FootnotesSerializerMixin, BasePageSerializer):
+    tier = serializers.IntegerField()
+    domain_path = serializers.SerializerMethodField()
+    reference = serializers.SerializerMethodField()
+    topic_tags = serializers.SerializerMethodField()
+    bindingness = serializers.CharField()
+    badge_color = serializers.SerializerMethodField()
+    applies_to = serializers.JSONField()
+    audience_scope = serializers.JSONField()
+    legal_ref = serializers.SerializerMethodField()
+    cross_links = serializers.SerializerMethodField()
+    status = serializers.CharField()
+
+    class Meta(BasePageSerializer.Meta):
+        model = PolicyPage
+        fields = BasePageSerializer.Meta.fields + [
+            "tier", "domain_path", "reference", "display_order",
+            "topic_tags", "bindingness", "badge_color",
+            "applies_to", "audience_scope",
+            "content", "body_why", "body_how", "examples",
+            "legal_ref", "cross_links", "status",
+            "footnotes",
+        ]
+
+    def get_domain_path(self, page):
+        from main.pages.gov.domain import DomainPage
+        ancestors = page.get_ancestors().type(DomainPage).specific()
+        return [{"id": d.id, "title": d.title, "url": d.get_url()} for d in ancestors]
+
+    def get_reference(self, page):
+        from main.pages.gov.domain import DomainPage
+        ancestors = page.get_ancestors().type(DomainPage).specific()
+        numbered_ancestors = [d for d in ancestors if not d.is_constitutional_level]
+        parts = [str(_sibling_rank(d)) for d in numbered_ancestors]
+        parts.append(str(_sibling_rank(page)))
+        return ".".join(parts)
+
+    def get_topic_tags(self, page):
+        return list(page.topic_tags.names())
+
+    def get_badge_color(self, page):
+        return BADGE_COLOR_MAP.get(page.bindingness)
+
+    def get_legal_ref(self, page):
+        return [
+            {"id": ref.id, "title": ref.title, "tier": ref.tier, "url": ref.get_url()}
+            for ref in page.legal_ref.all()
+        ]
+
+    def get_cross_links(self, page):
+        return [
+            {
+                "rule": {"id": b.value["rule"].id, "title": b.value["rule"].title, "url": b.value["rule"].get_url()},
+                "relation_type": b.value["relation_type"],
+            }
+            for b in page.cross_links if b.value.get("rule")
+        ]
+
+    def get_footnotes(self, obj):
+        ordered_uuids = []
+        seen = set()
+
+        for field_name in ("content", "body_why", "body_how"):
+            stream = getattr(obj, field_name, None)
+            if not stream:
+                continue
+            for block in stream:
+                source = getattr(block.value, "source", None)
+                if not source:
+                    continue
+                for match in FOOTNOTE_TAG_RE.findall(source):
+                    if match not in seen:
+                        seen.add(match)
+                        ordered_uuids.append(match)
+
+        footnotes_by_uuid = {str(fn.uuid): fn for fn in obj.footnotes.all()}
+
+        return [
+            {
+                "uuid": str(footnotes_by_uuid[uid].uuid),
+                "text": footnotes_by_uuid[uid].text,
+                "index": i,
+            }
+            for i, uid in enumerate(ordered_uuids, start=1)
+            if uid in footnotes_by_uuid
+        ]
+
+===== FILE: src/main/pages/gov/domain_serializer.py =====
+from rest_framework import serializers
+from main.pages.gov.domain import DomainPage
+from main.pages.gov.gov_unit import GovUnitPage
+from main.pages.base_serializer import BasePageSerializer
+from main.pages.gov.policy_serializer import _sibling_rank
+
+
+class DomainPageSerializer(BasePageSerializer):
+    registry_items = serializers.SerializerMethodField()
+    sub_units = serializers.SerializerMethodField()
+    reference = serializers.SerializerMethodField()
+
+    class Meta:
+        model = DomainPage
+        fields = [
+            "intro", "is_constitutional_level", "show_in_frontend", "display_order", "notes",
+            "registry_items", "sub_units", "reference",
+        ] + BasePageSerializer.Meta.fields
+
+    def get_reference(self, obj):
+        ancestors = obj.get_ancestors().type(DomainPage).specific()
+        parts = [str(_sibling_rank(a)) for a in ancestors]
+        parts.append(str(_sibling_rank(obj)))
+        return ".".join(parts)
+
+    def get_registry_items(self, obj):
+        from main.pages.gov.policy import PolicyPage
+        from main.pages.gov.decision import DecisionPage
+        from main.pages.gov.domain import DomainPage
+
+        request = self.context.get("request")
+        type_filter = request.GET.get("type") if request else None
+
+        qs = obj.get_descendants().live()
+        if type_filter == "rule":
+            qs = qs.type(PolicyPage)
+        elif type_filter == "decision":
+            qs = qs.type(DecisionPage)
+        else:
+            qs = qs.type(PolicyPage, DecisionPage)
+
+        items = list(qs.specific())  # query 1 — already existed
+
+        # query 2 — every DomainPage under obj, needed to rank intermediate domains
+        domains = list(obj.get_descendants().type(DomainPage).specific())
+        domains_by_path = {d.path: d for d in domains}
+        domains_by_path[obj.path] = obj
+
+        # query 3 — batch-fetch every distinct immediate parent these items/domains need,
+        # in ONE query instead of one query per node
+        step = DomainPage.steplen
+        needed_parent_paths = {p.path[:-step] for p in items + domains}
+        fetched_parents = DomainPage.objects.filter(path__in=needed_parent_paths).specific()
+        for p in fetched_parents:
+            domains_by_path.setdefault(p.path, p)
+
+        def rank_within(siblings, target):
+            ordered = sorted(siblings, key=lambda p: (p.display_order, p.pk))
+            return next((i for i, p in enumerate(ordered, start=1) if p.pk == target.pk), None)
+
+        def sibling_group(node, pool):
+            parent_path = node.path[:-step]
+            return [n for n in pool if n.path[:-step] == parent_path]
+
+        # obj's own prefix — computed once, not per item
+        obj_ancestors = [d for d in obj.get_ancestors().type(DomainPage).specific() if not d.is_constitutional_level]
+        prefix = [str(rank_within(sibling_group(a, domains_by_path.values()), a)) for a in obj_ancestors]
+        if not obj.is_constitutional_level:
+            prefix.append(str(rank_within(sibling_group(obj, domains_by_path.values()), obj)))
+
+        result = []
+        for i in items:
+            entry = {"id": i.id, "title": i.title, "url": i.get_url(), "type": i.specific_class.__name__}
+            if isinstance(i, PolicyPage):
+                entry["display_order"] = i.display_order
+                path_segments = list(prefix)
+                # intermediate domains between obj and this rule, folders excluded
+                for a in i.get_ancestors().type(DomainPage).specific():
+                    if a.pk != obj.pk and not a.is_constitutional_level and a.path.startswith(obj.path):
+                        path_segments.append(str(rank_within(sibling_group(a, domains_by_path.values()), a)))
+                path_segments.append(str(rank_within([x for x in items if isinstance(x, PolicyPage)], i)))
+                entry["reference"] = ".".join(path_segments)
+            result.append(entry)
+        return result
+
+    def get_sub_units(self, obj):
+        parent = obj.get_parent()
+        if not parent or not issubclass(parent.specific_class, GovUnitPage):
+            return None  # not a Registry root — field doesn't apply here
+
+        siblings = parent.specific.get_children().type(GovUnitPage).live().specific()
+        return [
+            {"id": g.id, "title": g.title, "code": g.code, "url": g.get_url()}
+            for g in siblings
+        ]
+===== FILE: src/main/pages/gov/policy_index_serializer.py =====
+from rest_framework import serializers
+from main.pages.base_serializer import BasePageSerializer
+from main.pages.gov.policy_index import PolicyIndexPage
+
+
+class PolicyIndexPageSerializer(BasePageSerializer):
+    domains = serializers.SerializerMethodField()
+    bodies = serializers.SerializerMethodField()
+
+    class Meta(BasePageSerializer.Meta):
+        model = PolicyIndexPage
+        fields = BasePageSerializer.Meta.fields + ["domains", "bodies"]
+
+    def get_domains(self, page):
+        from main.pages.gov.domain import DomainPage
+        children = page.get_children().type(DomainPage).live().specific()
+        return [
+            {"id": d.id, "title": d.title, "url": d.get_url(), "is_constitutional_level": d.is_constitutional_level}
+            for d in children
+        ]
+
+    def get_bodies(self, page):
+        from main.pages.gov.gov_unit import GovUnitPage
+        bodies = GovUnitPage.objects.live().specific()
+        return [
+            {"id": b.id, "title": b.title, "code": b.code, "url": b.get_url()}
+            for b in bodies
+        ]
+===== FILE: src/main/pages/gov/domain.py =====
+from django.db import models
+from django.core.exceptions import ValidationError
+from wagtail.admin.panels import FieldPanel
+from wagtailautocomplete.edit_handlers import AutocompletePanel
+from main.pages.base import BasePage
+
+
+class DomainPage(BasePage):
+    parent_page_types = ["main.GovUnitPage", "main.PolicyIndexPage", "main.DomainPage"]
+    subpage_types = ["main.DomainPage", "main.PolicyPage", "main.DecisionPage"]
+
+    intro = models.CharField(max_length=255, blank=True)
+    is_constitutional_level = models.BooleanField(
+        default=False,
+        help_text="Organizational folder only (e.g. 'Constitution', 'Principles') — "
+                   "exempt from requiring a legal reference. Leave off for real Domains/Subdomains. "
+                   "Set once at creation for foundational containers — should rarely need changing "
+                   "afterward, since constitutional-level items are already established."
+    )
+    display_order = models.PositiveIntegerField(
+            default=10,
+            help_text="Gap-based (10, 20, 30...) — determines this Domain's reference number among its "
+                    "sibling Domains (e.g. the '2' in '3.2.4'). Independent of its position in the page "
+                    "tree/explorer."
+        )
+    show_in_frontend = models.BooleanField(
+        default=True,
+        help_text="If off, this container is admin-only organisation and won't render on the public site."
+    )
+    legal_ref = models.ManyToManyField(
+        "main.PolicyPage", blank=True, related_name="grounds_domains",
+        limit_choices_to={"tier": 1},
+        help_text="Principle(s) this Domain/Subdomain is grounded in. Required unless this is an organizational folder."
+    )
+    notes = models.TextField(
+        blank=True,
+        help_text="Freeform admin remarks about this Domain. Not published."
+    )
+
+    content_panels = BasePage.content_panels + [
+        FieldPanel("intro"),
+        FieldPanel("display_order"),
+        FieldPanel("show_in_frontend"),
+        AutocompletePanel("legal_ref", target_model="main.PolicyPage"),
+        FieldPanel("notes"),
+    ]
+
+    settings_panels = BasePage.settings_panels + [
+        FieldPanel("is_constitutional_level"),
+    ]
+
+    extra_panels = BasePage.extra_panels
+    serializer_class = "main.pages.gov.domain_serializer.DomainPageSerializer"
+
+    class Meta:
+        verbose_name = "Domain Page"
+
+    def clean(self):
+        super().clean()
+        if not self.is_constitutional_level and self.pk and not self.legal_ref.exists():
+            raise ValidationError({"legal_ref": "Required unless this is an organizational folder."})
+
+===== FILE: src/main/pages/gov/gov_unit.py =====
+from django.core.exceptions import ValidationError
+from django.db import models
+from django.utils.translation import gettext_lazy as _
+from wagtail.admin.panels import FieldPanel
+from wagtail.models import PageManager
+from wagtail_headless_preview.models import HeadlessPreviewMixin
+from wagtailautocomplete.edit_handlers import AutocompletePanel
+from main.blocks.page_blocks import PillarBlock
+from wagtail.fields import RichTextField, StreamField
+from main.pages.base import BasePage
+
+
+class GovUnitPage(HeadlessPreviewMixin, BasePage):
+    parent_page_types = ["main.GovUnitIndexPage", "main.GovUnitPage"]
+    subpage_types = [
+        "main.DomainPage", "main.SectionContentPage",
+        "main.SectionIndexPage", "main.GovUnitPage",
+    ]
+    code = models.CharField(
+        max_length=20,
+        help_text=_(
+            "Stable identifier used in decision references (e.g. MANAS, BOARD, DOC). "
+            "Keep this fixed even if the unit's title changes later."
+        ),
+    )
+    legal_ref = models.ForeignKey(
+        "main.MandatePage", null=True, blank=True, on_delete=models.PROTECT,
+        related_name="mandated_units",
+        help_text=_(
+            "The Delegation (Mandate) record that establishes this Governmental Unit. "
+            "Required unless this is a constitutional/root body (e.g. Council, Steering) "
+            "with no GovUnitPage ancestor — such bodies are exempt."
+        ),
+    )
+    is_active = models.BooleanField(
+        default=True,
+        help_text=_("Unchecked automatically if the Delegation/Mandate that created this unit is revoked."),
+    )
+    deactivated_by = models.ForeignKey(
+        "main.MandatePage", null=True, blank=True, on_delete=models.SET_NULL,
+        related_name="deactivated_units",
+        help_text=_("The Mandate record whose revocation deactivated this unit, if any."),
+    )
+    intro = RichTextField(blank=True, null=True, verbose_name=_("Intro"))
+    body = StreamField(PillarBlock(), use_json_field=True, default=list, blank=True, collapsed=True)
+    draft = RichTextField(
+        blank=True,
+        verbose_name="Draft",
+        help_text="Add here your draft notes – this field will not be published online. This field is optional and can remain blank.",
+    )
+
+    content_panels = BasePage.content_panels + [
+        FieldPanel("code"),
+        AutocompletePanel("legal_ref", target_model="main.MandatePage"),
+        FieldPanel("is_active"),
+        FieldPanel("deactivated_by"),
+        FieldPanel("intro"),
+        FieldPanel("body"),
+        FieldPanel("draft"),
+    ]
+
+    extra_panels = BasePage.extra_panels
+    serializer_class = "main.pages.gov.gov_unit_serializer.GovUnitPageSerializer"
+
+    objects: PageManager
+
+    def clean(self):
+        super().clean()
+        qs = GovUnitPage.objects.filter(code=self.code, locale=self.locale)
+        if self.pk:
+            qs = qs.exclude(pk=self.pk)
+        if qs.exists():
+            raise ValidationError(
+                {"code": _("A Governmental Unit with this code already exists for this locale.")}
+            )
+        if self.pk and not self.legal_ref_id:
+            has_parent_unit = self.get_ancestors().type(GovUnitPage).exists()
+            if has_parent_unit:
+                raise ValidationError(
+                    {"legal_ref": _("Required — every non-root Governmental Unit must reference the Mandate that created it.")}
+                )
+
+    class Meta:
+        verbose_name = _("Governmental Unit")

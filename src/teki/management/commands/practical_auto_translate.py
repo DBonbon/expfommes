@@ -1,3 +1,4 @@
+# src/teki/management/commands/practical_auto_translate.py
 # myapp/management/commands/practical_auto_translate.py
 
 from django.core.management.base import BaseCommand

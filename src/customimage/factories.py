@@ -1,3 +1,4 @@
+# src/customimage/factories.py
 import factory
 from wagtail.images.tests.utils import get_test_image_file
 
