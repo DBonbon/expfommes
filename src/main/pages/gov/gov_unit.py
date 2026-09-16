@@ -69,6 +69,10 @@ class GovUnitPage(HeadlessPreviewMixin, BasePage):
         FieldPanel("draft"),
     ]
 
+    settings_panels = BasePage.settings_panels + [
+        FieldPanel("is_constitutional_level"),
+    ]
+
     extra_panels = BasePage.extra_panels
     serializer_class = "main.pages.gov.gov_unit_serializer.GovUnitPageSerializer"
 
