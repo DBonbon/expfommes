@@ -28,9 +28,9 @@ class GovUnitPage(HeadlessPreviewMixin, BasePage):
         "main.MandatePage", null=True, blank=True, on_delete=models.PROTECT,
         related_name="mandated_units",
         help_text=_(
-            "The Delegation (Mandate) record that establishes this Governmental Unit. "
-            "Required unless this is a constitutional/root body (e.g. Council, Steering) "
-            "with no GovUnitPage ancestor — such bodies are exempt."
+            "The Delegation Act (Mandate) record that establishes this Governmental "
+            "Unit. Required unless this is a constitutional body — see the "
+            "'Is constitutional level' setting below."
         ),
     )
     is_active = models.BooleanField(
@@ -48,6 +48,15 @@ class GovUnitPage(HeadlessPreviewMixin, BasePage):
         blank=True,
         verbose_name="Draft",
         help_text="Add here your draft notes – this field will not be published online. This field is optional and can remain blank.",
+    )
+    is_constitutional_level = models.BooleanField(
+        default=False,
+        help_text=_(
+            "This unit is established directly by the Constitution/Supreme Charter "
+            "itself — exempt from requiring a Delegation Act. Leave off for units "
+            "created by delegation from an existing body. Set once at creation for "
+            "the foundational bodies — should rarely need changing afterward."
+        ),
     )
 
     content_panels = BasePage.content_panels + [

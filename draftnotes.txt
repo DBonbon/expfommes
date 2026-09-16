@@ -1,4 +1,4 @@
-./.githooks/deploy-release.sh "govunit is constitutional-level bool added to setting tab" "govunit is constitutional-level bool added to setting tab"
+./.githooks/deploy-release.sh "docker-compose exec python python manage.py makemigrations && docker-compose exec python python manage.py migrate - fix bad runs" "docker-compose exec python python manage.py makemigrations && docker-compose exec python python manage.py migrate - fix bad runs"
 
 and if from the frontend :
     ../.githooks/deploy-release.sh "footnotes comp and css rulss,, paragraph comp and styling for articlepage and sectioncontentpage""" "footnotes comp and css rulss,, paragraph comp and styling for articlepage and sectioncontentpage"""
