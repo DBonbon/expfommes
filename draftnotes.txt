@@ -1,4 +1,4 @@
-./.githooks/deploy-release.sh "gov records modified, policy overtakes rule" "gov records modified, policy overtakes rule"
+./.githooks/deploy-release.sh "govunit is constitutional-level bool added to setting tab" "govunit is constitutional-level bool added to setting tab"
 
 and if from the frontend :
     ../.githooks/deploy-release.sh "footnotes comp and css rulss,, paragraph comp and styling for articlepage and sectioncontentpage""" "footnotes comp and css rulss,, paragraph comp and styling for articlepage and sectioncontentpage"""

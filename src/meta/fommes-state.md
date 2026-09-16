@@ -1,5 +1,7 @@
 # Fommes — Project State
-_Generated 2026-09-15 18:02 from `/mnt/c/Users/yrfri/pycharmProjects/fommes/src/meta/decisions.md` (53 decisions)_
+_Generated 2026-09-16 10:26:15_
+_Source file: `C:\Users\yrfri\pycharmProjects\fommes\src\meta\decisions.md`, last modified 2026-09-16 10:19:29, 53 decisions_
+_Measured against: `C:\Users\yrfri\pycharmProjects\fommes\src\meta\state\goals.md`_
 
 ## Summary
 - ✅ Done / Active: 41
@@ -115,16 +117,17 @@ Status text exists but isn't in the normalized ✅/⏳/🔄/🔍 form — can't 
 </details>
 
 ## Drift Flags (heuristic — verify manually, expect noise)
-A decision is flagged if it names something (in backticks) that doesn't literally appear anywhere under `/mnt/c/Users/yrfri/pycharmProjects/fommes/src`. Decisions describing a rename/removal will always flag their *old* names — that's expected, not a bug. Read before acting.
+A decision is flagged if it names something (in backticks) that doesn't literally appear anywhere under `C:\Users\yrfri\pycharmProjects\fommes\src`. Decisions describing a rename/removal will always flag their *old* names — that's expected, not a bug. Read before acting.
 - **D-008**: ACCOUNT_AUTHENTICATION_METHOD
 - **D-015**: DevPageBlock
-- **D-026**: DevPageBlock
+- **D-026**: DevPageBlock, categories.py
 - **D-029**: WAGTAILIMAGES_EXTENSIONS
 - **D-034**: FootnoteSerializer, WAGTAIL_FOOTNOTES_REFERENCE_TEMPLATE
 - **D-037**: META_PREVIEW_FACEBOOK_DEFAULT_IMAGE, META_PREVIEW_TWITTER_DEFAULT_IMAGE
 - **D-039**: DecisionIndexPageSerializer, ModuleNotFoundError, constituting_ref, is_single, lifecycle_status, mandate_summary, permitted_groups, reference_number, restriction_reason, unit_type
 - **D-041**: runserver
 - **D-042**: after_create_page, copy_for_translation, create_alias
+- **D-044**: redis
 - **D-045**: PendingTopicRelationship, topic_key
 - **D-046**: reference_number, rule_serializer.py
 - **D-048**: rule_index.py, rule_serializer.py

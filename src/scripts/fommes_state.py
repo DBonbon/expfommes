@@ -10,6 +10,7 @@ and source files under src/ (adjust DEFAULT_* below to match your layout,
 or pass flags).
 """
 import argparse
+import hashlib
 import re
 import os
 from datetime import datetime
@@ -147,8 +148,10 @@ def main():
 
     lines = []
     lines.append("# Fommes — Project State")
-    lines.append(f"_Generated {datetime.now():%Y-%m-%d %H:%M} from `{args.decisions}` ({len(rows)} decisions)_")
-    goals_path = Path(args.decisions).resolve().parent / "goals.md"
+    mtime = datetime.fromtimestamp(os.path.getmtime(args.decisions))
+    lines.append(f"_Generated {datetime.now():%Y-%m-%d %H:%M:%S}_")
+    lines.append(f"_Source file: `{args.decisions}`, last modified {mtime:%Y-%m-%d %H:%M:%S}, {len(rows)} decisions_")
+    goals_path = Path(args.decisions).resolve().parent / "state" / "goals.md"
     if goals_path.exists():
         lines.append(f"_Measured against: `{goals_path}`_")
     lines.append("")
