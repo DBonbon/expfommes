@@ -2,6 +2,7 @@
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext_lazy as _
+from wagtail.admin.forms import WagtailAdminPageForm
 from wagtail.admin.panels import FieldPanel
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
@@ -11,12 +12,25 @@ from wagtail.fields import RichTextField, StreamField
 from main.pages.base import BasePage
 
 
+class GovUnitPageForm(WagtailAdminPageForm):
+    def clean(self):
+        cleaned_data = super().clean()
+        if not cleaned_data.get("is_constitutional_level") and not cleaned_data.get("legal_ref"):
+            self.add_error(
+                "legal_ref",
+                _("Required — every non-constitutional Governmental Unit must reference its Delegation Act.")
+            )
+        return cleaned_data
+
+
 class GovUnitPage(HeadlessPreviewMixin, BasePage):
     parent_page_types = ["main.GovUnitIndexPage", "main.GovUnitPage"]
     subpage_types = [
         "main.DomainPage", "main.SectionContentPage",
         "main.SectionIndexPage", "main.GovUnitPage",
     ]
+    base_form_class = GovUnitPageForm
+
     code = models.CharField(
         max_length=20,
         help_text=_(
@@ -86,10 +100,6 @@ class GovUnitPage(HeadlessPreviewMixin, BasePage):
         if qs.exists():
             raise ValidationError(
                 {"code": _("A Governmental Unit with this code already exists for this locale.")}
-            )
-        if self.pk and not self.is_constitutional_level and not self.legal_ref_id:
-            raise ValidationError(
-                {"legal_ref": _("Required — every non-constitutional Governmental Unit must reference its Delegation Act.")}
             )
 
     class Meta:

@@ -1,8 +1,8 @@
 # src/main/pages/gov/decision.py
-from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
+from wagtail.admin.forms import WagtailAdminPageForm
 from wagtail.admin.panels import FieldPanel
 from wagtail.fields import RichTextField
 from wagtail.models import PageManager
@@ -29,9 +29,21 @@ STATUS_CHOICES = [
 ]
 
 
+class DecisionPageForm(WagtailAdminPageForm):
+    def clean(self):
+        cleaned_data = super().clean()
+        if cleaned_data.get("decision_type") in ("guideline", "procedure") and not cleaned_data.get("explains_policy"):
+            self.add_error(
+                "explains_policy",
+                _("Required for Guideline and Procedure records.")
+            )
+        return cleaned_data
+
+
 class DecisionPage(HeadlessPreviewMixin, BasePage):
     parent_page_types = ["main.DomainPage"]
     subpage_types = []
+    base_form_class = DecisionPageForm
 
     # --- Identity ---
     decision_type = models.CharField(max_length=30, choices=DECISION_TYPES, default="general")
@@ -122,14 +134,8 @@ class DecisionPage(HeadlessPreviewMixin, BasePage):
 
     def clean(self):
         super().clean()
-
         if not self.effective_date and self.decision_date:
             self.effective_date = self.decision_date
-
-        if self.decision_type in ("guideline", "procedure") and not self.explains_policy_id:
-            raise ValidationError({
-                "explains_policy": _("Required for Guideline and Procedure records.")
-            })
 
     def save(self, *args, **kwargs):
         if not self.decision_date and self.live:
