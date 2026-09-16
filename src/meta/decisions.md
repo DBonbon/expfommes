@@ -1229,3 +1229,52 @@ Two distinct, non-obvious failure modes were hit and resolved while renaming `Ru
 **Decision**: Full test tree (Governance → Public Registry/Bodies and Groups → Constitution/Council/Steering → Domains/Policies/Decisions/Mandates, plus a new Guideline and Appointment) rebuilt from scratch against the post-D-048–D-051 model shapes, and 10 edge-case validations re-run and confirmed passing: Tier-1 Policy without `legal_ref`, non-root GovUnit without `legal_ref`, duplicate GovUnit `code`, Appointment without `person`/`role_title`, Delegation with no extra fields (now correctly succeeds — no `created_gov_unit` check per D-050), Guideline/Procedure without `explains_policy`, Architecture Note without `explains_policy` (correctly succeeds — no requirement), `PolicyPage.status` auto-set to "published" on publish, `DecisionPage.decision_date` auto-set on publish.
 
 **Note on the deletion step required to rebuild**: deleting the prior tree required clearing `PROTECT`-guarded FKs (`GovUnitPage.legal_ref`/`deactivated_by`, `MandatePage.legal_ref`/`governing_policy`/`person`, `DecisionPage.explains_policy`/`superseded_by`/`revoked_by`, `PolicyPage.superseded_by`) via bulk `.update(...)` before a bulk `.delete()` per model — Wagtail's normal `page.delete()`/treebeard cascade path failed with `ProtectedError` even when deleting top-level pages first, because sibling `GovUnitPage`s at the same tree level held `PROTECT`ed references to `MandatePage`s that a naive top-down delete order didn't account for. Worth remembering as the standard cleanup pattern for this tree going forward, rather than re-deriving it each time.
+
+### D-055 — `Page.clean()` Does Not Block Wagtail's Publish-on-Create Path; Use Form-Level `clean()` for Required-Field Enforcement
+
+- **Date**: 2026-09-16
+- **Status**: ✅ Resolved — all four instances found and fixed
+- **Thread**: (this conversation)
+
+**Decision**: Cross-field required-field validation on a Page model (e.g. "field X is required unless flag Y is set") must be implemented in a `base_form_class` (`WagtailAdminPageForm.clean()`), not in the model's own `clean()` method — for any page type reachable via Wagtail's admin "create and publish" flow, not just the one this was first found on.
+
+**What happened**: `GovUnitPage.clean()` raised `ValidationError` when `legal_ref` was empty and `is_constitutional_level` was `False`, exactly as intended when tested via `full_clean()` in a script. But in the live admin, creating a new `GovUnitPage` and clicking **Publish** (not "Save Draft") let the save through with the invalid state — no `legal_ref`, no error shown — while **Save Draft** on the same data correctly raised the error inline. The page row was created either way.
+
+**Root cause**: Wagtail's create-with-publish view (`wagtail.admin.views.pages.create.CreateView`) inserts the page row into the database first, then calls `full_clean()` — and on this path, a raised `ValidationError` isn't caught and surfaced as an inline form error the way it is on the `WagtailAdminPageForm`-mediated Save Draft path. It instead propagates as an uncaught `ValidationError` at the Django level (visible in the local Werkzeug/debug traceback as raised from `full_clean()` inside `CreateView`), producing a blank/broken response — while the row from the initial insert is left behind in the database, already invalid. Model-level `clean()` is therefore **not a reliable gate** on this specific Wagtail flow, even though it behaves correctly under direct `full_clean()` calls (e.g. from a script) and under the Save Draft path.
+
+**Fix**: move the cross-field check out of the model's `clean()` and into a `WagtailAdminPageForm` subclass's `clean()`, wired up via `base_form_class` on the page model:
+
+```python
+class GovUnitPageForm(WagtailAdminPageForm):
+    def clean(self):
+        cleaned_data = super().clean()
+        if not cleaned_data.get("is_constitutional_level") and not cleaned_data.get("legal_ref"):
+            self.add_error(
+                "legal_ref",
+                _("Required — every non-constitutional Governmental Unit must reference its Delegation Act.")
+            )
+        return cleaned_data
+
+
+class GovUnitPage(HeadlessPreviewMixin, BasePage):
+    base_form_class = GovUnitPageForm
+    ...
+```
+
+Form-level `clean()` runs *before* the page row is inserted, on both Publish and Save Draft, and surfaces as a normal inline field error either way — no orphaned invalid rows, no broken response. The model's own `clean()` is left in place only for checks that don't need this guarantee (e.g. `GovUnitPage`'s `code`-uniqueness check, which doesn't have this failure mode since it isn't reachable via the same allow-through path — worth re-confirming if similar symptoms ever appear elsewhere).
+
+**Known other instances of the same pattern — confirmed and fixed too**: `DomainPage.clean()`, `DecisionPage.clean()`, and `MandatePage.clean()` all had the identical shape (a cross-field required check raised from model-level `clean()`). All three were moved to the same `base_form_class`/form-level `clean()` pattern and verified via a local script that instantiates each model's real admin form class (`get_edit_handler().get_form_class()` — the same class `CreateView` uses) and drives it through both the blocking case and the exempting case:
+
+- `DomainPage`: `legal_ref` required unless `is_constitutional_level` — blocks correctly; exempt case passes.
+- `DecisionPage`: `explains_policy` required for `decision_type` in (`guideline`, `procedure`) — blocks correctly; `general` type passes without it.
+- `MandatePage`: `person`/`role_title` required when `record_type == "appointment"` — blocks correctly; `delegation` type passes without them.
+
+All 6 cases (3 models × blocking/exempting) returned the expected result with zero orphaned page rows.
+
+**Also audited, not yet acted on**: `PolicyPage.clean()` has a similar-shaped Tier-1 `legal_ref` check, but it's gated behind `if self.pk`, so it can never fire on initial creation (only on a later edit) — meaning it isn't provably exposed to this bug the way the other four were, but relies on that pk-gate as an accidental safety net rather than a deliberate one. Worth moving to the same form-level pattern for consistency, not yet done. `topic_graph.py`'s `TopicRelation.clean()` was also checked — it's a plain Django model, not a `Page`, so the confirmed root cause (specific to `wagtail.admin.views.pages.create.CreateView`'s save ordering) doesn't apply to it directly; not flagged as broken, but its actual edit path (snippet CRUD vs. `InlinePanel` formset) wasn't independently traced.
+
+**General lesson for future page-model validation**: any `ValidationError` raised from a Page model's `clean()` that depends on more than one field (i.e. isn't naturally caught by a single field's own `blank=False`) should be treated as a form-level concern by default — implement it in a `base_form_class`, and reserve model-level `clean()` for checks that have been specifically confirmed to work across *all* the admin's save paths (Publish, Save Draft, and any scripted `full_clean()`/`save_revision().publish()` usage), not just the one path it happened to be tested against.
+
+**Cleanup required alongside this fix**: orphaned invalid page rows created by the broken path must be deleted, not left in place — e.g. local id 776 ("abc" under a `GovUnitPage`) and production id 677 (an invalid Spokesperson Office attempt), both created via Publish with a validation state that should have blocked them.
+
+---

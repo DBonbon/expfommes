@@ -1,14 +1,26 @@
 # src/main/pages/gov/domain.py
 from django.db import models
-from django.core.exceptions import ValidationError
+from wagtail.admin.forms import WagtailAdminPageForm
 from wagtail.admin.panels import FieldPanel
 from wagtailautocomplete.edit_handlers import AutocompletePanel
 from main.pages.base import BasePage
 
 
+class DomainPageForm(WagtailAdminPageForm):
+    def clean(self):
+        cleaned_data = super().clean()
+        if not cleaned_data.get("is_constitutional_level") and not cleaned_data.get("legal_ref"):
+            self.add_error(
+                "legal_ref",
+                "Required unless this is an organizational folder."
+            )
+        return cleaned_data
+
+
 class DomainPage(BasePage):
     parent_page_types = ["main.GovUnitPage", "main.PolicyIndexPage", "main.DomainPage"]
     subpage_types = ["main.DomainPage", "main.PolicyPage", "main.DecisionPage"]
+    base_form_class = DomainPageForm
 
     intro = models.CharField(max_length=255, blank=True)
     is_constitutional_level = models.BooleanField(
@@ -55,8 +67,3 @@ class DomainPage(BasePage):
 
     class Meta:
         verbose_name = "Domain Page"
-
-    def clean(self):
-        super().clean()
-        if not self.is_constitutional_level and self.pk and not self.legal_ref.exists():
-            raise ValidationError({"legal_ref": "Required unless this is an organizational folder."})

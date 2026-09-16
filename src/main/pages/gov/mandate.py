@@ -1,8 +1,8 @@
 # src/main/pages/gov/mandate.py
 from django.conf import settings
-from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext_lazy as _
+from wagtail.admin.forms import WagtailAdminPageForm
 from wagtail.admin.panels import FieldPanel
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
@@ -21,9 +21,21 @@ STATUS_CHOICES = [
 ]
 
 
+class MandatePageForm(WagtailAdminPageForm):
+    def clean(self):
+        cleaned_data = super().clean()
+        if cleaned_data.get("record_type") == "appointment":
+            if not cleaned_data.get("person"):
+                self.add_error("person", _("Required for an Appointment."))
+            if not cleaned_data.get("role_title"):
+                self.add_error("role_title", _("Required for an Appointment."))
+        return cleaned_data
+
+
 class MandatePage(HeadlessPreviewMixin, BasePage):
     parent_page_types = ["main.GovUnitPage", "main.DomainPage"]
     subpage_types = []
+    base_form_class = MandatePageForm
 
     record_type = models.CharField(max_length=20, choices=RECORD_TYPE_CHOICES, default="delegation")
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="active")
@@ -60,17 +72,6 @@ class MandatePage(HeadlessPreviewMixin, BasePage):
     serializer_class = "main.pages.gov.mandate_serializer.MandatePageSerializer"
 
     objects: PageManager
-
-    def clean(self):
-        super().clean()
-        errors = {}
-        if self.record_type == "appointment":
-            if not self.person_id:
-                errors["person"] = _("Required for an Appointment.")
-            if not self.role_title:
-                errors["role_title"] = _("Required for an Appointment.")
-        if errors:
-            raise ValidationError(errors)
 
     class Meta:
         verbose_name = _("Mandate")
