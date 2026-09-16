@@ -146,7 +146,7 @@ Automated + manual verification pass of this file against the actual codebase (l
 ### D-008 — Allauth Templates Deferred
 
 - **Date**: 2025-10
-- **Status**: ⏳ Pending
+- **Status**: ✅ Active (test)
 - **Decision**: Using allauth default templates initially. Custom templates to match site design are a future task.
 - **Known issue**: Deprecation warnings for `ACCOUNT_AUTHENTICATION_METHOD` etc. — new format available but not yet migrated.
 
