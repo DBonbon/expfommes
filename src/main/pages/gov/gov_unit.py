@@ -28,6 +28,7 @@ class GovUnitPage(HeadlessPreviewMixin, BasePage):
     subpage_types = [
         "main.DomainPage", "main.SectionContentPage",
         "main.SectionIndexPage", "main.GovUnitPage",
+        "main.SpecificationIndexPage",
     ]
     base_form_class = GovUnitPageForm
 
