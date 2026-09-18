@@ -307,3 +307,32 @@ Move-Item "$env:C:\Users\Downloads\audience-declaration.md" "codebase-dna\govern
 
 
 python add_path_headers.py src/scripts/tnp --dry-run
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
