@@ -738,7 +738,8 @@ do you find any chat in this project where we reducted an article about opistemo
 - **Date**: 2026-08-26
 - **Status**: 🔄 Partial — core build complete, several fields/mechanisms still open (see below)
 - **Thread**: (this conversation)
-
+- **reference_number** → resolved by D-057
+- 
 **What was built:**
 
 1. Four new page types under `main/pages/gov/` — consolidated from two earlier
@@ -1055,7 +1056,7 @@ This works because Wagtail already calls `full_clean()` on every `save()`, inclu
 ### D-046 — Domain/Rule Citation Numbering: `display_order` Rank + `reference`
 
 - **Date**: 2026-09-05
-- **Status**: 🔄 Pending verification — mechanism built and confirmed once; broader confirmation blocked on a data-correctness issue, not a code bug
+- **Status**: ⚠️ Superseded by D-057
 - **Thread**: (this conversation)
 - **Resolves**: the "`reference_number` generation" open item carried forward from D-039/D-040.
 
@@ -1317,3 +1318,165 @@ Following the same format — index row plus full entry, next ID `D-055`:
 - **Decision↔Specification/Initiative status automation** — no signal equivalent to D-051's Mandate-revoke→`GovUnitPage.is_active` cascade was built. If a Decision referenced via `legal_refs`/`status_ref` is later superseded or revoked, `SpecificationPage.status`/`InitiativePage.status` do **not** change automatically; it's a manual edit. Not built because the mapping is ambiguous (six-valued status vs. Mandate's binary active/revoked) and wasn't specified — left as a future decision if/when needed, not an oversight.
 - **A dedicated Decision↔Mandate relationship type** — user noted this may be added later; current model (`MandatePage.legal_ref` as a plain optional FK) stays as-is for now.
 ```
+
+
+### D-057 — General-Purpose JSON Page/Relationship Importer
+
+- **Date**: 2026-09-18
+- **Status**: 🔶 In progress (tested locally as a stdin script; not yet a
+  management command, not yet run against production)
+- **Thread**: https://claude.ai/chat/6109d412-7496-4f7b-bd64-2d9c186272e1
+
+**Decision**: Built one model-agnostic import script instead of a script
+per page type. Field routing (plain vs. FK/M2M vs. RichTextField) is
+derived at runtime from each model's real Django field definitions via
+`model_cls._meta.get_field()` — no hand-maintained per-model field list to
+go stale. Covers two JSON sections: `pages` (create/update any BasePage
+subclass registered in the `main` app) and `relationships` (create rows on
+any model with FK fields to pages, e.g. `TopicRelationship`, generalized
+from the existing production `import_topics.py` pattern).
+
+**Current location** (not yet committed to git):
+- `src/scripts/tmp/import_pages.py` — the importer
+- `src/scripts/tmp/import.json` — current test payload
+- `src/scripts/tmp/import_output.txt` — importer's own run log (written
+  each run)
+
+**Run pattern**: `docker-compose exec -T python python manage.py shell 
+src/scripts/tmp/import_pages.py` — deliberately a stdin script, not a
+management command, matching D-021/D-031/D-043's existing
+`manage.py shell <` convention, and per explicit instruction not to
+register it as a command until it's proven out.
+
+**Key design choices**:
+- Whole batch runs inside one `transaction.atomic()`; `COMMIT = False`
+  (top of file) rolls everything back and only logs what would have
+  happened — same code path as a real run, not a simulated one.
+- `PUBLISH = False` by default — pages created as drafts (`live=False`)
+  unless explicitly set.
+- Fail-fast: any validation error or any Wagtail/model `clean()` error
+  aborts the whole batch, nothing partial is written. Chosen over the
+  topic script's skip-and-continue style since no preference was stated
+  and this suits governance/legal content better — flagged as a
+  reversible choice, not settled doctrine.
+- `parent_ref` (tree placement) resolves single-pass, parent before
+  child, by design — not a limitation to fix, a simplifying constraint
+  matching how content projects naturally order a page tree.
+- `client_key` (relation content, both in `pages[].fields` and
+  `relationships[].fields`) resolves in a second pass after all pages
+  exist, so forward references are fine there.
+
+**Verified so far**: dry run against local DB, 7-page batch (DomainPage +
+DecisionPage), real Wagtail validation errors (duplicate slug, duplicate
+title) surfaced and fixed via JSON edits, not script edits.
+
+**Not yet verified**: `relationships` section (0 relation rows exercised
+against DB so far), `action: "update"` path, `--publish`/live-page
+creation, `full_clean()`-triggered `clean()` on a model that actually has
+conditional requirements (e.g. `DomainPage.clean()`'s `legal_ref`
+requirement).
+
+**Open**: whether/when to promote this to a real management command or a
+production deploy script — explicitly deferred until confidence is
+higher.
+
+
+### D-058 — owerShell → Render: quick command guide
+
+Run these from your local project root:
+
+```text
+PS C:\Users\yrfri\pycharmProjects\fommes>
+```
+
+**1. Open Render shell**
+
+```powershell
+ssh render
+```
+
+**2. Copy one file to Render**
+
+```powershell
+scp src/scripts/tmp/dummy.py render:/opt/render/project/src/src/scripts/
+```
+
+**3. Copy several files in one connection**
+
+```powershell
+scp src/scripts/tmp/import_pages.py src/scripts/tmp/import.json render:/opt/render/project/src/src/scripts/
+```
+
+General form:
+
+```powershell
+scp FILE1 FILE2 FILE3 render:/opt/render/project/src/DESTINATION/
+```
+
+**4. Run a Python script directly on Render**
+
+```powershell
+ssh render "cd src && python scripts/dummy.py"
+```
+
+**5. Run a Django management command**
+
+```powershell
+ssh render "cd src && python manage.py COMMAND"
+```
+
+Example:
+
+```powershell
+ssh render "cd src && python manage.py show_branch_tree --slug governance"
+```
+
+**Typical copy → run workflow**
+
+```powershell
+scp src/scripts/tmp/import_pages.py src/scripts/tmp/import.json render:/opt/render/project/src/src/scripts/
+ssh render "cd src && python scripts/import_pages.py"
+```
+
+This lets you **copy and run from PowerShell without manually logging into and out of Render**.
+
+---
+
+### D-058 — Stored Permanent Numbering: `BODY-TYPE-CHAIN` Codes for All Governance Records
+
+- **Date**: 2026-09-18
+- **Status**: 🔄 Implemented and verified locally; pending production deploy
+- **Thread**: (this conversation)
+- **Supersedes**: D-046 (derived sibling-rank numbering). **Resolves**: the `reference_number` open item from D-039/D-040 for Decisions.
+
+**Decision**: Every numbered governance page carries a **stored, permanent `number`**, assigned once at first publish, never changed, never reused. Its citation code is built from stored numbers: `BODY-TYPE-CHAIN`.
+
+| Type | Code | Number counts per |
+|---|---|---|
+| Domain | `MANAS-DOM-1.2` | parent (folders unnumbered, skipped in chains) |
+| Policy | `MANAS-P-1.2.4` | parent Domain |
+| Decision | `MANAS-D-12` | body (nearest `GovUnitPage`) |
+| Mandate | `MANAS-M-3` | body |
+| Specification | `MANAS-S-1` | body |
+| Initiative | `MANAS-I-1.3` | specification (spec number + own number) |
+
+No year, no zero padding. Pages with no `GovUnitPage` ancestor (e.g. Constitution) have no `BODY-` prefix. `display_order` no longer affects codes (now inert; candidate for removal).
+
+**Mechanism** (`main/pages/gov/numbering.py`): `NumberedPageMixin` (abstract; `number_kind`, `number_scope` = `parent`|`body`) + `ReferenceCounter` table (`scope`, `last_value`; `select_for_update`), so a deleted page's number is never reissued. Rules that matter:
+- The **database value is authoritative in `save()`**: a stale revision (saved before numbering, or before first publish) must not wipe or re-issue a number. Verified by mutation test (without the guard, publishing an old revision renumbered 5 → 6).
+- `exclude_fields_in_copy = ["number"]`: a copied page gets a fresh number in its own scope.
+- A translation/alias takes the number of its source (shared `translation_key`), so a page has the same code in every locale.
+- `unique=True` deliberately **not** used (D-042); uniqueness lives in the counter table.
+
+**Backfill** (migrations `0239`–`0242`): existing live/ever-published pages numbered per scope — Domain/Policy by `(display_order, pk)`, Decision by `(decision_date, pk)`, others by `pk`; translations harmonised to their source; counters set to the highest number in use. Never-published drafts stay unnumbered until first publish. Domain codes may differ once from the old derived ones (folder siblings no longer count).
+
+**Verified locally**: migrations applied on the docker Postgres DB; read-only state check clean (no duplicates, no unnumbered live pages); rolled-back scenario suite passes (numbering per parent/body, folders, drafts, stale revisions, no reuse, copy, translation, initiative chain, registry). Also verified in a scratch Wagtail 6.1.3 project, including mutation tests of each safeguard.
+
+**API impact**: `reference` format changes (`MANAS-1.2.4` → `MANAS-P-1.2.4`); a folder Domain's `reference` is now `null`; new `number` field on Policy/Domain/Decision/Mandate/Specification/Initiative; `registry_items` entries carry `number`/`reference` (Decisions also `decision_date`).
+
+**Known limitations / deferred**:
+- Moving a page to a different parent does **not** renumber it — possible duplicate codes; also changes its prefix/chain (body code and domain chain are derived from position, not frozen).
+- Concurrent-publish behaviour tested single-threaded only.
+- `_sibling_rank` / `_gov_unit_code` in `policy_serializer.py` are now dead code; remove after deploy.
+- No read-only `number` panel in the admin yet (FieldPanel `read_only=True` is available in Wagtail 6.1).
+- Decision list ordering (by date) left to the frontend.
