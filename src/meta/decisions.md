@@ -1278,3 +1278,42 @@ All 6 cases (3 models × blocking/exempting) returned the expected result with z
 **Cleanup required alongside this fix**: orphaned invalid page rows created by the broken path must be deleted, not left in place — e.g. local id 776 ("abc" under a `GovUnitPage`) and production id 677 (an invalid Spokesperson Office attempt), both created via Publish with a validation state that should have blocked them.
 
 ---
+
+Following the same format — index row plus full entry, next ID `D-055`:
+
+**Index row** (insert after D-054):
+```
+| D-055 | Governance | `SpecificationPage`/`InitiativePage` built (capability/outcome records, separate from `DecisionPage`); `SpecificationIndexPage` added under `GovUnitPage` | ✅ Active |
+```
+
+**Full entry** (append at the end, after D-054):
+
+```markdown
+---
+
+### D-056 — SpecificationPage / InitiativePage / SpecificationIndexPage
+
+- **Date**: 2026-09-18
+- **Status**: ✅ Active
+- **Thread**: https://claude.ai/chat/b8b029d1-e834-48b5-9a26-2451f4f59025
+
+**Decision**: New page types `SpecificationPage` and `InitiativePage`, kept as **two separate types**, not folded into `DecisionPage.decision_type` (same reasoning as D-050's Mandate decision, not D-049's Guideline/Procedure/Architecture Note merge — `InitiativePage.sequence`/`dependencies` and the parent/child Specification→Initiative structure are structurally distinct from a Decision's shape, not just a labeling difference).
+
+**Purpose**: Represents a desired capability/outcome Fommes has decided is worth pursuing, distinct from the governance/technical mechanisms that implement it — modeled after Wikimedia Movement Strategy's Recommendation→Initiative split and W3C's specification/implementation separation. Not limited to governance use (self-governance capability, member-environment capability, scaling capability, etc.).
+
+**Fields — `SpecificationPage`**: `summary`, `body`, `status` (draft/proposed/adopted/on_hold/superseded/completed — **not automated**, plain editable field, unlike `DecisionPage.status`/`PolicyPage.status`), `priority` (critical/high/normal/later), `legal_refs` (M2M → `DecisionPage`, the adopting Decision(s)), `status_ref` (FK → `DecisionPage`, the Decision responsible for the current status, if any), `supersedes` (self FK).
+
+**Fields — `InitiativePage`**: same shape plus `sequence` (optional int) and `dependencies` (self M2M, `symmetrical=False` — "A depends on B" isn't reciprocal). `status` adds `active` on top of Specification's choices.
+
+**Relationship fields kept as plain `ManyToManyField`, not a snippet**: unlike `DecisionPolicyRelationship` (which needs a snippet because it carries its own `relationship_type`/`note` data), "this Decision adopted this Specification" has no extra attributes — untyped M2M is sufficient. Establishes the general rule going forward: snippet only when the relationship itself carries data; plain M2M (see also `DecisionPage.attachments`) otherwise.
+
+**Tree position**: `SpecificationIndexPage` (`max_count_per_parent = 1`, not `max_count` — see below) is a child of `GovUnitPage`, sibling to `PolicyIndexPage`'s role; `SpecificationPage` is a child of `SpecificationIndexPage`; `InitiativePage` is a leaf child of `SpecificationPage` (`subpage_types = []`). `GovUnitPage.subpage_types` updated to include `SpecificationIndexPage`.
+
+**`max_count` vs `max_count_per_parent` — real bug caught before deploy**: `PolicyIndexPage.max_count = 1` was found, via live shell check (`PolicyIndexPage.objects.live().count()` → 1 across the whole site), to be restricting Policy indexes to **one site-wide**, not one per `GovUnitPage` as intended — `max_count` is a site-wide cap in Wagtail; `max_count_per_parent` is the per-parent one. `SpecificationIndexPage` was built correctly with `max_count_per_parent = 1` from the start. **`PolicyIndexPage`'s existing `max_count = 1` was left unchanged** — flagged, not fixed, since correcting it affects live Policy-index behavior across all units and wasn't part of this session's scope; worth a deliberate look before any `GovUnitPage` besides the first ever needs its own Policy index.
+
+**Verified live**: shell-tested against real `GovUnitPage` id=751 ("Steering") inside a `transaction.atomic()` block that raised to force rollback — created the full chain (Index→Specification→Initiative), confirmed `can_create_at()` gating, correct parent/child tree shape at each level, `InitiativePage`'s empty `subpage_types` holding as a true leaf, and confirmed via a follow-up existence check that the rollback left no residual pages (id=782–784 did not persist).
+
+**Explicitly deferred, not decided**:
+- **Decision↔Specification/Initiative status automation** — no signal equivalent to D-051's Mandate-revoke→`GovUnitPage.is_active` cascade was built. If a Decision referenced via `legal_refs`/`status_ref` is later superseded or revoked, `SpecificationPage.status`/`InitiativePage.status` do **not** change automatically; it's a manual edit. Not built because the mapping is ambiguous (six-valued status vs. Mandate's binary active/revoked) and wasn't specified — left as a future decision if/when needed, not an oversight.
+- **A dedicated Decision↔Mandate relationship type** — user noted this may be added later; current model (`MandatePage.legal_ref` as a plain optional FK) stays as-is for now.
+```

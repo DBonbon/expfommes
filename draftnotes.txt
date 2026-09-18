@@ -1,5 +1,4 @@
-./.githooks/deploy-release.sh "speicfication, specificationindex, initiative pages added" "speicfication, specificationindex, initiative pages added"
-
+./.githooks/deploy-release.sh "Add show_branch_tree command; enforce unique sibling page titles (BasePageForm)" "Add show_branch_tree command; enforce unique sibling page titles (BasePageForm)"
 and if from the frontend :
     ../.githooks/deploy-release.sh "footnotes comp and css rulss,, paragraph comp and styling for articlepage and sectioncontentpage""" "footnotes comp and css rulss,, paragraph comp and styling for articlepage and sectioncontentpage"""
 
