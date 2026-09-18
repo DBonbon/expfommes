@@ -7,12 +7,14 @@ from django.http.request import HttpRequest
 from django.shortcuts import redirect
 from django.core.exceptions import ValidationError
 from django.utils.module_loading import import_string
+from django.utils.translation import gettext_lazy as _
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.serializers import Serializer
 from wagtail.models import Page, PageManager
 from wagtail.admin.panels import FieldPanel
 from ..mixins import EnhancedPanelMixin, SeoMixin
+from main.forms import BasePageForm
 
 
 class BasePage(EnhancedPanelMixin, SeoMixin, Page):
@@ -24,6 +26,8 @@ class BasePage(EnhancedPanelMixin, SeoMixin, Page):
         default=False,
         help_text="⚠️ If enabled, this page acts as a navigation grouping node only. You should not add content to it. The page redirects to its first live child."
     )
+
+    base_form_class = BasePageForm
 
     extra_panels: List[Tuple[str, str]] = []
     serializer_class = "main.pages.BasePageSerializer"
@@ -104,3 +108,14 @@ class BasePage(EnhancedPanelMixin, SeoMixin, Page):
 
     def clean(self):
         super().clean()
+        parent = self.get_parent()
+        if parent:
+            dupes = parent.get_children().filter(
+                title__iexact=self.title, locale=self.locale,
+            )
+            if self.pk:
+                dupes = dupes.exclude(pk=self.pk)
+            if dupes.exists():
+                raise ValidationError(
+                    {"title": _("A page with this title already exists under this parent.")}
+                )
