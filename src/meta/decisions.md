@@ -1442,7 +1442,7 @@ This lets you **copy and run from PowerShell without manually logging into and o
 
 ---
 
-### D-058 — Stored Permanent Numbering: `BODY-TYPE-CHAIN` Codes for All Governance Records
+### D-059 — Stored Permanent Numbering: `BODY-TYPE-CHAIN` Codes for All Governance Records
 
 - **Date**: 2026-09-18
 - **Status**: 🔄 Implemented and verified locally; pending production deploy
