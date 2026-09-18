@@ -4,6 +4,7 @@ from rest_framework import serializers
 from main.pages.base_serializer import BasePageSerializer
 from main.serializers import FootnotesSerializerMixin
 from main.pages.gov.policy import PolicyPage
+from main.pages.gov.numbering import build_reference
 
 
 BADGE_COLOR_MAP = {"must": "red", "should": "amber", "may": "gray"}
@@ -49,7 +50,7 @@ class PolicyPageSerializer(FootnotesSerializerMixin, BasePageSerializer):
     class Meta(BasePageSerializer.Meta):
         model = PolicyPage
         fields = BasePageSerializer.Meta.fields + [
-            "tier", "domain_path", "reference", "display_order",
+            "tier", "domain_path", "reference", "number", "display_order",
             "topic_tags", "bindingness", "badge_color",
             "applies_to", "audience_scope",
             "content", "body_why", "body_how", "examples",
@@ -63,14 +64,7 @@ class PolicyPageSerializer(FootnotesSerializerMixin, BasePageSerializer):
         return [{"id": d.id, "title": d.title, "url": d.get_url()} for d in ancestors]
 
     def get_reference(self, page):
-        from main.pages.gov.domain import DomainPage
-        ancestors = page.get_ancestors().type(DomainPage).specific()
-        numbered_ancestors = [d for d in ancestors if not d.is_constitutional_level]
-        parts = [str(_sibling_rank(d)) for d in numbered_ancestors]
-        parts.append(str(_sibling_rank(page)))
-        chain = ".".join(parts)
-        gov_unit_code = _gov_unit_code(page)
-        return f"{gov_unit_code}-{chain}" if gov_unit_code else chain
+        return build_reference(page)
 
     def get_topic_tags(self, page):
         return list(page.topic_tags.names())

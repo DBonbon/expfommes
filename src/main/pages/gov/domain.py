@@ -4,6 +4,7 @@ from wagtail.admin.forms import WagtailAdminPageForm
 from wagtail.admin.panels import FieldPanel
 from wagtailautocomplete.edit_handlers import AutocompletePanel
 from main.pages.base import BasePage
+from main.pages.gov.numbering import NumberedPageMixin
 
 
 class DomainPageForm(WagtailAdminPageForm):
@@ -17,7 +18,8 @@ class DomainPageForm(WagtailAdminPageForm):
         return cleaned_data
 
 
-class DomainPage(BasePage):
+class DomainPage(NumberedPageMixin, BasePage):
+    number_kind = "domain"
     parent_page_types = ["main.GovUnitPage", "main.PolicyIndexPage", "main.DomainPage"]
     subpage_types = ["main.DomainPage", "main.PolicyPage", "main.DecisionPage"]
     base_form_class = DomainPageForm

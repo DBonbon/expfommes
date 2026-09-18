@@ -4,6 +4,7 @@ from main.pages.gov.domain import DomainPage
 from main.pages.gov.gov_unit import GovUnitPage
 from main.pages.base_serializer import BasePageSerializer
 from main.pages.gov.policy_serializer import _sibling_rank, _gov_unit_code
+from main.pages.gov.numbering import build_reference, reference_from_parts, unit_code_for
 
 
 class DomainPageSerializer(BasePageSerializer):
@@ -14,22 +15,16 @@ class DomainPageSerializer(BasePageSerializer):
     class Meta:
         model = DomainPage
         fields = [
-            "intro", "is_constitutional_level", "show_in_frontend", "display_order", "notes",
+            "intro", "is_constitutional_level", "show_in_frontend", "display_order", "number", "notes",
             "registry_items", "sub_units", "reference",
         ] + BasePageSerializer.Meta.fields
 
     def get_reference(self, obj):
-        ancestors = obj.get_ancestors().type(DomainPage).specific()
-        parts = [str(_sibling_rank(a)) for a in ancestors]
-        parts.append(str(_sibling_rank(obj)))
-        chain = ".".join(parts)
-        gov_unit_code = _gov_unit_code(obj)
-        return f"{gov_unit_code}-{chain}" if gov_unit_code else chain
+        return build_reference(obj)
 
     def get_registry_items(self, obj):
         from main.pages.gov.policy import PolicyPage
         from main.pages.gov.decision import DecisionPage
-        from main.pages.gov.domain import DomainPage
 
         request = self.context.get("request")
         type_filter = request.GET.get("type") if request else None
@@ -42,50 +37,30 @@ class DomainPageSerializer(BasePageSerializer):
         else:
             qs = qs.type(PolicyPage, DecisionPage)
 
-        items = list(qs.specific())  # query 1 — already existed
+        items = list(qs.specific())
 
-        # query 2 — every DomainPage under obj, needed to rank intermediate domains
-        domains = list(obj.get_descendants().type(DomainPage).specific())
-        domains_by_path = {d.path: d for d in domains}
-        domains_by_path[obj.path] = obj
-
-        # query 3 — batch-fetch every distinct immediate parent these items/domains need,
-        # in ONE query instead of one query per node
+        # Every Domain that can appear in a citation chain: obj, its ancestors, and all
+        # Domains beneath it. Two queries in total, no per-item lookups.
+        domains_by_path = {
+            d.path: d
+            for d in list(DomainPage.objects.ancestor_of(obj, inclusive=True))
+            + list(DomainPage.objects.descendant_of(obj))
+        }
         step = DomainPage.steplen
-        needed_parent_paths = {p.path[:-step] for p in items + domains}
-        fetched_parents = DomainPage.objects.filter(path__in=needed_parent_paths).specific()
-        for p in fetched_parents:
-            domains_by_path.setdefault(p.path, p)
-
-        def rank_within(siblings, target):
-            ordered = sorted(siblings, key=lambda p: (p.display_order, p.pk))
-            return next((i for i, p in enumerate(ordered, start=1) if p.pk == target.pk), None)
-
-        def sibling_group(node, pool):
-            parent_path = node.path[:-step]
-            return [n for n in pool if n.path[:-step] == parent_path]
-
-        # obj's own prefix — computed once, not per item
-        obj_ancestors = [d for d in obj.get_ancestors().type(DomainPage).specific() if not d.is_constitutional_level]
-        prefix = [str(rank_within(sibling_group(a, domains_by_path.values()), a)) for a in obj_ancestors]
-        if not obj.is_constitutional_level:
-            prefix.append(str(rank_within(sibling_group(obj, domains_by_path.values()), obj)))
-
-        gov_unit_code = _gov_unit_code(obj)
+        unit_code = unit_code_for(obj)
 
         result = []
         for i in items:
             entry = {"id": i.id, "title": i.title, "url": i.get_url(), "type": i.specific_class.__name__}
             if isinstance(i, PolicyPage):
                 entry["display_order"] = i.display_order
-                path_segments = list(prefix)
-                # intermediate domains between obj and this rule, folders excluded
-                for a in i.get_ancestors().type(DomainPage).specific():
-                    if a.pk != obj.pk and not a.is_constitutional_level and a.path.startswith(obj.path):
-                        path_segments.append(str(rank_within(sibling_group(a, domains_by_path.values()), a)))
-                path_segments.append(str(rank_within([x for x in items if isinstance(x, PolicyPage)], i)))
-                chain = ".".join(path_segments)
-                entry["reference"] = f"{gov_unit_code}-{chain}" if gov_unit_code else chain
+                entry["number"] = i.number
+                ancestors = [
+                    domains_by_path[i.path[: k * step]]
+                    for k in range(1, i.depth)
+                    if i.path[: k * step] in domains_by_path
+                ]
+                entry["reference"] = reference_from_parts("policy", i.number, ancestors, unit_code)
             result.append(entry)
         return result
 
