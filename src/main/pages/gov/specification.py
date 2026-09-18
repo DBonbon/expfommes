@@ -8,6 +8,7 @@ from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtailautocomplete.edit_handlers import AutocompletePanel
 
 from main.pages.base import BasePage
+from main.pages.gov.numbering import NumberedPageMixin
 
 
 STATUS_CHOICES = [
@@ -28,7 +29,9 @@ PRIORITY_CHOICES = [
 
 
 # specification.py
-class SpecificationPage(HeadlessPreviewMixin, BasePage):
+class SpecificationPage(NumberedPageMixin, HeadlessPreviewMixin, BasePage):
+    number_kind = "specification"
+    number_scope = "body"
     parent_page_types = ["main.SpecificationIndexPage"]
     subpage_types = ["main.InitiativePage"]
 

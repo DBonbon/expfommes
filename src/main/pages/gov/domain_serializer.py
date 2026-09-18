@@ -4,7 +4,7 @@ from main.pages.gov.domain import DomainPage
 from main.pages.gov.gov_unit import GovUnitPage
 from main.pages.base_serializer import BasePageSerializer
 from main.pages.gov.policy_serializer import _sibling_rank, _gov_unit_code
-from main.pages.gov.numbering import build_reference, reference_from_parts, unit_code_for
+from main.pages.gov.numbering import build_reference, reference_flat, reference_from_parts, unit_code_for
 
 
 class DomainPageSerializer(BasePageSerializer):
@@ -61,6 +61,10 @@ class DomainPageSerializer(BasePageSerializer):
                     if i.path[: k * step] in domains_by_path
                 ]
                 entry["reference"] = reference_from_parts("policy", i.number, ancestors, unit_code)
+            elif isinstance(i, DecisionPage):
+                entry["number"] = i.number
+                entry["decision_date"] = i.decision_date.isoformat() if i.decision_date else None
+                entry["reference"] = reference_flat("decision", i.number, unit_code)
             result.append(entry)
         return result
 

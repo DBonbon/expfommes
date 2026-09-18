@@ -10,6 +10,7 @@ from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtailautocomplete.edit_handlers import AutocompletePanel
 
 from main.pages.base import BasePage
+from main.pages.gov.numbering import NumberedPageMixin
 
 
 DECISION_TYPES = [
@@ -40,7 +41,9 @@ class DecisionPageForm(WagtailAdminPageForm):
         return cleaned_data
 
 
-class DecisionPage(HeadlessPreviewMixin, BasePage):
+class DecisionPage(NumberedPageMixin, HeadlessPreviewMixin, BasePage):
+    number_kind = "decision"
+    number_scope = "body"
     parent_page_types = ["main.DomainPage"]
     subpage_types = []
     base_form_class = DecisionPageForm

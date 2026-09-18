@@ -8,6 +8,7 @@ from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtailautocomplete.edit_handlers import AutocompletePanel
 from main.pages.base import BasePage
+from main.pages.gov.numbering import NumberedPageMixin
 
 
 RECORD_TYPE_CHOICES = [
@@ -32,7 +33,9 @@ class MandatePageForm(WagtailAdminPageForm):
         return cleaned_data
 
 
-class MandatePage(HeadlessPreviewMixin, BasePage):
+class MandatePage(NumberedPageMixin, HeadlessPreviewMixin, BasePage):
+    number_kind = "mandate"
+    number_scope = "body"
     parent_page_types = ["main.GovUnitPage", "main.DomainPage"]
     subpage_types = []
     base_form_class = MandatePageForm

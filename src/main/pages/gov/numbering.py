@@ -12,13 +12,20 @@ Rules
 * The full citation is built from stored numbers: BODY-TYPE-CHAIN, e.g. MANAS-P-1.2.4.
   Pages with no GovUnit ancestor (e.g. Constitution) have no BODY- prefix.
 * `display_order` no longer affects numbers.
+* Decision / Mandate / Specification are numbered per BODY (nearest GovUnitPage), so
+  MANAS-D-12 is unique across all of that body's domains. Initiatives are numbered per
+  Specification and cited as BODY-I-<spec number>.<initiative number>.
 """
 from django.db import models, transaction
 
-# Type token used in the citation. Extend here when Decision/Mandate/... join.
+# Type token used in the citation.
 TYPE_TOKENS = {
     "policy": "P",
     "domain": "DOM",
+    "decision": "D",
+    "mandate": "M",
+    "specification": "S",
+    "initiative": "I",
 }
 
 
@@ -49,6 +56,7 @@ class NumberedPageMixin(models.Model):
     Subclasses set `number_kind` (a key of TYPE_TOKENS)."""
 
     number_kind = ""
+    number_scope = "parent"  # "parent": count per parent page; "body": count per nearest GovUnitPage
 
     number = models.PositiveIntegerField(
         null=True, blank=True, editable=False,
@@ -65,6 +73,13 @@ class NumberedPageMixin(models.Model):
         # Organizational folders (constitutional-level Domains) are not numbered.
         return not getattr(self, "is_constitutional_level", False)
 
+    def _scope_pk(self):
+        if self.number_scope == "body":
+            unit = nearest_unit(self)
+            return unit.pk if unit else 0
+        parent = self.get_parent()
+        return parent.pk if parent else 0
+
     def _allocate_number(self):
         # A translation/alias of an already-numbered page shares that page's number.
         family = (
@@ -75,8 +90,7 @@ class NumberedPageMixin(models.Model):
         )
         if family is not None:
             return family
-        parent = self.get_parent()
-        return next_number(self.number_kind, parent.pk if parent else 0)
+        return next_number(self.number_kind, self._scope_pk())
 
     def save(self, *args, **kwargs):
         # The database is authoritative. A revision saved before numbering existed
@@ -97,12 +111,25 @@ class NumberedPageMixin(models.Model):
         return super().save(*args, **kwargs)
 
 
-def unit_code_for(page):
-    """`code` of the nearest GovUnitPage ancestor, or None (e.g. Constitution/Principles)."""
+def nearest_unit(page):
+    """Nearest GovUnitPage ancestor (the page's body), or None."""
     from main.pages.gov.gov_unit import GovUnitPage
 
-    unit = GovUnitPage.objects.ancestor_of(page).order_by("-depth").first()
+    return GovUnitPage.objects.ancestor_of(page).order_by("-depth").first()
+
+
+def unit_code_for(page):
+    """`code` of the nearest GovUnitPage ancestor, or None (e.g. Constitution/Principles)."""
+    unit = nearest_unit(page)
     return unit.code if unit else None
+
+
+def reference_flat(kind, chain, unit_code):
+    """BODY-TYPE-CHAIN, or None if there is no chain yet."""
+    if chain is None:
+        return None
+    token = TYPE_TOKENS[kind]
+    return f"{unit_code}-{token}-{chain}" if unit_code else f"{token}-{chain}"
 
 
 def reference_from_parts(kind, own_number, ancestor_domains, unit_code):
@@ -118,16 +145,27 @@ def reference_from_parts(kind, own_number, ancestor_domains, unit_code):
             return None
         numbers.append(domain.number)
     numbers.append(own_number)
-    chain = ".".join(str(n) for n in numbers)
-    token = TYPE_TOKENS[kind]
-    return f"{unit_code}-{token}-{chain}" if unit_code else f"{token}-{chain}"
+    return reference_flat(kind, ".".join(str(n) for n in numbers), unit_code)
 
 
 def build_reference(page):
-    """Citation for a single numbered page (Policy or Domain)."""
-    from main.pages.gov.domain import DomainPage
+    """Citation for any numbered governance page."""
+    kind = page.number_kind
+    if kind in ("policy", "domain"):
+        from main.pages.gov.domain import DomainPage
 
-    if getattr(page, "is_constitutional_level", False):
+        if getattr(page, "is_constitutional_level", False):
+            return None
+        ancestors = list(DomainPage.objects.ancestor_of(page).order_by("depth"))
+        return reference_from_parts(kind, page.number, ancestors, unit_code_for(page))
+
+    if page.number is None:
         return None
-    ancestors = list(DomainPage.objects.ancestor_of(page).order_by("depth"))
-    return reference_from_parts(page.number_kind, page.number, ancestors, unit_code_for(page))
+    if kind == "initiative":
+        spec = page.get_parent().specific
+        if spec.number is None:
+            return None
+        chain = f"{spec.number}.{page.number}"
+    else:
+        chain = str(page.number)
+    return reference_flat(kind, chain, unit_code_for(page))
