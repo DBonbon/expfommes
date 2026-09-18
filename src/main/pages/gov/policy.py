@@ -11,6 +11,7 @@ from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtailautocomplete.edit_handlers import AutocompletePanel
 from main.pages.base import BasePage
+from main.pages.gov.numbering import NumberedPageMixin
 from main.snippets.sanction_rung import SanctionRung
 from main.blocks.policy_blocks import CrossLinkBlock, RuleExampleBlock, PublicCommentPeriodBlock
 from wagtail_footnotes.blocks import RichTextBlockWithFootnotes
@@ -54,7 +55,8 @@ class PolicyTag(TaggedItemBase):
     content_object = ParentalKey("main.PolicyPage", on_delete=models.CASCADE, related_name="tagged_items")
 
 
-class PolicyPage(HeadlessPreviewMixin, BasePage):
+class PolicyPage(NumberedPageMixin, HeadlessPreviewMixin, BasePage):
+    number_kind = "policy"
     parent_page_types = ["main.PolicyIndexPage", "main.DomainPage"]
     subpage_types = []
 

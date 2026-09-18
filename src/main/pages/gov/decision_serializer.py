@@ -3,6 +3,7 @@ from rest_framework import serializers
 
 from main.pages.gov.decision import DecisionPage
 from main.pages.base_serializer import BasePageSerializer
+from main.pages.gov.numbering import build_reference
 
 
 class IssuingBodySerializer(serializers.Serializer):
@@ -44,6 +45,7 @@ class AttachmentSerializer(serializers.Serializer):
 
 class DecisionPageSerializer(BasePageSerializer):
     issuing_body = serializers.SerializerMethodField()
+    reference = serializers.SerializerMethodField()
     explains_policy = PolicyRefSerializer(read_only=True)
     superseded_by = DecisionRefSerializer(read_only=True)
     revoked_by = DecisionRefSerializer(read_only=True)
@@ -52,7 +54,7 @@ class DecisionPageSerializer(BasePageSerializer):
     class Meta:
         model = DecisionPage
         fields = [
-            'decision_type', 'issuing_body', 'decision_date',
+            'decision_type', 'issuing_body', 'number', 'reference', 'decision_date',
             'summary', 'public_notice',
             'decision_text',
             'source_url', 'attachments',
@@ -60,6 +62,9 @@ class DecisionPageSerializer(BasePageSerializer):
             'status', 'effective_date', 'expiry_date',
             'superseded_by', 'revoked_by', 'status_note',
         ] + BasePageSerializer.Meta.fields
+
+    def get_reference(self, obj):
+        return build_reference(obj)
 
     def get_issuing_body(self, obj):
         body = obj.issuing_body

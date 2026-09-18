@@ -8,13 +8,15 @@ from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtailautocomplete.edit_handlers import AutocompletePanel
 
 from main.pages.base import BasePage
+from main.pages.gov.numbering import NumberedPageMixin
 from main.pages.gov.specification import STATUS_CHOICES as SPEC_STATUS_CHOICES, PRIORITY_CHOICES
 
 
 STATUS_CHOICES = SPEC_STATUS_CHOICES + [("active", _("Active"))]
 
 
-class InitiativePage(HeadlessPreviewMixin, BasePage):
+class InitiativePage(NumberedPageMixin, HeadlessPreviewMixin, BasePage):
+    number_kind = "initiative"
     parent_page_types = ["main.SpecificationPage"]
     subpage_types = []
 

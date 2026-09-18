@@ -2,6 +2,7 @@
 from rest_framework import serializers
 from main.pages.base_serializer import BasePageSerializer
 from main.pages.gov.mandate import MandatePage
+from main.pages.gov.numbering import build_reference
 
 
 class MandatePageSerializer(BasePageSerializer):
@@ -11,14 +12,18 @@ class MandatePageSerializer(BasePageSerializer):
     legal_ref = serializers.SerializerMethodField()
     person = serializers.SerializerMethodField()
     governing_policy = serializers.SerializerMethodField()
+    reference = serializers.SerializerMethodField()
 
     class Meta(BasePageSerializer.Meta):
         model = MandatePage
         fields = BasePageSerializer.Meta.fields + [
-            "record_type", "status",
+            "record_type", "status", "number", "reference",
             "created_gov_unit", "legal_ref",
             "person", "role_title", "start_date", "end_date", "governing_policy",
         ]
+
+    def get_reference(self, page):
+        return build_reference(page)
 
     def get_created_gov_unit(self, page):
         unit = page.mandated_units.first()
