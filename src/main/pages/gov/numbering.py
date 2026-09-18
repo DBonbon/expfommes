@@ -119,9 +119,20 @@ def nearest_unit(page):
 
 
 def unit_code_for(page):
-    """`code` of the nearest GovUnitPage ancestor, or None (e.g. Constitution/Principles)."""
+    """Body code (nearest GovUnitPage). With no body, the top folder's slug in upper case
+    (e.g. CONSTITUTION), so pages in different foundational folders never share a code."""
     unit = nearest_unit(page)
-    return unit.code if unit else None
+    if unit:
+        return unit.code
+    from main.pages.gov.domain import DomainPage
+
+    folder = (
+        DomainPage.objects.ancestor_of(page, inclusive=True)
+        .filter(is_constitutional_level=True)
+        .order_by("depth")
+        .first()
+    )
+    return folder.slug.upper() if folder else None
 
 
 def reference_flat(kind, chain, unit_code):
