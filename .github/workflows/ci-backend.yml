@@ -86,3 +86,19 @@ jobs:
           path: |
             src/coverage.xml
             src/htmlcov/
+
+      - name: Page Catalog tests and coverage check
+        working-directory: ./src
+        env:
+          DJANGO_SETTINGS_MODULE: teki.settings.test
+          ALLOWED_HOSTS: 127.0.0.1,localhost
+          SECRET_KEY: this-is-a-secret-key
+          MEDIA_PATH: ~/repo/src/media/
+          STATIC_PATH: ~/repo/src/static/
+          DATABASE_NAME: circle_test
+          DATABASE_USER: ubuntu
+          DATABASE_PASSWORD: postgres
+          DATABASE_HOST: localhost
+        run: |
+          pytest documentation/page_catalog/tests -v
+          python manage.py check_page_catalog --check

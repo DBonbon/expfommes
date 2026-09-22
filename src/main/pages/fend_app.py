@@ -13,6 +13,7 @@ from django.forms import CheckboxSelectMultiple
 
 class FendAppPage(ToolItemMixin, HeadlessPreviewMixin, BasePage):
     parent_page_types = ['SectionLandingPage']
+    subpage_types = []
 
     body = StreamField(
         FendAppStreamBlock,

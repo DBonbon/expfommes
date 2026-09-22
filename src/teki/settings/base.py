@@ -71,6 +71,7 @@ INSTALLED_APPS = [
     "customimage",
     "customdocument",
     "main",
+    "documentation",
     "nextjs",
     "fields",
     "wagtail_localize",

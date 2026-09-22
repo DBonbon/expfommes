@@ -54,6 +54,7 @@ class ToolPage(ToolItemMixin, HeadlessPreviewMixin, BasePage):
     ]
 
     parent_page_types = ['SectionLandingPage']
+    subpage_types = []
     extra_panels = BasePage.extra_panels
     serializer_class = "main.pages.ToolPageSerializer"
     objects: PageManager

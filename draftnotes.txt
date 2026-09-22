@@ -2,8 +2,7 @@
 and if from the frontend :
     ../.githooks/deploy-release.sh "footnotes comp and css rulss,, paragraph comp and styling for articlepage and sectioncontentpage""" "footnotes comp and css rulss,, paragraph comp and styling for articlepage and sectioncontentpage"""
 
-docker-compose exec python python manage.py makemigrations
-docker-compose exec python python manage.py migrate
+docker compose exec python python manage.py shell < src/scripts/tmp/documentation/export_admin_docs.py
 
 docker-compose exec python python manage.py makemigrations && docker-compose exec python python manage.py migrate
 first: 

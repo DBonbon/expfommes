@@ -26,3 +26,4 @@ cryptography
 openpyxl
 cffi
 wagtail-autocomplete
+PyYAML==6.0.2

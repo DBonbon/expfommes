@@ -21,7 +21,7 @@ class DomainPageForm(WagtailAdminPageForm):
 class DomainPage(NumberedPageMixin, BasePage):
     number_kind = "domain"
     parent_page_types = ["main.GovUnitPage", "main.PolicyIndexPage", "main.DomainPage"]
-    subpage_types = ["main.DomainPage", "main.PolicyPage", "main.DecisionPage"]
+    subpage_types = ["main.DomainPage", "main.PolicyPage", "main.DecisionPage", "main.MandatePage"]
     base_form_class = DomainPageForm
 
     intro = models.CharField(max_length=255, blank=True)

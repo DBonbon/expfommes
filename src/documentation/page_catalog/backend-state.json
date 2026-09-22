@@ -1,0 +1,2116 @@
+{
+  "app_label": "main",
+  "pages": {
+    "main.ArticlePage": {
+      "capabilities": {
+        "streamfield_blocks": {
+          "body": [
+            "carousel_image",
+            "code",
+            "diagram",
+            "h1",
+            "h2",
+            "image_text",
+            "manual_table",
+            "paragraph",
+            "spreadsheet",
+            "thumbnail_gallery"
+          ]
+        },
+        "supporting_relations": [
+          "cover_image->wagtailimages.Image",
+          "og_image->customimage.CustomImage",
+          "tags->taggit.Tag",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "ArticlePage",
+      "display_name": "Article",
+      "fingerprint": "0de9ae73f6c0",
+      "model": "main.ArticlePage",
+      "module": "main.pages.article",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "topics->main.TopicPage"
+        ],
+        "parent_page_types": [
+          "main.AuthorPage"
+        ],
+        "streamfields": [
+          "body"
+        ],
+        "subpage_types": []
+      }
+    },
+    "main.AuthorPage": {
+      "capabilities": {
+        "streamfield_blocks": {
+          "body": [
+            "FAQ",
+            "embed",
+            "headline",
+            "hero",
+            "highlight",
+            "icon_bullets",
+            "logos",
+            "standalone_cta",
+            "teaser",
+            "tools_showcase",
+            "video"
+          ]
+        },
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage",
+          "user->customuser.User"
+        ]
+      },
+      "class_name": "AuthorPage",
+      "display_name": "Author",
+      "fingerprint": "cb2e79271d23",
+      "model": "main.AuthorPage",
+      "module": "main.pages.author",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.AuthorsPage"
+        ],
+        "streamfields": [
+          "body"
+        ],
+        "subpage_types": [
+          "main.ArticlePage",
+          "main.FictionaryPage",
+          "main.SectionContentPage",
+          "main.SectionIndexPage",
+          "main.SectionLandingPage",
+          "main.TopicPage"
+        ]
+      }
+    },
+    "main.AuthorsPage": {
+      "capabilities": {
+        "streamfield_blocks": {},
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "AuthorsPage",
+      "display_name": "Authors",
+      "fingerprint": "f36e045daa73",
+      "model": "main.AuthorsPage",
+      "module": "main.pages.authors",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.HomePage"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.AuthorPage",
+          "main.SectionContentPage",
+          "main.SectionIndexPage",
+          "main.SectionLandingPage"
+        ]
+      }
+    },
+    "main.BasePage": {
+      "capabilities": {
+        "streamfield_blocks": {},
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "BasePage",
+      "display_name": "base page",
+      "fingerprint": "561fcec670c4",
+      "model": "main.BasePage",
+      "module": "main.pages.base",
+      "structure": {
+        "is_creatable": false,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.HomePage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ]
+      }
+    },
+    "main.DecisionPage": {
+      "capabilities": {
+        "streamfield_blocks": {},
+        "supporting_relations": [
+          "attachments->customdocument.CustomDocument",
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "DecisionPage",
+      "display_name": "Decision",
+      "fingerprint": "deadcf84210c",
+      "model": "main.DecisionPage",
+      "module": "main.pages.gov.decision",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "explains_policy->main.PolicyPage",
+          "main.DecisionPolicyRelationship.decision:policy->main.PolicyPage",
+          "revoked_by->main.DecisionPage",
+          "superseded_by->main.DecisionPage"
+        ],
+        "parent_page_types": [
+          "main.DomainPage"
+        ],
+        "streamfields": [],
+        "subpage_types": []
+      }
+    },
+    "main.DirectoryPage": {
+      "capabilities": {
+        "streamfield_blocks": {},
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "DirectoryPage",
+      "display_name": "Directory",
+      "fingerprint": "46c448db9edc",
+      "model": "main.DirectoryPage",
+      "module": "main.pages.directory",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.HomePage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.HomePage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ]
+      }
+    },
+    "main.DomainPage": {
+      "capabilities": {
+        "streamfield_blocks": {},
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "DomainPage",
+      "display_name": "Domain Page",
+      "fingerprint": "aff25ae43277",
+      "model": "main.DomainPage",
+      "module": "main.pages.gov.domain",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "legal_ref->main.PolicyPage"
+        ],
+        "parent_page_types": [
+          "main.DomainPage",
+          "main.GovUnitPage",
+          "main.PolicyIndexPage"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.DecisionPage",
+          "main.DomainPage",
+          "main.MandatePage",
+          "main.PolicyPage"
+        ]
+      }
+    },
+    "main.EmailVerificationPage": {
+      "capabilities": {
+        "streamfield_blocks": {},
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "EmailVerificationPage",
+      "display_name": "EmailVerification",
+      "fingerprint": "3df49cdd8b5b",
+      "model": "main.EmailVerificationPage",
+      "module": "main.pages.auth.email_verification",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.HomePage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ]
+      }
+    },
+    "main.FendAppPage": {
+      "capabilities": {
+        "streamfield_blocks": {
+          "body": [
+            "quiz"
+          ]
+        },
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "FendAppPage",
+      "display_name": "FendApp",
+      "fingerprint": "a2147cde284b",
+      "model": "main.FendAppPage",
+      "module": "main.pages.fend_app",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "topics->main.TopicPage"
+        ],
+        "parent_page_types": [
+          "main.SectionLandingPage"
+        ],
+        "streamfields": [
+          "body"
+        ],
+        "subpage_types": []
+      }
+    },
+    "main.FictionaryIndexPage": {
+      "capabilities": {
+        "streamfield_blocks": {
+          "body": [
+            "carousel_image",
+            "code",
+            "diagram",
+            "h1",
+            "h2",
+            "image_text",
+            "manual_table",
+            "paragraph",
+            "spreadsheet",
+            "thumbnail_gallery"
+          ]
+        },
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "FictionaryIndexPage",
+      "display_name": "FictionaryIndex",
+      "fingerprint": "9bf12bf075f8",
+      "model": "main.FictionaryIndexPage",
+      "module": "main.pages.fictionary_index",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.SectionLandingPage"
+        ],
+        "streamfields": [
+          "body"
+        ],
+        "subpage_types": [
+          "main.FictionaryPage"
+        ]
+      }
+    },
+    "main.FictionaryPage": {
+      "capabilities": {
+        "streamfield_blocks": {
+          "body": [
+            "item"
+          ]
+        },
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "FictionaryPage",
+      "display_name": "Fictionary",
+      "fingerprint": "af71f4c2dfd1",
+      "model": "main.FictionaryPage",
+      "module": "main.pages.fictionary",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "topics->main.TopicPage"
+        ],
+        "parent_page_types": [
+          "main.AuthorPage",
+          "main.FictionaryIndexPage"
+        ],
+        "streamfields": [
+          "body"
+        ],
+        "subpage_types": []
+      }
+    },
+    "main.GovUnitIndexPage": {
+      "capabilities": {
+        "streamfield_blocks": {},
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "GovUnitIndexPage",
+      "display_name": "Governmental Unit Index",
+      "fingerprint": "5bc44b8398b3",
+      "model": "main.GovUnitIndexPage",
+      "module": "main.pages.gov.gov_unit_index",
+      "structure": {
+        "is_creatable": true,
+        "max_count": 1,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.SectionContentPage",
+          "main.SectionLandingPage"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.GovUnitPage"
+        ]
+      }
+    },
+    "main.GovUnitPage": {
+      "capabilities": {
+        "streamfield_blocks": {
+          "body": [
+            "FAQ",
+            "cta",
+            "diagram",
+            "headline",
+            "highlight",
+            "icon_bullets",
+            "manual_table",
+            "paragraph",
+            "spreadsheet",
+            "standalone_cta",
+            "teaser",
+            "video"
+          ]
+        },
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "GovUnitPage",
+      "display_name": "Governmental Unit",
+      "fingerprint": "c9dead2bebdb",
+      "model": "main.GovUnitPage",
+      "module": "main.pages.gov.gov_unit",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "deactivated_by->main.MandatePage",
+          "legal_ref->main.MandatePage"
+        ],
+        "parent_page_types": [
+          "main.GovUnitIndexPage",
+          "main.GovUnitPage"
+        ],
+        "streamfields": [
+          "body"
+        ],
+        "subpage_types": [
+          "main.DomainPage",
+          "main.GovUnitPage",
+          "main.MandatePage",
+          "main.SectionContentPage",
+          "main.SectionIndexPage",
+          "main.SpecificationIndexPage"
+        ]
+      }
+    },
+    "main.HomePage": {
+      "capabilities": {
+        "streamfield_blocks": {
+          "sections": [
+            "FAQ",
+            "embed",
+            "headline",
+            "hero",
+            "highlight",
+            "icon_bullets",
+            "logos",
+            "standalone_cta",
+            "teaser",
+            "tools_showcase",
+            "video"
+          ]
+        },
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "HomePage",
+      "display_name": "Home",
+      "fingerprint": "1fbef3ce64e5",
+      "model": "main.HomePage",
+      "module": "main.pages.home",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ],
+        "streamfields": [
+          "sections"
+        ],
+        "subpage_types": [
+          "main.AuthorsPage",
+          "main.DirectoryPage",
+          "main.SectionLandingPage"
+        ]
+      }
+    },
+    "main.InitiativePage": {
+      "capabilities": {
+        "streamfield_blocks": {},
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "InitiativePage",
+      "display_name": "Initiative",
+      "fingerprint": "43153c5a4ab7",
+      "model": "main.InitiativePage",
+      "module": "main.pages.gov.initiative",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "dependencies->main.InitiativePage",
+          "legal_refs->main.DecisionPage",
+          "status_ref->main.DecisionPage",
+          "supersedes->main.InitiativePage"
+        ],
+        "parent_page_types": [
+          "main.SpecificationPage"
+        ],
+        "streamfields": [],
+        "subpage_types": []
+      }
+    },
+    "main.LoginPage": {
+      "capabilities": {
+        "streamfield_blocks": {},
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "LoginPage",
+      "display_name": "Login",
+      "fingerprint": "3df49cdd8b5b",
+      "model": "main.LoginPage",
+      "module": "main.pages.auth.login",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.HomePage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ]
+      }
+    },
+    "main.MandatePage": {
+      "capabilities": {
+        "streamfield_blocks": {},
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "person->customuser.User",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "MandatePage",
+      "display_name": "Mandate",
+      "fingerprint": "dc3eea769b76",
+      "model": "main.MandatePage",
+      "module": "main.pages.gov.mandate",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "governing_policy->main.PolicyPage",
+          "legal_ref->main.DecisionPage"
+        ],
+        "parent_page_types": [
+          "main.DomainPage",
+          "main.GovUnitPage"
+        ],
+        "streamfields": [],
+        "subpage_types": []
+      }
+    },
+    "main.PasswordResetConfirmPage": {
+      "capabilities": {
+        "streamfield_blocks": {},
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "PasswordResetConfirmPage",
+      "display_name": "PasswordResetConfirm",
+      "fingerprint": "3df49cdd8b5b",
+      "model": "main.PasswordResetConfirmPage",
+      "module": "main.pages.auth.password_reset_confirm",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.HomePage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ]
+      }
+    },
+    "main.PasswordResetPage": {
+      "capabilities": {
+        "streamfield_blocks": {},
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "PasswordResetPage",
+      "display_name": "PasswordReset",
+      "fingerprint": "3df49cdd8b5b",
+      "model": "main.PasswordResetPage",
+      "module": "main.pages.auth.password_reset",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.HomePage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ]
+      }
+    },
+    "main.PolicyIndexPage": {
+      "capabilities": {
+        "streamfield_blocks": {},
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "PolicyIndexPage",
+      "display_name": "Policy Index Page",
+      "fingerprint": "97bde8a870c9",
+      "model": "main.PolicyIndexPage",
+      "module": "main.pages.gov.policy_index",
+      "structure": {
+        "is_creatable": true,
+        "max_count": 1,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.SectionContentPage",
+          "main.SectionLandingPage"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.DomainPage",
+          "main.PolicyPage"
+        ]
+      }
+    },
+    "main.PolicyPage": {
+      "capabilities": {
+        "streamfield_blocks": {
+          "body_how": [
+            "text"
+          ],
+          "body_why": [
+            "text"
+          ],
+          "content": [
+            "text"
+          ],
+          "cross_links": [
+            "cross_link"
+          ],
+          "examples": [
+            "example"
+          ],
+          "public_comment_period": [
+            "period"
+          ]
+        },
+        "supporting_relations": [
+          "enforcement_ref->main.SanctionRung",
+          "first_offense_action->main.SanctionRung",
+          "og_image->customimage.CustomImage",
+          "repeat_offense_action->main.SanctionRung",
+          "topic_tags->taggit.Tag",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "PolicyPage",
+      "display_name": "Policy Page",
+      "fingerprint": "38b55491ff70",
+      "model": "main.PolicyPage",
+      "module": "main.pages.gov.policy",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "legal_ref->main.PolicyPage",
+          "main.DecisionPolicyRelationship.policy:decision->main.DecisionPage",
+          "superseded_by->main.PolicyPage"
+        ],
+        "parent_page_types": [
+          "main.DomainPage",
+          "main.PolicyIndexPage"
+        ],
+        "streamfields": [
+          "body_how",
+          "body_why",
+          "content",
+          "cross_links",
+          "examples",
+          "public_comment_period"
+        ],
+        "subpage_types": []
+      }
+    },
+    "main.ProfilePage": {
+      "capabilities": {
+        "streamfield_blocks": {},
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "ProfilePage",
+      "display_name": "Profile",
+      "fingerprint": "3df49cdd8b5b",
+      "model": "main.ProfilePage",
+      "module": "main.pages.auth.profile",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.HomePage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ]
+      }
+    },
+    "main.ProjectPage": {
+      "capabilities": {
+        "streamfield_blocks": {
+          "body": [
+            "carousel_image",
+            "embed",
+            "headline",
+            "hero",
+            "highlight",
+            "icon_bullets",
+            "logos",
+            "paragraph",
+            "tools_showcase",
+            "video"
+          ],
+          "meta": [
+            "meta"
+          ]
+        },
+        "supporting_relations": [
+          "author->customuser.User",
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "ProjectPage",
+      "display_name": "Project",
+      "fingerprint": "5683760ac2b1",
+      "model": "main.ProjectPage",
+      "module": "main.pages.project",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "topics->main.TopicPage"
+        ],
+        "parent_page_types": [
+          "main.SectionLandingPage"
+        ],
+        "streamfields": [
+          "body",
+          "meta"
+        ],
+        "subpage_types": []
+      }
+    },
+    "main.RegisterPage": {
+      "capabilities": {
+        "streamfield_blocks": {},
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "RegisterPage",
+      "display_name": "Register",
+      "fingerprint": "3df49cdd8b5b",
+      "model": "main.RegisterPage",
+      "module": "main.pages.auth.register",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.HomePage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ]
+      }
+    },
+    "main.SectionContentPage": {
+      "capabilities": {
+        "streamfield_blocks": {
+          "body": [
+            "FAQ",
+            "cta",
+            "diagram",
+            "headline",
+            "highlight",
+            "icon_bullets",
+            "manual_table",
+            "paragraph",
+            "spreadsheet",
+            "standalone_cta",
+            "teaser",
+            "video"
+          ]
+        },
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "SectionContentPage",
+      "display_name": "Section Content",
+      "fingerprint": "2f8ebaf572bb",
+      "model": "main.SectionContentPage",
+      "module": "main.pages.section.section_content",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "topics->main.TopicPage"
+        ],
+        "parent_page_types": [
+          "main.AuthorPage",
+          "main.AuthorsPage",
+          "main.GovUnitPage",
+          "main.SectionContentPage",
+          "main.SectionLandingPage"
+        ],
+        "streamfields": [
+          "body"
+        ],
+        "subpage_types": [
+          "main.GovUnitIndexPage",
+          "main.PolicyIndexPage",
+          "main.SectionContentPage",
+          "main.SectionIndexPage",
+          "main.TopicPage"
+        ]
+      }
+    },
+    "main.SectionIndexPage": {
+      "capabilities": {
+        "streamfield_blocks": {},
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "SectionIndexPage",
+      "display_name": "Section Index",
+      "fingerprint": "2c02cde2ddd1",
+      "model": "main.SectionIndexPage",
+      "module": "main.pages.section.section_index",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "filter_topics->main.TopicPage"
+        ],
+        "parent_page_types": [
+          "main.AuthorPage",
+          "main.AuthorsPage",
+          "main.GovUnitPage",
+          "main.SectionContentPage",
+          "main.SectionLandingPage"
+        ],
+        "streamfields": [],
+        "subpage_types": []
+      }
+    },
+    "main.SectionLandingPage": {
+      "capabilities": {
+        "streamfield_blocks": {
+          "body": [
+            "FAQ",
+            "embed",
+            "headline",
+            "hero",
+            "highlight",
+            "icon_bullets",
+            "logos",
+            "standalone_cta",
+            "teaser",
+            "tools_showcase",
+            "video"
+          ]
+        },
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "SectionLandingPage",
+      "display_name": "Section Landing",
+      "fingerprint": "3f7ce7314478",
+      "model": "main.SectionLandingPage",
+      "module": "main.pages.section.section_landing",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "topics->main.TopicPage"
+        ],
+        "parent_page_types": [
+          "main.AuthorPage",
+          "main.AuthorsPage",
+          "main.HomePage",
+          "main.SectionLandingPage"
+        ],
+        "streamfields": [
+          "body"
+        ],
+        "subpage_types": [
+          "main.FendAppPage",
+          "main.FictionaryIndexPage",
+          "main.GovUnitIndexPage",
+          "main.PolicyIndexPage",
+          "main.ProjectPage",
+          "main.SectionContentPage",
+          "main.SectionIndexPage",
+          "main.SectionLandingPage",
+          "main.ToolPage",
+          "main.TopicPage"
+        ]
+      }
+    },
+    "main.SpecificationIndexPage": {
+      "capabilities": {
+        "streamfield_blocks": {},
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "SpecificationIndexPage",
+      "display_name": "Specification Index Page",
+      "fingerprint": "9d2fade4c2f5",
+      "model": "main.SpecificationIndexPage",
+      "module": "main.pages.gov.specification_index",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": 1,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.GovUnitPage"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.SpecificationPage"
+        ]
+      }
+    },
+    "main.SpecificationPage": {
+      "capabilities": {
+        "streamfield_blocks": {},
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "SpecificationPage",
+      "display_name": "Specification",
+      "fingerprint": "c6cd7048dcfd",
+      "model": "main.SpecificationPage",
+      "module": "main.pages.gov.specification",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "legal_refs->main.DecisionPage",
+          "status_ref->main.DecisionPage",
+          "supersedes->main.SpecificationPage"
+        ],
+        "parent_page_types": [
+          "main.SpecificationIndexPage"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.InitiativePage"
+        ]
+      }
+    },
+    "main.ToolPage": {
+      "capabilities": {
+        "streamfield_blocks": {
+          "body": [
+            "carousel_image",
+            "embed",
+            "headline",
+            "hero",
+            "highlight",
+            "icon_bullets",
+            "logos",
+            "paragraph",
+            "tools_showcase",
+            "video"
+          ],
+          "meta": [
+            "meta"
+          ]
+        },
+        "supporting_relations": [
+          "author->customuser.User",
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "ToolPage",
+      "display_name": "Tool",
+      "fingerprint": "5683760ac2b1",
+      "model": "main.ToolPage",
+      "module": "main.pages.tool",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "topics->main.TopicPage"
+        ],
+        "parent_page_types": [
+          "main.SectionLandingPage"
+        ],
+        "streamfields": [
+          "body",
+          "meta"
+        ],
+        "subpage_types": []
+      }
+    },
+    "main.TopicPage": {
+      "capabilities": {
+        "streamfield_blocks": {
+          "body": [
+            "FAQ",
+            "cta",
+            "diagram",
+            "headline",
+            "highlight",
+            "icon_bullets",
+            "manual_table",
+            "paragraph",
+            "spreadsheet",
+            "standalone_cta",
+            "teaser",
+            "video"
+          ]
+        },
+        "supporting_relations": [
+          "diagram->customdocument.CustomDocument",
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "TopicPage",
+      "display_name": "Topic",
+      "fingerprint": "08a6d4f67542",
+      "model": "main.TopicPage",
+      "module": "main.pages.topic",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "main.TopicRelationship.from_topic:to_topic->main.TopicPage",
+          "main.TopicRelationship.to_topic:from_topic->main.TopicPage"
+        ],
+        "parent_page_types": [
+          "main.AuthorPage",
+          "main.SectionContentPage",
+          "main.SectionLandingPage"
+        ],
+        "streamfields": [
+          "body"
+        ],
+        "subpage_types": []
+      }
+    },
+    "main.VerificationSentPage": {
+      "capabilities": {
+        "streamfield_blocks": {},
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "VerificationSentPage",
+      "display_name": "VerificationSent",
+      "fingerprint": "3df49cdd8b5b",
+      "model": "main.VerificationSentPage",
+      "module": "main.pages.auth.verification_sent",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.HomePage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ]
+      }
+    }
+  },
+  "schema_version": 1,
+  "structure_archive": {
+    "main.ArticlePage": {
+      "0de9ae73f6c0": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "topics->main.TopicPage"
+        ],
+        "parent_page_types": [
+          "main.AuthorPage"
+        ],
+        "streamfields": [
+          "body"
+        ],
+        "subpage_types": []
+      }
+    },
+    "main.AuthorPage": {
+      "cb2e79271d23": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.AuthorsPage"
+        ],
+        "streamfields": [
+          "body"
+        ],
+        "subpage_types": [
+          "main.ArticlePage",
+          "main.FictionaryPage",
+          "main.SectionContentPage",
+          "main.SectionIndexPage",
+          "main.SectionLandingPage",
+          "main.TopicPage"
+        ]
+      }
+    },
+    "main.AuthorsPage": {
+      "f36e045daa73": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.HomePage"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.AuthorPage",
+          "main.SectionContentPage",
+          "main.SectionIndexPage",
+          "main.SectionLandingPage"
+        ]
+      }
+    },
+    "main.BasePage": {
+      "561fcec670c4": {
+        "is_creatable": false,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.HomePage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ]
+      }
+    },
+    "main.DecisionPage": {
+      "deadcf84210c": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "explains_policy->main.PolicyPage",
+          "main.DecisionPolicyRelationship.decision:policy->main.PolicyPage",
+          "revoked_by->main.DecisionPage",
+          "superseded_by->main.DecisionPage"
+        ],
+        "parent_page_types": [
+          "main.DomainPage"
+        ],
+        "streamfields": [],
+        "subpage_types": []
+      }
+    },
+    "main.DirectoryPage": {
+      "46c448db9edc": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.HomePage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.HomePage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ]
+      }
+    },
+    "main.DomainPage": {
+      "aff25ae43277": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "legal_ref->main.PolicyPage"
+        ],
+        "parent_page_types": [
+          "main.DomainPage",
+          "main.GovUnitPage",
+          "main.PolicyIndexPage"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.DecisionPage",
+          "main.DomainPage",
+          "main.MandatePage",
+          "main.PolicyPage"
+        ]
+      }
+    },
+    "main.EmailVerificationPage": {
+      "3df49cdd8b5b": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.HomePage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ]
+      }
+    },
+    "main.FendAppPage": {
+      "a2147cde284b": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "topics->main.TopicPage"
+        ],
+        "parent_page_types": [
+          "main.SectionLandingPage"
+        ],
+        "streamfields": [
+          "body"
+        ],
+        "subpage_types": []
+      }
+    },
+    "main.FictionaryIndexPage": {
+      "9bf12bf075f8": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.SectionLandingPage"
+        ],
+        "streamfields": [
+          "body"
+        ],
+        "subpage_types": [
+          "main.FictionaryPage"
+        ]
+      }
+    },
+    "main.FictionaryPage": {
+      "af71f4c2dfd1": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "topics->main.TopicPage"
+        ],
+        "parent_page_types": [
+          "main.AuthorPage",
+          "main.FictionaryIndexPage"
+        ],
+        "streamfields": [
+          "body"
+        ],
+        "subpage_types": []
+      }
+    },
+    "main.GovUnitIndexPage": {
+      "5bc44b8398b3": {
+        "is_creatable": true,
+        "max_count": 1,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.SectionContentPage",
+          "main.SectionLandingPage"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.GovUnitPage"
+        ]
+      }
+    },
+    "main.GovUnitPage": {
+      "c9dead2bebdb": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "deactivated_by->main.MandatePage",
+          "legal_ref->main.MandatePage"
+        ],
+        "parent_page_types": [
+          "main.GovUnitIndexPage",
+          "main.GovUnitPage"
+        ],
+        "streamfields": [
+          "body"
+        ],
+        "subpage_types": [
+          "main.DomainPage",
+          "main.GovUnitPage",
+          "main.MandatePage",
+          "main.SectionContentPage",
+          "main.SectionIndexPage",
+          "main.SpecificationIndexPage"
+        ]
+      }
+    },
+    "main.HomePage": {
+      "1fbef3ce64e5": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ],
+        "streamfields": [
+          "sections"
+        ],
+        "subpage_types": [
+          "main.AuthorsPage",
+          "main.DirectoryPage",
+          "main.SectionLandingPage"
+        ]
+      }
+    },
+    "main.InitiativePage": {
+      "43153c5a4ab7": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "dependencies->main.InitiativePage",
+          "legal_refs->main.DecisionPage",
+          "status_ref->main.DecisionPage",
+          "supersedes->main.InitiativePage"
+        ],
+        "parent_page_types": [
+          "main.SpecificationPage"
+        ],
+        "streamfields": [],
+        "subpage_types": []
+      }
+    },
+    "main.LoginPage": {
+      "3df49cdd8b5b": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.HomePage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ]
+      }
+    },
+    "main.MandatePage": {
+      "dc3eea769b76": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "governing_policy->main.PolicyPage",
+          "legal_ref->main.DecisionPage"
+        ],
+        "parent_page_types": [
+          "main.DomainPage",
+          "main.GovUnitPage"
+        ],
+        "streamfields": [],
+        "subpage_types": []
+      }
+    },
+    "main.PasswordResetConfirmPage": {
+      "3df49cdd8b5b": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.HomePage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ]
+      }
+    },
+    "main.PasswordResetPage": {
+      "3df49cdd8b5b": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.HomePage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ]
+      }
+    },
+    "main.PolicyIndexPage": {
+      "97bde8a870c9": {
+        "is_creatable": true,
+        "max_count": 1,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.SectionContentPage",
+          "main.SectionLandingPage"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.DomainPage",
+          "main.PolicyPage"
+        ]
+      }
+    },
+    "main.PolicyPage": {
+      "38b55491ff70": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "legal_ref->main.PolicyPage",
+          "main.DecisionPolicyRelationship.policy:decision->main.DecisionPage",
+          "superseded_by->main.PolicyPage"
+        ],
+        "parent_page_types": [
+          "main.DomainPage",
+          "main.PolicyIndexPage"
+        ],
+        "streamfields": [
+          "body_how",
+          "body_why",
+          "content",
+          "cross_links",
+          "examples",
+          "public_comment_period"
+        ],
+        "subpage_types": []
+      }
+    },
+    "main.ProfilePage": {
+      "3df49cdd8b5b": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.HomePage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ]
+      }
+    },
+    "main.ProjectPage": {
+      "5683760ac2b1": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "topics->main.TopicPage"
+        ],
+        "parent_page_types": [
+          "main.SectionLandingPage"
+        ],
+        "streamfields": [
+          "body",
+          "meta"
+        ],
+        "subpage_types": []
+      }
+    },
+    "main.RegisterPage": {
+      "3df49cdd8b5b": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.HomePage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ]
+      }
+    },
+    "main.SectionContentPage": {
+      "2f8ebaf572bb": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "topics->main.TopicPage"
+        ],
+        "parent_page_types": [
+          "main.AuthorPage",
+          "main.AuthorsPage",
+          "main.GovUnitPage",
+          "main.SectionContentPage",
+          "main.SectionLandingPage"
+        ],
+        "streamfields": [
+          "body"
+        ],
+        "subpage_types": [
+          "main.GovUnitIndexPage",
+          "main.PolicyIndexPage",
+          "main.SectionContentPage",
+          "main.SectionIndexPage",
+          "main.TopicPage"
+        ]
+      }
+    },
+    "main.SectionIndexPage": {
+      "2c02cde2ddd1": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "filter_topics->main.TopicPage"
+        ],
+        "parent_page_types": [
+          "main.AuthorPage",
+          "main.AuthorsPage",
+          "main.GovUnitPage",
+          "main.SectionContentPage",
+          "main.SectionLandingPage"
+        ],
+        "streamfields": [],
+        "subpage_types": []
+      }
+    },
+    "main.SectionLandingPage": {
+      "3f7ce7314478": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "topics->main.TopicPage"
+        ],
+        "parent_page_types": [
+          "main.AuthorPage",
+          "main.AuthorsPage",
+          "main.HomePage",
+          "main.SectionLandingPage"
+        ],
+        "streamfields": [
+          "body"
+        ],
+        "subpage_types": [
+          "main.FendAppPage",
+          "main.FictionaryIndexPage",
+          "main.GovUnitIndexPage",
+          "main.PolicyIndexPage",
+          "main.ProjectPage",
+          "main.SectionContentPage",
+          "main.SectionIndexPage",
+          "main.SectionLandingPage",
+          "main.ToolPage",
+          "main.TopicPage"
+        ]
+      }
+    },
+    "main.SpecificationIndexPage": {
+      "9d2fade4c2f5": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": 1,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.GovUnitPage"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.SpecificationPage"
+        ]
+      }
+    },
+    "main.SpecificationPage": {
+      "c6cd7048dcfd": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "legal_refs->main.DecisionPage",
+          "status_ref->main.DecisionPage",
+          "supersedes->main.SpecificationPage"
+        ],
+        "parent_page_types": [
+          "main.SpecificationIndexPage"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.InitiativePage"
+        ]
+      }
+    },
+    "main.ToolPage": {
+      "5683760ac2b1": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "topics->main.TopicPage"
+        ],
+        "parent_page_types": [
+          "main.SectionLandingPage"
+        ],
+        "streamfields": [
+          "body",
+          "meta"
+        ],
+        "subpage_types": []
+      }
+    },
+    "main.TopicPage": {
+      "08a6d4f67542": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "main.TopicRelationship.from_topic:to_topic->main.TopicPage",
+          "main.TopicRelationship.to_topic:from_topic->main.TopicPage"
+        ],
+        "parent_page_types": [
+          "main.AuthorPage",
+          "main.SectionContentPage",
+          "main.SectionLandingPage"
+        ],
+        "streamfields": [
+          "body"
+        ],
+        "subpage_types": []
+      }
+    },
+    "main.VerificationSentPage": {
+      "3df49cdd8b5b": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.BasePage",
+          "main.DirectoryPage",
+          "main.EmailVerificationPage",
+          "main.HomePage",
+          "main.LoginPage",
+          "main.PasswordResetConfirmPage",
+          "main.PasswordResetPage",
+          "main.ProfilePage",
+          "main.RegisterPage",
+          "main.VerificationSentPage",
+          "wagtailcore.Page"
+        ]
+      }
+    }
+  }
+}
