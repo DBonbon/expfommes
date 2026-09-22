@@ -26,6 +26,7 @@ class GovUnitPageForm(WagtailAdminPageForm):
 class GovUnitPage(HeadlessPreviewMixin, BasePage):
     parent_page_types = ["main.GovUnitIndexPage", "main.GovUnitPage"]
     subpage_types = [
+        "main.MandatePage",
         "main.DomainPage", "main.SectionContentPage",
         "main.SectionIndexPage", "main.GovUnitPage",
         "main.SpecificationIndexPage",

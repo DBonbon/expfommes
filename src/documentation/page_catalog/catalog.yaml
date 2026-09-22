@@ -1,0 +1,423 @@
+# src/documentation/page_catalog/catalog.yaml
+#
+# Human-maintained Page Catalog (Administrator Guide, component 2).
+# Source of MEANING for each page type. The backend never writes these fields.
+#
+# Entry schema (the `model:` key must be the first key of each entry):
+#
+#   - model: main.SectionLandingPage      # required; app_label.ClassName
+#     admin_relevance: true               # default true; `false` = intentional exclusion
+#     name: Section Landing               # required if relevant
+#     category: editorial                 # recommended (warning if absent)
+#     purpose: >                          # required if relevant
+#       What this page represents.
+#     choose_when:                        # required if relevant; non-empty list
+#       - Reason to choose it.
+#     do_not_choose_when: []              # optional list
+#     compare_with: []                    # optional list of model labels
+#     previous_models: []                 # optional; former labels after a rename
+#     reviewed_fingerprint: "..."         # MACHINE-WRITTEN only via --baseline / --mark-reviewed
+#
+# Excluded system page (no prose needed):
+#
+#   - model: main.HomePage
+#     admin_relevance: false
+#
+schema_version: 1
+pages:
+  # --- Intentionally excluded: system / infrastructure pages ---
+  - model: main.BasePage
+    admin_relevance: false
+  - model: main.HomePage
+    admin_relevance: false
+  - model: main.LoginPage
+    admin_relevance: false
+  - model: main.RegisterPage
+    admin_relevance: false
+  - model: main.ProfilePage
+    admin_relevance: false
+  - model: main.PasswordResetPage
+    admin_relevance: false
+  - model: main.PasswordResetConfirmPage
+    admin_relevance: false
+  - model: main.EmailVerificationPage
+    admin_relevance: false
+  - model: main.VerificationSentPage
+    admin_relevance: false
+
+  # --- Administrator-relevant pages: definitions from the documentation project ---
+
+  # ---------------------------------------------------------------------------
+  # Editorial / structural pages
+  # ---------------------------------------------------------------------------
+
+  - model: main.SectionLandingPage
+    reviewed_fingerprint: "3f7ce7314478"
+    name: Section Landing
+    category: editorial
+    purpose: >
+      A homepage-like entry point for a section or branch of the site,
+      presenting and directing visitors toward its principal content.
+    choose_when:
+      - You need a landing or home surface for a section or branch.
+      - You need to introduce several areas or destinations rather than present one continuous piece of content.
+    do_not_choose_when:
+      - The page is primarily one explanatory or informational text; use Section Content.
+      - The primary purpose is to generate a listing of existing items; use Section Index.
+    compare_with:
+      - main.SectionContentPage
+      - main.SectionIndexPage
+
+  - model: main.SectionContentPage
+    reviewed_fingerprint: "2f8ebaf572bb"
+    name: Section Content
+    category: editorial
+    purpose: >
+      A text-led informational or explanatory page within a section,
+      typically used for subjects such as About, philosophy, context,
+      methodology, or other structured explanatory material.
+    choose_when:
+      - You need a substantive explanatory page within a section.
+      - The content is primarily organized information rather than a landing surface or authored publication.
+    do_not_choose_when:
+      - You need a homepage-like entry point for a branch; use Section Landing.
+      - You are publishing a distinct authored work or publication; use Article.
+      - You primarily need an automatically generated listing; use Section Index.
+    compare_with:
+      - main.SectionLandingPage
+      - main.ArticlePage
+      - main.SectionIndexPage
+
+  - model: main.SectionIndexPage
+    reviewed_fingerprint: "2c02cde2ddd1"
+    name: Section Index
+    category: editorial
+    purpose: >
+      A generated discovery or listing surface that presents selected
+      existing content according to its configured content type and filters.
+    choose_when:
+      - You need a page whose main purpose is to list or surface existing items.
+      - The displayed collection should be generated from existing content rather than manually assembled.
+    do_not_choose_when:
+      - You need to manually compose a landing page; use Section Landing.
+      - You need a substantive explanatory page; use Section Content.
+    compare_with:
+      - main.SectionLandingPage
+      - main.SectionContentPage
+
+  - model: main.ArticlePage
+    reviewed_fingerprint: "0de9ae73f6c0"
+    name: Article
+    category: editorial
+    purpose: >
+      A distinct authored publication, ranging from a simple story or
+      commentary to a substantial research or scientific article.
+    choose_when:
+      - You are publishing a self-contained authored work.
+      - Authorship, publication metadata, topics, categories, tags or references are meaningful to the content.
+    do_not_choose_when:
+      - The content primarily explains a permanent part of the site's structure or organization; use Section Content.
+      - You need a branch homepage or navigation surface; use Section Landing.
+    compare_with:
+      - main.SectionContentPage
+      - main.SectionLandingPage
+
+  - model: main.TopicPage
+    reviewed_fingerprint: "08a6d4f67542"
+    name: Topic
+    category: knowledge
+    purpose: >
+      A reusable knowledge and taxonomy node representing a concept, term
+      or recurring subject that can connect and organize related content.
+    choose_when:
+      - A concept or term needs a reusable definition within Fommes.
+      - A subject needs to function as a node in the knowledge map or its relationships.
+      - A recurring theme needs a stable point through which related material can be organized.
+    do_not_choose_when:
+      - You merely want to publish an authored discussion of a subject; use Article.
+      - The subject does not need to become a reusable knowledge or organizational node.
+    compare_with:
+      - main.ArticlePage
+
+  - model: main.ProjectPage
+    reviewed_fingerprint: "5683760ac2b1"
+    name: Project
+    category: activity
+    purpose: >
+      A public-facing representation of a Fommes initiative, activity or
+      project that is not specifically an IT tool.
+    choose_when:
+      - A GovUnit is undertaking an initiative or activity that should have a public project presence.
+      - You need to present the purpose, work or outputs of a Fommes project.
+    do_not_choose_when:
+      - The object is an IT tool developed for members; use Tool.
+      - You are recording governance work rather than presenting the project publicly; use the appropriate governance record.
+    compare_with:
+      - main.ToolPage
+      - main.InitiativePage
+
+  - model: main.ToolPage
+    reviewed_fingerprint: "5683760ac2b1"
+    name: Tool
+    category: activity
+    purpose: >
+      A public-facing page for an IT tool developed by Fommes for use by
+      members or the community.
+    choose_when:
+      - The object being presented is a Fommes-developed IT tool.
+      - The IT function responsible for the tool needs its public-facing representation.
+    do_not_choose_when:
+      - The activity is a broader non-IT initiative or project; use Project.
+    compare_with:
+      - main.ProjectPage
+      - main.FendAppPage
+
+  - model: main.FendAppPage
+    reviewed_fingerprint: "a2147cde284b"
+    name: FendApp
+    category: application
+    purpose: >
+      A dedicated interactive application page for a specific JavaScript-driven
+      experience that does not rely on reusable or shared user data.
+    choose_when:
+      - A dedicated interactive application requires its own page and application interface.
+      - The experience is substantially different from ordinary composed site content.
+    do_not_choose_when:
+      - You only need normal page components or editorial interaction.
+      - You are presenting an IT tool rather than hosting the dedicated application itself; use Tool.
+    compare_with:
+      - main.ToolPage
+
+  - model: main.FictionaryIndexPage
+    reviewed_fingerprint: "9bf12bf075f8"
+    name: Fictionary Index
+    category: application
+    purpose: >
+      The entry and organizational page for the Fictionary application and
+      its contributed vocabulary.
+    choose_when:
+      - You need the root or presentation surface for the Fictionary.
+    do_not_choose_when:
+      - You are creating an individual Fictionary content page; use Fictionary.
+      - You are creating an unrelated glossary, article or topic.
+    compare_with:
+      - main.FictionaryPage
+
+  - model: main.FictionaryPage
+    reviewed_fingerprint: "af71f4c2dfd1"
+    name: Fictionary
+    category: application
+    purpose: >
+      A Fictionary content page supporting the community's contribution
+      and presentation of equality-oriented words and vocabulary.
+    choose_when:
+      - You are adding content specifically within the Fictionary application.
+    do_not_choose_when:
+      - You are defining a general reusable knowledge concept; use Topic.
+      - You are publishing ordinary authored content; use Article.
+    compare_with:
+      - main.FictionaryIndexPage
+      - main.TopicPage
+
+  - model: main.AuthorsPage
+    reviewed_fingerprint: "f36e045daa73"
+    name: Authors
+    category: structure
+    purpose: >
+      The structural index and parent for Fommes author pages.
+    choose_when:
+      - You are establishing the authors area that contains individual Author pages.
+    do_not_choose_when:
+      - You are creating the profile or content space for an individual author; use Author.
+    compare_with:
+      - main.AuthorPage
+
+  - model: main.AuthorPage
+    reviewed_fingerprint: "cb2e79271d23"
+    name: Author
+    category: editorial
+    purpose: >
+      The page representing an individual Fommes author and providing the
+      author context under which authored publications can be created.
+    choose_when:
+      - A person needs an author presence from which their authored content can be published.
+    do_not_choose_when:
+      - You are publishing the authored work itself; create an Article under the appropriate Author.
+      - You only need an ordinary site user account rather than a public author presence.
+    compare_with:
+      - main.AuthorsPage
+      - main.ArticlePage
+
+  - model: main.DirectoryPage
+    admin_relevance: false
+
+  # ---------------------------------------------------------------------------
+  # Governance pages
+  # ---------------------------------------------------------------------------
+
+  - model: main.GovUnitIndexPage
+    reviewed_fingerprint: "5bc44b8398b3"
+    name: Governance Unit Index
+    category: governance
+    purpose: >
+      The structural root and registry area for Fommes governance units.
+    choose_when:
+      - You are establishing the container under which top-level governance units are organized.
+    do_not_choose_when:
+      - You are creating a governance unit itself; use GovUnit.
+    compare_with:
+      - main.GovUnitPage
+
+  - model: main.GovUnitPage
+    reviewed_fingerprint: "c9dead2bebdb"
+    name: Governance Unit
+    category: governance
+    purpose: >
+      Represents an organizational unit through which Fommes authority,
+      responsibilities and work are structured.
+    choose_when:
+      - An authorized parent governance unit has established a new unit through the required decision or mandate.
+      - The new organizational unit needs its own governance space and records.
+    do_not_choose_when:
+      - You merely need to organize governance records by subject; use Domain.
+      - No valid authority exists to establish the new unit.
+    compare_with:
+      - main.DomainPage
+      - main.MandatePage
+
+  - model: main.DomainPage
+    reviewed_fingerprint: "aff25ae43277"
+    name: Domain
+    category: governance
+    purpose: >
+      Organizes governance records within a governance unit by subject or
+      area. A Domain is information architecture and does not itself confer authority.
+    choose_when:
+      - A governance unit needs to organize its rules, decisions or related records into a coherent subject area.
+    do_not_choose_when:
+      - You need to grant authority or create a governance unit; use the appropriate Mandate.
+      - You are trying to define a binding norm; use Policy.
+    compare_with:
+      - main.GovUnitPage
+      - main.PolicyPage
+      - main.MandatePage
+
+  - model: main.PolicyIndexPage
+    reviewed_fingerprint: "97bde8a870c9"
+    name: Policy Index
+    category: governance
+    purpose: >
+      The structural registry and entry point for Fommes policies, domains
+      and related governance records.
+    choose_when:
+      - You are establishing the policy/governance-record registry within the permitted site structure.
+    do_not_choose_when:
+      - You are creating an individual norm; use Policy.
+      - You are organizing records within the registry by subject; use Domain.
+    compare_with:
+      - main.DomainPage
+      - main.PolicyPage
+
+  - model: main.PolicyPage
+    reviewed_fingerprint: "38b55491ff70"
+    name: Policy
+    category: governance
+    purpose: >
+      Records a standing normative rule or principle that governs Fommes,
+      within the policy tier and authority applicable to it.
+    choose_when:
+      - A governance unit is establishing a standing rule within its authority.
+      - An authorized process is recording a constitutive or principle-level norm.
+    do_not_choose_when:
+      - The act is a one-time decision rather than a standing norm; use Decision.
+      - You are explaining or applying an existing policy through a guideline or procedure; use the appropriate Decision type.
+      - You are granting authority or making an appointment; use Mandate.
+    compare_with:
+      - main.DecisionPage
+      - main.MandatePage
+
+  - model: main.DecisionPage
+    reviewed_fingerprint: "deadcf84210c"
+    name: Decision
+    category: governance
+    purpose: >
+      Records an act or record of a governance unit that is not itself a
+      standing Policy, including general decisions, minutes, procedures,
+      guidelines and architecture notes.
+    choose_when:
+      - A governance unit makes a one-time or general decision.
+      - You need to record meeting minutes.
+      - You need to record a guideline or procedure explaining or applying policy.
+      - You need to preserve an architecture decision or rationale.
+    do_not_choose_when:
+      - You are establishing a standing normative rule; use Policy.
+      - You are delegating authority or appointing a person or role; use Mandate.
+    compare_with:
+      - main.PolicyPage
+      - main.MandatePage
+
+  - model: main.MandatePage
+    reviewed_fingerprint: "dc3eea769b76"
+    name: Mandate
+    category: governance
+    purpose: >
+      Records a formal grant of authority, either by delegating authority
+      to establish a governance unit or by appointing a person or role.
+    choose_when:
+      - Authority is being delegated for a governance unit.
+      - A person or role is being formally appointed.
+    do_not_choose_when:
+      - You are recording an ordinary governance decision without a grant or appointment of authority; use Decision.
+      - You are establishing a standing rule; use Policy.
+    compare_with:
+      - main.DecisionPage
+      - main.GovUnitPage
+
+  - model: main.SpecificationIndexPage
+    reviewed_fingerprint: "9d2fade4c2f5"
+    name: Specification Index
+    category: governance
+    purpose: >
+      The structural container for a governance unit's Specifications and
+      the Initiatives organized beneath them.
+    choose_when:
+      - A governance unit needs the area in which its specifications and resulting initiatives are organized.
+    do_not_choose_when:
+      - You are defining the desired state itself; use Specification.
+      - You are recording concrete work toward that state; use Initiative.
+    compare_with:
+      - main.SpecificationPage
+      - main.InitiativePage
+
+  - model: main.SpecificationPage
+    reviewed_fingerprint: "c6cd7048dcfd"
+    name: Specification
+    category: governance
+    purpose: >
+      Defines a desired baseline, target state or condition that a governance
+      unit intends to establish or maintain.
+    choose_when:
+      - You need to define what a satisfactory future state or capability should look like.
+      - Several concrete pieces of work may contribute toward the same defined target.
+    do_not_choose_when:
+      - You are recording the concrete action or work used to reach the target; use Initiative.
+      - You are establishing a binding governance norm; use Policy.
+    compare_with:
+      - main.InitiativePage
+      - main.PolicyPage
+
+  - model: main.InitiativePage
+    reviewed_fingerprint: "43153c5a4ab7"
+    name: Initiative
+    category: governance
+    purpose: >
+      Records a concrete piece of work undertaken toward achieving or
+      maintaining the state defined by its parent Specification.
+    choose_when:
+      - A specific action, implementation effort or work item is needed to advance a Specification.
+    do_not_choose_when:
+      - You are defining the desired target state rather than the work toward it; use Specification.
+      - You merely need a public-facing presentation of a project; use Project.
+    compare_with:
+      - main.SpecificationPage
+      - main.ProjectPage
