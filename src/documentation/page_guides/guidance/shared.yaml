@@ -1,0 +1,43 @@
+# src/documentation/page_guides/guidance/shared.yaml
+#
+# Shared guidance units, written once and referenced from page guidance as
+# `shared:<id>`. A unit with `status: planned` has no document yet and is
+# referenced by title only.
+#
+#   <id>:
+#     title: Reader-facing title            (required)
+#     summary: >                            (required unless planned)
+#       One or two sentences shown where the unit is referenced.
+#     body: >                               (optional, rendered in shared/<id>.md)
+#     status: planned                       (optional)
+
+units:
+  seo:
+    title: SEO and social sharing
+    summary: >
+      The SEO tab sets the page's web address and how the page appears in search
+      results and when it is shared on social media. It works the same way on every
+      Fommes page that has it.
+
+  settings:
+    title: Publishing and page settings
+    summary: >
+      The Settings tab holds scheduled publishing and menu options. Scheduling and
+      comments work the same way on every Fommes page.
+
+  add-child-page:
+    title: Adding pages
+    summary: >
+      To see what can be created beneath an existing page, open that page in the
+      page explorer and choose **Add child page**: the list shows exactly the page
+      types allowed there.
+
+  block-guide:
+    title: Block Guide
+    status: planned
+    summary: Explains each content block and when to use it.
+
+  choosing-what-to-create:
+    title: Choosing what to create
+    status: planned
+    summary: Helps you decide which page type to create.

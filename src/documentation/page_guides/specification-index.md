@@ -1,0 +1,25 @@
+# Specification Index
+
+The structural container for a governance unit's Specifications and the Initiatives organized
+beneath them.
+
+Use **Specification** instead when defining the desired state itself. Use **Initiative** instead
+when recording concrete work toward that state.
+
+## Content
+No content fields beyond the standard Title.
+
+**At most one Specification Index can exist per Governmental Unit** (`max_count_per_parent = 1`) —
+note this is a per-parent limit, not a site-wide singleton like Governance Unit Index and Policy
+Index above.
+
+## SEO
+See **SEO** (shared).
+
+## Settings
+See **Settings & publishing** (shared).
+
+## Page location
+A Specification Index can be created under a **Governmental Unit** only.
+
+It can contain: Specification.
