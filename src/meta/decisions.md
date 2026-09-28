@@ -40,13 +40,14 @@
 | D-028 | Scripting | Async Revalidation to Fix Slow Admin Publish | 🔄 Pending implementation |
 | D-029 | Media | SVG Support via Wagtail Images Library | 🔄 Pending implementation |
 | D-030 | Infrastructure | Email Forwarding: contact@fommes.org → Gmail | ✅ Active |
+| D-031 | Scripting | Page Tree Extraction Utility | ✅ Active |
 | D-032 | Content | Footnote Model Is Not Revision-Versioned | ✅ Known limitation |
-| D-033 | Content | SectionContentPage Footnote Wiring Added | Applied and verified locally (docker-compose,… |
+| D-033 | Content | SectionContentPage Footnote Wiring Added | 🔄 Applied locally; not yet on production |
 | D-034 | Content | Footnote Numbering Computed Server-Side, Not by the Package | ✅ Active |
 | D-035 | Content | TopicPage Blank/500 Page: Root Cause Confirmed | ✅ Confirmed deployed (verified 2026-09-14) |
 | D-036 | Infrastructure | Render Restarts Rebuild From Git; In-Place Shell Edits Are Non-Durable | ✅ Confirmed |
 | D-037 | Content | SEO System: SeoMixin + wagtail_meta_preview | ✅ Active |
-| D-038 | Governance | Rules Registry Redesign: DomainPage Tree Replaces RuleCategory Snippets | ✅ Active (local, migrated and seeded |
+| D-038 | Governance | Rules Registry Redesign: DomainPage Tree Replaces RuleCategory Snippets | ✅ Active (local, migrated and seeded; not deployed at time of entry) |
 | D-039 | Governance | DecisionPage / DecisionIndexPage / GovUnitPage / GovUnitIndexPage Built | 🔄 Partial |
 | D-040 | Governance | Governance Tree Finalized: Registry-Domain Per GovUnit, Self-Nesting Bodies, Decision Nests Under Domain | 🔄 Pending implementation |
 | D-041 | Infrastructure | Docker Local Dev Silent Logging Traced to `DJANGO_SETTINGS_MODULE=teki.settings.test` | ✅ Resolved |
@@ -54,7 +55,7 @@
 | D-043 | Scripting | Bulk Page-Creation Pipeline: Split Into Small, Composable Scripts | ✅ Active |
 | D-044 | Infrastructure | Celery for Async Tasks / Scheduled Jobs — Evaluated, Deferred | 🔍 Exploring |
 | D-045 | Content | TopicPage Relationship Sequencing: `topic_key` Field Planned, Pending-Relationship Model Designed But Not Built | 🔍 Exploring |
-| D-046 | Governance | Domain/Rule Citation Numbering: `display_order` Rank + `reference` | 🔄 Pending verification |
+| D-046 | Governance | Domain/Rule Citation Numbering: `display_order` Rank + `reference` | ⚠️ Superseded by D-059 |
 | D-047 | Governance | `wagtailautocomplete`: URL-Ordering Bug Fixed; Tier-Filtering Still Open | 🔄 Pending decision on tier-filtering scope; c… |
 | D-048 | Governance | RulePage → PolicyPage Rename; Field Cleanup | ✅ Active |
 | D-049 | Governance | DecisionPage Absorbs Guideline / Procedure / Architecture Note | ✅ Active |
@@ -63,6 +64,18 @@
 | D-052 | Cleanup | DecisionIndexPage Source Files Removed | ✅ Active |
 | D-053 | Migrations | Migration Pitfalls During the PolicyPage Rename | ✅ Resolved |
 | D-054 | Governance | Governance Tree Rebuilt and Re-Validated Post-Rename | ✅ Confirmed |
+| D-055 | Governance | `Page.clean()` Does Not Block Publish-on-Create; Use Form-Level `clean()` | ✅ Resolved |
+| D-056 | Governance | SpecificationPage / InitiativePage / SpecificationIndexPage | ✅ Active |
+| D-057 | Scripting | General-Purpose JSON Page/Relationship Importer | 🔶 In progress |
+| D-058 | Scripting | PowerShell → Render: Quick Command Guide | ✅ Active |
+| D-059 | Governance | Stored Permanent Numbering: `BODY-TYPE-CHAIN` Codes for All Governance Records | 🔄 Pending production deploy |
+| D-060 | Documentation | Wagtail User Guide Forking Scope | ✅ Adopted |
+| D-061 | Documentation | Documentation Subsystem Owns Its Detailed Decision Log | ✅ Active |
+| D-062 | Admin | Wagtail admin customization playbook: what worked, what didn't, how to test and revert safely | ✅ Active |
+| D-063 | Admin | Pages fly-out root is derived from page permissions (`explorable_root_instance`), not a setting | ✅ Confirmed (Wagtail 6.1.3) |
+| D-064 | Auth | Members-only redirect: `RedirectMembersToOwnPageMiddleware` | 🔄 Loaded; end-to-end redirect test pending |
+| D-065 | Auth | Per-member permission group (`member-own-<user.pk>`) replaces broad Members page permissions | 🔄 Pending implementation |
+| D-066 | Admin | Dashboard page count scoped to the member's own subtree | 🔍 Open |
 
 ## Audit Log — 2026-09-14
 
@@ -79,6 +92,14 @@ Automated + manual verification pass of this file against the actual codebase (l
 **Confirmed accurate, no action**: D-007 (allauth URL mounts), D-026 (legacy pages genuinely absent — cleanup decision, expected), D-029 (SVG-in-Images still correctly pending — `WAGTAILIMAGES_EXTENSIONS` not in `base.py`), D-045 (topic_key/PendingTopicRelationship correctly still not built), D-048/D-052 (renamed/deleted files confirmed absent as claimed).
 
 **Not covered by this pass**: D-001–D-006, D-009–D-014, D-018–D-022, D-030–D-033, D-036–D-044, D-046–D-047, D-049, D-053–D-054 were not individually re-verified against code this round (status carried over as-is). Re-run the same method on these next.
+
+---
+
+## Audit Log — 2026-09-28
+
+Scripted structural pass (`fix_decisions.py`). Corrected: index now lists every decision entry (D-031 and every entry after D-054 were missing); D-056's index row was labelled D-055 and sat inside pasted chat text (removed); stray line in D-038 removed; unterminated code fence in D-027 closed (original snippet lost); D-039/D-046 pointed to D-057 instead of D-059; D-035 cross-ref D-028 -> D-036; D-017 (`wt/cms/`) and D-015 (`DevBlock`) bodies now match the 2026-09-14 audit findings; non-standard entry headings aligned to `### D-xxx`.
+
+**Guard**: run `python3 fix_decisions.py decisions.md --check` before committing; it fails on missing/duplicate index rows, unbalanced code fences per entry, leaked chat phrases, dangling D-xxx references, truncated status cells and one-sided "Supersedes" links.
 
 ---
 
@@ -203,7 +224,7 @@ Automated + manual verification pass of this file against the actual codebase (l
 ### D-015 — Page StreamBlocks in page_blocks.py
 
 - **Date**: Mid project
-- **Decision**: Page-level StreamBlock definitions (`ArticleBlock`, `PillarBlock`, `HomePageStoryBlock`, `DevPageBlock`, etc.) live in `page_blocks.py`, not in `blocks.py`.
+- **Decision**: Page-level StreamBlock definitions (`ArticleBlock`, `PillarBlock`, `HomePageStoryBlock`, `DevBlock` (renamed from `DevPageBlock`, see D-026), etc.) live in `page_blocks.py`, not in `blocks.py`.
 - **Rationale**: `blocks.py` contains reusable component blocks. `page_blocks.py` assembles them into page-specific StreamBlocks. Clear separation of concerns.
 
 ---
@@ -219,7 +240,7 @@ Automated + manual verification pass of this file against the actual codebase (l
 ### D-017 — URL Namespace
 
 - **Date**: Project inception
-- **Decision**: All backend URLs prefixed with `/wt/`: static at `/wt/static/`, media at `/wt/media/`, admin at `wt/admin/`, API at `/wt/api/`.
+- **Decision**: All backend URLs prefixed with `/wt/`: static at `/wt/static/`, media at `/wt/media/`, admin at `wt/cms/` (originally logged as `wt/admin/`; corrected per 2026-09-14 audit), API at `/wt/api/`.
 - **Rationale**: Clean separation from Next.js frontend routes. All Django traffic identifiable at the proxy level.
 
 ---
@@ -313,7 +334,6 @@ Automated + manual verification pass of this file against the actual codebase (l
 
 ---
 
-*Last updated: 2026-04-28*
 
 ### D-026 — Legacy Page Cleanup
 
@@ -364,7 +384,10 @@ Any access to `obj.filter_topics` inside `get_children` blanks the page. Exact c
 **Next to try:**
 Access `filter_topics` via a fresh queryset bypassing `obj`:
 ```python
+# (snippet was cut off in the source file; original lost)
+```
 
+---
 
 ### D-028 — Async Revalidation to Fix Slow Admin Publish
 - **Date**: 2026-06
@@ -449,7 +472,7 @@ Gmail's POP3 "Check mail from other accounts" feature polls on an irregular sche
 
 ---
 
-**D-031 — Page Tree Extraction Utility**
+### D-031 — Page Tree Extraction Utility
 
 - **Date**: 2026-06-29
 - **Status**: ✅ Active
@@ -512,7 +535,7 @@ scp render:/tmp/output.json C:\Users\yrfri\pycharmProjects\fommes\scripts\output
 ---
 ### D-035 — TopicPage Blank/500 Page: Root Cause Confirmed
 **Date**: 2026-08-02/03
-**Status**: ✅ Confirmed (fix drafted, not yet deployed via Git as of this entry)
+**Status**: ✅ Confirmed deployed (verified 2026-09-14; originally logged 2026-08-03 as 'fix drafted, not yet deployed')
 **Finding**: TopicPage detail views (and the /wt/api/nextjs/v1/taxonomy/-adjacent page_by_path calls hitting them) returned a 500/blank page. Production traceback:
   File ".../main/pages/topic_serializer.py", line 78, in get_group
       if obj.group:
@@ -522,7 +545,7 @@ Root cause: TopicPageSerializer (in main/pages/topic_serializer.py) defines a gr
 
 Fix: Remove group = serializers.SerializerMethodField(), the get_group() method, and 'group' from Meta.fields in TopicPageSerializer. No model change, no migration needed — group was never a real DB field.
 
-Verification method: ast.parse() confirms syntax validity of the edited file; full confirmation requires the fix to be live through an actual Git-deployed build (see D-028 — in-place shell edits do not persist).
+Verification method: ast.parse() confirms syntax validity of the edited file; full confirmation requires the fix to be live through an actual Git-deployed build (see D-036 — in-place shell edits do not persist).
 ---
 ### D-036 — Render Restarts Rebuild From Git; In-Place Shell Edits Are Non-Durable
 **Date**: 2026-08-03
@@ -728,8 +751,6 @@ position is purely organizational, while its legal justification is an
 explicit, auditable field, at every level, independently settable.
 
 ---
-do you find any chat in this project where we reducted an article about opistemologic-legitmacy and on legitimacy?
-*Last updated: 2026-08-20*
 
 ---
 
@@ -738,8 +759,7 @@ do you find any chat in this project where we reducted an article about opistemo
 - **Date**: 2026-08-26
 - **Status**: 🔄 Partial — core build complete, several fields/mechanisms still open (see below)
 - **Thread**: (this conversation)
-- **reference_number** → resolved by D-057
-- 
+- **reference_number** → resolved by D-059
 **What was built:**
 
 1. Four new page types under `main/pages/gov/` — consolidated from two earlier
@@ -1056,7 +1076,7 @@ This works because Wagtail already calls `full_clean()` on every `save()`, inclu
 ### D-046 — Domain/Rule Citation Numbering: `display_order` Rank + `reference`
 
 - **Date**: 2026-09-05
-- **Status**: ⚠️ Superseded by D-057
+- **Status**: ⚠️ Superseded by D-059
 - **Thread**: (this conversation)
 - **Resolves**: the "`reference_number` generation" open item carried forward from D-039/D-040.
 
@@ -1280,18 +1300,6 @@ All 6 cases (3 models × blocking/exempting) returned the expected result with z
 
 ---
 
-Following the same format — index row plus full entry, next ID `D-055`:
-
-**Index row** (insert after D-054):
-```
-| D-055 | Governance | `SpecificationPage`/`InitiativePage` built (capability/outcome records, separate from `DecisionPage`); `SpecificationIndexPage` added under `GovUnitPage` | ✅ Active |
-```
-
-**Full entry** (append at the end, after D-054):
-
-```markdown
----
-
 ### D-056 — SpecificationPage / InitiativePage / SpecificationIndexPage
 
 - **Date**: 2026-09-18
@@ -1317,7 +1325,6 @@ Following the same format — index row plus full entry, next ID `D-055`:
 **Explicitly deferred, not decided**:
 - **Decision↔Specification/Initiative status automation** — no signal equivalent to D-051's Mandate-revoke→`GovUnitPage.is_active` cascade was built. If a Decision referenced via `legal_refs`/`status_ref` is later superseded or revoked, `SpecificationPage.status`/`InitiativePage.status` do **not** change automatically; it's a manual edit. Not built because the mapping is ambiguous (six-valued status vs. Mandate's binary active/revoked) and wasn't specified — left as a future decision if/when needed, not an oversight.
 - **A dedicated Decision↔Mandate relationship type** — user noted this may be added later; current model (`MandatePage.legal_ref` as a plain optional FK) stays as-is for now.
-```
 
 
 ### D-057 — General-Purpose JSON Page/Relationship Importer
@@ -1381,7 +1388,9 @@ production deploy script — explicitly deferred until confidence is
 higher.
 
 
-### D-058 — owerShell → Render: quick command guide
+### D-058 — PowerShell → Render: quick command guide
+
+- **Status**: ✅ Active
 
 Run these from your local project root:
 
@@ -1480,3 +1489,246 @@ No year, no zero padding. Pages with no `GovUnitPage` ancestor (e.g. Constitutio
 - `_sibling_rank` / `_gov_unit_code` in `policy_serializer.py` are now dead code; remove after deploy.
 - No read-only `number` panel in the admin yet (FieldPanel `read_only=True` is available in Wagtail 6.1).
 - Decision list ordering (by date) left to the frontend.
+
+
+---
+
+### D-060 — Wagtail User Guide Forking Scope
+
+- **Date**: 2026-09-23
+- **Status**: ✅ Adopted
+
+**Decision**
+
+This workstream has one responsibility:
+
+> **Create and maintain the mechanism for extracting/forking the official Wagtail User Guide into the Fommes documentation structure.**
+
+It does **not** determine Fommes documentation content, page types, components, governance semantics, or backend capabilities.
+
+**Source**
+
+The upstream source is the official Wagtail User Guide repository:
+
+`wagtail/guide`
+
+The extraction mechanism must preserve enough source information to identify exactly which upstream revision was used.
+
+**Extraction pipeline**
+
+```text
+Official Wagtail User Guide
+        ↓
+fetch / clone
+        ↓
+pin source revision
+        ↓
+extract source documents
+        ↓
+normalize source material
+        ↓
+map selected material through a Fommes-controlled manifest
+        ↓
+write into the Fommes documentation source structure
+```
+
+**Implementation**
+
+The first utility will be:
+
+`src/scripts/documentation/fetch_wagtail_guide.py`
+
+Its responsibility is limited to:
+
+1. Fetch or clone the official Wagtail User Guide.
+2. Update the local upstream copy when requested.
+3. Allow selection of an upstream tag, branch, or commit.
+4. Record the exact commit SHA used.
+5. Locate the upstream guide source documents.
+6. Produce a machine-readable inventory of those documents.
+
+The fetch script must **not** rewrite, summarize, interpret, or adapt the documentation.
+
+A subsequent extraction/mapping step will use the resulting upstream source and inventory to fork selected Wagtail guidance into the Fommes documentation structure.
+
+**Version principle**
+
+Do not assume that the Wagtail User Guide has a release/tag corresponding exactly to the installed Wagtail package version.
+
+The extraction process must therefore record the actual upstream guide revision used rather than infer it from the Fommes Wagtail version.
+
+**Boundary**
+
+This workstream does **not**:
+
+* inventory the Fommes backend;
+* determine which Fommes page types exist;
+* determine which blocks or fields Fommes exposes;
+* explain when Fommes objects or components should be used;
+* generate Fommes backend reference documentation;
+* redesign the Administrator Guide architecture;
+* decide Fommes governance or permission semantics.
+
+Those concerns belong to their respective documentation workstreams.
+
+**Immediate next step**
+
+Implement `fetch_wagtail_guide.py` and use its output to inspect the upstream Wagtail User Guide structure before designing the extraction/mapping script.
+
+---
+
+### D-061 — Documentation Subsystem Owns Its Detailed Decision Log
+
+- **Date:** 2026-09-23
+- **Status:** ✅ Active
+- **Related:** D-060
+
+**Decision:** Documentation-specific architecture and maintenance decisions are maintained in:
+
+`src/documentation/decisions.md`
+
+The central decision log remains authoritative for system-wide and backend decisions. Detailed decisions concerning documentation composition, source ownership, extraction/adaptation workflows, review mechanisms and documentation-specific automation belong to the documentation decision log and should not be duplicated here.
+
+Documentation decisions may reference central decisions where the documentation implementation depends on a broader system decision.
+
+This establishes `src/documentation/decisions.md` as the canonical decision history for the documentation subsystem.
+
+*Last updated: 2026-09-28*
+
+
+## Index rows (append after the last row in the index table)
+
+
+
+---
+
+### D-062 — Wagtail Admin Customization: What Worked, What Didn't, and How to Test and Revert Safely
+
+- **Date**: 2026-09-28
+- **Status**: ✅ Active (reference / playbook)
+- **Thread**: (this conversation)
+
+**Why this exists**: Several hours were lost on admin tweaks that looked simple (a redirect, a menu item, a colour). This entry records the environment facts, the pitfalls, and the method that finally worked, so the next admin change starts from here instead of from scratch.
+
+**Environment facts (verified)**:
+- Wagtail **6.1.3**, Django 5.0.7, container `fommes-python-1`, code at `/home/app/web`, local admin at `http://localhost:8081/wt/cms/`, settings module `teki.settings.local`.
+- Central hooks live in `src/teki/wagtail_hooks.py`. The documentation app has its own `src/documentation/wagtail_hooks.py` — **not to be touched** by member/permission work. All revert commands were path-scoped (`git checkout -- <one file>`) so the documentation tree and other modified files were never affected.
+- `runserver` auto-reloads when `wagtail_hooks.py` or `settings/base.py` is saved (logs show "…changed, reloading"). `docker-compose restart python` also re-runs the entrypoint (migrations, collectstatic, ~6–7 s) and is normally unnecessary.
+
+**What worked**:
+- Registering a menu item through `@hooks.register('register_admin_menu_item')` returning `wagtail.admin.menu.MenuItem(...)`. A test item ("Connection Test") appeared in the sidebar after the reload, proving the hook → admin pipeline works on this instance.
+- Filtering the menu by name inside `construct_main_menu` (`menu_items[:] = [i for i in menu_items if i.name != "explorer"]`). Wagtail's docs say the callable must modify the list **in place**.
+- Django middleware placed directly after `AuthenticationMiddleware` in `MIDDLEWARE` (see D-064).
+
+**What did not work / pitfalls**:
+1. **CSS injection via `insert_global_admin_css`**: a test rule on `.sidebar-main` produced no visible change even after Ctrl+Shift+R. The real selector for the Wagtail 6.1 sidebar background was never identified. Do not guess selectors — inspect the element in the browser first. (The first attempt at this feature also left a red-sidebar inline `<style>` inside the existing `insert_global_admin_css` hook as a debug marker; it was reverted with the rest of that attempt.)
+2. **Replacing "Pages" with a plain `MenuItem` ("My page")**: works as a link to `wagtailadmin_explore` for the member's page, but the fly-out tree is lost. "Pages" is a special `ExplorerMenuItem` that renders `PageExplorerMenuItemComponent`; a plain `MenuItem` is only a link. Rejected and reverted (see D-063).
+3. **Items appended in `construct_main_menu`** do not get their `is_shown` check applied (Wagtail docs). Prefer `register_admin_menu_item` for additions.
+4. **Searching for loose sidebar `.scss`/`.css` files** in the container returns nothing — Wagtail's admin CSS is bundled/compiled. Not a way to find selectors.
+
+**Method that works (follow this order)**:
+1. **Read the installed source, not upstream `main`.** Use `docker-compose exec python python manage.py shell -c "import inspect; import wagtail.admin.wagtail_hooks as m; print(inspect.getsource(m.ExplorerMenuItem))"`. A plain `python -c` fails with `AppRegistryNotReady` — always go through `manage.py shell`.
+2. **Keep experiments uncommitted and in one appended block.** Before reverting run `git diff <file>` and confirm the diff contains only that block, then `git checkout -- <file>`, then check `git diff --stat <file>` is empty and `docker-compose logs --tail=15 python` shows a clean reload.
+3. **Verify with more than the browser**: (a) shell, e.g. `PagePermissionPolicy().explorable_root_instance(user)`; (b) Django test client — `Client(HTTP_HOST='localhost')`, `force_login(user)`, `get('/wt/cms/')`, print `status_code` and `Location`; (c) the browser (private window for a second user); (d) `docker-compose logs`. A `DisallowedHost` error from (b) only means the host isn't in `ALLOWED_HOSTS`.
+4. **Paste one shell block at a time.** Pasting several heredocs while a command was still running garbled `src/customuser/middleware.py` and the terminal input in this session. After writing any file: `cat -n <file>` and `docker-compose exec python python -m py_compile <path relative to /home/app/web>`.
+5. **Single-line edits with `sed -i` worked** when followed by `grep -n` / `git diff` to confirm exactly one line changed. For anything larger, rewrite the whole file with one heredoc.
+6. **Tooling limit**: Claude cannot reach the local admin, containers or browser. The loop is always: Claude writes → you apply through WSL → you report shell output, logs or a screenshot.
+
+**Data-loss guardrail**: before deleting any permission or group rows, print them and store them in the decision log (see D-065 for the exact rows that will be removed from `Members`).
+
+---
+
+### D-063 — Pages Fly-Out Root Is Derived From Page Permissions, Not a Setting
+
+- **Date**: 2026-09-28
+- **Status**: ✅ Confirmed on Wagtail 6.1.3 (source read + shell + browser)
+- **Thread**: (this conversation)
+- **Corrects**: an earlier statement in this thread that Wagtail "doesn't let you re-root that tree per user" — too strong; the root follows the user's permissions.
+
+**Finding**: In `wagtail/admin/wagtail_hooks.py` (6.1.3), `ExplorerMenuItem.get_context()` and `render_component()` both compute `start_page = page_permission_policy.explorable_root_instance(request.user)` and pass `start_page.id` to `PageExplorerMenuItemComponent`. The sidebar "Pages" root is therefore the **highest common ancestor of the pages on which the user holds page permissions**. There is no per-user or per-menu setting.
+
+**Why `sud` (a Members-only user) saw Home Page (English/French) → Voices → …**: `explorable_root_instance(sud)` returned `Root`. The shared `Members` group holds `GroupPagePermission` rows on Voices (id 12), Voices (id 59) and "a3" (id 419) — see D-065 for the exact list. Those pages span more than one tree, so their common ancestor is the tree root, shown as "Pages".
+
+**What `show_only_own_pages` does and does not do**: the existing `construct_explorer_page_queryset` hook in `src/teki/wagtail_hooks.py` filters what is *listed* at each level (the fly-out showed only "sud" under Voices). It does not change the root or anyone's permissions.
+
+**Experiment (confirmed)**: a group `member-own-17` with Django permission `wagtailadmin.access_admin` plus `add_page`, `change_page`, `publish_page` page permissions on page 852 (sud's author page only), with `sud` placed only in that group, made `explorable_root_instance(sud)` return the "sud" page. In the browser the fly-out requested `/wt/cms/api/main/pages/?child_of=852&for_explorer=1` (HTTP 200) and opened rooted at the author page with normal fly-out navigation.
+
+**Options considered**:
+- **A — per-member group with page permissions on the author page only (chosen; see D-065).** Wagtail-native, no hacks.
+- **B — subclass/replace `ExplorerMenuItem` to pass a different `start_page_id`.** Possible because the item is an ordinary entry in `construct_main_menu`'s list, but undocumented and tied to 6.1.3 internals. Kept only as a fallback.
+- **C — replace "Pages" with a "My page" link.** Rejected: loses the fly-out (D-062).
+
+**Side-finding (expected from Wagtail's permission model, not tested)**: page permissions apply to a page and its descendants, so the broad Voices permissions would let any member open and edit other authors' pages by direct URL; the listing hook only hides them. Removing the broad rows (D-065) fixes this too.
+
+---
+
+### D-064 — Members-Only Redirect: `RedirectMembersToOwnPageMiddleware`
+
+- **Date**: 2026-09-28
+- **Status**: 🔄 Written, syntax-checked, registered and loaded (server reload showed "no issues"). End-to-end redirect for a Members-only user was **not confirmed by a recorded test** at the time of writing.
+- **Thread**: (this conversation)
+
+**Files**:
+- `src/customuser/middleware.py` — new, untracked in git.
+- `src/teki/settings/base.py` — one added line in `MIDDLEWARE`, directly after `django.contrib.auth.middleware.AuthenticationMiddleware` (must sit after it so `request.user` exists).
+
+**Behaviour**: on `GET` requests where `request.path == reverse("wagtailadmin_home")`, for an authenticated **non-superuser** whose set of group names, **lower-cased**, equals `{"members"}`, redirect to `reverse("wagtailadmin_explore", args=[author_page.id])`. The author page is `AuthorPage` for that user in the default locale, otherwise any `AuthorPage` of theirs. If the user has no author page, the request falls through to the normal dashboard.
+
+**Decisions inside it**:
+- **Explorer view, not edit form**: the target is `wagtailadmin_explore` (`/wt/cms/pages/<id>/`, the listing with children), not `wagtailadmin_pages:edit`. My first draft used the edit view; the explorer matches what was wanted.
+- **Exact match on groups, case-insensitively**: there are two groups, `Members` (id 12, 7 users, 18 Django permissions) and `members` (id 14, 0 users, 14 permissions). Group names are case-sensitive in Django, so an exact `{"Members"}` match would miss users of the lowercase one. Origin of the lowercase group is unknown; whether to merge or delete it is deferred.
+- **Any additional group means no redirect**: a user in Members plus another group (e.g. `yariv` → LG Convener, `new-member` → Users) keeps the normal dashboard. Users with no groups, and superusers, are also never redirected.
+- **Path-matched, not menu-based**: it intercepts the admin root only, so it cannot interfere with other admin screens. A `construct_main_menu` hook would only change a sidebar link and would not catch the landing page.
+- **Assumption (not tested)**: after login, Wagtail's admin lands on `wagtailadmin_home`. `LOGIN_REDIRECT_URL` (`/wt/api/auth/google/callback/`) is unrelated to this.
+
+**Earlier attempt (discarded)**: a `construct_main_menu` hook rewriting the explorer item's URL, a `MIDDLEWARE` entry pointing at a middleware file, and a red-sidebar debug style. The hook and debug style were reverted via `git checkout -- src/teki/wagtail_hooks.py`; the middleware was rewritten in the stricter form above.
+
+**Test users at time of writing (all test data)**: 11 `alib` (Members, no author page), 12 `Cinas` (Members; author pages 108 en / 109 fr), 13 `ad@min.com` (superuser), 14 `yariv` (Members + LG Convener; 196), 15 `new-member` (Members + Users; 847), 16 `user` (Members; 848 en / 850 fr), 17 `sud` (Members; 852).
+
+**Still to do**: change the group comparison to ignore groups whose name starts with `member-own-` (D-065), then confirm with `Client().force_login(sud)` → `302 /wt/cms/pages/852/`.
+
+---
+
+### D-065 — Per-Member Permission Group (`member-own-<user.pk>`) Replaces Broad Members Page Permissions
+
+- **Date**: 2026-09-28
+- **Status**: 🔄 Pending implementation (design settled, experiment confirmed in D-063)
+- **Thread**: (this conversation)
+
+**Decision**: each member gets a personal group `member-own-<user.pk>` holding page permissions **only on their own author page(s)**. The shared `Members` group keeps every non-page permission and loses all of its page permissions.
+
+**Personal group grants** on every `AuthorPage` where `user=<member>` (so translations are included): `add_page`, `change_page`, `publish_page`, `lock_page`, `unlock_page`. `bulk_delete_page` is deliberately **not** granted (it would let members delete their own author page).
+
+**Members keeps (Django permissions)**: `main.view_category`; `taggit.add_tag`, `taggit.view_tag`; `wagtail_localize.submit_translation`; `wagtailadmin.access_admin`; `wagtailcore.add_page`, `publish_page`, `view_page`; `wagtaildocs` add/change/choose/delete/view; `wagtailimages` add/change/choose/delete/view. **Collection permissions** (on Root): `add_image`, `choose_image`, `add_media`.
+
+**Rows to be removed from `Members` — `GroupPagePermission` (restorable by hand if ever needed)**: for each of page **12 "Voices"**, page **59 "Voices"** and page **419 "a3"**: `add_page`, `change_page`, `publish_page`, `lock_page`, `unlock_page`, `bulk_delete_page` (18 rows in total).
+
+**Planned files** (none written or run yet):
+- `src/customuser/member_permissions.py` — idempotent helper `grant_own_page_permissions(user)`.
+- `src/customuser/signals.py` — call the helper after the author page is created, and in the branch that finds an existing author page. (Current signal: adds the user to `Members`, creates the `AuthorPage` under the first live `AuthorsPage` of the first live `HomePage` with `owner=user`, slug `author-<username>`, publishes it, sends the onboarding email; `setup_members_group_permissions` runs only when the group is first created.)
+- `src/customuser/middleware.py` — ignore `member-own-` groups in the "Members only" check (D-064).
+- `src/customuser/management/commands/convert_members_to_own_pages.py` with `--dry-run` — converts existing users and removes the broad `Members` page-permission rows. Existing users are all test users, so no data migration concern.
+
+**Expected consequences (not tested)**:
+- Members with translated author pages (`Cinas` 108/109, `user` 848/850) hold permissions in two different locale trees, so their common ancestor is still the tree root and their fly-out will still start at "Pages". Restricting the grant to the default locale would fix that but would stop them editing the French version.
+- Users in extra groups (`yariv`, `new-member`) also get a personal group and lose the shared Voices rights; they keep the normal dashboard because the redirect only fires for Members-only users.
+- Deleting a user leaves their `member-own-…` group behind; cleanup not designed.
+
+**Local database state at the last verified output**: group `member-own-17` exists with `add_page`/`change_page`/`publish_page` on page 852; `sud` was placed only in it for the experiment (reset to `Members` not confirmed); `Members` still holds the 18 broad rows. To reset `sud` and delete the experiment group: `u.groups.set([Group.objects.get(name='Members')])` then `Group.objects.filter(name='member-own-17').delete()` in `manage.py shell`.
+
+---
+
+### D-066 — Dashboard Page Count Scoped to the Member's Own Subtree
+
+- **Date**: 2026-09-28
+- **Status**: 🔍 Open — not designed, blocked on D-065
+- **Thread**: (this conversation)
+
+**Finding**: the Wagtail dashboard "Pages" summary shows the project-wide total (289 in the screenshot taken as `sud`), not the pages a member can see or own. Images (23) and Media (0) are also global.
+
+**Goal**: a Members-only user sees the number of pages under their own author page instead of the project total.
+
+**Not decided**:
+- Candidate mechanism is the `construct_homepage_summary_items` hook, replacing or wrapping the default Pages panel — **unverified** against Wagtail 6.1.3 docs/source.
+- Whether the count includes the author page itself.
+- Whether to scope by the "Members only" rule (as in D-064) or by the user's `explorable_root_instance` (which would then also cover other scoped users automatically once D-065 is in place).

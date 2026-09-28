@@ -37,7 +37,7 @@ def add_user_to_members_group(user):
         from django.contrib.auth.models import Permission
         
         # Get or create the members group
-        members_group, created = Group.objects.get_or_create(name='members')
+        members_group, created = Group.objects.get_or_create(name='Members')
         
         if created:
             logger.info("Created 'members' group")

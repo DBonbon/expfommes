@@ -1,4 +1,4 @@
-./.githooks/deploy-release.sh "modify - unit_code_for - for level 0 policies code" "modify - unit_code_for - for level 0 policies code"
+./.githooks/deploy-release.sh "Page Guides: inline child extraction; Item 3 extraction contract stable" "Page Guides: inline child extraction; Item 3 extraction contract stable"
 and if from the frontend :
     ../.githooks/deploy-release.sh "footnotes comp and css rulss,, paragraph comp and styling for articlepage and sectioncontentpage""" "footnotes comp and css rulss,, paragraph comp and styling for articlepage and sectioncontentpage"""
 
