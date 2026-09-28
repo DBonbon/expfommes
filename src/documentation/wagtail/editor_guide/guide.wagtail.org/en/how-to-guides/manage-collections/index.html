@@ -1,0 +1,727 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="no-js">
+    <head>
+        <meta charset="utf-8" />
+        <title>
+            
+                Manage collections
+            
+            
+                - Wagtail Guide
+            
+        </title>
+        
+        <meta name="description" content="Access to specific sets of images and documents can be controlled by setting up ‘collections’." />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light dark">
+
+        
+        
+
+        
+        
+
+        <link rel="apple-touch-icon" sizes="180x180" href="https://guide.wagtail.org/static/images/apple-touch-icon.637a5fccc49a.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="../../../static/images/favicon-32x32.677fa9deb3ac.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="../../../static/images/favicon-16x16.7b4b53f64238.png">
+
+        
+        
+    <link rel="alternate" hreflang="is" href="https://guide.wagtail.org/is/how-to-guides/manage-collections/">
+
+
+
+        
+            <link rel="canonical" href="index.html">
+        
+
+        
+            <link rel="alternate" type="text/markdown;charset=utf-8" href="markdown/index.html" />
+        
+
+        
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:site" content="@wagtailcms" />
+        <meta name="twitter:title" content="Manage collections" />
+        <meta name="twitter:description" content="Access to specific sets of images and documents can be controlled by setting up ‘collections’.">
+        <meta name="twitter:image" content="https://guide.wagtail.org/static/images/social-image.d49a8bc18fc9.png">
+
+        
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="/en/how-to-guides/manage-collections/" />
+        <meta property="og:title" content="Manage collections" />
+        <meta name="og:image" content="https://guide.wagtail.org/static/images/social-image.d49a8bc18fc9.png">
+        <meta property="og:description" content="Access to specific sets of images and documents can be controlled by setting up ‘collections’." />
+        <meta property="og:site_name" content="Wagtail Guide" />
+
+        
+        <link rel="stylesheet" href="../../../static/main-b5cf065e0b09dcc3d2a5.aa096d60f0b5.css">
+
+        
+        
+        
+
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "headline": "Manage collections",
+          "datePublished": "2022-10-04T09:04:25.784720+00:00",
+          "dateModified": "2024-10-28T06:35:19.854191+00:00"
+        }
+        </script>
+    </head>
+
+    <body class="app">
+
+        
+        <script src="../../../static/blocking-b5cf065e0b09dcc3d2a5.4d7f756583cb.js"></script>
+
+        
+
+<nav class="skip-link">
+    <a class="skip-link__link" href="index.html#main-content">Skip to main content</a>
+</nav>
+
+        
+
+        <div class="grid">
+            <div class="app__header">
+                
+                
+                    
+
+<header class="header">
+
+    <div class="header__container">
+
+        <div class="header__identity">
+            
+            <a class="header__logo-link" href="../../index.html" aria-label="Wagtail user guide">
+                <svg class="header__logo" width="153" height="65" viewBox="0 0 153 65" aria-hidden="true">
+                    <path class="light" d="M36.862 10.04s-4.18-1.261-5.975 0c-2.643 1.858 1.168.815-1.681 4.409-2.072 2.604-2.044 5.324-.713 8.858 10.201-.858 12.278 4.848 12.278 4.848l-1.58-6.623 2.889-4.278c-.381-4.731-4.396-7.04-5.218-7.214Z"/>
+                    <path class="dark" d="m29.786 24.705.829-1.431c-1.502-1.166-2.538-2.969-2.538-5.09 0-3.498 2.745-6.307 6.163-6.307.88 0 1.657.159 2.382.477.363-.53.725-1.166 1.088-1.961-1.502-1.007-3.315-1.538-5.23-1.538-5.387 0-9.789 4.453-9.789 10.019 0 5.513 4.35 10.019 9.788 10.019 1.606 0 2.33-.425 2.538-1.114l-5.23-3.074ZM42.06 17.284l-2.434 3.71h6.577l-4.143-3.71ZM38.124 17.602c.687 0 1.243-.57 1.243-1.272 0-.703-.556-1.272-1.243-1.272-.686 0-1.243.57-1.243 1.272 0 .702.557 1.272 1.243 1.272Z"/>
+                    <path class="light" stroke="#000" d="M33.036 26.391c-1.043 1.896-3.176 5.806-3.362 6.28L14.951 46.889l15.883-2.607 6.956-13.389-4.754-4.502Z"/>
+                    <path class="dark" d="M41.697 30.642c0-5.407-4.298-9.86-9.632-9.86-2.02 0-3.936.636-5.49 1.75l-2.589-8.535L4.41 48.505l5.697-1.484L.112 64.78l8.441-2.862 3.211-11.026c3.263.159 26.05.689 29.675-18.235v-.053c.051-.371.155-.742.207-1.113h-.052c.052-.318.103-.583.103-.848Zm-21.75 13.464.414-.318C33.153 39.97 33.722 30.96 33.722 30.96l2.175-.742c-2.175 11.608-15.95 13.888-15.95 13.888ZM57.91 45.257h-3.875l-5.55-16.006h3.48l3.964 12.092 3.964-12.093h3.48l3.963 12.093L71.3 29.25h3.48l-5.418 16.007h-3.876l-3.788-10.95-3.787 10.95ZM90.106 45.256h-3.083v-2.154c-1.321 1.583-3.083 2.374-5.33 2.374-1.673 0-3.038-.484-4.14-1.407-1.1-.923-1.629-2.199-1.629-3.782 0-1.583.573-2.77 1.762-3.517 1.145-.792 2.73-1.188 4.712-1.188h4.36v-.615c0-2.111-1.188-3.21-3.567-3.21-1.497 0-3.039.527-4.624 1.627l-1.498-2.111c1.938-1.54 4.14-2.33 6.65-2.33 1.895 0 3.436.483 4.625 1.406 1.19.968 1.806 2.463 1.806 4.486v10.421h-.044Zm-3.391-5.98v-1.363h-3.788c-2.422 0-3.656.747-3.656 2.286 0 .792.309 1.364.925 1.803.617.396 1.454.616 2.51.616 1.058 0 2.027-.308 2.82-.924.792-.571 1.189-1.363 1.189-2.418ZM108.427 29.25v13.94c0 2.814-.748 4.968-2.29 6.376-1.541 1.407-3.523 2.11-5.902 2.11-2.422 0-4.58-.747-6.518-2.242l1.586-2.55c1.585 1.187 3.127 1.758 4.756 1.758 1.586 0 2.863-.396 3.788-1.231.925-.836 1.409-2.155 1.409-3.958v-2.066a5.564 5.564 0 0 1-2.158 2.242c-.925.572-1.982.836-3.127.836-2.114 0-3.876-.748-5.24-2.243-1.366-1.495-2.07-3.342-2.07-5.54 0-2.199.704-4.046 2.07-5.541 1.365-1.495 3.126-2.243 5.24-2.243 2.114 0 3.832.88 5.153 2.639v-2.375h3.303v.088Zm-12.508 7.388c0 1.319.397 2.462 1.234 3.386.792.967 1.893 1.407 3.303 1.407 1.365 0 2.51-.44 3.347-1.363.837-.924 1.277-2.067 1.277-3.43s-.44-2.55-1.277-3.474c-.881-.968-1.982-1.407-3.347-1.407-1.366 0-2.467.483-3.26 1.495-.88.923-1.277 2.066-1.277 3.386ZM116.883 31.933v8.135c0 .747.221 1.363.617 1.802.396.44.969.66 1.674.66.704 0 1.409-.352 2.07-1.055l1.365 2.374c-1.189 1.056-2.51 1.583-3.92 1.583-1.453 0-2.642-.483-3.655-1.495-1.013-1.011-1.542-2.33-1.542-4.001v-8.003h-2.026v-2.727h2.026v-4.969h3.391v5.013h4.229v2.727h-4.229v-.044ZM138.288 45.256h-3.083v-2.154c-1.321 1.583-3.083 2.374-5.329 2.374-1.674 0-3.039-.484-4.14-1.407-1.101-.923-1.63-2.199-1.63-3.782 0-1.583.573-2.77 1.762-3.517 1.145-.792 2.731-1.188 4.713-1.188h4.36v-.615c0-2.111-1.189-3.21-3.568-3.21-1.497 0-3.038.527-4.624 1.627l-1.497-2.111c1.937-1.54 4.14-2.33 6.65-2.33 1.894 0 3.435.483 4.624 1.406 1.19.968 1.806 2.463 1.806 4.486v10.421h-.044Zm-3.391-5.98v-1.363h-3.788c-2.422 0-3.655.747-3.655 2.286 0 .792.308 1.364.925 1.803.616.396 1.453.616 2.51.616 1.057 0 2.026-.308 2.819-.924.792-.571 1.189-1.363 1.189-2.418ZM142.604 26.04a1.992 1.992 0 0 1-.616-1.495c0-.571.22-1.1.616-1.495.441-.44.925-.615 1.498-.615.572 0 1.101.22 1.497.615.441.44.617.924.617 1.495 0 .572-.22 1.1-.617 1.495a2.098 2.098 0 0 1-1.497.616c-.573.044-1.057-.176-1.498-.616Zm3.171 19.216h-3.391V29.25h3.391v16.006ZM152.822 45.257h-3.391V22.919h3.391v22.338Z"/>
+                </svg>
+            </a>
+            <div class="header__actions">
+                <div class="header__strapline">User guide</div>
+                <button type="button" aria-label="Toggle the search form" data-search-icon-button class="header__search-toggle" data-bs-toggle="modal" data-bs-target="#search-modal">
+                    <svg class="header__search-icon" width="21" height="21" viewBox="0 0 24 25" aria-hidden="true">
+                        <path d="M22.6855 20.7754L18.1934 16.2832C17.9688 16.1035 17.6992 15.9688 17.4297 15.9688H16.7109C17.9238 14.3965 18.6875 12.4199 18.6875 10.2188C18.6875 5.09766 14.4648 0.875 9.34375 0.875C4.17773 0.875 0 5.09766 0 10.2188C0 15.3848 4.17773 19.5625 9.34375 19.5625C11.5 19.5625 13.4766 18.8438 15.0938 17.5859V18.3496C15.0938 18.6191 15.1836 18.8887 15.4082 19.1133L19.8555 23.5605C20.3047 24.0098 20.9785 24.0098 21.3828 23.5605L22.6406 22.3027C23.0898 21.8984 23.0898 21.2246 22.6855 20.7754ZM9.34375 15.9688C6.1543 15.9688 3.59375 13.4082 3.59375 10.2188C3.59375 7.07422 6.1543 4.46875 9.34375 4.46875C12.4883 4.46875 15.0938 7.07422 15.0938 10.2188C15.0938 13.4082 12.4883 15.9688 9.34375 15.9688Z" />
+                    </svg>
+                </button>
+            </div>
+            <div class="header__burger">
+                <button class="burger" data-mobile-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="Mobile menu toggle">
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="header__navigation">
+            
+
+<nav class="primary-nav" data-mobile-menu>
+    
+        
+            <ul class="navigation"><li class="navigation__item">
+        
+                <a href="../../getting-started/index.html" class="navigation__link navigation__link--heading" dir="auto">Getting started</a>
+        
+    
+        
+            <ul class="navigation"><li class="navigation__item">
+        
+                <a href="../../getting-started/overview/index.html" class="navigation__link" dir="auto">Overview</a>
+        
+            </li>
+        </ul>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../index.html" class="navigation__link navigation__link--heading" dir="auto">How-to guides</a>
+        
+    
+        
+            <ul class="navigation"><li class="navigation__item">
+        
+                <a href="../find-your-way-around/index.html" class="navigation__link" dir="auto">Find your way around</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../manage-pages/index.html" class="navigation__link" dir="auto">Manage pages</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../manage-documents/index.html" class="navigation__link" dir="auto">Manage documents</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../manage-images/index.html" class="navigation__link" dir="auto">Manage images</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../manage-snippets/index.html" class="navigation__link" dir="auto">Manage snippets</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../manage-forms/index.html" class="navigation__link" dir="auto">Manage forms</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="index.html" class="navigation__link" dir="auto">Manage collections</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../manage-redirects/index.html" class="navigation__link" dir="auto">Manage redirects</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../manage-users-and-roles/index.html" class="navigation__link" dir="auto">Manage users and roles</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../configure-workflows-for-moderation/index.html" class="navigation__link" dir="auto">Configure workflows for moderation</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../promote-search-results/index.html" class="navigation__link" dir="auto">Promote search results</a>
+        
+            </li>
+        </ul>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../../concepts/index.html" class="navigation__link navigation__link--heading" dir="auto">Concepts</a>
+        
+    
+        
+            <ul class="navigation"><li class="navigation__item">
+        
+                <a href="../../concepts/wagtail-interfaces/index.html" class="navigation__link" dir="auto">Wagtail interfaces</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../../concepts/pages/index.html" class="navigation__link" dir="auto">Pages</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../../concepts/reports/index.html" class="navigation__link" dir="auto">Reports</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../../concepts/users-status/index.html" class="navigation__link" dir="auto">Users status</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../../concepts/page-status/index.html" class="navigation__link" dir="auto">Page status</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../../concepts/accessibility-features/index.html" class="navigation__link" dir="auto">Accessibility features</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../../concepts/scheduled-publishing/index.html" class="navigation__link" dir="auto">Scheduled publishing</a>
+        
+            </li>
+        </ul>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../../reference/index.html" class="navigation__link navigation__link--heading" dir="auto">Reference</a>
+        
+    
+        
+            <ul class="navigation"><li class="navigation__item">
+        
+                <a href="../../reference/browser-compatibility/index.html" class="navigation__link" dir="auto">Browser compatibility</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../../reference/content-checks/index.html" class="navigation__link" dir="auto">Content checks</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../../reference/account-settings/index.html" class="navigation__link" dir="auto">Account settings</a>
+        
+            </li>
+        </ul>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../../releases/index.html" class="navigation__link navigation__link--heading" dir="auto">Releases</a>
+        
+    
+        
+            <ul class="navigation"><li class="navigation__item">
+        
+                <a href="../../releases/new-in-wagtail-8-0/index.html" class="navigation__link" dir="auto">New in Wagtail 8.0</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../../releases/new-in-wagtail-7-4/index.html" class="navigation__link" dir="auto">New in Wagtail 7.4</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../../releases/new-in-wagtail-7-3/index.html" class="navigation__link" dir="auto">New in Wagtail 7.3</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../../releases/new-in-wagtail-7-2/index.html" class="navigation__link" dir="auto">New in Wagtail 7.2</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../../releases/new-in-wagtail-7-1/index.html" class="navigation__link" dir="auto">New in Wagtail 7.1</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../../releases/new-in-wagtail-7-0/index.html" class="navigation__link" dir="auto">New in Wagtail 7.0</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../../releases/new-in-wagtail-6-4/index.html" class="navigation__link" dir="auto">New in Wagtail 6.4</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../../releases/new-in-wagtail-6-3/index.html" class="navigation__link" dir="auto">New in Wagtail 6.3</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../../releases/new-in-wagtail-6-2/index.html" class="navigation__link" dir="auto">New in Wagtail 6.2</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../../releases/new-in-wagtail-6-1/index.html" class="navigation__link" dir="auto">New in Wagtail 6.1</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../../releases/new-in-wagtail-6-0/index.html" class="navigation__link" dir="auto">New in Wagtail 6.0</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../../releases/new-in-wagtail-5-2/index.html" class="navigation__link" dir="auto">New in Wagtail 5.2</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../../releases/new-in-wagtail-5-1/index.html" class="navigation__link" dir="auto">New in Wagtail 5.1</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../../releases/new-in-wagtail-5-0/index.html" class="navigation__link" dir="auto">New in Wagtail 5.0</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../../releases/new-in-wagtail-4-2/index.html" class="navigation__link" dir="auto">New in Wagtail 4.2</a>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../../releases/new-in-wagtail-4-1/index.html" class="navigation__link" dir="auto">New in Wagtail 4.1</a>
+        
+            </li>
+        </ul>
+        
+    
+        
+            </li>
+            <li class="navigation__item">
+        
+                <a href="../../about/index.html" class="navigation__link navigation__link--heading" dir="auto">About</a>
+        
+            </li>
+        </ul>
+        
+    
+</nav>
+
+        </div>
+
+    </div>
+
+</header>
+
+                
+            </div>
+
+            <div class="app__content">
+                <div class="page-tools">
+                    
+
+<div class="theme-toggle">
+    <span class="theme-toggle__label">Dark</span>
+    <button id="wagtail-theme" class="theme-toggle__button" type="button" aria-label="Toggle between dark and light theme">
+        <span class="dark-only u-sr-only">Light mode</span>
+        <span class="light-only u-sr-only">Dark mode</span>
+    </button>
+    <span class="theme-toggle__label">Light</span>
+</div>
+
+                    
+                        
+
+<div class="copy-button" role="group" aria-label="Content copy tools" data-copy-widget data-success-text="Copied!">
+    <button type="button" class="copy-button__btn" data-copy-page>
+        Copy page
+    </button>
+    <button type="button" class="copy-button__toggle dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Toggle options"></button>
+    <ul class="dropdown-menu dropdown-menu-end">
+        <li><button class="dropdown-item" type="button" data-copy-link>Copy Markdown link</button></li>
+        <li><a class="dropdown-item" rel="alternate" type="text/markdown;charset=utf-8" href="markdown/index.html" target="_blank">View page Markdown</a></li>
+        <li><a class="dropdown-item" type="text/markdown;charset=utf-8" href="https://guide.wagtail.org/llms.txt" target="_blank">View llms.txt</a></li>
+        <li><a class="dropdown-item" type="text/markdown;charset=utf-8" href="https://guide.wagtail.org/llms-full.txt" target="_blank">View llms-full.txt</a></li>
+        <li><button class="dropdown-item" type="button" data-copy-prompt="/.well-known/agent-skills/wagtail-guide-support/SKILL.md">Copy prompt</button></li>
+    </ul>
+</div>
+
+                    
+                    
+                    
+                        
+
+<div class="language-selector">
+    <div class="language-selector__container">
+        
+        <button class="language-selector__toggle dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            
+            <span class="language-selector__label" dir="auto">English</span>
+        </button>
+        <ul class="language-selector__dropdown dropdown-menu"><li><a href="https://guide.wagtail.org/is/how-to/managing-collections/" rel="alternate" hreflang="is" class="language-selector__dropdown-item dropdown-item" dir="auto">
+                        Íslenska
+                    </a></li></ul>
+        
+    </div>
+</div>
+
+                    
+                </div>
+                <main id="main-content">
+                    
+    <h1 class="heading heading--one" dir="auto">Manage collections</h1>
+
+    
+        <div class="toc">
+            <h2 class="toc__heading">On this page</h2>
+            <div class="toc__content">
+                <ul><li><a href="index.html#add-a-collection">Add a collection</a></li><li><a href="index.html#add-images-or-documents-to-a-collection">Add images or documents to a collection</a></li><li><a href="index.html#privacy-settings">Privacy settings</a></li></ul>
+            </div>
+        </div>
+    
+
+    <div class="streamfield">
+        
+            
+
+<p data-block-key="c9wcf">You can control access to specific sets of images and documents by setting up <i>collections</i>. By default, all images and documents belong to the <i>root collection</i>, but users with appropriate permissions can create new collections from the Collections interface. Go to <b>Settings &gt; Collections</b> from the Wagtail <a href="../find-your-way-around/index.html">Sidebar</a> to access the Collections interface.</p><img alt="Collections listing with three rows Bakeries BreadPage Images Other" class="richtext-image full-width" height="416" src="https://guide-media.wagtail.org/images/Collections_listing_with_three_rows_Bakeries_B.width-900_wfcKD0D.png" width="900"><h2 data-block-key="3kp6q" id="add-a-collection">Add a collection</h2><p data-block-key="1j6io">To create a collection, click <b>Add a collection</b> from the <a href="../../concepts/wagtail-interfaces/index.html">Collections interface</a>. Then enter a name in the <b>Name</b> field and select a parent. Click <b>Create</b> to complete the creation process.</p><img alt="Form to create a collection with a Name text field and Parent dropdown field" class="richtext-image full-width" height="416" src="https://guide-media.wagtail.org/images/Form_to_create_a_collection_with_a_Name_text_f.width-900_AjTrT2Z.png" width="900"><h2 data-block-key="7mmkh" id="add-images-or-documents-to-a-collection">Add images or documents to a collection</h2><p data-block-key="fjgee">To add images to a collection, click <b>Images</b> from the Wagtail <a href="../find-your-way-around/index.html">sidebar</a> and select a collection from the <b>Collections</b> dropdown. Then click <b>Add an image</b> and follow the instructions on the screen.</p><img alt="Screenshot of the Add Images page with a drag-and-drop zone with the Collection dropdown field highlighted in red" class="richtext-image full-width" height="416" src="https://guide-media.wagtail.org/images/Screenshot_of_the_Add_Images_page_with_a_drag-.width-900_7O96bkj.png" width="900"><p data-block-key="f0ls9">The process of adding documents to a collection is similar to that of images. Click <b>Documents</b> from the <a href="../find-your-way-around/index.html">Sidebar</a> and select a collection from the <b>Collections</b> dropdown. Then click <b>Add a document</b> and follow the instructions on the screen.</p><p data-block-key="1fvfg">It&#x27;s possible to add an image or document to a collection while editing them. To do this, click <b>Images</b> or <b>Documents</b> from the <a href="../find-your-way-around/index.html">Sidebar</a> and select the image or document you want to add to a collection by clicking it. Then choose a collection from the <b>Collection</b> dropdown in the <a href="../../concepts/wagtail-interfaces/index.html">edit screen</a>.</p><img alt="Screenshot of the image editing form for an image titled Olivia Ava with the Collection field highlighted in red" class="richtext-image full-width" height="666" src="https://guide-media.wagtail.org/images/Screenshot_of_the_image_editing_form_for_an_im.width-900_wUGdfde.png" width="900"><p data-block-key="2jqke">You can also select a collection as part of uploading multiple images or documents.</p><h2 data-block-key="32l1g" id="privacy-settings">Privacy settings</h2><p data-block-key="447gs">To set permissions to determine who is able to view documents within a collection, go to <b>Settings &gt; Collections</b> and select a collection. Then click <b>Privacy</b> preceding the collection name.</p><img alt="The collection editing form for BreadPage Images with a red highlight around the Privacy public form control" class="richtext-image full-width" height="416" src="https://guide-media.wagtail.org/images/The_collection_editing_form_for_BreadPage_Imag.width-900_aUsWz8h.png" width="900"><p data-block-key="21rd">Clicking <b>Privacy</b> gives you a pop-up modal from which you can select the level of privacy for the collection.</p><img alt="Change privacy modal dialog, with four options as radio buttons" class="richtext-image full-width" height="414" src="https://guide-media.wagtail.org/images/Change_privacy_modal_dialog_with_four_options_.width-900_KDRvPGs.png" width="600"><p data-block-key="dbb2k">The permissions set on a collection apply to that collection and all collections below it in the hierarchy. Therefore, if you make the <i>root</i> collection private, all documents on the site become private. Permissions set in other collections only apply to those collections.</p>
+
+        
+            
+
+<div class="alert alert--note">
+    <div class="alert__header">
+        <div class="alert__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 460 460" aria-hidden="true"><path fill="#fff" d="M230 0C102.975 0 0 102.975 0 230s102.975 230 230 230 230-102.974 230-230S357.025 0 230 0zm38.333 377.36c0 8.676-7.034 15.71-15.71 15.71h-43.101c-8.676 0-15.71-7.034-15.71-15.71V202.477c0-8.676 7.033-15.71 15.71-15.71h43.101c8.676 0 15.71 7.033 15.71 15.71V377.36zM230 157c-21.539 0-39-17.461-39-39s17.461-39 39-39 39 17.461 39 39-17.461 39-39 39z"/></svg>
+
+        </div>
+        <div class="alert__heading" dir="auto" >Note</div>
+    </div>
+    <div class="alert__content">
+        <p data-block-key="xv4nj">Privacy settings added to a collection are only enforced for documents within the collection. Privacy settings do not apply to images.</p>
+    </div>
+</div>
+
+        
+    </div>
+
+    
+        
+    
+
+
+    <p dir="auto" class="byline">
+        <em>Last updated: October 28, 2024</em>
+    </p>
+
+    
+
+<nav class="nav-buttons">
+    
+        <a href="../manage-forms/index.html" class="nav-buttons__link" rel="prev">
+            <svg fill="#007d7e" height="16" viewBox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg"><path d="m4 8a.5.5 0 0 1 .5-.5h5.793l-2.147-2.146a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1 -.708-.708l2.147-2.146h-5.793a.5.5 0 0 1 -.5-.5z"/></svg>
+
+            <div class="nav-buttons__label" dir="auto">
+                Manage forms
+            </div>
+        </a>
+    
+    
+        <a href="../manage-redirects/index.html" class="nav-buttons__link" rel="next">
+            <div class="nav-buttons__label" dir="auto">
+                Manage redirects
+            </div>
+            <svg fill="#007d7e" height="16" viewBox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg"><path d="m4 8a.5.5 0 0 1 .5-.5h5.793l-2.147-2.146a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1 -.708-.708l2.147-2.146h-5.793a.5.5 0 0 1 -.5-.5z"/></svg>
+
+        </a>
+    
+    </nav>
+
+    
+
+<div class="feedback">
+    <input type="hidden" name="csrfmiddlewaretoken" value="5BwEpWPzviUeFx8zQpXDFMMUBQkzmMw075TIjcfwSm7knSezBOPon3PJofnwPmfG">
+    <div class="feedback__container" data-feedback-container>
+        <h2 class="feedback__heading" dir="auto">Was this page helpful?</h2>
+        <div class="feedback__options">
+            <button class="feedback__button" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="This page was helpful" data-bs-trigger="hover" data-happy-button aria-label="Happy">
+                <svg class="feedback-emoji" viewBox="0 0 122.88 122.88" aria-hidden="true"><path class="feedback-emoji__path" d="M45.54,2.1A61.48,61.48,0,1,1,8.25,30.74,61.26,61.26,0,0,1,45.54,2.1ZM30.61,70.3a38,38,0,0,0,8.34,8,40.39,40.39,0,0,0,23.58,7.1A38.05,38.05,0,0,0,85.3,77.68a33.56,33.56,0,0,0,7.08-7.42.22.22,0,0,1,.3-.06L95,72.49a.21.21,0,0,1,0,.27A43.47,43.47,0,0,1,81.7,87.08a35.7,35.7,0,0,1-19,6,36.82,36.82,0,0,1-19.53-5.25A47.5,47.5,0,0,1,27.87,72.9a.23.23,0,0,1,0-.27l2.38-2.36a.22.22,0,0,1,.3,0l0,0ZM76.23,33.89c4.06,0,7.35,4.77,7.35,10.65s-3.29,10.64-7.35,10.64-7.35-4.77-7.35-10.64,3.29-10.65,7.35-10.65Zm-29.58,0c4.06,0,7.35,4.77,7.35,10.65s-3.29,10.64-7.35,10.64S39.3,50.41,39.3,44.54s3.29-10.65,7.35-10.65Zm42.1-19.75A54.64,54.64,0,1,0,114.18,47.3,54.46,54.46,0,0,0,88.75,14.14Z"/></svg>
+
+            </button>
+            <button class="feedback__button" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="This page could be improved" data-bs-trigger="hover" data-unhappy-button aria-label="Unhappy">
+                <svg class="feedback-emoji" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 512.01"><path class="feedback-emoji__path" fill-rule="nonzero" d="M189.76 8.78c68.25-18.29 137.48-7.17 194.22 25.59l.76.47c56.37 32.82 100.29 87.02 118.48 154.93 18.29 68.25 7.17 137.47-25.59 194.21l-.47.76c-32.82 56.37-87.02 100.29-154.93 118.49-58.69 15.73-118.1 9.7-169.67-13.12-20.14-8.91-39.15-20.48-56.36-34.21-41.26-32.92-72.73-78.82-87.43-133.66-18.27-68.22-7.16-137.43 25.6-194.16C67.13 71.32 121.53 27.06 189.76 8.78zm-58.14 369.67a3.096 3.096 0 0 1-4.38.01l-9.64-9.58a3.118 3.118 0 0 1-.39-4.1c10.84-14.75 23.3-27.16 36.86-37.26 30.2-22.47 65.91-33.48 101.6-33.32 35.67.17 71.34 11.49 101.48 33.63 13.86 10.19 26.56 22.69 37.56 37.44.97 1.22.88 3-.25 4.12l-9.26 9.23a3.12 3.12 0 0 1-4.4 0c-2.03-1.99-4.04-3.91-6.19-5.77-30.22-26.27-74.7-39.8-119.05-40.02-44.18-.22-88.15 12.77-117.65 39.49-2.21 2-4.22 4.02-6.29 6.13zm210.37-231.89c12.47 18.04 12.47 46.92 0 64.97-12.89 18.67-34.64 18.66-47.54 0-12.46-18.05-12.46-46.93 0-64.97 12.9-18.67 34.65-18.67 47.54 0zm-120.72 0c12.46 18.04 12.46 46.92 0 64.97-12.9 18.66-34.65 18.67-47.54 0-12.46-18.05-12.46-46.93 0-64.97 12.89-18.67 34.64-18.67 47.54 0zm149.1-88.69c-50.68-29.26-112.55-39.18-173.59-22.83C135.74 51.4 87.11 90.92 57.87 141.58 28.6 192.27 18.68 254.16 35.04 315.22c13.7 51.13 43.66 93.55 82.8 123.17a230.483 230.483 0 0 0 48.48 28.09c45.43 19.39 97.46 24.27 148.89 10.49 60.8-16.29 109.27-55.55 138.55-105.92l.37-.68c29.26-50.67 39.18-112.55 22.83-173.58C460.67 136 421.41 87.53 371.05 58.24l-.68-.37z"/></svg>
+
+            </button>
+        </div>
+    </div>
+
+    <div class="feedback__form" data-additional-feedback-container>
+        <div class="feedback__form-container">
+            <h2 class="feedback__form-heading">Help us improve by leaving a comment below</h2>
+            <label for="feedback" class="u-sr-only">Your feedback</label>
+            <textarea data-feedback-text id="feedback" class="feedback__form-textarea" rows="3"></textarea>
+            <button data-submit-button class="feedback__form-button">Submit</button>
+        </div>
+    </div>
+</div>
+
+
+                </main>
+            </div>
+        </div>
+
+        <footer class="app__footer">
+            
+
+<div class="footer">
+    <div class="footer__container">
+        <div class="footer__link-blocks">
+          
+            <a class="link-block" href="../../about/index.html">
+                <div class="link-block__container">
+                    <div class="link-block__icon">
+                        
+                            <svg width="50" height="68" viewBox="0 0 50 68" fill="none" aria-hidden="true">
+    <path d="M23.3594 39.3438V40.3438H24.3594V39.3438H23.3594ZM23.3594 34.9688H24.3594V33.9688H23.3594V34.9688ZM26.6406 39.3438H25.6406V40.3438H26.6406V39.3438ZM25 15.375C14.7381 15.375 6.5 23.6866 6.5 33.875H8.5C8.5 24.7861 15.8478 17.375 25 17.375V15.375ZM6.5 33.875C6.5 44.1343 14.7407 52.375 25 52.375V50.375C15.8453 50.375 8.5 43.0297 8.5 33.875H6.5ZM25 52.375C35.1884 52.375 43.5 44.1369 43.5 33.875H41.5C41.5 43.0272 34.0889 50.375 25 50.375V52.375ZM43.5 33.875C43.5 23.684 35.191 15.375 25 15.375V17.375C34.0864 17.375 41.5 24.7886 41.5 33.875H43.5ZM25 26.125C25.6098 26.125 26.1875 26.7027 26.1875 27.3125H28.1875C28.1875 25.5981 26.7144 24.125 25 24.125V26.125ZM26.1875 27.3125C26.1875 27.9705 25.6302 28.5 25 28.5V30.5C26.694 30.5 28.1875 29.1154 28.1875 27.3125H26.1875ZM25 28.5C24.3218 28.5 23.8125 27.9907 23.8125 27.3125H21.8125C21.8125 29.0953 23.2172 30.5 25 30.5V28.5ZM23.8125 27.3125C23.8125 26.6823 24.342 26.125 25 26.125V24.125C23.1971 24.125 21.8125 25.6185 21.8125 27.3125H23.8125ZM27.7344 41.625H22.2656V43.625H27.7344V41.625ZM22.2656 41.625C21.8609 41.625 21.625 41.3891 21.625 40.9844H19.625C19.625 42.4937 20.7563 43.625 22.2656 43.625V41.625ZM21.625 40.9844C21.625 40.6205 21.888 40.3438 22.2656 40.3438V38.3438C20.7292 38.3438 19.625 39.5709 19.625 40.9844H21.625ZM22.2656 40.3438H23.3594V38.3438H22.2656V40.3438ZM24.3594 39.3438V34.9688H22.3594V39.3438H24.3594ZM23.3594 33.9688H22.8125V35.9688H23.3594V33.9688ZM22.8125 33.9688C22.4078 33.9688 22.1719 33.7329 22.1719 33.3281H20.1719C20.1719 34.8374 21.3032 35.9688 22.8125 35.9688V33.9688ZM22.1719 33.3281C22.1719 32.9642 22.4349 32.6875 22.8125 32.6875V30.6875C21.2761 30.6875 20.1719 31.9147 20.1719 33.3281H22.1719ZM22.8125 32.6875H25V30.6875H22.8125V32.6875ZM25 32.6875C25.3364 32.6875 25.6406 32.9917 25.6406 33.3281H27.6406C27.6406 31.8872 26.441 30.6875 25 30.6875V32.6875ZM25.6406 33.3281V39.3438H27.6406V33.3281H25.6406ZM26.6406 40.3438H27.7344V38.3438H26.6406V40.3438ZM27.7344 40.3438C28.0708 40.3438 28.375 40.648 28.375 40.9844H30.375C30.375 39.5434 29.1753 38.3438 27.7344 38.3438V40.3438ZM28.375 40.9844C28.375 41.362 28.0983 41.625 27.7344 41.625V43.625C29.1478 43.625 30.375 42.5208 30.375 40.9844H28.375Z" fill="#F5F3F8"/>
+</svg>
+
+                        
+                    </div>
+                    <div class="link-block__content">
+                        <h2 class="link-block__heading" dir="auto">About this guide</h2>
+                        <div class="link-block__description" dir="auto">
+                            Learn why we structured our documents like this
+                        </div>
+                    </div>
+                </div>
+            </a>
+          
+            <a class="link-block" href="https://github.com/wagtail/guide/issues">
+                <div class="link-block__container">
+                    <div class="link-block__icon">
+                        
+                            <svg width="50" height="68" viewBox="0 0 50 68" aria-hidden="true">
+<path d="M39.4238 32.918L39.7925 33.8475L40.1985 33.6865L40.3563 33.2793L39.4238 32.918ZM31.4941 36.0625L31.1255 35.1329L31.4941 37.0625V36.0625ZM37.9199 36.0625L38.8023 36.5331L39.5866 35.0625H37.9199V36.0625ZM36.1426 39.0703L36.5091 40.0007L36.7844 39.8923L36.9563 39.6516L36.1426 39.0703ZM27.1191 42.625L26.7526 41.6946L27.1191 43.625V42.625ZM32.9297 42.625L33.598 43.3689L35.5393 41.625H32.9297V42.625ZM14.8828 46.248L15.11 45.2742L14.5687 45.1479L14.1757 45.5409L14.8828 46.248ZM7.91016 50.8965L8.65345 50.2275L8.61824 50.1884L8.57912 50.1532L7.91016 50.8965ZM7.91016 48.6406L8.57912 49.3839L8.5994 49.3657L8.61866 49.3463L7.91016 48.6406ZM25.2051 31.2773L25.9136 31.9831L25.9449 31.9516L25.9733 31.9175L25.2051 31.2773ZM23.5645 29.8418L22.9137 29.0825L22.8834 29.1085L22.8553 29.1368L23.5645 29.8418ZM12.0801 41.3945L11.0897 41.5328L11.3684 43.5289L12.7893 42.0995L12.0801 41.3945ZM40.1758 16.4434L40.247 17.4408L40.2638 17.4396L40.2805 17.4379L40.1758 16.4434ZM42.4316 18.6992L41.4371 18.5945L41.4351 18.6136L41.4339 18.6327L42.4316 18.6992ZM39.0552 31.9884L31.1255 35.1329L31.8628 36.9921L39.7925 33.8475L39.0552 31.9884ZM31.4941 37.0625H37.9199V35.0625H31.4941V37.0625ZM37.0376 35.5919C36.4858 36.6265 35.9683 37.5938 35.3288 38.4891L36.9563 39.6516C37.684 38.6327 38.2603 37.5493 38.8023 36.5331L37.0376 35.5919ZM35.7761 38.1399L26.7526 41.6946L27.4857 43.5554L36.5091 40.0007L35.7761 38.1399ZM27.1191 43.625H32.9297V41.625H27.1191V43.625ZM32.2614 41.8811C28.4967 45.263 23.0299 47.1222 15.11 45.2742L14.6556 47.2219C23.142 49.2021 29.2963 47.2331 33.598 43.3689L32.2614 41.8811ZM14.1757 45.5409L9.52727 50.1894L10.9415 51.6036L15.5899 46.9552L14.1757 45.5409ZM9.52727 50.1894C9.21234 50.5043 8.85177 50.4479 8.65345 50.2275L7.16686 51.5654C8.19901 52.7123 9.88922 52.6558 10.9415 51.6036L9.52727 50.1894ZM8.57912 50.1532C8.33691 49.9352 8.33691 49.6019 8.57912 49.3839L7.24119 47.8973C6.11622 48.9098 6.11622 50.6273 7.24119 51.6398L8.57912 50.1532ZM8.61866 49.3463L25.9136 31.9831L24.4966 30.5716L7.20166 47.9349L8.61866 49.3463ZM25.9733 31.9175C26.6322 31.1268 26.6349 29.9258 25.8438 29.1347L24.4296 30.5489C24.4428 30.5621 24.4478 30.5716 24.4498 30.5763C24.452 30.5816 24.4532 30.587 24.4534 30.5929C24.4539 30.6055 24.4497 30.6218 24.4369 30.6372L25.9733 31.9175ZM25.8438 29.1347C25.0159 28.3068 23.7349 28.3786 22.9137 29.0825L24.2152 30.6011C24.2753 30.5496 24.3357 30.5342 24.3762 30.5342C24.4151 30.5342 24.4271 30.5464 24.4296 30.5489L25.8438 29.1347ZM22.8553 29.1368L11.3709 40.6895L12.7893 42.0995L24.2737 30.5468L22.8553 29.1368ZM13.0705 41.2563C12.3629 36.1882 13.2447 32.2602 15.019 29.1908C16.8011 26.108 19.5296 23.8129 22.6363 22.1048C28.8762 18.6741 36.4574 17.7115 40.247 17.4408L40.1045 15.4459C36.2379 15.7221 28.3016 16.7077 21.6728 20.3522C18.3452 22.1817 15.3015 24.706 13.2875 28.1899C11.2658 31.6873 10.3275 36.0735 11.0897 41.5328L13.0705 41.2563ZM40.2805 17.4379C40.9467 17.3677 41.5073 17.9283 41.4371 18.5945L43.4261 18.8039C43.6295 16.8725 42.0025 15.2455 40.0711 15.4489L40.2805 17.4379ZM41.4339 18.6327C41.2321 21.6598 40.559 27.2209 38.4914 32.5566L40.3563 33.2793C42.527 27.6775 43.2211 21.891 43.4294 18.7657L41.4339 18.6327Z" fill="#F5F3F8"/>
+</svg>
+
+                        
+                    </div>
+                    <div class="link-block__content">
+                        <h2 class="link-block__heading" dir="auto">Help improve this guide</h2>
+                        <div class="link-block__description" dir="auto">
+                            Provide us with your feedback so we can improve this guide
+                        </div>
+                    </div>
+                </div>
+            </a>
+          
+            <a class="link-block" href="https://wagtail.org/">
+                <div class="link-block__container">
+                    <div class="link-block__icon">
+                        
+                            <svg width="50" height="68" viewBox="0 0 50 68" aria-hidden="true">
+<path d="M22.9492 34.0117L23.7018 33.3532L23.6799 33.3282L23.6563 33.3046L22.9492 34.0117ZM17.6855 37.293L16.9784 36.5859L16.9549 36.6094L16.933 36.6345L17.6855 37.293ZM17.6855 39.2754L16.933 39.9339L16.9549 39.959L16.9784 39.9825L17.6855 39.2754ZM22.9492 42.5566L23.6563 43.2637L23.6799 43.2402L23.7018 43.2151L22.9492 42.5566ZM22.9492 40.5742L23.7018 39.9157L23.6799 39.8907L23.6563 39.8671L22.9492 40.5742ZM20.625 38.25L19.9285 37.5324L19.2002 38.2394L19.9179 38.9571L20.625 38.25ZM22.9492 35.9941L23.6457 36.7117L23.6749 36.6833L23.7018 36.6526L22.9492 35.9941ZM34.8438 47H35.8438V46H34.8438V47ZM27.1875 19.7246H28.1875V18.7246H27.1875V19.7246ZM34.7754 27.3125H35.7754V26.3125H34.7754V27.3125ZM34.7754 47H33.7754V48H34.7754V47ZM26.9824 34.0117L26.2753 33.3046L26.2518 33.3282L26.2298 33.3532L26.9824 34.0117ZM26.9824 35.9941L26.2298 36.6526L26.2567 36.6833L26.2859 36.7117L26.9824 35.9941ZM29.3066 38.25L30.0137 38.9571L30.7315 38.2394L30.0031 37.5324L29.3066 38.25ZM26.9824 40.5742L26.2753 39.8671L26.2518 39.8907L26.2298 39.9157L26.9824 40.5742ZM26.9824 42.5566L26.2298 43.2151L26.2518 43.2402L26.2753 43.2637L26.9824 42.5566ZM32.2461 39.2754L32.9532 39.9825L32.9767 39.959L32.9987 39.9339L32.2461 39.2754ZM32.2461 37.293L32.9987 36.6345L32.9767 36.6094L32.9532 36.5859L32.2461 37.293ZM23.6563 33.3046C22.7189 32.3672 21.1971 32.3672 20.2597 33.3046L21.6739 34.7188C21.8303 34.5625 22.0858 34.5625 22.2421 34.7188L23.6563 33.3046ZM20.2597 33.3046L16.9784 36.5859L18.3927 38.0001L21.6739 34.7188L20.2597 33.3046ZM16.933 36.6345C16.1246 37.5584 16.1246 39.01 16.933 39.9339L18.4381 38.6169C18.2895 38.447 18.2895 38.1213 18.4381 37.9515L16.933 36.6345ZM16.9784 39.9825L20.2597 43.2637L21.6739 41.8495L18.3927 38.5683L16.9784 39.9825ZM20.2597 43.2637C20.8112 43.8152 21.4805 43.8984 21.9922 43.8984V41.8984C21.8357 41.8984 21.7559 41.8843 21.7156 41.8723C21.6893 41.8644 21.6837 41.8594 21.6739 41.8495L20.2597 43.2637ZM21.9922 43.8984C22.4609 43.8984 23.1161 43.8039 23.6563 43.2637L22.2421 41.8495C22.2298 41.8618 22.2198 41.8687 22.1952 41.8765C22.162 41.887 22.1006 41.8984 21.9922 41.8984V43.8984ZM23.7018 43.2151C24.5102 42.2912 24.5102 40.8396 23.7018 39.9157L22.1966 41.2327C22.3453 41.4026 22.3453 41.7283 22.1966 41.8981L23.7018 43.2151ZM23.6563 39.8671L21.3321 37.5429L19.9179 38.9571L22.2421 41.2813L23.6563 39.8671ZM21.3215 38.9676L23.6457 36.7117L22.2527 35.2766L19.9285 37.5324L21.3215 38.9676ZM23.7018 36.6526C24.5102 35.7287 24.5102 34.2771 23.7018 33.3532L22.1966 34.6702C22.3453 34.8401 22.3453 35.1658 22.1966 35.3356L23.7018 36.6526ZM37.5333 22.0937L32.4063 16.9667L30.9921 18.3809L36.1191 23.5079L37.5333 22.0937ZM32.4063 16.9667C31.409 15.9694 30.0649 15.375 28.623 15.375V17.375C29.5054 17.375 30.3488 17.7376 30.9921 18.3809L32.4063 16.9667ZM28.623 15.375H16.25V17.375H28.623V15.375ZM16.25 15.375C13.2266 15.375 10.875 17.8154 10.875 20.75H12.875C12.875 18.8995 14.3515 17.375 16.25 17.375V15.375ZM10.875 20.75V47H12.875V20.75H10.875ZM10.875 47C10.875 50.0132 13.2368 52.375 16.25 52.375V50.375C14.3413 50.375 12.875 48.9087 12.875 47H10.875ZM16.25 52.375H33.75V50.375H16.25V52.375ZM33.75 52.375C36.6846 52.375 39.125 50.0234 39.125 47H37.125C37.125 48.8985 35.6005 50.375 33.75 50.375V52.375ZM39.125 47V25.877H37.125V47H39.125ZM39.125 25.877C39.125 24.4351 38.5306 23.091 37.5333 22.0937L36.1191 23.5079C36.7624 24.1512 37.125 24.9946 37.125 25.877H39.125ZM33.8438 47C33.8438 47.0013 33.844 47.023 33.81 47.0556C33.7936 47.0713 33.7756 47.0826 33.7605 47.089C33.7454 47.0954 33.7413 47.0938 33.75 47.0938V49.0938C34.8086 49.0938 35.8438 48.2072 35.8438 47H33.8438ZM33.75 47.0938H16.25V49.0938H33.75V47.0938ZM16.25 47.0938C16.2081 47.0938 16.1889 47.0798 16.1795 47.0705C16.1702 47.0611 16.1562 47.0419 16.1562 47H14.1562C14.1562 48.1675 15.0825 49.0938 16.25 49.0938V47.0938ZM16.1562 47V20.8184H14.1562V47H16.1562ZM16.1562 20.8184C16.1562 20.7765 16.1702 20.7572 16.1795 20.7479C16.1889 20.7385 16.2081 20.7246 16.25 20.7246V18.7246C15.0825 18.7246 14.1562 19.6508 14.1562 20.8184H16.1562ZM16.25 20.7246H27.1875V18.7246H16.25V20.7246ZM26.1875 19.7246V25.125H28.1875V19.7246H26.1875ZM26.1875 25.125C26.1875 26.9078 27.5922 28.3125 29.375 28.3125V26.3125C28.6968 26.3125 28.1875 25.8032 28.1875 25.125H26.1875ZM29.375 28.3125H34.7754V26.3125H29.375V28.3125ZM33.7754 27.3125V47H35.7754V27.3125H33.7754ZM34.7754 48H34.8438V46H34.7754V48ZM26.2298 33.3532C25.4214 34.2771 25.4214 35.7287 26.2298 36.6526L27.735 35.3356C27.5864 35.1658 27.5864 34.8401 27.735 34.6702L26.2298 33.3532ZM26.2859 36.7117L28.6102 38.9676L30.0031 37.5324L27.6789 35.2766L26.2859 36.7117ZM28.5995 37.5429L26.2753 39.8671L27.6895 41.2813L30.0137 38.9571L28.5995 37.5429ZM26.2298 39.9157C25.4214 40.8396 25.4214 42.2912 26.2298 43.2151L27.735 41.8981C27.5864 41.7283 27.5864 41.4026 27.735 41.2327L26.2298 39.9157ZM26.2753 43.2637C26.8268 43.8152 27.4961 43.8984 28.0078 43.8984V41.8984C27.8513 41.8984 27.7715 41.8843 27.7312 41.8723C27.7049 41.8644 27.6994 41.8594 27.6895 41.8495L26.2753 43.2637ZM28.0078 43.8984C28.4766 43.8984 29.1318 43.8039 29.672 43.2637L28.2577 41.8495C28.2454 41.8618 28.2354 41.8687 28.2108 41.8765C28.1776 41.887 28.1162 41.8984 28.0078 41.8984V43.8984ZM29.672 43.2637L32.9532 39.9825L31.539 38.5683L28.2577 41.8495L29.672 43.2637ZM32.9987 39.9339C33.8071 39.01 33.8071 37.5584 32.9987 36.6345L31.4935 37.9515C31.6421 38.1213 31.6421 38.447 31.4935 38.6169L32.9987 39.9339ZM32.9532 36.5859L29.672 33.3046L28.2577 34.7188L31.539 38.0001L32.9532 36.5859ZM29.672 33.3046C28.7346 32.3672 27.2127 32.3672 26.2753 33.3046L27.6895 34.7188C27.8459 34.5625 28.1014 34.5625 28.2577 34.7188L29.672 33.3046Z" fill="#F5F3F8"/>
+</svg>
+
+                        
+                    </div>
+                    <div class="link-block__content">
+                        <h2 class="link-block__heading" dir="auto">Wagtail</h2>
+                        <div class="link-block__description" dir="auto">
+                            Visit Wagtail.org for more resources and Wagtail news
+                        </div>
+                    </div>
+                </div>
+            </a>
+          
+        </div>
+        <div class="footer__legal">
+            <p data-block-key="q66lz">Copyright and related rights waived via <a href="https://creativecommons.org/publicdomain/zero/1.0">CC0</a>.</p>
+        </div>
+    </div>
+</div>
+
+        </footer>
+
+        
+
+<div class="search modal fade" id="search-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form action="https://guide.wagtail.org/en/search/" method="get">
+                <div class="search__container modal-body">
+                    <label for="search" class="u-sr-only">Search</label>
+                    <input type="text" id="search" name="query" data-search-input placeholder="Search…" class="search__input">
+                    <button type="submit" class="search__button" aria-label="Search">
+                        <svg class="search" viewBox="0 0 512 512" aria-hidden="true"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg>
+
+                    </button>
+                </div>
+            </form>
+            <div class="autocomplete">
+                <div data-results-count-container></div>
+                <div class="autocomplete__container" data-results></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+        
+        <script nonce="g3hd0vqEXbL-NDFRosTOZw">var languageCode = 'en';</script>
+        <script src="../../jsi18n/index.html"></script>
+        <script src="../../../static/main-b5cf065e0b09dcc3d2a5.3d1b352b9383.js"></script>
+
+        
+        
+        
+    </body>
+</html>

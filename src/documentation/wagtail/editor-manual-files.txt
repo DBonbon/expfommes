@@ -1,0 +1,1 @@
+src/documentation/wagtail/upstream/docs/editor_manual/index.md

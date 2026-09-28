@@ -1,0 +1,7 @@
+{
+  "source": "wagtail",
+  "official_repository": "https://github.com/wagtail/wagtail",
+  "documentation_base": "https://docs.wagtail.org/",
+  "reviewed_version": "6.1.3",
+  "units": {}
+}

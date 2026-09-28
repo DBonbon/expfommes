@@ -1,0 +1,42 @@
+{% extends "documentation/_base_guide.html" %}
+{% block titletag %}Documentation images — Fommes Administrator Guide{% endblock %}
+{% block guide_content %}
+    <p class="dg-breadcrumb">Documentation images</p>
+
+    {% if collection_missing %}
+        <p>
+            No "{{ collection_name }}" collection exists yet. Create one under
+            <strong>Settings &rarr; Collections</strong>, then upload images into it —
+            they'll show up here with a ready-to-copy Markdown snippet.
+        </p>
+    {% elif not images %}
+        <p>
+            The "{{ collection_name }}" collection exists but has no images in it yet.
+            Upload one via <strong>Images</strong>, choosing this collection, and it'll
+            appear here.
+        </p>
+    {% else %}
+        <p>Click a snippet to select it, then copy and paste into a guide's Markdown.</p>
+        <table class="dg-body" style="width:100%;">
+            <thead>
+                <tr>
+                    <th>Preview</th>
+                    <th>Title</th>
+                    <th>Markdown snippet</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for image in images %}
+                <tr>
+                    <td><img src="{{ image.thumb_url }}" alt="" style="max-width:80px;"></td>
+                    <td>{{ image.title }}</td>
+                    <td>
+                        <code onclick="this.focus();document.execCommand('selectAll',false,null);"
+                              style="cursor:pointer; user-select:all;">{{ image.snippet }}</code>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

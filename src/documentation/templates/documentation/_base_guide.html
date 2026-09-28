@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titletag %}Fommes Administrator Guide{% endblock %}</title>
+<style>
+  :root {
+    --dg-bg: #ffffff;
+    --dg-bg-alt: #f7f7fb;
+    --dg-border: #e4e4ec;
+    --dg-text: #21212b;
+    --dg-text-muted: #6b6b7b;
+    --dg-accent: #2e1f6e;
+    --dg-accent-bg: #eeecfa;
+    --dg-radius: 8px;
+    --dg-maxwidth: 900px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--dg-text);
+    background: var(--dg-bg);
+    line-height: 1.6;
+  }
+  a { color: var(--dg-accent); }
+
+  .dg-topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.9em 2em; border-bottom: 1px solid var(--dg-border);
+    background: var(--dg-bg-alt);
+  }
+  .dg-topbar-title { font-weight: 700; font-size: 1.1em; color: var(--dg-text); text-decoration: none; }
+  .dg-topbar-back { font-size: 0.9em; color: var(--dg-text-muted); text-decoration: none; }
+  .dg-topbar-back:hover { color: var(--dg-accent); }
+
+  .dg-layout { display: flex; align-items: flex-start; max-width: 1400px; margin: 0 auto; }
+  .dg-sidebar {
+    flex: 0 0 280px; padding: 1.5em 1.5em 3em; position: sticky; top: 0;
+    max-height: 100vh; overflow-y: auto; border-right: 1px solid var(--dg-border);
+  }
+  .dg-content { flex: 1 1 auto; min-width: 0; padding: 2.5em 3em 4em; }
+  .dg-content-inner { max-width: var(--dg-maxwidth); }
+
+  .dg-filter {
+    width: 100%; box-sizing: border-box; padding: 0.5em 0.7em; margin-bottom: 1em;
+    border: 1px solid var(--dg-border); border-radius: var(--dg-radius); font-size: 0.9em;
+  }
+  .dg-nav-group summary {
+    margin: 1.2em 0 0.4em; font-size: 0.78em; text-transform: uppercase;
+    color: var(--dg-text-muted); letter-spacing: 0.06em; cursor: pointer;
+  }
+  .dg-nav-group:first-child summary { margin-top: 0; }
+  .dg-nav-group ul { list-style: none; margin: 0; padding: 0; }
+  .dg-nav-item a {
+    display: block; padding: 0.35em 0.6em; border-radius: var(--dg-radius);
+    text-decoration: none; color: var(--dg-text); font-size: 0.93em;
+  }
+  .dg-nav-item a:hover { background: var(--dg-bg-alt); }
+  .dg-nav-item.active a { background: var(--dg-accent-bg); color: var(--dg-accent); font-weight: 600; }
+  .dg-nav-subgroup {
+    margin: 0.8em 0 0.2em 0.6em; font-size: 0.72em; color: var(--dg-text-muted);
+    text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600;
+  }
+
+  .dg-breadcrumb { color: var(--dg-text-muted); font-size: 0.9em; margin: 0 0 0.5em; }
+
+  .dg-body h1 { margin-top: 0; font-size: 1.9em; }
+  .dg-body h2 { margin-top: 2em; border-bottom: 1px solid var(--dg-border); padding-bottom: 0.3em; font-size: 1.35em; }
+  .dg-body h3 { margin-top: 1.5em; font-size: 1.1em; }
+  .dg-body code { background: var(--dg-bg-alt); padding: 0.15em 0.4em; border-radius: 4px; font-size: 0.9em; }
+  .dg-body pre { background: var(--dg-bg-alt); padding: 1em; overflow-x: auto; border-radius: var(--dg-radius); }
+  .dg-body table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+  .dg-body table th, .dg-body table td { border: 1px solid var(--dg-border); padding: 0.5em 0.9em; text-align: left; }
+  .dg-body blockquote { border-left: 3px solid var(--dg-accent); margin-left: 0; padding-left: 1em; color: var(--dg-text-muted); }
+  .dg-body img { max-width: 100%; border-radius: var(--dg-radius); }
+
+  .dg-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1em; margin: 0 0 2.5em; }
+  .dg-card {
+    display: block; padding: 1.2em; border: 1px solid var(--dg-border); border-radius: var(--dg-radius);
+    text-decoration: none; color: var(--dg-text); transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .dg-card:hover { border-color: var(--dg-accent); box-shadow: 0 2px 10px rgba(46,31,110,0.08); }
+  .dg-card-title { font-weight: 700; color: var(--dg-accent); margin: 0 0 0.4em; }
+  .dg-card-desc { font-size: 0.88em; color: var(--dg-text-muted); margin: 0 0 0.6em; }
+  .dg-card-count { font-size: 0.78em; color: var(--dg-text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+  .dg-prevnext {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 3em; padding-top: 1.2em; border-top: 1px solid var(--dg-border);
+  }
+  .dg-prevnext a {
+    padding: 0.6em 1.1em; border: 1px solid var(--dg-border); border-radius: var(--dg-radius);
+    text-decoration: none; color: var(--dg-text); max-width: 45%; font-size: 0.9em;
+  }
+  .dg-prevnext a:hover { border-color: var(--dg-accent); color: var(--dg-accent); }
+  .dg-next { margin-left: auto; text-align: right; }
+
+  @media (max-width: 900px) {
+    .dg-layout { flex-direction: column; }
+    .dg-sidebar { position: static; max-height: none; width: 100%; border-right: none; border-bottom: 1px solid var(--dg-border); }
+    .dg-content { padding: 1.5em; }
+  }
+</style>
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+  <div class="dg-topbar">
+    <a class="dg-topbar-title" href="{% url 'documentation_guide_index' %}">Fommes Administrator Guide</a>
+    <a class="dg-topbar-back" href="{% url 'wagtailadmin_home' %}">&larr; Back to Wagtail admin</a>
+  </div>
+  <div class="dg-layout">
+    <aside class="dg-sidebar">
+      {% include "documentation/_nav_sidebar.html" %}
+      {% if show_images_link %}
+      <p style="margin-top:1em; font-size:0.9em;">
+        <a href="{% url 'documentation_images' %}">Documentation images</a>
+      </p>
+      {% endif %}
+    </aside>
+    <main class="dg-content">
+      <div class="dg-content-inner">
+        {% block guide_content %}{% endblock %}
+      </div>
+    </main>
+  </div>
+</body>
+</html>

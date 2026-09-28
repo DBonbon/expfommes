@@ -1,0 +1,44 @@
+<input type="text" class="dg-filter" placeholder="Filter guides…"
+       onkeyup="filterDocGuideNav(this.value)">
+<nav id="doc-guide-nav">
+    {% for tier in nav_tree %}
+    <details class="dg-nav-group" {% if tier.key == 'get_started' or tier.has_active %}open{% endif %}>
+        <summary>{{ tier.label }}</summary>
+        {% for subgroup in tier.subgroups %}
+            {% if subgroup.label %}<p class="dg-nav-subgroup">{{ subgroup.label }}</p>{% endif %}
+            <ul>
+                {% for entry in subgroup.entries %}
+                <li class="dg-nav-item {% if entry.active %}active{% endif %}">
+                    <a href="{{ entry.url }}">{{ entry.title }}</a>
+                </li>
+                {% endfor %}
+            </ul>
+        {% endfor %}
+    </details>
+    {% endfor %}
+</nav>
+<script>
+function filterDocGuideNav(query) {
+    query = query.toLowerCase();
+    document.querySelectorAll('#doc-guide-nav .dg-nav-group').forEach(function(group) {
+        var anyVisible = false;
+        group.querySelectorAll('.dg-nav-item').forEach(function(item) {
+            var text = item.textContent.toLowerCase();
+            var match = text.indexOf(query) !== -1;
+            item.style.display = match ? '' : 'none';
+            if (match) anyVisible = true;
+        });
+        group.style.display = anyVisible ? '' : 'none';
+        if (query.length > 0) {
+            if (anyVisible) group.setAttribute('open', '');
+        } else if (!group.hasAttribute('data-default-open')) {
+            group.removeAttribute('open');
+        }
+    });
+}
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('#doc-guide-nav .dg-nav-group[open]').forEach(function(group) {
+        group.setAttribute('data-default-open', '');
+    });
+});
+</script>
