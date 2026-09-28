@@ -1,4 +1,4 @@
-# src/main/pages/authors.py
+# src/main/pages/members_index.py
 from django.utils.translation import gettext_lazy as _
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
@@ -7,10 +7,10 @@ from wagtail.fields import RichTextField
 from .base import BasePage
 
 
-class AuthorsPage(HeadlessPreviewMixin, BasePage):
+class MembersIndexPage(HeadlessPreviewMixin, BasePage):
     parent_page_types = ['HomePage']
     subpage_types = [
-        "AuthorPage",
+        "MemberPage",
         "SectionLandingPage",
         "SectionIndexPage",
         "SectionContentPage",
@@ -22,9 +22,9 @@ class AuthorsPage(HeadlessPreviewMixin, BasePage):
         FieldPanel("intro"),
     ]
     extra_panels = BasePage.extra_panels
-    serializer_class = "main.pages.AuthorsPageSerializer"
+    serializer_class = "main.pages.MembersIndexPageSerializer"
 
     objects: PageManager
 
     class Meta:
-        verbose_name = _("Authors")
+        verbose_name = _("Members")

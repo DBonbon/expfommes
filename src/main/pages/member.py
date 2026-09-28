@@ -1,4 +1,4 @@
-# src/main/pages/author.py
+# src/main/pages/member.py
 from django.utils.translation import gettext_lazy as _
 from django.db import models
 from django.conf import settings
@@ -14,8 +14,8 @@ from main.blocks.page_blocks import HomePageStoryBlock
 
 logger = logging.getLogger(__name__)
 
-class AuthorPage(HeadlessPreviewMixin, BasePage):
-    parent_page_types = ['AuthorsPage']
+class MemberPage(HeadlessPreviewMixin, BasePage):
+    parent_page_types = ['MembersIndexPage']
     subpage_types = [
         'FictionaryPage',
         'SectionLandingPage',
@@ -41,8 +41,8 @@ class AuthorPage(HeadlessPreviewMixin, BasePage):
         on_delete=models.SET_NULL,
         null=True,
         blank=True,
-        related_name='author_pages',
-        help_text=_("Link this author page to a user account")
+        related_name='member_pages',
+        help_text=_("Link this member page to a user account")
     )
     
     # Article count
@@ -66,11 +66,11 @@ class AuthorPage(HeadlessPreviewMixin, BasePage):
         FieldPanel("intro"),
         FieldPanel("body"),
         FieldPanel('user'),
-        InlinePanel('categories', label="Select categories this author focuses on"),
+        InlinePanel('categories', label="Select categories this member focuses on"),
     ]
    
     extra_panels = BasePage.extra_panels
-    serializer_class = "main.pages.AuthorPageSerializer"
+    serializer_class = "main.pages.MemberPageSerializer"
     objects: PageManager
     
     def save(self, *args, **kwargs):
@@ -78,9 +78,9 @@ class AuthorPage(HeadlessPreviewMixin, BasePage):
         if self.pk:
             self.article_count = self.get_articles().count()
         
-        logger.info(f"Saving AuthorPage: {self.title}")
+        logger.info(f"Saving MemberPage: {self.title}")
         result = super().save(*args, **kwargs)
-        logger.info(f"AuthorPage saved successfully: {self.id}")
+        logger.info(f"MemberPage saved successfully: {self.id}")
         return result
    
     def get_user_info(self):
@@ -128,20 +128,20 @@ class AuthorPage(HeadlessPreviewMixin, BasePage):
             return ArticlePage.objects.none()
    
     class Meta:
-        verbose_name = _("Author")
+        verbose_name = _("Member")
 
 
-class AuthorPageCategory(Orderable):
-    """Link between AuthorPage and Category"""
+class MemberPageCategory(Orderable):
+    """Link between MemberPage and Category"""
     page = ParentalKey(
-        'AuthorPage',
+        'MemberPage',
         on_delete=models.CASCADE,
         related_name='categories'
     )
     category = models.ForeignKey(
         'main.Category',  # Adjust if Category is in different app
         on_delete=models.CASCADE,
-        related_name='author_pages'
+        related_name='member_pages'
     )
     
     panels = [

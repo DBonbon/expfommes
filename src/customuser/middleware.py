@@ -17,12 +17,12 @@ class RedirectMembersToOwnPageMiddleware:
         ):
             group_names = {n.lower() for n in user.groups.values_list("name", flat=True)}
             if group_names == {"members"}:
-                from main.pages.author import AuthorPage
+                from main.pages.member import MemberPage
                 from wagtail.models import Locale
 
-                author_page = AuthorPage.objects.filter(
+                author_page = MemberPage.objects.filter(
                     user=user, locale=Locale.get_default()
-                ).first() or AuthorPage.objects.filter(user=user).first()
+                ).first() or MemberPage.objects.filter(user=user).first()
 
                 if author_page:
                     return redirect(

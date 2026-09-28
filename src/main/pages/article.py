@@ -25,7 +25,7 @@ from django.forms import CheckboxSelectMultiple
 
 
 class ArticlePage(HeadlessPreviewMixin, BasePage):
-    parent_page_types = ['AuthorPage']  # NOTE: gov-unit-authored articles need GovUnit -> SectionLanding/Content -> Article path, not yet designed (see hierarchy log)
+    parent_page_types = ['MemberPage']  # NOTE: gov-unit-authored articles need GovUnit -> SectionLanding/Content -> Article path, not yet designed (see hierarchy log)
     subpage_types = []
     
     intro = RichTextField(blank=True, null=True, verbose_name=_("Intro"))

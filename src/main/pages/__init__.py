@@ -9,10 +9,10 @@ from .fictionary import *  # NOQA
 from .fictionary_serializer import *  # NOQA
 from .fictionary_index import *  # NOQA
 from .fictionary_index_serializer import *  # NOQA
-from .authors import *  # NOQA
-from .authors_serializer import *  # NOQA
-from .author import *  # NOQA
-from .author_serializer import *  # NOQA
+from .members_index import *  # NOQA
+from .members_index_serializer import *  # NOQA
+from .member import *  # NOQA
+from .member_serializer import *  # NOQA
 from .directory import *  # NOQA 
 from .directory_serializer import *  # NOQA
 

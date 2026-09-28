@@ -31,7 +31,7 @@ class SectionLandingPage(HeadlessPreviewMixin, BasePage):
         FieldPanel("draft"),
     ]
     extra_panels = BasePage.extra_panels
-    parent_page_types = ['HomePage', 'SectionLandingPage', 'AuthorPage', 'AuthorsPage']
+    parent_page_types = ['HomePage', 'SectionLandingPage', 'MemberPage', 'MembersIndexPage']
     subpage_types = [
         'SectionLandingPage',
         'SectionContentPage',

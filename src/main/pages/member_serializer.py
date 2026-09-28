@@ -1,5 +1,5 @@
-# src/main/pages/author_serializer.py
-from main.pages.author import AuthorPage
+# src/main/pages/member_serializer.py
+from main.pages.member import MemberPage
 from main.pages.article import ArticlePage
 from .base_serializer import BasePageSerializer
 from rest_framework import serializers
@@ -51,14 +51,14 @@ class ChildPageSerializer(serializers.ModelSerializer):
         model = Page
         fields = ['id', 'title', 'url', 'full_url']
 
-class AuthorPageSerializer(BasePageSerializer):
+class MemberPageSerializer(BasePageSerializer):
     children = serializers.SerializerMethodField()
     articles = serializers.SerializerMethodField()
     user_info = serializers.SerializerMethodField()
     article_count = serializers.IntegerField()  # Include article_count
     
     class Meta:
-        model = AuthorPage
+        model = MemberPage
         fields = BasePageSerializer.Meta.fields + [
             'children',
             'articles', 

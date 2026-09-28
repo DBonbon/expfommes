@@ -25,7 +25,7 @@ class HomePage(HeadlessPreviewMixin, BasePage):
     ]
     
     subpage_types = [
-        'AuthorsPage',
+        'MembersIndexPage',
         'DirectoryPage',
         'SectionLandingPage',
         ]
