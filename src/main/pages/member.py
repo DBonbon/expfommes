@@ -2,13 +2,14 @@
 from django.utils.translation import gettext_lazy as _
 from django.db import models
 from django.conf import settings
+from django.forms import CheckboxSelectMultiple
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtail.admin.panels import FieldPanel, InlinePanel
 from .base import BasePage
 from wagtail.fields import RichTextField, StreamField
 import logging
-from modelcluster.fields import ParentalKey
+from modelcluster.fields import ParentalKey, ParentalManyToManyField
 from wagtail.models import Orderable
 from main.blocks.page_blocks import HomePageStoryBlock
 
@@ -34,6 +35,17 @@ class MemberPage(HeadlessPreviewMixin, BasePage):
         default=list,
         blank=True,
         collapsed=True,
+    )
+
+    draft = RichTextField(
+        blank=True,
+        verbose_name="Draft",
+        help_text="Add here your draft notes – this field will not be published online. This field is optional and can remain blank.",
+    )
+    topics = ParentalManyToManyField(
+        'main.TopicPage',
+        blank=True,
+        related_name='memberpage_set',
     )
 
     user = models.ForeignKey(
@@ -65,8 +77,10 @@ class MemberPage(HeadlessPreviewMixin, BasePage):
     content_panels = BasePage.content_panels + [
         FieldPanel("intro"),
         FieldPanel("body"),
+        FieldPanel("topics", widget=CheckboxSelectMultiple),
         FieldPanel('user'),
         InlinePanel('categories', label="Select categories this member focuses on"),
+        FieldPanel("draft"),
     ]
    
     extra_panels = BasePage.extra_panels

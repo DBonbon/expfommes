@@ -56,16 +56,28 @@ class MemberPageSerializer(BasePageSerializer):
     articles = serializers.SerializerMethodField()
     user_info = serializers.SerializerMethodField()
     article_count = serializers.IntegerField()  # Include article_count
+    topics = serializers.SerializerMethodField()
     
     class Meta:
         model = MemberPage
         fields = BasePageSerializer.Meta.fields + [
+            'intro',
+            'body',
             'children',
             'articles', 
             'user_info',
             'article_count',
+            'topics',
         ]
     
+    def get_topics(self, obj):
+        if not obj or not obj.pk:
+            return []
+        return [
+            {'id': t.id, 'title': t.title, 'url': t.get_url(), 'topic_type': t.topic_type}
+            for t in obj.topics.filter(live=True)
+        ]
+
     def get_user_info(self, obj):
         """Returns linked user information"""
         if not obj or not obj.pk:
