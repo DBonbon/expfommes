@@ -25,6 +25,7 @@ class HomePage(HeadlessPreviewMixin, BasePage):
     ]
     
     subpage_types = [
+        'main.GovLandingPage',
         'MembersIndexPage',
         'DirectoryPage',
         'SectionLandingPage',

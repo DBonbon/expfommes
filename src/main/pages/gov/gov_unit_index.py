@@ -7,9 +7,9 @@ from main.pages.base import BasePage
 
 
 class GovUnitIndexPage(HeadlessPreviewMixin, BasePage):
-    parent_page_types = ["main.SectionContentPage", "main.SectionLandingPage"]
+    parent_page_types = ["main.GovLandingPage"]
     subpage_types = ["main.GovUnitPage"]
-    max_count = 1                                    # ← moved here
+    max_count_per_parent = 1
     extra_panels = BasePage.extra_panels
     serializer_class = "main.pages.gov.gov_unit_index_serializer.GovUnitIndexPageSerializer"
 

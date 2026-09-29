@@ -18,6 +18,7 @@ logger = logging.getLogger(__name__)
 class MemberPage(HeadlessPreviewMixin, BasePage):
     parent_page_types = ['MembersIndexPage']
     subpage_types = [
+        'main.GovLandingPage',
         'FictionaryPage',
         'SectionLandingPage',
         'SectionIndexPage',
@@ -37,6 +38,14 @@ class MemberPage(HeadlessPreviewMixin, BasePage):
         collapsed=True,
     )
 
+    governance_enabled = models.BooleanField(
+        default=False,
+        verbose_name=_("Governance enabled"),
+        help_text=_(
+            "Lets this member create their own governance structures (constitution, "
+            "registry, bodies). Turned on by Fommes staff, not by the member."
+        ),
+    )
     draft = RichTextField(
         blank=True,
         verbose_name="Draft",
@@ -81,6 +90,7 @@ class MemberPage(HeadlessPreviewMixin, BasePage):
         FieldPanel('user'),
         InlinePanel('categories', label="Select categories this member focuses on"),
         FieldPanel("draft"),
+        FieldPanel("governance_enabled", permission="superuser"),
     ]
    
     extra_panels = BasePage.extra_panels

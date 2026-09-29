@@ -8,8 +8,8 @@ from main.pages.base import BasePage
 
 class PolicyIndexPage(HeadlessPreviewMixin, BasePage):
     subpage_types = ["main.DomainPage", "main.PolicyPage"]
-    parent_page_types = ["main.SectionContentPage", "main.SectionLandingPage"]
-    max_count = 1                                    # ← moved here
+    parent_page_types = ["main.GovLandingPage"]
+    max_count_per_parent = 1
 
     objects: PageManager
 
