@@ -1,0 +1,1599 @@
+{
+  "generated_at": "2026-09-29T13:40:41.363626+00:00",
+  "base_fields": [
+    "title",
+    "last_published_at",
+    "seo_title",
+    "search_description",
+    "seo",
+    "site_setting",
+    "wagtail_userbar",
+    "csrf_token",
+    "sidebar",
+    "layout_config",
+    "is_nav_group"
+  ],
+  "pages": [
+    {
+      "model": "ArticlePage",
+      "app_path": "main.pages.article.ArticlePage",
+      "serializer_path": "main.pages.ArticlePageSerializer",
+      "fields": [
+        {
+          "name": "intro",
+          "kind": "stored",
+          "type": "RichTextField"
+        },
+        {
+          "name": "body",
+          "kind": "stored",
+          "type": "StreamField",
+          "blocks": [
+            "h1",
+            "h2",
+            "paragraph",
+            "image_text",
+            "carousel_image",
+            "thumbnail_gallery",
+            "diagram",
+            "code",
+            "manual_table",
+            "spreadsheet"
+          ]
+        },
+        {
+          "name": "children",
+          "kind": "method",
+          "note": "return ChildPageSerializer(children, many=True).data"
+        },
+        {
+          "name": "tags",
+          "kind": "stored",
+          "type": "ClusterTaggableManager",
+          "related_model": "Tag"
+        },
+        {
+          "name": "categories",
+          "kind": "stored",
+          "type": "ManyToOneRel",
+          "related_model": "ArticlePageCategory"
+        },
+        {
+          "name": "topics",
+          "kind": "method",
+          "note": "return ["
+        },
+        {
+          "name": "footnotes",
+          "kind": "method",
+          "note": "return ["
+        },
+        {
+          "name": "first_image",
+          "kind": "method",
+          "note": "return obj.get_first_image()"
+        }
+      ]
+    },
+    {
+      "model": "DecisionPage",
+      "app_path": "main.pages.gov.decision.DecisionPage",
+      "serializer_path": "main.pages.gov.decision_serializer.DecisionPageSerializer",
+      "fields": [
+        {
+          "name": "decision_type",
+          "kind": "stored",
+          "type": "CharField"
+        },
+        {
+          "name": "issuing_body",
+          "kind": "method",
+          "note": "return None"
+        },
+        {
+          "name": "number",
+          "kind": "stored",
+          "type": "PositiveIntegerField"
+        },
+        {
+          "name": "reference",
+          "kind": "method",
+          "note": "return build_reference(obj)"
+        },
+        {
+          "name": "decision_date",
+          "kind": "stored",
+          "type": "DateField"
+        },
+        {
+          "name": "summary",
+          "kind": "stored",
+          "type": "CharField"
+        },
+        {
+          "name": "public_notice",
+          "kind": "stored",
+          "type": "CharField"
+        },
+        {
+          "name": "decision_text",
+          "kind": "stored",
+          "type": "RichTextField"
+        },
+        {
+          "name": "source_url",
+          "kind": "stored",
+          "type": "URLField"
+        },
+        {
+          "name": "attachments",
+          "kind": "stored",
+          "type": "ManyToManyField",
+          "related_model": "CustomDocument"
+        },
+        {
+          "name": "explains_policy",
+          "kind": "stored",
+          "type": "ForeignKey",
+          "related_model": "PolicyPage"
+        },
+        {
+          "name": "status",
+          "kind": "stored",
+          "type": "CharField"
+        },
+        {
+          "name": "effective_date",
+          "kind": "stored",
+          "type": "DateField"
+        },
+        {
+          "name": "expiry_date",
+          "kind": "stored",
+          "type": "DateField"
+        },
+        {
+          "name": "superseded_by",
+          "kind": "stored",
+          "type": "ForeignKey",
+          "related_model": "DecisionPage"
+        },
+        {
+          "name": "revoked_by",
+          "kind": "stored",
+          "type": "ForeignKey",
+          "related_model": "DecisionPage"
+        },
+        {
+          "name": "status_note",
+          "kind": "stored",
+          "type": "TextField"
+        }
+      ]
+    },
+    {
+      "model": "DirectoryPage",
+      "app_path": "main.pages.directory.DirectoryPage",
+      "serializer_path": "main.pages.DirectoryPageSerializer",
+      "fields": [
+        {
+          "name": "children",
+          "kind": "method",
+          "note": "return ChildPageSerializer(children, many=True).data"
+        }
+      ]
+    },
+    {
+      "model": "DomainPage",
+      "app_path": "main.pages.gov.domain.DomainPage",
+      "serializer_path": "main.pages.gov.domain_serializer.DomainPageSerializer",
+      "fields": [
+        {
+          "name": "intro",
+          "kind": "stored",
+          "type": "CharField"
+        },
+        {
+          "name": "is_constitutional_level",
+          "kind": "stored",
+          "type": "BooleanField"
+        },
+        {
+          "name": "show_in_frontend",
+          "kind": "stored",
+          "type": "BooleanField"
+        },
+        {
+          "name": "display_order",
+          "kind": "stored",
+          "type": "PositiveIntegerField"
+        },
+        {
+          "name": "number",
+          "kind": "stored",
+          "type": "PositiveIntegerField"
+        },
+        {
+          "name": "notes",
+          "kind": "stored",
+          "type": "TextField"
+        },
+        {
+          "name": "registry_items",
+          "kind": "method",
+          "note": "return result"
+        },
+        {
+          "name": "sub_units",
+          "kind": "method",
+          "note": "return None  # not a Registry root \u2014 field doesn't apply here"
+        },
+        {
+          "name": "reference",
+          "kind": "method",
+          "note": "return build_reference(obj)"
+        }
+      ]
+    },
+    {
+      "model": "EmailVerificationPage",
+      "app_path": "main.pages.auth.email_verification.EmailVerificationPage",
+      "serializer_path": "main.pages.EmailVerificationPageSerializer",
+      "fields": []
+    },
+    {
+      "model": "FendAppPage",
+      "app_path": "main.pages.fend_app.FendAppPage",
+      "serializer_path": "main.pages.FendAppPageSerializer",
+      "fields": [
+        {
+          "name": "body",
+          "kind": "stored",
+          "type": "StreamField",
+          "blocks": [
+            "quiz"
+          ]
+        },
+        {
+          "name": "children",
+          "kind": "method",
+          "note": "return ChildPageSerializer(children, many=True).data"
+        },
+        {
+          "name": "topics",
+          "kind": "method",
+          "note": "return ["
+        }
+      ]
+    },
+    {
+      "model": "FictionaryIndexPage",
+      "app_path": "main.pages.fictionary_index.FictionaryIndexPage",
+      "serializer_path": "main.pages.FictionaryIndexPageSerializer",
+      "fields": [
+        {
+          "name": "intro",
+          "kind": "stored",
+          "type": "RichTextField"
+        },
+        {
+          "name": "body",
+          "kind": "stored",
+          "type": "StreamField",
+          "blocks": [
+            "h1",
+            "h2",
+            "paragraph",
+            "image_text",
+            "carousel_image",
+            "thumbnail_gallery",
+            "diagram",
+            "code",
+            "manual_table",
+            "spreadsheet"
+          ]
+        },
+        {
+          "name": "children",
+          "kind": "method",
+          "note": "return ChildPageSerializer(children, many=True).data"
+        }
+      ]
+    },
+    {
+      "model": "FictionaryPage",
+      "app_path": "main.pages.fictionary.FictionaryPage",
+      "serializer_path": "main.pages.FictionaryPageSerializer",
+      "fields": [
+        {
+          "name": "body",
+          "kind": "stored",
+          "type": "StreamField",
+          "blocks": [
+            "item"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "GovLandingPage",
+      "app_path": "main.pages.gov.gov_landing.GovLandingPage",
+      "serializer_path": "main.pages.gov.gov_landing_serializer.GovLandingPageSerializer",
+      "fields": [
+        {
+          "name": "intro",
+          "kind": "stored",
+          "type": "RichTextField"
+        },
+        {
+          "name": "body",
+          "kind": "stored",
+          "type": "StreamField",
+          "blocks": [
+            "hero",
+            "headline",
+            "highlight",
+            "teaser",
+            "icon_bullets",
+            "tools_showcase",
+            "FAQ",
+            "standalone_cta",
+            "logos",
+            "video",
+            "embed"
+          ]
+        },
+        {
+          "name": "children",
+          "kind": "method",
+          "note": "return ChildPageSerializer(children, many=True).data"
+        }
+      ]
+    },
+    {
+      "model": "GovUnitIndexPage",
+      "app_path": "main.pages.gov.gov_unit_index.GovUnitIndexPage",
+      "serializer_path": "main.pages.gov.gov_unit_index_serializer.GovUnitIndexPageSerializer",
+      "fields": [
+        {
+          "name": "bodies",
+          "kind": "method",
+          "note": "return ["
+        }
+      ]
+    },
+    {
+      "model": "GovUnitPage",
+      "app_path": "main.pages.gov.gov_unit.GovUnitPage",
+      "serializer_path": "main.pages.gov.gov_unit_serializer.GovUnitPageSerializer",
+      "fields": [
+        {
+          "name": "code",
+          "kind": "stored",
+          "type": "CharField"
+        },
+        {
+          "name": "legal_ref",
+          "kind": "stored",
+          "type": "ForeignKey",
+          "related_model": "MandatePage"
+        },
+        {
+          "name": "intro",
+          "kind": "stored",
+          "type": "RichTextField"
+        },
+        {
+          "name": "body",
+          "kind": "stored",
+          "type": "StreamField",
+          "blocks": [
+            "paragraph",
+            "headline",
+            "highlight",
+            "teaser",
+            "icon_bullets",
+            "FAQ",
+            "cta",
+            "standalone_cta",
+            "video",
+            "diagram",
+            "manual_table",
+            "spreadsheet"
+          ]
+        },
+        {
+          "name": "draft",
+          "kind": "stored",
+          "type": "RichTextField"
+        }
+      ]
+    },
+    {
+      "model": "HomePage",
+      "app_path": "main.pages.home.HomePage",
+      "serializer_path": "main.pages.HomePageSerializer",
+      "fields": [
+        {
+          "name": "intro",
+          "kind": "stored",
+          "type": "RichTextField"
+        },
+        {
+          "name": "sections",
+          "kind": "stored",
+          "type": "StreamField",
+          "blocks": [
+            "hero",
+            "headline",
+            "highlight",
+            "teaser",
+            "icon_bullets",
+            "tools_showcase",
+            "FAQ",
+            "standalone_cta",
+            "logos",
+            "video",
+            "embed"
+          ]
+        },
+        {
+          "name": "children",
+          "kind": "method",
+          "note": "return ChildPageSerializer(children, many=True).data"
+        }
+      ]
+    },
+    {
+      "model": "InitiativePage",
+      "app_path": "main.pages.gov.initiative.InitiativePage",
+      "serializer_path": "main.pages.gov.initiative_serializer.InitiativePageSerializer",
+      "fields": [
+        {
+          "name": "summary",
+          "kind": "stored",
+          "type": "CharField"
+        },
+        {
+          "name": "body",
+          "kind": "stored",
+          "type": "RichTextField"
+        },
+        {
+          "name": "status",
+          "kind": "stored",
+          "type": "CharField"
+        },
+        {
+          "name": "priority",
+          "kind": "stored",
+          "type": "CharField"
+        },
+        {
+          "name": "sequence",
+          "kind": "stored",
+          "type": "PositiveIntegerField"
+        },
+        {
+          "name": "number",
+          "kind": "stored",
+          "type": "PositiveIntegerField"
+        },
+        {
+          "name": "reference",
+          "kind": "method",
+          "note": "return build_reference(obj)"
+        }
+      ]
+    },
+    {
+      "model": "LoginPage",
+      "app_path": "main.pages.auth.login.LoginPage",
+      "serializer_path": "main.pages.LoginPageSerializer",
+      "fields": []
+    },
+    {
+      "model": "MandatePage",
+      "app_path": "main.pages.gov.mandate.MandatePage",
+      "serializer_path": "main.pages.gov.mandate_serializer.MandatePageSerializer",
+      "fields": [
+        {
+          "name": "record_type",
+          "kind": "stored",
+          "type": "CharField"
+        },
+        {
+          "name": "status",
+          "kind": "stored",
+          "type": "CharField"
+        },
+        {
+          "name": "number",
+          "kind": "stored",
+          "type": "PositiveIntegerField"
+        },
+        {
+          "name": "reference",
+          "kind": "method",
+          "note": "return build_reference(page)"
+        },
+        {
+          "name": "created_gov_unit",
+          "kind": "method",
+          "note": "return None"
+        },
+        {
+          "name": "legal_ref",
+          "kind": "method",
+          "note": "return None"
+        },
+        {
+          "name": "person",
+          "kind": "method",
+          "note": "return None"
+        },
+        {
+          "name": "role_title",
+          "kind": "stored",
+          "type": "CharField"
+        },
+        {
+          "name": "start_date",
+          "kind": "stored",
+          "type": "DateField"
+        },
+        {
+          "name": "end_date",
+          "kind": "stored",
+          "type": "DateField"
+        },
+        {
+          "name": "governing_policy",
+          "kind": "method",
+          "note": "return None"
+        }
+      ]
+    },
+    {
+      "model": "MemberPage",
+      "app_path": "main.pages.member.MemberPage",
+      "serializer_path": "main.pages.MemberPageSerializer",
+      "fields": [
+        {
+          "name": "intro",
+          "kind": "stored",
+          "type": "RichTextField"
+        },
+        {
+          "name": "body",
+          "kind": "stored",
+          "type": "StreamField",
+          "blocks": [
+            "hero",
+            "headline",
+            "highlight",
+            "teaser",
+            "icon_bullets",
+            "tools_showcase",
+            "FAQ",
+            "standalone_cta",
+            "logos",
+            "video",
+            "embed"
+          ]
+        },
+        {
+          "name": "children",
+          "kind": "method",
+          "note": "return []"
+        },
+        {
+          "name": "articles",
+          "kind": "method",
+          "note": "return []"
+        },
+        {
+          "name": "user_info",
+          "kind": "method",
+          "note": "return None"
+        },
+        {
+          "name": "article_count",
+          "kind": "stored",
+          "type": "IntegerField"
+        },
+        {
+          "name": "topics",
+          "kind": "method",
+          "note": "return []"
+        }
+      ]
+    },
+    {
+      "model": "MembersIndexPage",
+      "app_path": "main.pages.members_index.MembersIndexPage",
+      "serializer_path": "main.pages.MembersIndexPageSerializer",
+      "fields": [
+        {
+          "name": "children",
+          "kind": "method",
+          "note": "return []"
+        },
+        {
+          "name": "intro",
+          "kind": "stored",
+          "type": "RichTextField"
+        }
+      ]
+    },
+    {
+      "model": "PasswordResetConfirmPage",
+      "app_path": "main.pages.auth.password_reset_confirm.PasswordResetConfirmPage",
+      "serializer_path": "main.pages.PasswordResetConfirmPageSerializer",
+      "fields": []
+    },
+    {
+      "model": "PasswordResetPage",
+      "app_path": "main.pages.auth.password_reset.PasswordResetPage",
+      "serializer_path": "main.pages.PasswordResetPageSerializer",
+      "fields": []
+    },
+    {
+      "model": "PolicyIndexPage",
+      "app_path": "main.pages.gov.policy_index.PolicyIndexPage",
+      "serializer_path": "main.pages.gov.policy_index_serializer.PolicyIndexPageSerializer",
+      "fields": [
+        {
+          "name": "domains",
+          "kind": "method",
+          "note": "return ["
+        },
+        {
+          "name": "bodies",
+          "kind": "method",
+          "note": "return ["
+        }
+      ]
+    },
+    {
+      "model": "PolicyPage",
+      "app_path": "main.pages.gov.policy.PolicyPage",
+      "serializer_path": "main.pages.gov.policy_serializer.PolicyPageSerializer",
+      "fields": [
+        {
+          "name": "tier",
+          "kind": "stored",
+          "type": "IntegerField"
+        },
+        {
+          "name": "domain_path",
+          "kind": "method",
+          "note": "return [{\"id\": d.id, \"title\": d.title, \"url\": d.get_url()} for d in ancestors]"
+        },
+        {
+          "name": "reference",
+          "kind": "method",
+          "note": "return build_reference(page)"
+        },
+        {
+          "name": "number",
+          "kind": "stored",
+          "type": "PositiveIntegerField"
+        },
+        {
+          "name": "display_order",
+          "kind": "stored",
+          "type": "PositiveIntegerField"
+        },
+        {
+          "name": "topic_tags",
+          "kind": "method",
+          "note": "return list(page.topic_tags.names())"
+        },
+        {
+          "name": "bindingness",
+          "kind": "stored",
+          "type": "CharField"
+        },
+        {
+          "name": "badge_color",
+          "kind": "method",
+          "note": "return BADGE_COLOR_MAP.get(page.bindingness)"
+        },
+        {
+          "name": "applies_to",
+          "kind": "stored",
+          "type": "JSONField"
+        },
+        {
+          "name": "audience_scope",
+          "kind": "stored",
+          "type": "JSONField"
+        },
+        {
+          "name": "content",
+          "kind": "stored",
+          "type": "StreamField",
+          "blocks": [
+            "text"
+          ]
+        },
+        {
+          "name": "body_why",
+          "kind": "stored",
+          "type": "StreamField",
+          "blocks": [
+            "text"
+          ]
+        },
+        {
+          "name": "body_how",
+          "kind": "stored",
+          "type": "StreamField",
+          "blocks": [
+            "text"
+          ]
+        },
+        {
+          "name": "examples",
+          "kind": "stored",
+          "type": "StreamField",
+          "blocks": [
+            "example"
+          ]
+        },
+        {
+          "name": "legal_ref",
+          "kind": "method",
+          "note": "return ["
+        },
+        {
+          "name": "cross_links",
+          "kind": "method",
+          "note": "return ["
+        },
+        {
+          "name": "status",
+          "kind": "stored",
+          "type": "CharField"
+        },
+        {
+          "name": "footnotes",
+          "kind": "method",
+          "note": "return ["
+        }
+      ]
+    },
+    {
+      "model": "ProfilePage",
+      "app_path": "main.pages.auth.profile.ProfilePage",
+      "serializer_path": "main.pages.ProfilePageSerializer",
+      "fields": []
+    },
+    {
+      "model": "ProjectPage",
+      "app_path": "main.pages.project.ProjectPage",
+      "serializer_path": "main.pages.ProjectPageSerializer",
+      "fields": [
+        {
+          "name": "intro",
+          "kind": "stored",
+          "type": "CharField"
+        },
+        {
+          "name": "body",
+          "kind": "stored",
+          "type": "StreamField",
+          "blocks": [
+            "hero",
+            "headline",
+            "highlight",
+            "paragraph",
+            "carousel_image",
+            "icon_bullets",
+            "tools_showcase",
+            "logos",
+            "video",
+            "embed"
+          ]
+        },
+        {
+          "name": "meta",
+          "kind": "stored",
+          "type": "StreamField",
+          "blocks": [
+            "meta"
+          ]
+        },
+        {
+          "name": "children",
+          "kind": "method",
+          "note": "return ChildPageSerializer(children, many=True).data"
+        },
+        {
+          "name": "topics",
+          "kind": "method",
+          "note": "return ["
+        }
+      ]
+    },
+    {
+      "model": "RegisterPage",
+      "app_path": "main.pages.auth.register.RegisterPage",
+      "serializer_path": "main.pages.RegisterPageSerializer",
+      "fields": []
+    },
+    {
+      "model": "SectionContentPage",
+      "app_path": "main.pages.section.section_content.SectionContentPage",
+      "serializer_path": "main.pages.SectionContentPageSerializer",
+      "fields": [
+        {
+          "name": "intro",
+          "kind": "stored",
+          "type": "RichTextField"
+        },
+        {
+          "name": "body",
+          "kind": "stored",
+          "type": "StreamField",
+          "blocks": [
+            "paragraph",
+            "headline",
+            "highlight",
+            "teaser",
+            "icon_bullets",
+            "FAQ",
+            "cta",
+            "standalone_cta",
+            "video",
+            "diagram",
+            "manual_table",
+            "spreadsheet"
+          ]
+        },
+        {
+          "name": "children",
+          "kind": "method",
+          "note": "return ChildPageSerializer(children, many=True).data"
+        },
+        {
+          "name": "topics",
+          "kind": "method",
+          "note": "return ["
+        },
+        {
+          "name": "footnotes",
+          "kind": "method",
+          "note": "return ["
+        }
+      ]
+    },
+    {
+      "model": "SectionIndexPage",
+      "app_path": "main.pages.section.section_index.SectionIndexPage",
+      "serializer_path": "main.pages.SectionIndexPageSerializer",
+      "fields": [
+        {
+          "name": "intro",
+          "kind": "stored",
+          "type": "RichTextField"
+        },
+        {
+          "name": "show_author_articles",
+          "kind": "stored",
+          "type": "BooleanField"
+        },
+        {
+          "name": "filter_topics",
+          "kind": "stored",
+          "type": "ParentalManyToManyField",
+          "related_model": "TopicPage"
+        },
+        {
+          "name": "children",
+          "kind": "method",
+          "note": "return []"
+        }
+      ]
+    },
+    {
+      "model": "SectionLandingPage",
+      "app_path": "main.pages.section.section_landing.SectionLandingPage",
+      "serializer_path": "main.pages.SectionLandingPageSerializer",
+      "fields": [
+        {
+          "name": "intro",
+          "kind": "stored",
+          "type": "RichTextField"
+        },
+        {
+          "name": "body",
+          "kind": "stored",
+          "type": "StreamField",
+          "blocks": [
+            "hero",
+            "headline",
+            "highlight",
+            "teaser",
+            "icon_bullets",
+            "tools_showcase",
+            "FAQ",
+            "standalone_cta",
+            "logos",
+            "video",
+            "embed"
+          ]
+        },
+        {
+          "name": "children",
+          "kind": "method",
+          "note": "return ChildPageSerializer(children, many=True).data"
+        },
+        {
+          "name": "topics",
+          "kind": "method",
+          "note": "return ["
+        }
+      ]
+    },
+    {
+      "model": "SpecificationIndexPage",
+      "app_path": "main.pages.gov.specification_index.SpecificationIndexPage",
+      "serializer_path": "main.pages.gov.specification_index_serializer.SpecificationIndexPageSerializer",
+      "fields": []
+    },
+    {
+      "model": "SpecificationPage",
+      "app_path": "main.pages.gov.specification.SpecificationPage",
+      "serializer_path": "main.pages.gov.specification_serializer.SpecificationPageSerializer",
+      "fields": [
+        {
+          "name": "summary",
+          "kind": "stored",
+          "type": "CharField"
+        },
+        {
+          "name": "body",
+          "kind": "stored",
+          "type": "RichTextField"
+        },
+        {
+          "name": "status",
+          "kind": "stored",
+          "type": "CharField"
+        },
+        {
+          "name": "priority",
+          "kind": "stored",
+          "type": "CharField"
+        },
+        {
+          "name": "number",
+          "kind": "stored",
+          "type": "PositiveIntegerField"
+        },
+        {
+          "name": "reference",
+          "kind": "method",
+          "note": "return build_reference(obj)"
+        }
+      ]
+    },
+    {
+      "model": "ToolPage",
+      "app_path": "main.pages.tool.ToolPage",
+      "serializer_path": "main.pages.ToolPageSerializer",
+      "fields": []
+    },
+    {
+      "model": "TopicPage",
+      "app_path": "main.pages.topic.TopicPage",
+      "serializer_path": "main.pages.TopicPageSerializer",
+      "fields": [
+        {
+          "name": "summary",
+          "kind": "method",
+          "note": "return expand_db_html(obj.summary)"
+        },
+        {
+          "name": "body",
+          "kind": "stored",
+          "type": "StreamField",
+          "blocks": [
+            "paragraph",
+            "headline",
+            "highlight",
+            "teaser",
+            "icon_bullets",
+            "FAQ",
+            "cta",
+            "standalone_cta",
+            "video",
+            "diagram",
+            "manual_table",
+            "spreadsheet"
+          ]
+        },
+        {
+          "name": "diagram",
+          "kind": "method",
+          "note": "return {"
+        },
+        {
+          "name": "outgoing",
+          "kind": "method",
+          "note": "return OutgoingRelationshipSerializer(qs, many=True).data"
+        },
+        {
+          "name": "incoming",
+          "kind": "method",
+          "note": "return IncomingRelationshipSerializer(qs, many=True).data"
+        },
+        {
+          "name": "footnotes",
+          "kind": "method",
+          "note": "return ["
+        }
+      ]
+    },
+    {
+      "model": "VerificationSentPage",
+      "app_path": "main.pages.auth.verification_sent.VerificationSentPage",
+      "serializer_path": "main.pages.VerificationSentPageSerializer",
+      "fields": []
+    }
+  ],
+  "blocks": [
+    {
+      "name": "AppMetaBlock",
+      "api_shape_override": false,
+      "fields": [
+        {
+          "name": "start_date",
+          "type": "DateBlock"
+        },
+        {
+          "name": "release_date",
+          "type": "DateBlock"
+        },
+        {
+          "name": "technologies",
+          "type": "ListBlock"
+        },
+        {
+          "name": "status",
+          "type": "ChoiceBlock"
+        },
+        {
+          "name": "developers",
+          "type": "ListBlock"
+        },
+        {
+          "name": "project_type",
+          "type": "ChoiceBlock"
+        },
+        {
+          "name": "version",
+          "type": "CharBlock"
+        }
+      ]
+    },
+    {
+      "name": "CTABlock",
+      "api_shape_override": true,
+      "fields": [
+        {
+          "name": "text",
+          "type": "CharBlock"
+        },
+        {
+          "name": "cta_page",
+          "type": "PageChooserBlock"
+        },
+        {
+          "name": "cta_url",
+          "type": "URLBlock"
+        }
+      ]
+    },
+    {
+      "name": "CarouselBlock",
+      "api_shape_override": false,
+      "fields": [
+        {
+          "name": "slides",
+          "type": "ListBlock"
+        }
+      ]
+    },
+    {
+      "name": "CharBlock",
+      "api_shape_override": false
+    },
+    {
+      "name": "CodeBlock",
+      "api_shape_override": false,
+      "fields": [
+        {
+          "name": "language",
+          "type": "ChoiceBlock"
+        },
+        {
+          "name": "code",
+          "type": "TextBlock"
+        }
+      ]
+    },
+    {
+      "name": "ConceptTaggedRichTextWithFootnotes",
+      "api_shape_override": true
+    },
+    {
+      "name": "DiagramBlock",
+      "api_shape_override": true,
+      "fields": [
+        {
+          "name": "diagram",
+          "type": "DocumentChooserBlock"
+        },
+        {
+          "name": "caption",
+          "type": "CharBlock"
+        }
+      ]
+    },
+    {
+      "name": "EmbedBlock",
+      "api_shape_override": false
+    },
+    {
+      "name": "FAQItemsBlock",
+      "api_shape_override": false,
+      "fields": [
+        {
+          "name": "heading",
+          "type": "CharBlock"
+        },
+        {
+          "name": "sub_heading",
+          "type": "CharBlock"
+        },
+        {
+          "name": "faqs",
+          "type": "ListBlock"
+        }
+      ]
+    },
+    {
+      "name": "FictionaryItemBlock",
+      "api_shape_override": false,
+      "fields": [
+        {
+          "name": "pos",
+          "type": "ChoiceBlock"
+        },
+        {
+          "name": "language",
+          "type": "ChoiceBlock"
+        },
+        {
+          "name": "title",
+          "type": "CharBlock"
+        },
+        {
+          "name": "definition",
+          "type": "TextBlock"
+        },
+        {
+          "name": "motivation",
+          "type": "TextBlock"
+        },
+        {
+          "name": "example",
+          "type": "TextBlock"
+        },
+        {
+          "name": "synonyms",
+          "type": "ListBlock"
+        }
+      ]
+    },
+    {
+      "name": "HeadlineBlock",
+      "api_shape_override": false,
+      "fields": [
+        {
+          "name": "heading_label",
+          "type": "CharBlock"
+        },
+        {
+          "name": "heading",
+          "type": "CharBlock"
+        },
+        {
+          "name": "sub_heading",
+          "type": "TextBlock"
+        },
+        {
+          "name": "intro",
+          "type": "RichTextBlock"
+        },
+        {
+          "name": "cta",
+          "type": "OptionalCTABlock"
+        },
+        {
+          "name": "icon",
+          "type": "IconBlock"
+        },
+        {
+          "name": "dark_background",
+          "type": "BooleanBlock"
+        }
+      ]
+    },
+    {
+      "name": "HeroBlock",
+      "api_shape_override": false,
+      "fields": [
+        {
+          "name": "heading",
+          "type": "CharBlock"
+        },
+        {
+          "name": "sub_heading",
+          "type": "CharBlock"
+        },
+        {
+          "name": "intro",
+          "type": "RichTextBlock"
+        },
+        {
+          "name": "image",
+          "type": "CustomImageChooserBlock"
+        },
+        {
+          "name": "media",
+          "type": "MediaBlock"
+        },
+        {
+          "name": "mobile_image",
+          "type": "MediaBlock"
+        },
+        {
+          "name": "image_position",
+          "type": "BooleanBlock"
+        },
+        {
+          "name": "cta",
+          "type": "CTABlock"
+        },
+        {
+          "name": "icon",
+          "type": "IconBlock"
+        }
+      ]
+    },
+    {
+      "name": "HighlightBlock",
+      "api_shape_override": false,
+      "fields": [
+        {
+          "name": "heading_label",
+          "type": "CharBlock"
+        },
+        {
+          "name": "heading",
+          "type": "CharBlock"
+        },
+        {
+          "name": "sub_heading",
+          "type": "CharBlock"
+        },
+        {
+          "name": "intro",
+          "type": "RichTextBlock"
+        },
+        {
+          "name": "image",
+          "type": "CustomImageChooserBlock"
+        },
+        {
+          "name": "media",
+          "type": "MediaBlock"
+        },
+        {
+          "name": "image_on_right",
+          "type": "BooleanBlock"
+        },
+        {
+          "name": "cta",
+          "type": "OptionalCTABlock"
+        }
+      ]
+    },
+    {
+      "name": "IconBulletsBlock",
+      "api_shape_override": false,
+      "fields": [
+        {
+          "name": "heading_label",
+          "type": "CharBlock"
+        },
+        {
+          "name": "heading",
+          "type": "CharBlock"
+        },
+        {
+          "name": "sub_heading",
+          "type": "TextBlock"
+        },
+        {
+          "name": "intro",
+          "type": "RichTextBlock"
+        },
+        {
+          "name": "icon_bullets",
+          "type": "ListBlock"
+        },
+        {
+          "name": "horizontal_layout",
+          "type": "BooleanBlock"
+        }
+      ]
+    },
+    {
+      "name": "ImageText",
+      "api_shape_override": false,
+      "fields": [
+        {
+          "name": "reverse",
+          "type": "BooleanBlock"
+        },
+        {
+          "name": "text",
+          "type": "RichTextBlock"
+        },
+        {
+          "name": "image",
+          "type": "CustomImageChooserBlock"
+        }
+      ]
+    },
+    {
+      "name": "ListBlock",
+      "api_shape_override": true
+    },
+    {
+      "name": "LogoGridBlock",
+      "api_shape_override": false,
+      "fields": [
+        {
+          "name": "heading",
+          "type": "CharBlock"
+        },
+        {
+          "name": "logos",
+          "type": "ListBlock"
+        }
+      ]
+    },
+    {
+      "name": "ManualTableBlock",
+      "api_shape_override": false,
+      "fields": [
+        {
+          "name": "caption",
+          "type": "CharBlock"
+        },
+        {
+          "name": "rows",
+          "type": "ListBlock"
+        }
+      ]
+    },
+    {
+      "name": "QuizBlock",
+      "api_shape_override": false,
+      "fields": [
+        {
+          "name": "quiz_title",
+          "type": "CharBlock"
+        },
+        {
+          "name": "quiz_description",
+          "type": "TextBlock"
+        },
+        {
+          "name": "instructions",
+          "type": "CharBlock"
+        },
+        {
+          "name": "quiz_answer_type",
+          "type": "ChoiceBlock"
+        },
+        {
+          "name": "boolean_settings",
+          "type": "BooleanAnswerSettingsBlock"
+        },
+        {
+          "name": "scale_settings",
+          "type": "ScaleAnswerSettingsBlock"
+        },
+        {
+          "name": "dual_scale_settings",
+          "type": "DualScaleAnswerSettingsBlock"
+        },
+        {
+          "name": "multiple_choice_settings",
+          "type": "MultipleChoiceAnswerSettingsBlock"
+        },
+        {
+          "name": "questions",
+          "type": "ListBlock"
+        },
+        {
+          "name": "show_score",
+          "type": "BooleanBlock"
+        },
+        {
+          "name": "result_low",
+          "type": "TextBlock"
+        },
+        {
+          "name": "result_medium",
+          "type": "TextBlock"
+        },
+        {
+          "name": "result_high",
+          "type": "TextBlock"
+        },
+        {
+          "name": "collect_user_name",
+          "type": "BooleanBlock"
+        }
+      ]
+    },
+    {
+      "name": "RichTextBlockWithFootnotes",
+      "api_shape_override": false
+    },
+    {
+      "name": "RuleExampleBlock",
+      "api_shape_override": false,
+      "fields": [
+        {
+          "name": "text",
+          "type": "TextBlock"
+        },
+        {
+          "name": "is_violation",
+          "type": "BooleanBlock"
+        }
+      ]
+    },
+    {
+      "name": "SpreadsheetBlock",
+      "api_shape_override": true,
+      "fields": [
+        {
+          "name": "caption",
+          "type": "CharBlock"
+        },
+        {
+          "name": "file",
+          "type": "DocumentChooserBlock"
+        },
+        {
+          "name": "sheet_name",
+          "type": "CharBlock"
+        },
+        {
+          "name": "headers",
+          "type": "ListBlock"
+        },
+        {
+          "name": "data_start_row",
+          "type": "IntegerBlock"
+        }
+      ]
+    },
+    {
+      "name": "StandaloneCTABlock",
+      "api_shape_override": false,
+      "fields": [
+        {
+          "name": "heading",
+          "type": "CharBlock"
+        },
+        {
+          "name": "sub_heading",
+          "type": "CharBlock"
+        },
+        {
+          "name": "intro",
+          "type": "RichTextBlock"
+        },
+        {
+          "name": "cta",
+          "type": "OptionalCTABlock"
+        },
+        {
+          "name": "button_style",
+          "type": "ChoiceBlock"
+        },
+        {
+          "name": "cta_items",
+          "type": "ListBlock"
+        }
+      ]
+    },
+    {
+      "name": "TeaserBlock",
+      "api_shape_override": true,
+      "fields": [
+        {
+          "name": "heading",
+          "type": "CharBlock"
+        },
+        {
+          "name": "sub_heading",
+          "type": "CharBlock"
+        },
+        {
+          "name": "image",
+          "type": "CustomImageChooserBlock"
+        },
+        {
+          "name": "link_page",
+          "type": "PageChooserBlock"
+        },
+        {
+          "name": "link_url",
+          "type": "URLBlock"
+        }
+      ]
+    },
+    {
+      "name": "ToolsShowcaseBlock",
+      "api_shape_override": false,
+      "fields": [
+        {
+          "name": "heading",
+          "type": "CharBlock"
+        },
+        {
+          "name": "sub_heading",
+          "type": "CharBlock"
+        },
+        {
+          "name": "intro",
+          "type": "TextBlock"
+        },
+        {
+          "name": "tools",
+          "type": "ListBlock"
+        }
+      ]
+    },
+    {
+      "name": "VideoBlock",
+      "api_shape_override": true,
+      "fields": [
+        {
+          "name": "heading",
+          "type": "CharBlock"
+        },
+        {
+          "name": "sub_heading",
+          "type": "TextBlock"
+        },
+        {
+          "name": "video",
+          "type": "VideoChooserBlock"
+        }
+      ]
+    }
+  ]
+}
