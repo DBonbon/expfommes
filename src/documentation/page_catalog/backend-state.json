@@ -26,7 +26,7 @@
       },
       "class_name": "ArticlePage",
       "display_name": "Article",
-      "fingerprint": "0de9ae73f6c0",
+      "fingerprint": "6fe18306a199",
       "model": "main.ArticlePage",
       "module": "main.pages.article",
       "structure": {
@@ -37,91 +37,14 @@
           "topics->main.TopicPage"
         ],
         "parent_page_types": [
-          "main.AuthorPage"
+          "main.MemberPage",
+          "main.SectionContentPage",
+          "main.SectionLandingPage"
         ],
         "streamfields": [
           "body"
         ],
         "subpage_types": []
-      }
-    },
-    "main.AuthorPage": {
-      "capabilities": {
-        "streamfield_blocks": {
-          "body": [
-            "FAQ",
-            "embed",
-            "headline",
-            "hero",
-            "highlight",
-            "icon_bullets",
-            "logos",
-            "standalone_cta",
-            "teaser",
-            "tools_showcase",
-            "video"
-          ]
-        },
-        "supporting_relations": [
-          "og_image->customimage.CustomImage",
-          "twitter_image->customimage.CustomImage",
-          "user->customuser.User"
-        ]
-      },
-      "class_name": "AuthorPage",
-      "display_name": "Author",
-      "fingerprint": "cb2e79271d23",
-      "model": "main.AuthorPage",
-      "module": "main.pages.author",
-      "structure": {
-        "is_creatable": true,
-        "max_count": null,
-        "max_count_per_parent": null,
-        "page_relations": [],
-        "parent_page_types": [
-          "main.AuthorsPage"
-        ],
-        "streamfields": [
-          "body"
-        ],
-        "subpage_types": [
-          "main.ArticlePage",
-          "main.FictionaryPage",
-          "main.SectionContentPage",
-          "main.SectionIndexPage",
-          "main.SectionLandingPage",
-          "main.TopicPage"
-        ]
-      }
-    },
-    "main.AuthorsPage": {
-      "capabilities": {
-        "streamfield_blocks": {},
-        "supporting_relations": [
-          "og_image->customimage.CustomImage",
-          "twitter_image->customimage.CustomImage"
-        ]
-      },
-      "class_name": "AuthorsPage",
-      "display_name": "Authors",
-      "fingerprint": "f36e045daa73",
-      "model": "main.AuthorsPage",
-      "module": "main.pages.authors",
-      "structure": {
-        "is_creatable": true,
-        "max_count": null,
-        "max_count_per_parent": null,
-        "page_relations": [],
-        "parent_page_types": [
-          "main.HomePage"
-        ],
-        "streamfields": [],
-        "subpage_types": [
-          "main.AuthorPage",
-          "main.SectionContentPage",
-          "main.SectionIndexPage",
-          "main.SectionLandingPage"
-        ]
       }
     },
     "main.BasePage": {
@@ -417,7 +340,7 @@
       },
       "class_name": "FictionaryPage",
       "display_name": "Fictionary",
-      "fingerprint": "af71f4c2dfd1",
+      "fingerprint": "ac7a7a4531b9",
       "model": "main.FictionaryPage",
       "module": "main.pages.fictionary",
       "structure": {
@@ -428,13 +351,58 @@
           "topics->main.TopicPage"
         ],
         "parent_page_types": [
-          "main.AuthorPage",
-          "main.FictionaryIndexPage"
+          "main.FictionaryIndexPage",
+          "main.MemberPage"
         ],
         "streamfields": [
           "body"
         ],
         "subpage_types": []
+      }
+    },
+    "main.GovLandingPage": {
+      "capabilities": {
+        "streamfield_blocks": {
+          "body": [
+            "FAQ",
+            "embed",
+            "headline",
+            "hero",
+            "highlight",
+            "icon_bullets",
+            "logos",
+            "standalone_cta",
+            "teaser",
+            "tools_showcase",
+            "video"
+          ]
+        },
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "GovLandingPage",
+      "display_name": "Governance Landing",
+      "fingerprint": "07f36d41a4c0",
+      "model": "main.GovLandingPage",
+      "module": "main.pages.gov.gov_landing",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": 1,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.HomePage",
+          "main.MemberPage"
+        ],
+        "streamfields": [
+          "body"
+        ],
+        "subpage_types": [
+          "main.GovUnitIndexPage",
+          "main.PolicyIndexPage"
+        ]
       }
     },
     "main.GovUnitIndexPage": {
@@ -447,17 +415,16 @@
       },
       "class_name": "GovUnitIndexPage",
       "display_name": "Governmental Unit Index",
-      "fingerprint": "5bc44b8398b3",
+      "fingerprint": "83a87e337e45",
       "model": "main.GovUnitIndexPage",
       "module": "main.pages.gov.gov_unit_index",
       "structure": {
         "is_creatable": true,
-        "max_count": 1,
-        "max_count_per_parent": null,
+        "max_count": null,
+        "max_count_per_parent": 1,
         "page_relations": [],
         "parent_page_types": [
-          "main.SectionContentPage",
-          "main.SectionLandingPage"
+          "main.GovLandingPage"
         ],
         "streamfields": [],
         "subpage_types": [
@@ -542,7 +509,7 @@
       },
       "class_name": "HomePage",
       "display_name": "Home",
-      "fingerprint": "1fbef3ce64e5",
+      "fingerprint": "578b113e33dc",
       "model": "main.HomePage",
       "module": "main.pages.home",
       "structure": {
@@ -566,8 +533,9 @@
           "sections"
         ],
         "subpage_types": [
-          "main.AuthorsPage",
           "main.DirectoryPage",
+          "main.GovLandingPage",
+          "main.MembersIndexPage",
           "main.SectionLandingPage"
         ]
       }
@@ -678,6 +646,89 @@
         "subpage_types": []
       }
     },
+    "main.MemberPage": {
+      "capabilities": {
+        "streamfield_blocks": {
+          "body": [
+            "FAQ",
+            "embed",
+            "headline",
+            "hero",
+            "highlight",
+            "icon_bullets",
+            "logos",
+            "standalone_cta",
+            "teaser",
+            "tools_showcase",
+            "video"
+          ]
+        },
+        "supporting_relations": [
+          "logo->customimage.CustomImage",
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage",
+          "user->customuser.User"
+        ]
+      },
+      "class_name": "MemberPage",
+      "display_name": "Member",
+      "fingerprint": "03bd5c441adb",
+      "model": "main.MemberPage",
+      "module": "main.pages.member",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "topics->main.TopicPage"
+        ],
+        "parent_page_types": [
+          "main.MembersIndexPage"
+        ],
+        "streamfields": [
+          "body"
+        ],
+        "subpage_types": [
+          "main.ArticlePage",
+          "main.FictionaryPage",
+          "main.GovLandingPage",
+          "main.SectionContentPage",
+          "main.SectionIndexPage",
+          "main.SectionLandingPage",
+          "main.TopicPage"
+        ]
+      }
+    },
+    "main.MembersIndexPage": {
+      "capabilities": {
+        "streamfield_blocks": {},
+        "supporting_relations": [
+          "og_image->customimage.CustomImage",
+          "twitter_image->customimage.CustomImage"
+        ]
+      },
+      "class_name": "MembersIndexPage",
+      "display_name": "Members",
+      "fingerprint": "ccb0c72a5a06",
+      "model": "main.MembersIndexPage",
+      "module": "main.pages.members_index",
+      "structure": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.HomePage"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.MemberPage",
+          "main.SectionContentPage",
+          "main.SectionIndexPage",
+          "main.SectionLandingPage"
+        ]
+      }
+    },
     "main.PasswordResetConfirmPage": {
       "capabilities": {
         "streamfield_blocks": {},
@@ -780,17 +831,16 @@
       },
       "class_name": "PolicyIndexPage",
       "display_name": "Policy Index Page",
-      "fingerprint": "97bde8a870c9",
+      "fingerprint": "e34c8ebb6053",
       "model": "main.PolicyIndexPage",
       "module": "main.pages.gov.policy_index",
       "structure": {
         "is_creatable": true,
-        "max_count": 1,
-        "max_count_per_parent": null,
+        "max_count": null,
+        "max_count_per_parent": 1,
         "page_relations": [],
         "parent_page_types": [
-          "main.SectionContentPage",
-          "main.SectionLandingPage"
+          "main.GovLandingPage"
         ],
         "streamfields": [],
         "subpage_types": [
@@ -1023,7 +1073,7 @@
       },
       "class_name": "SectionContentPage",
       "display_name": "Section Content",
-      "fingerprint": "2f8ebaf572bb",
+      "fingerprint": "29fe0720caec",
       "model": "main.SectionContentPage",
       "module": "main.pages.section.section_content",
       "structure": {
@@ -1034,9 +1084,9 @@
           "topics->main.TopicPage"
         ],
         "parent_page_types": [
-          "main.AuthorPage",
-          "main.AuthorsPage",
           "main.GovUnitPage",
+          "main.MemberPage",
+          "main.MembersIndexPage",
           "main.SectionContentPage",
           "main.SectionLandingPage"
         ],
@@ -1044,8 +1094,7 @@
           "body"
         ],
         "subpage_types": [
-          "main.GovUnitIndexPage",
-          "main.PolicyIndexPage",
+          "main.ArticlePage",
           "main.SectionContentPage",
           "main.SectionIndexPage",
           "main.TopicPage"
@@ -1062,7 +1111,7 @@
       },
       "class_name": "SectionIndexPage",
       "display_name": "Section Index",
-      "fingerprint": "2c02cde2ddd1",
+      "fingerprint": "1d99707c44bc",
       "model": "main.SectionIndexPage",
       "module": "main.pages.section.section_index",
       "structure": {
@@ -1073,9 +1122,9 @@
           "filter_topics->main.TopicPage"
         ],
         "parent_page_types": [
-          "main.AuthorPage",
-          "main.AuthorsPage",
           "main.GovUnitPage",
+          "main.MemberPage",
+          "main.MembersIndexPage",
           "main.SectionContentPage",
           "main.SectionLandingPage"
         ],
@@ -1107,7 +1156,7 @@
       },
       "class_name": "SectionLandingPage",
       "display_name": "Section Landing",
-      "fingerprint": "3f7ce7314478",
+      "fingerprint": "c83f7d6d995b",
       "model": "main.SectionLandingPage",
       "module": "main.pages.section.section_landing",
       "structure": {
@@ -1118,19 +1167,18 @@
           "topics->main.TopicPage"
         ],
         "parent_page_types": [
-          "main.AuthorPage",
-          "main.AuthorsPage",
           "main.HomePage",
+          "main.MemberPage",
+          "main.MembersIndexPage",
           "main.SectionLandingPage"
         ],
         "streamfields": [
           "body"
         ],
         "subpage_types": [
+          "main.ArticlePage",
           "main.FendAppPage",
           "main.FictionaryIndexPage",
-          "main.GovUnitIndexPage",
-          "main.PolicyIndexPage",
           "main.ProjectPage",
           "main.SectionContentPage",
           "main.SectionIndexPage",
@@ -1271,7 +1319,7 @@
       },
       "class_name": "TopicPage",
       "display_name": "Topic",
-      "fingerprint": "08a6d4f67542",
+      "fingerprint": "535cc0a870c3",
       "model": "main.TopicPage",
       "module": "main.pages.topic",
       "structure": {
@@ -1283,7 +1331,7 @@
           "main.TopicRelationship.to_topic:from_topic->main.TopicPage"
         ],
         "parent_page_types": [
-          "main.AuthorPage",
+          "main.MemberPage",
           "main.SectionContentPage",
           "main.SectionLandingPage"
         ],
@@ -1343,7 +1391,7 @@
   "schema_version": 1,
   "structure_archive": {
     "main.ArticlePage": {
-      "0de9ae73f6c0": {
+      "6fe18306a199": {
         "is_creatable": true,
         "max_count": null,
         "max_count_per_parent": null,
@@ -1351,52 +1399,14 @@
           "topics->main.TopicPage"
         ],
         "parent_page_types": [
-          "main.AuthorPage"
+          "main.MemberPage",
+          "main.SectionContentPage",
+          "main.SectionLandingPage"
         ],
         "streamfields": [
           "body"
         ],
         "subpage_types": []
-      }
-    },
-    "main.AuthorPage": {
-      "cb2e79271d23": {
-        "is_creatable": true,
-        "max_count": null,
-        "max_count_per_parent": null,
-        "page_relations": [],
-        "parent_page_types": [
-          "main.AuthorsPage"
-        ],
-        "streamfields": [
-          "body"
-        ],
-        "subpage_types": [
-          "main.ArticlePage",
-          "main.FictionaryPage",
-          "main.SectionContentPage",
-          "main.SectionIndexPage",
-          "main.SectionLandingPage",
-          "main.TopicPage"
-        ]
-      }
-    },
-    "main.AuthorsPage": {
-      "f36e045daa73": {
-        "is_creatable": true,
-        "max_count": null,
-        "max_count_per_parent": null,
-        "page_relations": [],
-        "parent_page_types": [
-          "main.HomePage"
-        ],
-        "streamfields": [],
-        "subpage_types": [
-          "main.AuthorPage",
-          "main.SectionContentPage",
-          "main.SectionIndexPage",
-          "main.SectionLandingPage"
-        ]
       }
     },
     "main.BasePage": {
@@ -1577,7 +1587,7 @@
       }
     },
     "main.FictionaryPage": {
-      "af71f4c2dfd1": {
+      "ac7a7a4531b9": {
         "is_creatable": true,
         "max_count": null,
         "max_count_per_parent": null,
@@ -1585,8 +1595,8 @@
           "topics->main.TopicPage"
         ],
         "parent_page_types": [
-          "main.AuthorPage",
-          "main.FictionaryIndexPage"
+          "main.FictionaryIndexPage",
+          "main.MemberPage"
         ],
         "streamfields": [
           "body"
@@ -1594,15 +1604,33 @@
         "subpage_types": []
       }
     },
-    "main.GovUnitIndexPage": {
-      "5bc44b8398b3": {
+    "main.GovLandingPage": {
+      "07f36d41a4c0": {
         "is_creatable": true,
-        "max_count": 1,
-        "max_count_per_parent": null,
+        "max_count": null,
+        "max_count_per_parent": 1,
         "page_relations": [],
         "parent_page_types": [
-          "main.SectionContentPage",
-          "main.SectionLandingPage"
+          "main.HomePage",
+          "main.MemberPage"
+        ],
+        "streamfields": [
+          "body"
+        ],
+        "subpage_types": [
+          "main.GovUnitIndexPage",
+          "main.PolicyIndexPage"
+        ]
+      }
+    },
+    "main.GovUnitIndexPage": {
+      "83a87e337e45": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": 1,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.GovLandingPage"
         ],
         "streamfields": [],
         "subpage_types": [
@@ -1637,7 +1665,7 @@
       }
     },
     "main.HomePage": {
-      "1fbef3ce64e5": {
+      "578b113e33dc": {
         "is_creatable": true,
         "max_count": null,
         "max_count_per_parent": null,
@@ -1658,8 +1686,9 @@
           "sections"
         ],
         "subpage_types": [
-          "main.AuthorsPage",
           "main.DirectoryPage",
+          "main.GovLandingPage",
+          "main.MembersIndexPage",
           "main.SectionLandingPage"
         ]
       }
@@ -1733,6 +1762,49 @@
         "subpage_types": []
       }
     },
+    "main.MemberPage": {
+      "03bd5c441adb": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [
+          "topics->main.TopicPage"
+        ],
+        "parent_page_types": [
+          "main.MembersIndexPage"
+        ],
+        "streamfields": [
+          "body"
+        ],
+        "subpage_types": [
+          "main.ArticlePage",
+          "main.FictionaryPage",
+          "main.GovLandingPage",
+          "main.SectionContentPage",
+          "main.SectionIndexPage",
+          "main.SectionLandingPage",
+          "main.TopicPage"
+        ]
+      }
+    },
+    "main.MembersIndexPage": {
+      "ccb0c72a5a06": {
+        "is_creatable": true,
+        "max_count": null,
+        "max_count_per_parent": null,
+        "page_relations": [],
+        "parent_page_types": [
+          "main.HomePage"
+        ],
+        "streamfields": [],
+        "subpage_types": [
+          "main.MemberPage",
+          "main.SectionContentPage",
+          "main.SectionIndexPage",
+          "main.SectionLandingPage"
+        ]
+      }
+    },
     "main.PasswordResetConfirmPage": {
       "3df49cdd8b5b": {
         "is_creatable": true,
@@ -1802,14 +1874,13 @@
       }
     },
     "main.PolicyIndexPage": {
-      "97bde8a870c9": {
+      "e34c8ebb6053": {
         "is_creatable": true,
-        "max_count": 1,
-        "max_count_per_parent": null,
+        "max_count": null,
+        "max_count_per_parent": 1,
         "page_relations": [],
         "parent_page_types": [
-          "main.SectionContentPage",
-          "main.SectionLandingPage"
+          "main.GovLandingPage"
         ],
         "streamfields": [],
         "subpage_types": [
@@ -1930,7 +2001,7 @@
       }
     },
     "main.SectionContentPage": {
-      "2f8ebaf572bb": {
+      "29fe0720caec": {
         "is_creatable": true,
         "max_count": null,
         "max_count_per_parent": null,
@@ -1938,9 +2009,9 @@
           "topics->main.TopicPage"
         ],
         "parent_page_types": [
-          "main.AuthorPage",
-          "main.AuthorsPage",
           "main.GovUnitPage",
+          "main.MemberPage",
+          "main.MembersIndexPage",
           "main.SectionContentPage",
           "main.SectionLandingPage"
         ],
@@ -1948,8 +2019,7 @@
           "body"
         ],
         "subpage_types": [
-          "main.GovUnitIndexPage",
-          "main.PolicyIndexPage",
+          "main.ArticlePage",
           "main.SectionContentPage",
           "main.SectionIndexPage",
           "main.TopicPage"
@@ -1957,7 +2027,7 @@
       }
     },
     "main.SectionIndexPage": {
-      "2c02cde2ddd1": {
+      "1d99707c44bc": {
         "is_creatable": true,
         "max_count": null,
         "max_count_per_parent": null,
@@ -1965,9 +2035,9 @@
           "filter_topics->main.TopicPage"
         ],
         "parent_page_types": [
-          "main.AuthorPage",
-          "main.AuthorsPage",
           "main.GovUnitPage",
+          "main.MemberPage",
+          "main.MembersIndexPage",
           "main.SectionContentPage",
           "main.SectionLandingPage"
         ],
@@ -1976,7 +2046,7 @@
       }
     },
     "main.SectionLandingPage": {
-      "3f7ce7314478": {
+      "c83f7d6d995b": {
         "is_creatable": true,
         "max_count": null,
         "max_count_per_parent": null,
@@ -1984,19 +2054,18 @@
           "topics->main.TopicPage"
         ],
         "parent_page_types": [
-          "main.AuthorPage",
-          "main.AuthorsPage",
           "main.HomePage",
+          "main.MemberPage",
+          "main.MembersIndexPage",
           "main.SectionLandingPage"
         ],
         "streamfields": [
           "body"
         ],
         "subpage_types": [
+          "main.ArticlePage",
           "main.FendAppPage",
           "main.FictionaryIndexPage",
-          "main.GovUnitIndexPage",
-          "main.PolicyIndexPage",
           "main.ProjectPage",
           "main.SectionContentPage",
           "main.SectionIndexPage",
@@ -2059,7 +2128,7 @@
       }
     },
     "main.TopicPage": {
-      "08a6d4f67542": {
+      "535cc0a870c3": {
         "is_creatable": true,
         "max_count": null,
         "max_count_per_parent": null,
@@ -2068,7 +2137,7 @@
           "main.TopicRelationship.to_topic:from_topic->main.TopicPage"
         ],
         "parent_page_types": [
-          "main.AuthorPage",
+          "main.MemberPage",
           "main.SectionContentPage",
           "main.SectionLandingPage"
         ],

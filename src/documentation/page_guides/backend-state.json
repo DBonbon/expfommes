@@ -7,7 +7,7 @@
       "class_name": "ArticlePage",
       "verbose_name": "Article",
       "page_catalog": {
-        "fingerprint": "0de9ae73f6c0"
+        "fingerprint": "6fe18306a199"
       },
       "edit_handler": {
         "resolved_by": "main.pages.article.ArticlePage.get_edit_handler",
@@ -722,1019 +722,6 @@
       "model_fields_not_in_admin_form": [
         "is_nav_group"
       ],
-      "validation": {
-        "custom_form_clean": null,
-        "custom_form_init": null,
-        "custom_model_clean": "main.pages.base.BasePage.clean",
-        "custom_model_full_clean": null
-      },
-      "automatic_behaviour": {
-        "custom_model_save": null,
-        "signal_receivers": {}
-      }
-    },
-    "main.AuthorPage": {
-      "model": "main.AuthorPage",
-      "class_name": "AuthorPage",
-      "verbose_name": "Author",
-      "page_catalog": {
-        "fingerprint": "cb2e79271d23"
-      },
-      "edit_handler": {
-        "resolved_by": "main.pages.author.AuthorPage.get_edit_handler",
-        "base_form_class": "main.forms.BasePageForm"
-      },
-      "interface": [
-        {
-          "type": "tab",
-          "heading": "Content",
-          "children": [
-            {
-              "type": "field",
-              "panel_class": "wagtail.admin.panels.title_field_panel.TitleFieldPanel",
-              "template": "wagtailadmin/panels/field_panel.html",
-              "field": "title"
-            },
-            {
-              "type": "field",
-              "field": "intro"
-            },
-            {
-              "type": "field",
-              "field": "body"
-            },
-            {
-              "type": "field",
-              "field": "user"
-            },
-            {
-              "type": "inline",
-              "relation": "categories"
-            }
-          ]
-        },
-        {
-          "type": "tab",
-          "heading": "SEO",
-          "children": [
-            {
-              "type": "field",
-              "field": "slug"
-            },
-            {
-              "type": "group",
-              "panel_class": "wagtail_meta_preview.panels.GoogleFieldPreviewPanel",
-              "template": "wagtail_meta_preview/preview_panel.html",
-              "heading": "Google",
-              "children": [
-                {
-                  "type": "field",
-                  "field": "seo_title"
-                },
-                {
-                  "type": "field",
-                  "field": "search_description"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "panel_class": "wagtail_meta_preview.panels.FacebookFieldPreviewPanel",
-              "template": "wagtail_meta_preview/preview_panel.html",
-              "heading": "Facebook",
-              "children": [
-                {
-                  "type": "field",
-                  "field": "og_title"
-                },
-                {
-                  "type": "field",
-                  "field": "og_description"
-                },
-                {
-                  "type": "field",
-                  "field": "og_image"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "panel_class": "wagtail_meta_preview.panels.TwitterFieldPreviewPanel",
-              "template": "wagtail_meta_preview/preview_panel.html",
-              "heading": "Twitter",
-              "children": [
-                {
-                  "type": "field",
-                  "field": "twitter_title"
-                },
-                {
-                  "type": "field",
-                  "field": "twitter_description"
-                },
-                {
-                  "type": "field",
-                  "field": "twitter_image"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "heading": "Robot settings",
-              "children": [
-                {
-                  "type": "field",
-                  "field": "robot_noindex"
-                },
-                {
-                  "type": "field",
-                  "field": "robot_nofollow"
-                },
-                {
-                  "type": "field",
-                  "field": "canonical_link"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "tab",
-          "heading": "Settings",
-          "children": [
-            {
-              "type": "group",
-              "panel_class": "wagtail.admin.panels.publishing_panel.PublishingPanel",
-              "template": "wagtailadmin/panels/publishing/schedule_publishing_panel.html",
-              "children": [
-                {
-                  "type": "field",
-                  "field": "go_live_at"
-                },
-                {
-                  "type": "field",
-                  "field": "expire_at"
-                }
-              ]
-            },
-            {
-              "type": "custom",
-              "panel_class": "wagtail.admin.panels.comment_panel.CommentPanel",
-              "template": "wagtailadmin/panels/comments/comment_panel.html"
-            },
-            {
-              "type": "field",
-              "field": "show_in_menus"
-            },
-            {
-              "type": "field",
-              "field": "is_nav_group"
-            }
-          ]
-        }
-      ],
-      "fields": [
-        {
-          "name": "title",
-          "location": [
-            "Content"
-          ],
-          "label": "Title",
-          "required": true,
-          "help_text": "The page title as you'd like it to be seen by the public",
-          "form_field": "CharField",
-          "widget": "TextInput",
-          "read_only": false,
-          "model_field": "CharField"
-        },
-        {
-          "name": "intro",
-          "location": [
-            "Content"
-          ],
-          "label": "Intro",
-          "required": false,
-          "help_text": null,
-          "form_field": "CharField",
-          "widget": "DraftailRichTextArea",
-          "read_only": false,
-          "model_field": "RichTextField"
-        },
-        {
-          "name": "body",
-          "location": [
-            "Content"
-          ],
-          "label": "Body",
-          "required": false,
-          "help_text": null,
-          "form_field": "BlockField",
-          "widget": "BlockWidget",
-          "read_only": false,
-          "model_field": "StreamField",
-          "default": "callable:list",
-          "streamfield": {
-            "stream_block": "main.blocks.page_blocks.HomePageStoryBlock",
-            "collapsed": true,
-            "min_num": null,
-            "max_num": null,
-            "block_counts": {
-              "hero": {
-                "max_num": 1
-              },
-              "teaser": {
-                "max_num": 6
-              }
-            },
-            "blocks": [
-              {
-                "name": "hero",
-                "block_class": "main.blocks.blocks.HeroBlock",
-                "label": "Hero",
-                "group": "Text"
-              },
-              {
-                "name": "headline",
-                "block_class": "main.blocks.blocks.HeadlineBlock",
-                "label": "Headline",
-                "group": "Text"
-              },
-              {
-                "name": "highlight",
-                "block_class": "main.blocks.blocks.HighlightBlock",
-                "label": "Highlight",
-                "group": "Text"
-              },
-              {
-                "name": "teaser",
-                "block_class": "main.blocks.blocks.TeaserBlock",
-                "label": "Teaser",
-                "group": "Components"
-              },
-              {
-                "name": "icon_bullets",
-                "block_class": "main.blocks.blocks.IconBulletsBlock",
-                "label": "Icon bullets",
-                "group": "Components"
-              },
-              {
-                "name": "tools_showcase",
-                "block_class": "main.blocks.blocks.ToolsShowcaseBlock",
-                "label": "Tools Showcase",
-                "group": "Components"
-              },
-              {
-                "name": "FAQ",
-                "block_class": "main.blocks.blocks.FAQItemsBlock",
-                "label": "FAQ Items",
-                "group": "Components"
-              },
-              {
-                "name": "standalone_cta",
-                "block_class": "main.blocks.blocks.StandaloneCTABlock",
-                "label": "Standalone CTA",
-                "group": "Call to action"
-              },
-              {
-                "name": "logos",
-                "block_class": "main.blocks.blocks.LogoGridBlock",
-                "label": "Logos",
-                "group": "Media"
-              },
-              {
-                "name": "video",
-                "block_class": "main.blocks.blocks.VideoBlock",
-                "label": "Video",
-                "group": "Media"
-              },
-              {
-                "name": "embed",
-                "block_class": "wagtail.embeds.blocks.EmbedBlock",
-                "label": "Embed",
-                "group": "Media"
-              }
-            ]
-          }
-        },
-        {
-          "name": "user",
-          "location": [
-            "Content"
-          ],
-          "label": "User",
-          "required": false,
-          "help_text": "Link this author page to a user account",
-          "form_field": "ModelChoiceField",
-          "widget": "Select",
-          "read_only": false,
-          "model_field": "ForeignKey",
-          "relation": {
-            "kind": "user",
-            "cardinality": "single",
-            "page_catalog_relation": "user->customuser.User"
-          }
-        },
-        {
-          "name": "slug",
-          "location": [
-            "SEO"
-          ],
-          "label": "Slug",
-          "required": true,
-          "help_text": "The name of the page as it will appear in URLs e.g http://domain.com/blog/[my-slug]/",
-          "form_field": "SlugField",
-          "widget": "SlugInput",
-          "read_only": false,
-          "model_field": "SlugField"
-        },
-        {
-          "name": "seo_title",
-          "location": [
-            "SEO",
-            "Google"
-          ],
-          "label": "Title tag",
-          "required": false,
-          "help_text": "A short, compelling headline for this page, under 70 characters. Don't repeat the site name — it's added automatically.",
-          "form_field": "CharField",
-          "widget": "TextInput",
-          "read_only": false,
-          "model_field": "CharField"
-        },
-        {
-          "name": "search_description",
-          "location": [
-            "SEO",
-            "Google"
-          ],
-          "label": "Meta description",
-          "required": false,
-          "help_text": "1–2 sentences (under ~160 characters) describing what this page is about and why someone should read it.",
-          "form_field": "CharField",
-          "widget": "AdminAutoHeightTextInput",
-          "read_only": false,
-          "model_field": "TextField"
-        },
-        {
-          "name": "og_title",
-          "location": [
-            "SEO",
-            "Facebook"
-          ],
-          "label": "Facebook title",
-          "required": false,
-          "help_text": "Falls back to seo title if empty",
-          "form_field": "CharField",
-          "widget": "TextInput",
-          "read_only": false,
-          "model_field": "CharField"
-        },
-        {
-          "name": "og_description",
-          "location": [
-            "SEO",
-            "Facebook"
-          ],
-          "label": "Facebook description",
-          "required": false,
-          "help_text": "Falls back to seo description if empty",
-          "form_field": "CharField",
-          "widget": "TextInput",
-          "read_only": false,
-          "model_field": "CharField"
-        },
-        {
-          "name": "og_image",
-          "location": [
-            "SEO",
-            "Facebook"
-          ],
-          "label": "Og image",
-          "required": false,
-          "help_text": "If you want to override the image used on Facebook for this item, upload an image here. The recommended image size for Facebook is 1200 × 630px",
-          "form_field": "ModelChoiceField",
-          "widget": "AdminImageChooser",
-          "read_only": false,
-          "model_field": "ForeignKey",
-          "relation": {
-            "kind": "image",
-            "cardinality": "single",
-            "page_catalog_relation": "og_image->customimage.CustomImage"
-          }
-        },
-        {
-          "name": "twitter_title",
-          "location": [
-            "SEO",
-            "Twitter"
-          ],
-          "label": "Twitter title",
-          "required": false,
-          "help_text": "Falls back to facebook title if empty",
-          "form_field": "CharField",
-          "widget": "TextInput",
-          "read_only": false,
-          "model_field": "CharField"
-        },
-        {
-          "name": "twitter_description",
-          "location": [
-            "SEO",
-            "Twitter"
-          ],
-          "label": "Twitter description",
-          "required": false,
-          "help_text": "Falls back to facebook description if empty",
-          "form_field": "CharField",
-          "widget": "TextInput",
-          "read_only": false,
-          "model_field": "CharField"
-        },
-        {
-          "name": "twitter_image",
-          "location": [
-            "SEO",
-            "Twitter"
-          ],
-          "label": "Twitter image",
-          "required": false,
-          "help_text": "Falls back to facebook image if empty",
-          "form_field": "ModelChoiceField",
-          "widget": "AdminImageChooser",
-          "read_only": false,
-          "model_field": "ForeignKey",
-          "relation": {
-            "kind": "image",
-            "cardinality": "single",
-            "page_catalog_relation": "twitter_image->customimage.CustomImage"
-          }
-        },
-        {
-          "name": "robot_noindex",
-          "location": [
-            "SEO",
-            "Robot settings"
-          ],
-          "label": "No index",
-          "required": false,
-          "help_text": "Check to add noindex to robots",
-          "form_field": "BooleanField",
-          "widget": "CheckboxInput",
-          "read_only": false,
-          "model_field": "BooleanField",
-          "default": false
-        },
-        {
-          "name": "robot_nofollow",
-          "location": [
-            "SEO",
-            "Robot settings"
-          ],
-          "label": "No follow",
-          "required": false,
-          "help_text": "Check to add nofollow to robots",
-          "form_field": "BooleanField",
-          "widget": "CheckboxInput",
-          "read_only": false,
-          "model_field": "BooleanField",
-          "default": false
-        },
-        {
-          "name": "canonical_link",
-          "location": [
-            "SEO",
-            "Robot settings"
-          ],
-          "label": "Canonical link",
-          "required": false,
-          "help_text": null,
-          "form_field": "URLField",
-          "widget": "URLInput",
-          "read_only": false,
-          "model_field": "URLField"
-        },
-        {
-          "name": "go_live_at",
-          "location": [
-            "Settings"
-          ],
-          "label": "Go live date/time",
-          "required": false,
-          "help_text": null,
-          "form_field": "DateTimeField",
-          "widget": "AdminDateTimeInput",
-          "read_only": false,
-          "model_field": "DateTimeField"
-        },
-        {
-          "name": "expire_at",
-          "location": [
-            "Settings"
-          ],
-          "label": "Expiry date/time",
-          "required": false,
-          "help_text": null,
-          "form_field": "DateTimeField",
-          "widget": "AdminDateTimeInput",
-          "read_only": false,
-          "model_field": "DateTimeField"
-        },
-        {
-          "name": "show_in_menus",
-          "location": [
-            "Settings"
-          ],
-          "label": "Show in menus",
-          "required": false,
-          "help_text": "Whether a link to this page will appear in automatically generated menus",
-          "form_field": "BooleanField",
-          "widget": "CheckboxInput",
-          "read_only": false,
-          "model_field": "BooleanField",
-          "default": false
-        },
-        {
-          "name": "is_nav_group",
-          "location": [
-            "Settings"
-          ],
-          "label": "Is nav group",
-          "required": false,
-          "help_text": "⚠️ If enabled, this page acts as a navigation grouping node only. You should not add content to it. The page redirects to its first live child.",
-          "form_field": "BooleanField",
-          "widget": "CheckboxInput",
-          "read_only": false,
-          "model_field": "BooleanField",
-          "default": false
-        }
-      ],
-      "inlines": [
-        {
-          "relation": "categories",
-          "location": [
-            "Content"
-          ],
-          "child_model": "main.AuthorPageCategory",
-          "label": "Select categories this author focuses on",
-          "min_num": null,
-          "max_num": null,
-          "can_order": true,
-          "can_delete": true,
-          "interface": [
-            {
-              "type": "field",
-              "field": "category"
-            }
-          ],
-          "fields": [
-            {
-              "name": "category",
-              "location": [],
-              "label": "Category",
-              "required": true,
-              "help_text": null,
-              "form_field": "ModelChoiceField",
-              "widget": "AdminSnippetChooser",
-              "read_only": false,
-              "model_field": "ForeignKey",
-              "relation": {
-                "kind": "snippet",
-                "cardinality": "single",
-                "target": "main.Category"
-              }
-            }
-          ],
-          "inlines": [],
-          "form_fields_outside_panels": []
-        }
-      ],
-      "form_fields_outside_panels": [
-        "comment_notifications"
-      ],
-      "model_fields_not_in_admin_form": [],
-      "validation": {
-        "custom_form_clean": null,
-        "custom_form_init": null,
-        "custom_model_clean": "main.pages.base.BasePage.clean",
-        "custom_model_full_clean": null
-      },
-      "automatic_behaviour": {
-        "custom_model_save": "main.pages.author.AuthorPage.save",
-        "signal_receivers": {}
-      }
-    },
-    "main.AuthorsPage": {
-      "model": "main.AuthorsPage",
-      "class_name": "AuthorsPage",
-      "verbose_name": "Authors",
-      "page_catalog": {
-        "fingerprint": "f36e045daa73"
-      },
-      "edit_handler": {
-        "resolved_by": "main.pages.authors.AuthorsPage.get_edit_handler",
-        "base_form_class": "main.forms.BasePageForm"
-      },
-      "interface": [
-        {
-          "type": "tab",
-          "heading": "Content",
-          "children": [
-            {
-              "type": "field",
-              "panel_class": "wagtail.admin.panels.title_field_panel.TitleFieldPanel",
-              "template": "wagtailadmin/panels/field_panel.html",
-              "field": "title"
-            },
-            {
-              "type": "field",
-              "field": "intro"
-            }
-          ]
-        },
-        {
-          "type": "tab",
-          "heading": "SEO",
-          "children": [
-            {
-              "type": "field",
-              "field": "slug"
-            },
-            {
-              "type": "group",
-              "panel_class": "wagtail_meta_preview.panels.GoogleFieldPreviewPanel",
-              "template": "wagtail_meta_preview/preview_panel.html",
-              "heading": "Google",
-              "children": [
-                {
-                  "type": "field",
-                  "field": "seo_title"
-                },
-                {
-                  "type": "field",
-                  "field": "search_description"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "panel_class": "wagtail_meta_preview.panels.FacebookFieldPreviewPanel",
-              "template": "wagtail_meta_preview/preview_panel.html",
-              "heading": "Facebook",
-              "children": [
-                {
-                  "type": "field",
-                  "field": "og_title"
-                },
-                {
-                  "type": "field",
-                  "field": "og_description"
-                },
-                {
-                  "type": "field",
-                  "field": "og_image"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "panel_class": "wagtail_meta_preview.panels.TwitterFieldPreviewPanel",
-              "template": "wagtail_meta_preview/preview_panel.html",
-              "heading": "Twitter",
-              "children": [
-                {
-                  "type": "field",
-                  "field": "twitter_title"
-                },
-                {
-                  "type": "field",
-                  "field": "twitter_description"
-                },
-                {
-                  "type": "field",
-                  "field": "twitter_image"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "heading": "Robot settings",
-              "children": [
-                {
-                  "type": "field",
-                  "field": "robot_noindex"
-                },
-                {
-                  "type": "field",
-                  "field": "robot_nofollow"
-                },
-                {
-                  "type": "field",
-                  "field": "canonical_link"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "tab",
-          "heading": "Settings",
-          "children": [
-            {
-              "type": "group",
-              "panel_class": "wagtail.admin.panels.publishing_panel.PublishingPanel",
-              "template": "wagtailadmin/panels/publishing/schedule_publishing_panel.html",
-              "children": [
-                {
-                  "type": "field",
-                  "field": "go_live_at"
-                },
-                {
-                  "type": "field",
-                  "field": "expire_at"
-                }
-              ]
-            },
-            {
-              "type": "custom",
-              "panel_class": "wagtail.admin.panels.comment_panel.CommentPanel",
-              "template": "wagtailadmin/panels/comments/comment_panel.html"
-            },
-            {
-              "type": "field",
-              "field": "show_in_menus"
-            },
-            {
-              "type": "field",
-              "field": "is_nav_group"
-            }
-          ]
-        }
-      ],
-      "fields": [
-        {
-          "name": "title",
-          "location": [
-            "Content"
-          ],
-          "label": "Title",
-          "required": true,
-          "help_text": "The page title as you'd like it to be seen by the public",
-          "form_field": "CharField",
-          "widget": "TextInput",
-          "read_only": false,
-          "model_field": "CharField"
-        },
-        {
-          "name": "intro",
-          "location": [
-            "Content"
-          ],
-          "label": "Intro",
-          "required": false,
-          "help_text": null,
-          "form_field": "CharField",
-          "widget": "DraftailRichTextArea",
-          "read_only": false,
-          "model_field": "RichTextField"
-        },
-        {
-          "name": "slug",
-          "location": [
-            "SEO"
-          ],
-          "label": "Slug",
-          "required": true,
-          "help_text": "The name of the page as it will appear in URLs e.g http://domain.com/blog/[my-slug]/",
-          "form_field": "SlugField",
-          "widget": "SlugInput",
-          "read_only": false,
-          "model_field": "SlugField"
-        },
-        {
-          "name": "seo_title",
-          "location": [
-            "SEO",
-            "Google"
-          ],
-          "label": "Title tag",
-          "required": false,
-          "help_text": "A short, compelling headline for this page, under 70 characters. Don't repeat the site name — it's added automatically.",
-          "form_field": "CharField",
-          "widget": "TextInput",
-          "read_only": false,
-          "model_field": "CharField"
-        },
-        {
-          "name": "search_description",
-          "location": [
-            "SEO",
-            "Google"
-          ],
-          "label": "Meta description",
-          "required": false,
-          "help_text": "1–2 sentences (under ~160 characters) describing what this page is about and why someone should read it.",
-          "form_field": "CharField",
-          "widget": "AdminAutoHeightTextInput",
-          "read_only": false,
-          "model_field": "TextField"
-        },
-        {
-          "name": "og_title",
-          "location": [
-            "SEO",
-            "Facebook"
-          ],
-          "label": "Facebook title",
-          "required": false,
-          "help_text": "Falls back to seo title if empty",
-          "form_field": "CharField",
-          "widget": "TextInput",
-          "read_only": false,
-          "model_field": "CharField"
-        },
-        {
-          "name": "og_description",
-          "location": [
-            "SEO",
-            "Facebook"
-          ],
-          "label": "Facebook description",
-          "required": false,
-          "help_text": "Falls back to seo description if empty",
-          "form_field": "CharField",
-          "widget": "TextInput",
-          "read_only": false,
-          "model_field": "CharField"
-        },
-        {
-          "name": "og_image",
-          "location": [
-            "SEO",
-            "Facebook"
-          ],
-          "label": "Og image",
-          "required": false,
-          "help_text": "If you want to override the image used on Facebook for this item, upload an image here. The recommended image size for Facebook is 1200 × 630px",
-          "form_field": "ModelChoiceField",
-          "widget": "AdminImageChooser",
-          "read_only": false,
-          "model_field": "ForeignKey",
-          "relation": {
-            "kind": "image",
-            "cardinality": "single",
-            "page_catalog_relation": "og_image->customimage.CustomImage"
-          }
-        },
-        {
-          "name": "twitter_title",
-          "location": [
-            "SEO",
-            "Twitter"
-          ],
-          "label": "Twitter title",
-          "required": false,
-          "help_text": "Falls back to facebook title if empty",
-          "form_field": "CharField",
-          "widget": "TextInput",
-          "read_only": false,
-          "model_field": "CharField"
-        },
-        {
-          "name": "twitter_description",
-          "location": [
-            "SEO",
-            "Twitter"
-          ],
-          "label": "Twitter description",
-          "required": false,
-          "help_text": "Falls back to facebook description if empty",
-          "form_field": "CharField",
-          "widget": "TextInput",
-          "read_only": false,
-          "model_field": "CharField"
-        },
-        {
-          "name": "twitter_image",
-          "location": [
-            "SEO",
-            "Twitter"
-          ],
-          "label": "Twitter image",
-          "required": false,
-          "help_text": "Falls back to facebook image if empty",
-          "form_field": "ModelChoiceField",
-          "widget": "AdminImageChooser",
-          "read_only": false,
-          "model_field": "ForeignKey",
-          "relation": {
-            "kind": "image",
-            "cardinality": "single",
-            "page_catalog_relation": "twitter_image->customimage.CustomImage"
-          }
-        },
-        {
-          "name": "robot_noindex",
-          "location": [
-            "SEO",
-            "Robot settings"
-          ],
-          "label": "No index",
-          "required": false,
-          "help_text": "Check to add noindex to robots",
-          "form_field": "BooleanField",
-          "widget": "CheckboxInput",
-          "read_only": false,
-          "model_field": "BooleanField",
-          "default": false
-        },
-        {
-          "name": "robot_nofollow",
-          "location": [
-            "SEO",
-            "Robot settings"
-          ],
-          "label": "No follow",
-          "required": false,
-          "help_text": "Check to add nofollow to robots",
-          "form_field": "BooleanField",
-          "widget": "CheckboxInput",
-          "read_only": false,
-          "model_field": "BooleanField",
-          "default": false
-        },
-        {
-          "name": "canonical_link",
-          "location": [
-            "SEO",
-            "Robot settings"
-          ],
-          "label": "Canonical link",
-          "required": false,
-          "help_text": null,
-          "form_field": "URLField",
-          "widget": "URLInput",
-          "read_only": false,
-          "model_field": "URLField"
-        },
-        {
-          "name": "go_live_at",
-          "location": [
-            "Settings"
-          ],
-          "label": "Go live date/time",
-          "required": false,
-          "help_text": null,
-          "form_field": "DateTimeField",
-          "widget": "AdminDateTimeInput",
-          "read_only": false,
-          "model_field": "DateTimeField"
-        },
-        {
-          "name": "expire_at",
-          "location": [
-            "Settings"
-          ],
-          "label": "Expiry date/time",
-          "required": false,
-          "help_text": null,
-          "form_field": "DateTimeField",
-          "widget": "AdminDateTimeInput",
-          "read_only": false,
-          "model_field": "DateTimeField"
-        },
-        {
-          "name": "show_in_menus",
-          "location": [
-            "Settings"
-          ],
-          "label": "Show in menus",
-          "required": false,
-          "help_text": "Whether a link to this page will appear in automatically generated menus",
-          "form_field": "BooleanField",
-          "widget": "CheckboxInput",
-          "read_only": false,
-          "model_field": "BooleanField",
-          "default": false
-        },
-        {
-          "name": "is_nav_group",
-          "location": [
-            "Settings"
-          ],
-          "label": "Is nav group",
-          "required": false,
-          "help_text": "⚠️ If enabled, this page acts as a navigation grouping node only. You should not add content to it. The page redirects to its first live child.",
-          "form_field": "BooleanField",
-          "widget": "CheckboxInput",
-          "read_only": false,
-          "model_field": "BooleanField",
-          "default": false
-        }
-      ],
-      "inlines": [],
-      "form_fields_outside_panels": [
-        "comment_notifications"
-      ],
-      "model_fields_not_in_admin_form": [],
       "validation": {
         "custom_form_clean": null,
         "custom_form_init": null,
@@ -3943,7 +2930,7 @@
       "class_name": "FictionaryPage",
       "verbose_name": "Fictionary",
       "page_catalog": {
-        "fingerprint": "af71f4c2dfd1"
+        "fingerprint": "ac7a7a4531b9"
       },
       "edit_handler": {
         "resolved_by": "main.pages.fictionary.FictionaryPage.get_edit_handler",
@@ -4417,12 +3404,553 @@
         "signal_receivers": {}
       }
     },
+    "main.GovLandingPage": {
+      "model": "main.GovLandingPage",
+      "class_name": "GovLandingPage",
+      "verbose_name": "Governance Landing",
+      "page_catalog": {
+        "fingerprint": "07f36d41a4c0"
+      },
+      "edit_handler": {
+        "resolved_by": "main.pages.gov.gov_landing.GovLandingPage.get_edit_handler",
+        "base_form_class": "main.forms.BasePageForm"
+      },
+      "interface": [
+        {
+          "type": "tab",
+          "heading": "Content",
+          "children": [
+            {
+              "type": "field",
+              "panel_class": "wagtail.admin.panels.title_field_panel.TitleFieldPanel",
+              "template": "wagtailadmin/panels/field_panel.html",
+              "field": "title"
+            },
+            {
+              "type": "field",
+              "field": "intro"
+            },
+            {
+              "type": "field",
+              "field": "body"
+            },
+            {
+              "type": "field",
+              "field": "draft"
+            }
+          ]
+        },
+        {
+          "type": "tab",
+          "heading": "SEO",
+          "children": [
+            {
+              "type": "field",
+              "field": "slug"
+            },
+            {
+              "type": "group",
+              "panel_class": "wagtail_meta_preview.panels.GoogleFieldPreviewPanel",
+              "template": "wagtail_meta_preview/preview_panel.html",
+              "heading": "Google",
+              "children": [
+                {
+                  "type": "field",
+                  "field": "seo_title"
+                },
+                {
+                  "type": "field",
+                  "field": "search_description"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "panel_class": "wagtail_meta_preview.panels.FacebookFieldPreviewPanel",
+              "template": "wagtail_meta_preview/preview_panel.html",
+              "heading": "Facebook",
+              "children": [
+                {
+                  "type": "field",
+                  "field": "og_title"
+                },
+                {
+                  "type": "field",
+                  "field": "og_description"
+                },
+                {
+                  "type": "field",
+                  "field": "og_image"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "panel_class": "wagtail_meta_preview.panels.TwitterFieldPreviewPanel",
+              "template": "wagtail_meta_preview/preview_panel.html",
+              "heading": "Twitter",
+              "children": [
+                {
+                  "type": "field",
+                  "field": "twitter_title"
+                },
+                {
+                  "type": "field",
+                  "field": "twitter_description"
+                },
+                {
+                  "type": "field",
+                  "field": "twitter_image"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "heading": "Robot settings",
+              "children": [
+                {
+                  "type": "field",
+                  "field": "robot_noindex"
+                },
+                {
+                  "type": "field",
+                  "field": "robot_nofollow"
+                },
+                {
+                  "type": "field",
+                  "field": "canonical_link"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tab",
+          "heading": "Settings",
+          "children": [
+            {
+              "type": "group",
+              "panel_class": "wagtail.admin.panels.publishing_panel.PublishingPanel",
+              "template": "wagtailadmin/panels/publishing/schedule_publishing_panel.html",
+              "children": [
+                {
+                  "type": "field",
+                  "field": "go_live_at"
+                },
+                {
+                  "type": "field",
+                  "field": "expire_at"
+                }
+              ]
+            },
+            {
+              "type": "custom",
+              "panel_class": "wagtail.admin.panels.comment_panel.CommentPanel",
+              "template": "wagtailadmin/panels/comments/comment_panel.html"
+            },
+            {
+              "type": "field",
+              "field": "show_in_menus"
+            },
+            {
+              "type": "field",
+              "field": "is_nav_group"
+            }
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "name": "title",
+          "location": [
+            "Content"
+          ],
+          "label": "Title",
+          "required": true,
+          "help_text": "The page title as you'd like it to be seen by the public",
+          "form_field": "CharField",
+          "widget": "TextInput",
+          "read_only": false,
+          "model_field": "CharField"
+        },
+        {
+          "name": "intro",
+          "location": [
+            "Content"
+          ],
+          "label": "Intro",
+          "required": false,
+          "help_text": null,
+          "form_field": "CharField",
+          "widget": "DraftailRichTextArea",
+          "read_only": false,
+          "model_field": "RichTextField"
+        },
+        {
+          "name": "body",
+          "location": [
+            "Content"
+          ],
+          "label": "Body",
+          "required": false,
+          "help_text": null,
+          "form_field": "BlockField",
+          "widget": "BlockWidget",
+          "read_only": false,
+          "model_field": "StreamField",
+          "default": "callable:list",
+          "streamfield": {
+            "stream_block": "main.blocks.page_blocks.HomePageStoryBlock",
+            "collapsed": true,
+            "min_num": null,
+            "max_num": null,
+            "block_counts": {
+              "hero": {
+                "max_num": 1
+              },
+              "teaser": {
+                "max_num": 6
+              }
+            },
+            "blocks": [
+              {
+                "name": "hero",
+                "block_class": "main.blocks.blocks.HeroBlock",
+                "label": "Hero",
+                "group": "Text"
+              },
+              {
+                "name": "headline",
+                "block_class": "main.blocks.blocks.HeadlineBlock",
+                "label": "Headline",
+                "group": "Text"
+              },
+              {
+                "name": "highlight",
+                "block_class": "main.blocks.blocks.HighlightBlock",
+                "label": "Highlight",
+                "group": "Text"
+              },
+              {
+                "name": "teaser",
+                "block_class": "main.blocks.blocks.TeaserBlock",
+                "label": "Teaser",
+                "group": "Components"
+              },
+              {
+                "name": "icon_bullets",
+                "block_class": "main.blocks.blocks.IconBulletsBlock",
+                "label": "Icon bullets",
+                "group": "Components"
+              },
+              {
+                "name": "tools_showcase",
+                "block_class": "main.blocks.blocks.ToolsShowcaseBlock",
+                "label": "Tools Showcase",
+                "group": "Components"
+              },
+              {
+                "name": "FAQ",
+                "block_class": "main.blocks.blocks.FAQItemsBlock",
+                "label": "FAQ Items",
+                "group": "Components"
+              },
+              {
+                "name": "standalone_cta",
+                "block_class": "main.blocks.blocks.StandaloneCTABlock",
+                "label": "Standalone CTA",
+                "group": "Call to action"
+              },
+              {
+                "name": "logos",
+                "block_class": "main.blocks.blocks.LogoGridBlock",
+                "label": "Logos",
+                "group": "Media"
+              },
+              {
+                "name": "video",
+                "block_class": "main.blocks.blocks.VideoBlock",
+                "label": "Video",
+                "group": "Media"
+              },
+              {
+                "name": "embed",
+                "block_class": "wagtail.embeds.blocks.EmbedBlock",
+                "label": "Embed",
+                "group": "Media"
+              }
+            ]
+          }
+        },
+        {
+          "name": "draft",
+          "location": [
+            "Content"
+          ],
+          "label": "Draft",
+          "required": false,
+          "help_text": "Add here your draft notes – this field will not be published online. This field is optional and can remain blank.",
+          "form_field": "CharField",
+          "widget": "DraftailRichTextArea",
+          "read_only": false,
+          "model_field": "RichTextField"
+        },
+        {
+          "name": "slug",
+          "location": [
+            "SEO"
+          ],
+          "label": "Slug",
+          "required": true,
+          "help_text": "The name of the page as it will appear in URLs e.g http://domain.com/blog/[my-slug]/",
+          "form_field": "SlugField",
+          "widget": "SlugInput",
+          "read_only": false,
+          "model_field": "SlugField"
+        },
+        {
+          "name": "seo_title",
+          "location": [
+            "SEO",
+            "Google"
+          ],
+          "label": "Title tag",
+          "required": false,
+          "help_text": "A short, compelling headline for this page, under 70 characters. Don't repeat the site name — it's added automatically.",
+          "form_field": "CharField",
+          "widget": "TextInput",
+          "read_only": false,
+          "model_field": "CharField"
+        },
+        {
+          "name": "search_description",
+          "location": [
+            "SEO",
+            "Google"
+          ],
+          "label": "Meta description",
+          "required": false,
+          "help_text": "1–2 sentences (under ~160 characters) describing what this page is about and why someone should read it.",
+          "form_field": "CharField",
+          "widget": "AdminAutoHeightTextInput",
+          "read_only": false,
+          "model_field": "TextField"
+        },
+        {
+          "name": "og_title",
+          "location": [
+            "SEO",
+            "Facebook"
+          ],
+          "label": "Facebook title",
+          "required": false,
+          "help_text": "Falls back to seo title if empty",
+          "form_field": "CharField",
+          "widget": "TextInput",
+          "read_only": false,
+          "model_field": "CharField"
+        },
+        {
+          "name": "og_description",
+          "location": [
+            "SEO",
+            "Facebook"
+          ],
+          "label": "Facebook description",
+          "required": false,
+          "help_text": "Falls back to seo description if empty",
+          "form_field": "CharField",
+          "widget": "TextInput",
+          "read_only": false,
+          "model_field": "CharField"
+        },
+        {
+          "name": "og_image",
+          "location": [
+            "SEO",
+            "Facebook"
+          ],
+          "label": "Og image",
+          "required": false,
+          "help_text": "If you want to override the image used on Facebook for this item, upload an image here. The recommended image size for Facebook is 1200 × 630px",
+          "form_field": "ModelChoiceField",
+          "widget": "AdminImageChooser",
+          "read_only": false,
+          "model_field": "ForeignKey",
+          "relation": {
+            "kind": "image",
+            "cardinality": "single",
+            "page_catalog_relation": "og_image->customimage.CustomImage"
+          }
+        },
+        {
+          "name": "twitter_title",
+          "location": [
+            "SEO",
+            "Twitter"
+          ],
+          "label": "Twitter title",
+          "required": false,
+          "help_text": "Falls back to facebook title if empty",
+          "form_field": "CharField",
+          "widget": "TextInput",
+          "read_only": false,
+          "model_field": "CharField"
+        },
+        {
+          "name": "twitter_description",
+          "location": [
+            "SEO",
+            "Twitter"
+          ],
+          "label": "Twitter description",
+          "required": false,
+          "help_text": "Falls back to facebook description if empty",
+          "form_field": "CharField",
+          "widget": "TextInput",
+          "read_only": false,
+          "model_field": "CharField"
+        },
+        {
+          "name": "twitter_image",
+          "location": [
+            "SEO",
+            "Twitter"
+          ],
+          "label": "Twitter image",
+          "required": false,
+          "help_text": "Falls back to facebook image if empty",
+          "form_field": "ModelChoiceField",
+          "widget": "AdminImageChooser",
+          "read_only": false,
+          "model_field": "ForeignKey",
+          "relation": {
+            "kind": "image",
+            "cardinality": "single",
+            "page_catalog_relation": "twitter_image->customimage.CustomImage"
+          }
+        },
+        {
+          "name": "robot_noindex",
+          "location": [
+            "SEO",
+            "Robot settings"
+          ],
+          "label": "No index",
+          "required": false,
+          "help_text": "Check to add noindex to robots",
+          "form_field": "BooleanField",
+          "widget": "CheckboxInput",
+          "read_only": false,
+          "model_field": "BooleanField",
+          "default": false
+        },
+        {
+          "name": "robot_nofollow",
+          "location": [
+            "SEO",
+            "Robot settings"
+          ],
+          "label": "No follow",
+          "required": false,
+          "help_text": "Check to add nofollow to robots",
+          "form_field": "BooleanField",
+          "widget": "CheckboxInput",
+          "read_only": false,
+          "model_field": "BooleanField",
+          "default": false
+        },
+        {
+          "name": "canonical_link",
+          "location": [
+            "SEO",
+            "Robot settings"
+          ],
+          "label": "Canonical link",
+          "required": false,
+          "help_text": null,
+          "form_field": "URLField",
+          "widget": "URLInput",
+          "read_only": false,
+          "model_field": "URLField"
+        },
+        {
+          "name": "go_live_at",
+          "location": [
+            "Settings"
+          ],
+          "label": "Go live date/time",
+          "required": false,
+          "help_text": null,
+          "form_field": "DateTimeField",
+          "widget": "AdminDateTimeInput",
+          "read_only": false,
+          "model_field": "DateTimeField"
+        },
+        {
+          "name": "expire_at",
+          "location": [
+            "Settings"
+          ],
+          "label": "Expiry date/time",
+          "required": false,
+          "help_text": null,
+          "form_field": "DateTimeField",
+          "widget": "AdminDateTimeInput",
+          "read_only": false,
+          "model_field": "DateTimeField"
+        },
+        {
+          "name": "show_in_menus",
+          "location": [
+            "Settings"
+          ],
+          "label": "Show in menus",
+          "required": false,
+          "help_text": "Whether a link to this page will appear in automatically generated menus",
+          "form_field": "BooleanField",
+          "widget": "CheckboxInput",
+          "read_only": false,
+          "model_field": "BooleanField",
+          "default": false
+        },
+        {
+          "name": "is_nav_group",
+          "location": [
+            "Settings"
+          ],
+          "label": "Is nav group",
+          "required": false,
+          "help_text": "⚠️ If enabled, this page acts as a navigation grouping node only. You should not add content to it. The page redirects to its first live child.",
+          "form_field": "BooleanField",
+          "widget": "CheckboxInput",
+          "read_only": false,
+          "model_field": "BooleanField",
+          "default": false
+        }
+      ],
+      "inlines": [],
+      "form_fields_outside_panels": [
+        "comment_notifications"
+      ],
+      "model_fields_not_in_admin_form": [],
+      "validation": {
+        "custom_form_clean": null,
+        "custom_form_init": null,
+        "custom_model_clean": "main.pages.base.BasePage.clean",
+        "custom_model_full_clean": null
+      },
+      "automatic_behaviour": {
+        "custom_model_save": null,
+        "signal_receivers": {}
+      }
+    },
     "main.GovUnitIndexPage": {
       "model": "main.GovUnitIndexPage",
       "class_name": "GovUnitIndexPage",
       "verbose_name": "Governmental Unit Index",
       "page_catalog": {
-        "fingerprint": "5bc44b8398b3"
+        "fingerprint": "83a87e337e45"
       },
       "edit_handler": {
         "resolved_by": "main.pages.gov.gov_unit_index.GovUnitIndexPage.get_edit_handler",
@@ -6689,12 +6217,1130 @@
         }
       }
     },
+    "main.MemberPage": {
+      "model": "main.MemberPage",
+      "class_name": "MemberPage",
+      "verbose_name": "Member",
+      "page_catalog": {
+        "fingerprint": "03bd5c441adb"
+      },
+      "edit_handler": {
+        "resolved_by": "main.pages.member.MemberPage.get_edit_handler",
+        "base_form_class": "main.forms.BasePageForm"
+      },
+      "interface": [
+        {
+          "type": "tab",
+          "heading": "Content",
+          "children": [
+            {
+              "type": "field",
+              "panel_class": "wagtail.admin.panels.title_field_panel.TitleFieldPanel",
+              "template": "wagtailadmin/panels/field_panel.html",
+              "field": "title"
+            },
+            {
+              "type": "field",
+              "field": "intro"
+            },
+            {
+              "type": "field",
+              "field": "body"
+            },
+            {
+              "type": "field",
+              "field": "topics"
+            },
+            {
+              "type": "field",
+              "field": "user"
+            },
+            {
+              "type": "inline",
+              "relation": "categories"
+            },
+            {
+              "type": "field",
+              "field": "draft"
+            },
+            {
+              "type": "field",
+              "permission": "superuser",
+              "field": "governance_enabled"
+            }
+          ]
+        },
+        {
+          "type": "tab",
+          "heading": "SEO",
+          "children": [
+            {
+              "type": "field",
+              "field": "slug"
+            },
+            {
+              "type": "group",
+              "panel_class": "wagtail_meta_preview.panels.GoogleFieldPreviewPanel",
+              "template": "wagtail_meta_preview/preview_panel.html",
+              "heading": "Google",
+              "children": [
+                {
+                  "type": "field",
+                  "field": "seo_title"
+                },
+                {
+                  "type": "field",
+                  "field": "search_description"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "panel_class": "wagtail_meta_preview.panels.FacebookFieldPreviewPanel",
+              "template": "wagtail_meta_preview/preview_panel.html",
+              "heading": "Facebook",
+              "children": [
+                {
+                  "type": "field",
+                  "field": "og_title"
+                },
+                {
+                  "type": "field",
+                  "field": "og_description"
+                },
+                {
+                  "type": "field",
+                  "field": "og_image"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "panel_class": "wagtail_meta_preview.panels.TwitterFieldPreviewPanel",
+              "template": "wagtail_meta_preview/preview_panel.html",
+              "heading": "Twitter",
+              "children": [
+                {
+                  "type": "field",
+                  "field": "twitter_title"
+                },
+                {
+                  "type": "field",
+                  "field": "twitter_description"
+                },
+                {
+                  "type": "field",
+                  "field": "twitter_image"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "heading": "Robot settings",
+              "children": [
+                {
+                  "type": "field",
+                  "field": "robot_noindex"
+                },
+                {
+                  "type": "field",
+                  "field": "robot_nofollow"
+                },
+                {
+                  "type": "field",
+                  "field": "canonical_link"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tab",
+          "heading": "Settings",
+          "children": [
+            {
+              "type": "group",
+              "panel_class": "wagtail.admin.panels.publishing_panel.PublishingPanel",
+              "template": "wagtailadmin/panels/publishing/schedule_publishing_panel.html",
+              "children": [
+                {
+                  "type": "field",
+                  "field": "go_live_at"
+                },
+                {
+                  "type": "field",
+                  "field": "expire_at"
+                }
+              ]
+            },
+            {
+              "type": "custom",
+              "panel_class": "wagtail.admin.panels.comment_panel.CommentPanel",
+              "template": "wagtailadmin/panels/comments/comment_panel.html"
+            },
+            {
+              "type": "field",
+              "field": "show_in_menus"
+            },
+            {
+              "type": "field",
+              "field": "is_nav_group"
+            },
+            {
+              "type": "group",
+              "heading": "Sidebar brand",
+              "children": [
+                {
+                  "type": "field",
+                  "field": "brand_name"
+                },
+                {
+                  "type": "field",
+                  "field": "logo"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "name": "title",
+          "location": [
+            "Content"
+          ],
+          "label": "Title",
+          "required": true,
+          "help_text": "The page title as you'd like it to be seen by the public",
+          "form_field": "CharField",
+          "widget": "TextInput",
+          "read_only": false,
+          "model_field": "CharField"
+        },
+        {
+          "name": "intro",
+          "location": [
+            "Content"
+          ],
+          "label": "Intro",
+          "required": false,
+          "help_text": null,
+          "form_field": "CharField",
+          "widget": "DraftailRichTextArea",
+          "read_only": false,
+          "model_field": "RichTextField"
+        },
+        {
+          "name": "body",
+          "location": [
+            "Content"
+          ],
+          "label": "Body",
+          "required": false,
+          "help_text": null,
+          "form_field": "BlockField",
+          "widget": "BlockWidget",
+          "read_only": false,
+          "model_field": "StreamField",
+          "default": "callable:list",
+          "streamfield": {
+            "stream_block": "main.blocks.page_blocks.HomePageStoryBlock",
+            "collapsed": true,
+            "min_num": null,
+            "max_num": null,
+            "block_counts": {
+              "hero": {
+                "max_num": 1
+              },
+              "teaser": {
+                "max_num": 6
+              }
+            },
+            "blocks": [
+              {
+                "name": "hero",
+                "block_class": "main.blocks.blocks.HeroBlock",
+                "label": "Hero",
+                "group": "Text"
+              },
+              {
+                "name": "headline",
+                "block_class": "main.blocks.blocks.HeadlineBlock",
+                "label": "Headline",
+                "group": "Text"
+              },
+              {
+                "name": "highlight",
+                "block_class": "main.blocks.blocks.HighlightBlock",
+                "label": "Highlight",
+                "group": "Text"
+              },
+              {
+                "name": "teaser",
+                "block_class": "main.blocks.blocks.TeaserBlock",
+                "label": "Teaser",
+                "group": "Components"
+              },
+              {
+                "name": "icon_bullets",
+                "block_class": "main.blocks.blocks.IconBulletsBlock",
+                "label": "Icon bullets",
+                "group": "Components"
+              },
+              {
+                "name": "tools_showcase",
+                "block_class": "main.blocks.blocks.ToolsShowcaseBlock",
+                "label": "Tools Showcase",
+                "group": "Components"
+              },
+              {
+                "name": "FAQ",
+                "block_class": "main.blocks.blocks.FAQItemsBlock",
+                "label": "FAQ Items",
+                "group": "Components"
+              },
+              {
+                "name": "standalone_cta",
+                "block_class": "main.blocks.blocks.StandaloneCTABlock",
+                "label": "Standalone CTA",
+                "group": "Call to action"
+              },
+              {
+                "name": "logos",
+                "block_class": "main.blocks.blocks.LogoGridBlock",
+                "label": "Logos",
+                "group": "Media"
+              },
+              {
+                "name": "video",
+                "block_class": "main.blocks.blocks.VideoBlock",
+                "label": "Video",
+                "group": "Media"
+              },
+              {
+                "name": "embed",
+                "block_class": "wagtail.embeds.blocks.EmbedBlock",
+                "label": "Embed",
+                "group": "Media"
+              }
+            ]
+          }
+        },
+        {
+          "name": "topics",
+          "location": [
+            "Content"
+          ],
+          "label": "Topics",
+          "required": false,
+          "help_text": null,
+          "form_field": "ModelMultipleChoiceField",
+          "widget": "CheckboxSelectMultiple",
+          "read_only": false,
+          "model_field": "ParentalManyToManyField",
+          "relation": {
+            "kind": "page",
+            "cardinality": "many",
+            "page_catalog_relation": "topics->main.TopicPage"
+          }
+        },
+        {
+          "name": "user",
+          "location": [
+            "Content"
+          ],
+          "label": "User",
+          "required": false,
+          "help_text": "Link this member page to a user account",
+          "form_field": "ModelChoiceField",
+          "widget": "Select",
+          "read_only": false,
+          "model_field": "ForeignKey",
+          "relation": {
+            "kind": "user",
+            "cardinality": "single",
+            "page_catalog_relation": "user->customuser.User"
+          }
+        },
+        {
+          "name": "draft",
+          "location": [
+            "Content"
+          ],
+          "label": "Draft",
+          "required": false,
+          "help_text": "Add here your draft notes – this field will not be published online. This field is optional and can remain blank.",
+          "form_field": "CharField",
+          "widget": "DraftailRichTextArea",
+          "read_only": false,
+          "model_field": "RichTextField"
+        },
+        {
+          "name": "governance_enabled",
+          "location": [
+            "Content"
+          ],
+          "label": "Governance enabled",
+          "required": false,
+          "help_text": "Lets this member create their own governance structures (constitution, registry, bodies). Turned on by Fommes staff, not by the member.",
+          "form_field": "BooleanField",
+          "widget": "CheckboxInput",
+          "read_only": false,
+          "model_field": "BooleanField",
+          "default": false
+        },
+        {
+          "name": "slug",
+          "location": [
+            "SEO"
+          ],
+          "label": "Slug",
+          "required": true,
+          "help_text": "The name of the page as it will appear in URLs e.g http://domain.com/blog/[my-slug]/",
+          "form_field": "SlugField",
+          "widget": "SlugInput",
+          "read_only": false,
+          "model_field": "SlugField"
+        },
+        {
+          "name": "seo_title",
+          "location": [
+            "SEO",
+            "Google"
+          ],
+          "label": "Title tag",
+          "required": false,
+          "help_text": "A short, compelling headline for this page, under 70 characters. Don't repeat the site name — it's added automatically.",
+          "form_field": "CharField",
+          "widget": "TextInput",
+          "read_only": false,
+          "model_field": "CharField"
+        },
+        {
+          "name": "search_description",
+          "location": [
+            "SEO",
+            "Google"
+          ],
+          "label": "Meta description",
+          "required": false,
+          "help_text": "1–2 sentences (under ~160 characters) describing what this page is about and why someone should read it.",
+          "form_field": "CharField",
+          "widget": "AdminAutoHeightTextInput",
+          "read_only": false,
+          "model_field": "TextField"
+        },
+        {
+          "name": "og_title",
+          "location": [
+            "SEO",
+            "Facebook"
+          ],
+          "label": "Facebook title",
+          "required": false,
+          "help_text": "Falls back to seo title if empty",
+          "form_field": "CharField",
+          "widget": "TextInput",
+          "read_only": false,
+          "model_field": "CharField"
+        },
+        {
+          "name": "og_description",
+          "location": [
+            "SEO",
+            "Facebook"
+          ],
+          "label": "Facebook description",
+          "required": false,
+          "help_text": "Falls back to seo description if empty",
+          "form_field": "CharField",
+          "widget": "TextInput",
+          "read_only": false,
+          "model_field": "CharField"
+        },
+        {
+          "name": "og_image",
+          "location": [
+            "SEO",
+            "Facebook"
+          ],
+          "label": "Og image",
+          "required": false,
+          "help_text": "If you want to override the image used on Facebook for this item, upload an image here. The recommended image size for Facebook is 1200 × 630px",
+          "form_field": "ModelChoiceField",
+          "widget": "AdminImageChooser",
+          "read_only": false,
+          "model_field": "ForeignKey",
+          "relation": {
+            "kind": "image",
+            "cardinality": "single",
+            "page_catalog_relation": "og_image->customimage.CustomImage"
+          }
+        },
+        {
+          "name": "twitter_title",
+          "location": [
+            "SEO",
+            "Twitter"
+          ],
+          "label": "Twitter title",
+          "required": false,
+          "help_text": "Falls back to facebook title if empty",
+          "form_field": "CharField",
+          "widget": "TextInput",
+          "read_only": false,
+          "model_field": "CharField"
+        },
+        {
+          "name": "twitter_description",
+          "location": [
+            "SEO",
+            "Twitter"
+          ],
+          "label": "Twitter description",
+          "required": false,
+          "help_text": "Falls back to facebook description if empty",
+          "form_field": "CharField",
+          "widget": "TextInput",
+          "read_only": false,
+          "model_field": "CharField"
+        },
+        {
+          "name": "twitter_image",
+          "location": [
+            "SEO",
+            "Twitter"
+          ],
+          "label": "Twitter image",
+          "required": false,
+          "help_text": "Falls back to facebook image if empty",
+          "form_field": "ModelChoiceField",
+          "widget": "AdminImageChooser",
+          "read_only": false,
+          "model_field": "ForeignKey",
+          "relation": {
+            "kind": "image",
+            "cardinality": "single",
+            "page_catalog_relation": "twitter_image->customimage.CustomImage"
+          }
+        },
+        {
+          "name": "robot_noindex",
+          "location": [
+            "SEO",
+            "Robot settings"
+          ],
+          "label": "No index",
+          "required": false,
+          "help_text": "Check to add noindex to robots",
+          "form_field": "BooleanField",
+          "widget": "CheckboxInput",
+          "read_only": false,
+          "model_field": "BooleanField",
+          "default": false
+        },
+        {
+          "name": "robot_nofollow",
+          "location": [
+            "SEO",
+            "Robot settings"
+          ],
+          "label": "No follow",
+          "required": false,
+          "help_text": "Check to add nofollow to robots",
+          "form_field": "BooleanField",
+          "widget": "CheckboxInput",
+          "read_only": false,
+          "model_field": "BooleanField",
+          "default": false
+        },
+        {
+          "name": "canonical_link",
+          "location": [
+            "SEO",
+            "Robot settings"
+          ],
+          "label": "Canonical link",
+          "required": false,
+          "help_text": null,
+          "form_field": "URLField",
+          "widget": "URLInput",
+          "read_only": false,
+          "model_field": "URLField"
+        },
+        {
+          "name": "go_live_at",
+          "location": [
+            "Settings"
+          ],
+          "label": "Go live date/time",
+          "required": false,
+          "help_text": null,
+          "form_field": "DateTimeField",
+          "widget": "AdminDateTimeInput",
+          "read_only": false,
+          "model_field": "DateTimeField"
+        },
+        {
+          "name": "expire_at",
+          "location": [
+            "Settings"
+          ],
+          "label": "Expiry date/time",
+          "required": false,
+          "help_text": null,
+          "form_field": "DateTimeField",
+          "widget": "AdminDateTimeInput",
+          "read_only": false,
+          "model_field": "DateTimeField"
+        },
+        {
+          "name": "show_in_menus",
+          "location": [
+            "Settings"
+          ],
+          "label": "Show in menus",
+          "required": false,
+          "help_text": "Whether a link to this page will appear in automatically generated menus",
+          "form_field": "BooleanField",
+          "widget": "CheckboxInput",
+          "read_only": false,
+          "model_field": "BooleanField",
+          "default": false
+        },
+        {
+          "name": "is_nav_group",
+          "location": [
+            "Settings"
+          ],
+          "label": "Is nav group",
+          "required": false,
+          "help_text": "⚠️ If enabled, this page acts as a navigation grouping node only. You should not add content to it. The page redirects to its first live child.",
+          "form_field": "BooleanField",
+          "widget": "CheckboxInput",
+          "read_only": false,
+          "model_field": "BooleanField",
+          "default": false
+        },
+        {
+          "name": "brand_name",
+          "location": [
+            "Settings",
+            "Sidebar brand"
+          ],
+          "label": "Brand name",
+          "required": false,
+          "help_text": "Optional brand display name",
+          "form_field": "CharField",
+          "widget": "TextInput",
+          "read_only": false,
+          "model_field": "CharField"
+        },
+        {
+          "name": "logo",
+          "location": [
+            "Settings",
+            "Sidebar brand"
+          ],
+          "label": "Logo",
+          "required": false,
+          "help_text": "Optional logo for this member section",
+          "form_field": "ModelChoiceField",
+          "widget": "AdminImageChooser",
+          "read_only": false,
+          "model_field": "ForeignKey",
+          "relation": {
+            "kind": "image",
+            "cardinality": "single",
+            "page_catalog_relation": "logo->customimage.CustomImage"
+          }
+        }
+      ],
+      "inlines": [
+        {
+          "relation": "categories",
+          "location": [
+            "Content"
+          ],
+          "child_model": "main.MemberPageCategory",
+          "label": "Select categories this member focuses on",
+          "min_num": null,
+          "max_num": null,
+          "can_order": true,
+          "can_delete": true,
+          "interface": [
+            {
+              "type": "field",
+              "field": "category"
+            }
+          ],
+          "fields": [
+            {
+              "name": "category",
+              "location": [],
+              "label": "Category",
+              "required": true,
+              "help_text": null,
+              "form_field": "ModelChoiceField",
+              "widget": "AdminSnippetChooser",
+              "read_only": false,
+              "model_field": "ForeignKey",
+              "relation": {
+                "kind": "snippet",
+                "cardinality": "single",
+                "target": "main.Category"
+              }
+            }
+          ],
+          "inlines": [],
+          "form_fields_outside_panels": []
+        }
+      ],
+      "form_fields_outside_panels": [
+        "comment_notifications"
+      ],
+      "model_fields_not_in_admin_form": [],
+      "validation": {
+        "custom_form_clean": null,
+        "custom_form_init": null,
+        "custom_model_clean": "main.pages.base.BasePage.clean",
+        "custom_model_full_clean": null
+      },
+      "automatic_behaviour": {
+        "custom_model_save": "main.pages.member.MemberPage.save",
+        "signal_receivers": {}
+      }
+    },
+    "main.MembersIndexPage": {
+      "model": "main.MembersIndexPage",
+      "class_name": "MembersIndexPage",
+      "verbose_name": "Members",
+      "page_catalog": {
+        "fingerprint": "ccb0c72a5a06"
+      },
+      "edit_handler": {
+        "resolved_by": "main.pages.members_index.MembersIndexPage.get_edit_handler",
+        "base_form_class": "main.forms.BasePageForm"
+      },
+      "interface": [
+        {
+          "type": "tab",
+          "heading": "Content",
+          "children": [
+            {
+              "type": "field",
+              "panel_class": "wagtail.admin.panels.title_field_panel.TitleFieldPanel",
+              "template": "wagtailadmin/panels/field_panel.html",
+              "field": "title"
+            },
+            {
+              "type": "field",
+              "field": "intro"
+            }
+          ]
+        },
+        {
+          "type": "tab",
+          "heading": "SEO",
+          "children": [
+            {
+              "type": "field",
+              "field": "slug"
+            },
+            {
+              "type": "group",
+              "panel_class": "wagtail_meta_preview.panels.GoogleFieldPreviewPanel",
+              "template": "wagtail_meta_preview/preview_panel.html",
+              "heading": "Google",
+              "children": [
+                {
+                  "type": "field",
+                  "field": "seo_title"
+                },
+                {
+                  "type": "field",
+                  "field": "search_description"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "panel_class": "wagtail_meta_preview.panels.FacebookFieldPreviewPanel",
+              "template": "wagtail_meta_preview/preview_panel.html",
+              "heading": "Facebook",
+              "children": [
+                {
+                  "type": "field",
+                  "field": "og_title"
+                },
+                {
+                  "type": "field",
+                  "field": "og_description"
+                },
+                {
+                  "type": "field",
+                  "field": "og_image"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "panel_class": "wagtail_meta_preview.panels.TwitterFieldPreviewPanel",
+              "template": "wagtail_meta_preview/preview_panel.html",
+              "heading": "Twitter",
+              "children": [
+                {
+                  "type": "field",
+                  "field": "twitter_title"
+                },
+                {
+                  "type": "field",
+                  "field": "twitter_description"
+                },
+                {
+                  "type": "field",
+                  "field": "twitter_image"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "heading": "Robot settings",
+              "children": [
+                {
+                  "type": "field",
+                  "field": "robot_noindex"
+                },
+                {
+                  "type": "field",
+                  "field": "robot_nofollow"
+                },
+                {
+                  "type": "field",
+                  "field": "canonical_link"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tab",
+          "heading": "Settings",
+          "children": [
+            {
+              "type": "group",
+              "panel_class": "wagtail.admin.panels.publishing_panel.PublishingPanel",
+              "template": "wagtailadmin/panels/publishing/schedule_publishing_panel.html",
+              "children": [
+                {
+                  "type": "field",
+                  "field": "go_live_at"
+                },
+                {
+                  "type": "field",
+                  "field": "expire_at"
+                }
+              ]
+            },
+            {
+              "type": "custom",
+              "panel_class": "wagtail.admin.panels.comment_panel.CommentPanel",
+              "template": "wagtailadmin/panels/comments/comment_panel.html"
+            },
+            {
+              "type": "field",
+              "field": "show_in_menus"
+            },
+            {
+              "type": "field",
+              "field": "is_nav_group"
+            }
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "name": "title",
+          "location": [
+            "Content"
+          ],
+          "label": "Title",
+          "required": true,
+          "help_text": "The page title as you'd like it to be seen by the public",
+          "form_field": "CharField",
+          "widget": "TextInput",
+          "read_only": false,
+          "model_field": "CharField"
+        },
+        {
+          "name": "intro",
+          "location": [
+            "Content"
+          ],
+          "label": "Intro",
+          "required": false,
+          "help_text": null,
+          "form_field": "CharField",
+          "widget": "DraftailRichTextArea",
+          "read_only": false,
+          "model_field": "RichTextField"
+        },
+        {
+          "name": "slug",
+          "location": [
+            "SEO"
+          ],
+          "label": "Slug",
+          "required": true,
+          "help_text": "The name of the page as it will appear in URLs e.g http://domain.com/blog/[my-slug]/",
+          "form_field": "SlugField",
+          "widget": "SlugInput",
+          "read_only": false,
+          "model_field": "SlugField"
+        },
+        {
+          "name": "seo_title",
+          "location": [
+            "SEO",
+            "Google"
+          ],
+          "label": "Title tag",
+          "required": false,
+          "help_text": "A short, compelling headline for this page, under 70 characters. Don't repeat the site name — it's added automatically.",
+          "form_field": "CharField",
+          "widget": "TextInput",
+          "read_only": false,
+          "model_field": "CharField"
+        },
+        {
+          "name": "search_description",
+          "location": [
+            "SEO",
+            "Google"
+          ],
+          "label": "Meta description",
+          "required": false,
+          "help_text": "1–2 sentences (under ~160 characters) describing what this page is about and why someone should read it.",
+          "form_field": "CharField",
+          "widget": "AdminAutoHeightTextInput",
+          "read_only": false,
+          "model_field": "TextField"
+        },
+        {
+          "name": "og_title",
+          "location": [
+            "SEO",
+            "Facebook"
+          ],
+          "label": "Facebook title",
+          "required": false,
+          "help_text": "Falls back to seo title if empty",
+          "form_field": "CharField",
+          "widget": "TextInput",
+          "read_only": false,
+          "model_field": "CharField"
+        },
+        {
+          "name": "og_description",
+          "location": [
+            "SEO",
+            "Facebook"
+          ],
+          "label": "Facebook description",
+          "required": false,
+          "help_text": "Falls back to seo description if empty",
+          "form_field": "CharField",
+          "widget": "TextInput",
+          "read_only": false,
+          "model_field": "CharField"
+        },
+        {
+          "name": "og_image",
+          "location": [
+            "SEO",
+            "Facebook"
+          ],
+          "label": "Og image",
+          "required": false,
+          "help_text": "If you want to override the image used on Facebook for this item, upload an image here. The recommended image size for Facebook is 1200 × 630px",
+          "form_field": "ModelChoiceField",
+          "widget": "AdminImageChooser",
+          "read_only": false,
+          "model_field": "ForeignKey",
+          "relation": {
+            "kind": "image",
+            "cardinality": "single",
+            "page_catalog_relation": "og_image->customimage.CustomImage"
+          }
+        },
+        {
+          "name": "twitter_title",
+          "location": [
+            "SEO",
+            "Twitter"
+          ],
+          "label": "Twitter title",
+          "required": false,
+          "help_text": "Falls back to facebook title if empty",
+          "form_field": "CharField",
+          "widget": "TextInput",
+          "read_only": false,
+          "model_field": "CharField"
+        },
+        {
+          "name": "twitter_description",
+          "location": [
+            "SEO",
+            "Twitter"
+          ],
+          "label": "Twitter description",
+          "required": false,
+          "help_text": "Falls back to facebook description if empty",
+          "form_field": "CharField",
+          "widget": "TextInput",
+          "read_only": false,
+          "model_field": "CharField"
+        },
+        {
+          "name": "twitter_image",
+          "location": [
+            "SEO",
+            "Twitter"
+          ],
+          "label": "Twitter image",
+          "required": false,
+          "help_text": "Falls back to facebook image if empty",
+          "form_field": "ModelChoiceField",
+          "widget": "AdminImageChooser",
+          "read_only": false,
+          "model_field": "ForeignKey",
+          "relation": {
+            "kind": "image",
+            "cardinality": "single",
+            "page_catalog_relation": "twitter_image->customimage.CustomImage"
+          }
+        },
+        {
+          "name": "robot_noindex",
+          "location": [
+            "SEO",
+            "Robot settings"
+          ],
+          "label": "No index",
+          "required": false,
+          "help_text": "Check to add noindex to robots",
+          "form_field": "BooleanField",
+          "widget": "CheckboxInput",
+          "read_only": false,
+          "model_field": "BooleanField",
+          "default": false
+        },
+        {
+          "name": "robot_nofollow",
+          "location": [
+            "SEO",
+            "Robot settings"
+          ],
+          "label": "No follow",
+          "required": false,
+          "help_text": "Check to add nofollow to robots",
+          "form_field": "BooleanField",
+          "widget": "CheckboxInput",
+          "read_only": false,
+          "model_field": "BooleanField",
+          "default": false
+        },
+        {
+          "name": "canonical_link",
+          "location": [
+            "SEO",
+            "Robot settings"
+          ],
+          "label": "Canonical link",
+          "required": false,
+          "help_text": null,
+          "form_field": "URLField",
+          "widget": "URLInput",
+          "read_only": false,
+          "model_field": "URLField"
+        },
+        {
+          "name": "go_live_at",
+          "location": [
+            "Settings"
+          ],
+          "label": "Go live date/time",
+          "required": false,
+          "help_text": null,
+          "form_field": "DateTimeField",
+          "widget": "AdminDateTimeInput",
+          "read_only": false,
+          "model_field": "DateTimeField"
+        },
+        {
+          "name": "expire_at",
+          "location": [
+            "Settings"
+          ],
+          "label": "Expiry date/time",
+          "required": false,
+          "help_text": null,
+          "form_field": "DateTimeField",
+          "widget": "AdminDateTimeInput",
+          "read_only": false,
+          "model_field": "DateTimeField"
+        },
+        {
+          "name": "show_in_menus",
+          "location": [
+            "Settings"
+          ],
+          "label": "Show in menus",
+          "required": false,
+          "help_text": "Whether a link to this page will appear in automatically generated menus",
+          "form_field": "BooleanField",
+          "widget": "CheckboxInput",
+          "read_only": false,
+          "model_field": "BooleanField",
+          "default": false
+        },
+        {
+          "name": "is_nav_group",
+          "location": [
+            "Settings"
+          ],
+          "label": "Is nav group",
+          "required": false,
+          "help_text": "⚠️ If enabled, this page acts as a navigation grouping node only. You should not add content to it. The page redirects to its first live child.",
+          "form_field": "BooleanField",
+          "widget": "CheckboxInput",
+          "read_only": false,
+          "model_field": "BooleanField",
+          "default": false
+        }
+      ],
+      "inlines": [],
+      "form_fields_outside_panels": [
+        "comment_notifications"
+      ],
+      "model_fields_not_in_admin_form": [],
+      "validation": {
+        "custom_form_clean": null,
+        "custom_form_init": null,
+        "custom_model_clean": "main.pages.base.BasePage.clean",
+        "custom_model_full_clean": null
+      },
+      "automatic_behaviour": {
+        "custom_model_save": null,
+        "signal_receivers": {}
+      }
+    },
     "main.PolicyIndexPage": {
       "model": "main.PolicyIndexPage",
       "class_name": "PolicyIndexPage",
       "verbose_name": "Policy Index Page",
       "page_catalog": {
-        "fingerprint": "97bde8a870c9"
+        "fingerprint": "e34c8ebb6053"
       },
       "edit_handler": {
         "resolved_by": "main.pages.gov.policy_index.PolicyIndexPage.get_edit_handler",
@@ -8839,7 +9485,7 @@
       "class_name": "SectionContentPage",
       "verbose_name": "Section Content",
       "page_catalog": {
-        "fingerprint": "2f8ebaf572bb"
+        "fingerprint": "29fe0720caec"
       },
       "edit_handler": {
         "resolved_by": "main.pages.section.section_content.SectionContentPage.get_edit_handler",
@@ -9454,7 +10100,7 @@
       "class_name": "SectionIndexPage",
       "verbose_name": "Section Index",
       "page_catalog": {
-        "fingerprint": "2c02cde2ddd1"
+        "fingerprint": "1d99707c44bc"
       },
       "edit_handler": {
         "resolved_by": "main.pages.section.section_index.SectionIndexPage.get_edit_handler",
@@ -9974,7 +10620,7 @@
       "class_name": "SectionLandingPage",
       "verbose_name": "Section Landing",
       "page_catalog": {
-        "fingerprint": "3f7ce7314478"
+        "fingerprint": "c83f7d6d995b"
       },
       "edit_handler": {
         "resolved_by": "main.pages.section.section_landing.SectionLandingPage.get_edit_handler",
@@ -12146,7 +12792,7 @@
       "class_name": "TopicPage",
       "verbose_name": "Topic",
       "page_catalog": {
-        "fingerprint": "08a6d4f67542"
+        "fingerprint": "535cc0a870c3"
       },
       "edit_handler": {
         "resolved_by": "main.pages.topic.TopicPage.get_edit_handler",
