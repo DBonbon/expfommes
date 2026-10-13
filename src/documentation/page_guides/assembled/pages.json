@@ -1,0 +1,117 @@
+{
+  "article": {
+    "title": "Article",
+    "tier": "content",
+    "model": "main.ArticlePage"
+  },
+  "decision": {
+    "title": "Decision",
+    "tier": "governance",
+    "model": "main.DecisionPage"
+  },
+  "domain": {
+    "title": "Domain",
+    "tier": "governance",
+    "model": "main.DomainPage"
+  },
+  "fendapp": {
+    "title": "FendApp",
+    "tier": "content",
+    "model": "main.FendAppPage"
+  },
+  "fictionary": {
+    "title": "Fictionary",
+    "tier": "content",
+    "model": "main.FictionaryPage"
+  },
+  "fictionary-index": {
+    "title": "Fictionary Index",
+    "tier": "content",
+    "model": "main.FictionaryIndexPage"
+  },
+  "governance-landing": {
+    "title": "Governance Landing",
+    "tier": "governance",
+    "model": "main.GovLandingPage"
+  },
+  "governance-unit": {
+    "title": "Governance Unit",
+    "tier": "governance",
+    "model": "main.GovUnitPage"
+  },
+  "governance-unit-index": {
+    "title": "Governance Unit Index",
+    "tier": "governance",
+    "model": "main.GovUnitIndexPage"
+  },
+  "initiative": {
+    "title": "Initiative",
+    "tier": "governance",
+    "model": "main.InitiativePage"
+  },
+  "mandate": {
+    "title": "Mandate",
+    "tier": "governance",
+    "model": "main.MandatePage"
+  },
+  "member": {
+    "title": "Member",
+    "tier": "content",
+    "model": "main.MemberPage"
+  },
+  "members": {
+    "title": "Members",
+    "tier": "advanced",
+    "model": "main.MembersIndexPage"
+  },
+  "policy": {
+    "title": "Policy",
+    "tier": "governance",
+    "model": "main.PolicyPage"
+  },
+  "policy-index": {
+    "title": "Policy Index",
+    "tier": "governance",
+    "model": "main.PolicyIndexPage"
+  },
+  "project": {
+    "title": "Project",
+    "tier": "content",
+    "model": "main.ProjectPage"
+  },
+  "section-content": {
+    "title": "Section Content",
+    "tier": "content",
+    "model": "main.SectionContentPage"
+  },
+  "section-index": {
+    "title": "Section Index",
+    "tier": "content",
+    "model": "main.SectionIndexPage"
+  },
+  "section-landing": {
+    "title": "Section Landing",
+    "tier": "content",
+    "model": "main.SectionLandingPage"
+  },
+  "specification": {
+    "title": "Specification",
+    "tier": "governance",
+    "model": "main.SpecificationPage"
+  },
+  "specification-index": {
+    "title": "Specification Index",
+    "tier": "governance",
+    "model": "main.SpecificationIndexPage"
+  },
+  "tool": {
+    "title": "Tool",
+    "tier": "content",
+    "model": "main.ToolPage"
+  },
+  "topic": {
+    "title": "Topic",
+    "tier": "content",
+    "model": "main.TopicPage"
+  }
+}

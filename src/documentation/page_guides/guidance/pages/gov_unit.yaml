@@ -1,0 +1,36 @@
+# src/documentation/page_guides/guidance/pages/gov_unit.yaml
+#
+# Human guidance for one Page Guide: only meaning that cannot be derived from the
+# backend. Tabs, fields, required/optional, controls, choices, defaults, blocks,
+# limits and page placement come from backend state and the Page Catalog.
+#
+#   tier                         guide sidebar section: content, governance or advanced
+#   fields.<field name>.text     meaning of a field on this page
+#   fields.<field name>.see      references: shared:<id> or page:<model label>
+#   inlines.<relation>.text/see  same, for an inline list
+#   tabs.<tab heading>.see       a tab explained by shared guidance
+#   notes                        page-specific notes (list of text)
+#
+
+model: main.GovUnitPage
+tier: governance
+fields:
+  code:
+    text: >-
+      Each code is unique among the Governmental Units of the same language; the page can
+      be saved once its code is unique.
+  is_active:
+    text: >-
+      Normally updated automatically when the Mandate that created the unit is revoked. Change
+      it by hand only as an exception.
+  deactivated_by:
+    text: Normally filled in automatically, together with Is active.
+  body:
+    see: ['shared:block-guide']
+  draft:
+    see: ['shared:draft']
+tabs:
+  SEO:
+    see: ['shared:seo']
+  Settings:
+    see: ['shared:settings']

@@ -1,16 +1,8 @@
-# Footnotes (inline)
+# Footnotes
 
-An inline list of footnote entries attached to the page. Confirmed structurally identical (same
-underlying package model) on all pages that use it: **Article**, **Topic**, **Section Content**,
-**Policy**.
+Footnotes belong to the page and are referenced from its text.
 
-Each footnote row has two parts:
+- **Text** — the footnote's content: bold, italic and links.
+- **ID** — the reference shown in the rich-text editor, used to point to this footnote from the page's text.
 
-- **Text** — the footnote's content (rich text; formatting is limited to bold, italic, and links).
-- **ID** — a read-only identifier, shown so you can reference this specific footnote from within the
-  page's rich text elsewhere (by matching this ID), rather than by position.
-
-Footnotes are numbered automatically in the order they're actually referenced in the page's body —
-not in the order the footnote rows themselves are listed here, and not reset per content block on
-pages with multiple rich-text sections. A footnote row that exists but is never referenced from the
-body won't appear in the published numbering.
+Footnotes are numbered automatically in the order the text refers to them, across the whole page. A footnote appears on the published page once the text refers to it.

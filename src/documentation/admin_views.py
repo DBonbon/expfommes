@@ -14,10 +14,12 @@ Navigation is organized by USER JOURNEY, not by content-modeling category:
   Advanced     -> once-familiar users: Snippets, Users & permissions,
                   Accessibility, and the one site-general page (Authors)
 
-This mapping (WAGTAIL_UNIT_TIER / PAGE_TIER below) is deliberately
-maintained by hand, not derived from the Page Catalog's category field —
-the Page Catalog's categories (editorial/governance/etc.) reflect content
-modeling, not what a new admin needs to see first.
+This mapping is deliberately maintained by hand, not derived from the Page
+Catalog's category field — the Page Catalog's categories (editorial/
+governance/etc.) reflect content modeling, not what a new admin needs to see
+first. Item 1 units: WAGTAIL_UNIT_TIER below. Page Guides: the `tier:` key of
+each page_guides/guidance/pages/*.yaml file, published by render_page_guides
+in page_guides/assembled/pages.json.
 
 Rendered as a standalone page (see templates/documentation/_base_guide.html
 — does not extend wagtailadmin/base.html), opened in a new tab from the
@@ -27,6 +29,7 @@ Registered under Wagtail's own admin URL/menu hooks (see wagtail_hooks.py
 in this same app), so they inherit Wagtail's existing login/staff check
 automatically — no separate permission decorator needed here.
 """
+import json
 import re
 from pathlib import Path
 
@@ -84,19 +87,14 @@ WAGTAIL_UNIT_TIER = {
     "accessibility": "advanced",
 }
 
-# Page Guide -> tier. All 22 pages, hand-mapped (not derived from the Page
-# Catalog's category field — see module docstring).
-PAGE_TIER = {
-    "section-landing": "content", "author": "content", "article": "content",
-    "section-content": "content", "section-index": "content", "topic": "content",
-    "project": "content", "tool": "content", "fendapp": "content",
-    "fictionary-index": "content", "fictionary": "content",
-    "govunit-index": "governance", "govunit": "governance", "domain": "governance",
-    "policy-index": "governance", "policy": "governance", "decision": "governance",
-    "mandate": "governance", "specification-index": "governance",
-    "specification": "governance", "initiative": "governance",
-    "authors": "advanced",
-}
+
+
+def _page_manifest():
+    """Page Guide slug -> {"title", "tier", "model"}, written by render_page_guides."""
+    try:
+        return json.loads((GUIDES_DIR / "pages.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
 
 BREADCRUMB_TIER = TIER_LABEL  # same labels double as breadcrumb section names
 
@@ -143,19 +141,15 @@ def _wagtail_entries_for_tier(tier: str, current_kind: str, current_slug: str):
 
 def _page_entries_for_tier(tier: str, current_kind: str, current_slug: str):
     entries = []
-    if not GUIDES_DIR.is_dir():
-        return entries
-    for md in sorted(GUIDES_DIR.glob("*.md")):
-        if md.stem == "index":
-            continue
-        if PAGE_TIER.get(md.stem) != tier:
+    for slug, page in _page_manifest().items():
+        if page.get("tier") != tier or not (GUIDES_DIR / f"{slug}.md").is_file():
             continue
         entries.append({
             "kind": "page",
-            "slug": md.stem,
-            "title": _read_h1(md),
-            "url": _entry_url("page", md.stem),
-            "active": current_kind == "page" and md.stem == current_slug,
+            "slug": slug,
+            "title": page.get("title") or slug,
+            "url": _entry_url("page", slug),
+            "active": current_kind == "page" and slug == current_slug,
         })
     entries.sort(key=lambda e: e["title"])
     return entries
@@ -386,9 +380,10 @@ def wagtail_detail_view(request, slug):
 def guide_detail_view(request, slug):
     html = _render_page_guide(GUIDES_DIR / f"{slug}.md")
     prev_item, next_item = _prev_next("page", slug)
-    tier = PAGE_TIER.get(slug, "content")
+    page = _page_manifest().get(slug, {})
+    tier = page.get("tier", "content")
     return render(request, "documentation/guide_page.html", {
-        "page_title": slug.replace("-", " ").title(),
+        "page_title": page.get("title") or slug.replace("-", " ").title(),
         "breadcrumb_section": TIER_LABEL.get(tier),
         "content": mark_safe(html),
         "nav_tree": _build_nav_tree(current_kind="page", current_slug=slug),

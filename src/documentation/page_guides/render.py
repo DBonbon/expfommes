@@ -4,7 +4,13 @@ Page Guide assembly: backend state + Page Catalog + human guidance -> reader Mar
 
 Facts come only from page_guides/backend-state.json and the Page Catalog; human
 guidance adds meaning. Output is deterministic and free of implementation names.
+
+Output contract (read by documentation/admin_views.py):
+  <slug>.md          one guide per page type with a guidance file
+  shared/<id>.md     shared texts; guides link to them as ../shared/<id>.md
+  pages.json         {slug: {"title", "tier", "model"}} for the guide sidebar
 """
+import json
 import re
 
 # Reader wording for admin controls (presentation only; unknown controls are not named).
@@ -59,14 +65,13 @@ class Renderer:
         record = self.catalog_state.get(label)
         return record["display_name"] if record else label.rsplit(".", 1)[-1]
 
-    def ref(self, ref, from_shared=False):
+    def ref(self, ref):
         kind, _, target = ref.partition(":")
         if kind == "shared":
             unit = self.guidance.shared[target]
             if unit.get("status") == "planned":
                 return f"{unit['title']} (in preparation)"
-            prefix = "" if from_shared else "shared/"
-            return f"[{unit['title']}]({prefix}{target}.md)"
+            return f"[{unit['title']}](../shared/{target}.md)"
         name = self.name(target)
         if target in self.rendered:
             return f"[{name} page guide]({page_file(name)})"
@@ -83,7 +88,27 @@ class Renderer:
             parts.append(self.relation_text(rel))
         if field.get("read_only"):
             parts.append("read-only")
+        default = self.default_text(field)
+        if default:
+            parts.append(f"default: {default}")
         return "*" + " · ".join(parts) + "*"
+
+    @staticmethod
+    def choice_labels(field):
+        """Selectable options by label, without the empty "---------" entry."""
+        return [label for value, label in field.get("choices") or [] if value not in ("", None)]
+
+    @staticmethod
+    def default_text(field):
+        default = field.get("default")
+        if default is None or (isinstance(default, str) and default.startswith("callable:")):
+            return None
+        if isinstance(default, bool):
+            return "checked" if default else None
+        for value, label in field.get("choices") or []:
+            if str(value) == str(default):
+                return label
+        return str(default)
 
     def relation_text(self, rel):
         target = rel.get("target") or rel.get("page_catalog_relation", "").split("->", 1)[-1]
@@ -102,9 +127,12 @@ class Renderer:
         groups = {}
         for block in sf["blocks"]:
             groups.setdefault(block["group"] or "Other", []).append(block["label"] or block["name"])
-        lines = ["Add content blocks from the block picker. The blocks available on this page "
-                 "are grouped as follows:", ""]
-        lines += [f"- **{g}:** {', '.join(names)}" for g, names in groups.items()]
+        if set(groups) == {"Other"}:
+            lines = ["Blocks available here: " + ", ".join(groups["Other"]) + "."]
+        else:
+            lines = ["Add content blocks from the block picker. The blocks available on this page "
+                     "are grouped as follows:", ""]
+            lines += [f"- **{g}:** {', '.join(names)}" for g, names in groups.items()]
         limits = []
         if sf.get("min_num"):
             limits.append(f"at least {sf['min_num']} block{'s' if sf['min_num'] != 1 else ''} in total")
@@ -122,6 +150,9 @@ class Renderer:
 
     def field_section(self, field, spec, level="###"):
         out = [f"{level} {field['label']}", "", self.meta(field), ""]
+        options = self.choice_labels(field)
+        if options:
+            out += ["Options: " + ", ".join(options) + ".", ""]
         if spec.get("text"):
             out += [" ".join(spec["text"].split()), ""]
         elif field.get("help_text"):
@@ -131,6 +162,15 @@ class Renderer:
         for ref in spec.get("see") or []:
             out += [f"See: {self.ref(ref)}.", ""]
         return out
+
+    def panel_order(self, nodes):
+        """("field", name) / ("inline", relation) in the order the editor shows them."""
+        for node in nodes:
+            if "field" in node:
+                yield ("field", node["field"])
+            elif node.get("type") == "inline":
+                yield ("inline", node.get("relation"))
+            yield from self.panel_order(node.get("children", []))
 
     # ------------------------------------------------------------ tab summaries
     def outline(self, nodes, fields):
@@ -153,6 +193,7 @@ class Renderer:
         human = self.guidance.pages[label]
         field_guidance = human.get("fields") or {}
         tab_guidance = human.get("tabs") or {}
+        inline_guidance = human.get("inlines") or {}
         cat = self.catalog.get(label) or {}
         record = self.catalog_state[label]
         name = self.name(label)
@@ -170,7 +211,8 @@ class Renderer:
         if cat.get("do_not_choose_when"):
             out += ["**Choose a different page type when:**", ""]
             out += [f"- {line}" for line in cat["do_not_choose_when"]] + [""]
-        remember(["shared:choosing-what-to-create"])
+        if "choosing-what-to-create" in self.guidance.shared:
+            remember(["shared:choosing-what-to-create"])
 
         tabs = [t.get("heading") for t in entry["interface"]]
         tab_list = ", ".join(f"**{t}**" for t in tabs[:-1]) + (f" and **{tabs[-1]}**" if len(tabs) > 1 else f"**{tabs[0]}**")
@@ -197,14 +239,24 @@ class Renderer:
                     if f["name"] in field_guidance:
                         remember(field_guidance[f["name"]].get("see"))
                         out += self.field_section(f, field_guidance[f["name"]])
-            else:                                                  # page-specific tab: walk every field
-                for f in tab_fields:
-                    fspec = field_guidance.get(f["name"], {})
+            # Fields (page-specific tabs only) and inline lists, in the editor's panel order;
+            # anything the panel tree does not mention follows at the end of the tab.
+            tab_inlines = {i["relation"]: i for i in entry.get("inlines", []) if i["location"][:1] == [heading]}
+            wanted = {("inline", r) for r in tab_inlines}
+            if not spec.get("see"):
+                wanted |= {("field", f["name"]) for f in tab_fields}
+            items = [i for i in self.panel_order(tab.get("children", [])) if i in wanted]
+            items += [("field", f["name"]) for f in tab_fields if ("field", f["name"]) in wanted - set(items)]
+            items += [("inline", r) for r in tab_inlines if ("inline", r) not in items]
+            for kind, key in items:
+                if kind == "field":
+                    fspec = field_guidance.get(key, {})
                     remember(fspec.get("see"))
-                    out += self.field_section(f, fspec)
-            for inline in entry.get("inlines", []):
-                if inline["location"][:1] == [heading]:
-                    out += self.inline_section(inline)
+                    out += self.field_section(fields[key], fspec)
+                else:
+                    ispec = inline_guidance.get(key, {})
+                    remember(ispec.get("see"))
+                    out += self.inline_section(tab_inlines[key], ispec)
 
         notes = human.get("notes") or []
         if notes:
@@ -233,9 +285,12 @@ class Renderer:
         out += ["## Related guidance", ""] + [f"- {self.ref(r)}" for r in refs_seen] + [""]
         return "\n".join(out).rstrip() + "\n"
 
-    def inline_section(self, inline):
+    def inline_section(self, inline, spec=None):
+        spec = spec or {}
         label = inline.get("label") or inline["relation"]
         out = [f"### {label}", ""]
+        if spec.get("text"):
+            out += [" ".join(spec["text"].split()), ""]
         limits = []
         if inline.get("min_num"):
             limits.append(f"at least {inline['min_num']}")
@@ -246,22 +301,33 @@ class Renderer:
         for f in inline.get("fields", []):
             out += [f"- **{f['label']}** — {self.meta(f).strip('*')}"
                     + (f". {f['help_text']}" if f.get("help_text") else "")]
-        return out + [""]
+        out.append("")
+        for ref in spec.get("see") or []:
+            out += [f"See: {self.ref(ref)}.", ""]
+        return out
 
     # ------------------------------------------------------------ shared units
     def render_shared(self, uid):
+        """Title + the unit's human Markdown text (guidance/shared/<id>.md), else its summary."""
         unit = self.guidance.shared[uid]
-        out = [f"# {unit['title']}", "", " ".join(unit["summary"].split()), ""]
-        if unit.get("body"):
-            out += [" ".join(unit["body"].split()), ""]
-        return "\n".join(out).rstrip() + "\n"
+        body = (unit.get("_body") or "").strip() or " ".join(unit["summary"].split())
+        return f"# {unit['title']}\n\n{body}\n"
+
+    def manifest(self):
+        """Sidebar data for the guide app: slug -> title, tier (from guidance) and model."""
+        pages = {}
+        for label in sorted(self.guidance.pages):
+            name = self.name(label)
+            pages[slug(name)] = {"title": name, "tier": self.guidance.pages[label]["tier"], "model": label}
+        return json.dumps(dict(sorted(pages.items())), indent=2, ensure_ascii=False) + "\n"
 
     def render_all(self):
-        """{relative path: markdown} for every guided page and every non-planned shared unit."""
+        """{relative path: text} for every guided page, every shared text and the manifest."""
         files = {}
         for label in sorted(self.guidance.pages):
             files[page_file(self.name(label))] = self.render_page(label)
         for uid in sorted(self.guidance.shared):
             if self.guidance.shared[uid].get("status") != "planned":
                 files[f"shared/{uid}.md"] = self.render_shared(uid)
+        files["pages.json"] = self.manifest()
         return files

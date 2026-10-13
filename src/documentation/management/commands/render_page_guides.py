@@ -13,12 +13,19 @@ EXIT_STALE = 1
 EXIT_USAGE = 2
 
 
+def _managed(out_dir):
+    """Files this command owns in the output folder: every .md file and pages.json."""
+    if not out_dir.exists():
+        return []
+    return [p for p in out_dir.rglob("*") if p.is_file() and (p.suffix == ".md" or p.name == "pages.json")]
+
+
 class Command(BaseCommand):
     """
     Render reader-facing Page Guides from committed state + human guidance.
 
-        manage.py render_page_guides           # write page_guides/rendered/
-        manage.py render_page_guides --check   # read-only: rendered output current?
+        manage.py render_page_guides           # write page_guides/assembled/ (read by the guide app)
+        manage.py render_page_guides --check   # read-only: assembled output current?
 
     Inputs: page_guides/backend-state.json, page_catalog/backend-state.json,
     page_catalog/catalog.yaml, page_guides/guidance/. Pages rendered: those with
@@ -29,7 +36,7 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--check", action="store_true", help="Read-only: compare with committed output.")
-        parser.add_argument("--out-dir", help="Override page_guides/rendered (tests).")
+        parser.add_argument("--out-dir", help="Override page_guides/assembled (tests).")
         parser.add_argument("--guide-state", help="Override page_guides/backend-state.json (tests).")
         parser.add_argument("--catalog-state", help="Override page_catalog/backend-state.json (tests).")
         parser.add_argument("--catalog-file", help="Override page_catalog/catalog.yaml (tests).")
@@ -38,7 +45,7 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         guides_dir = Path(page_guides.__file__).resolve().parent
         catalog_dir = Path(page_catalog.__file__).resolve().parent
-        out_dir = Path(options["out_dir"] or guides_dir / "rendered")
+        out_dir = Path(options["out_dir"] or guides_dir / "assembled")
         paths = {
             "guide": Path(options["guide_state"] or guides_dir / "backend-state.json"),
             "catalog_state": Path(options["catalog_state"] or catalog_dir / "backend-state.json"),
@@ -64,7 +71,7 @@ class Command(BaseCommand):
         files = Renderer(guide_state, catalog_state, catalog.entries, guidance).render_all()
 
         if options["check"]:
-            existing = {p.relative_to(out_dir).as_posix() for p in out_dir.rglob("*.md")} if out_dir.exists() else set()
+            existing = {p.relative_to(out_dir).as_posix() for p in _managed(out_dir)}
             differs = sorted(rel for rel, text in files.items()
                              if not (out_dir / rel).exists() or (out_dir / rel).read_text(encoding="utf-8") != text)
             extra = sorted(existing - set(files))
@@ -75,7 +82,7 @@ class Command(BaseCommand):
             return
 
         out_dir.mkdir(parents=True, exist_ok=True)
-        for old in out_dir.rglob("*.md"):
+        for old in _managed(out_dir):
             if old.relative_to(out_dir).as_posix() not in files:
                 old.unlink()
         for rel, text in files.items():

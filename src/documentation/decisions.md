@@ -348,3 +348,24 @@ Shared editing structures should eventually be documented once where appropriate
 The backend extraction contract for Administrator Guide Item 3 is considered stable.
 
 Further Item 3 work should focus on assembling these sources into concise administrator-facing Page Guides rather than extending backend introspection unless a concrete missing editing-surface fact is discovered.
+
+---
+
+### DOC-013 — One Page Guide pipeline: generated facts, human meaning
+
+**Status:** Adopted
+
+Page Guides are produced by a single tool, `manage.py render_page_guides`, which
+writes `page_guides/assembled/` (read by the guide app) and `pages.json`.
+
+- Facts — tabs, fields, required/optional, choices, defaults, blocks and limits,
+  inline lists, page location — come from `page_guides/backend-state.json` and
+  the Page Catalog, on every run.
+- Human meaning lives in `page_guides/guidance/`: one YAML file per page type
+  (including its guide sidebar section, `tier`) and shared Markdown texts. Every
+  field, inline list, tab and reference in it is validated against the backend.
+- Behaviour the backend cannot express (custom validation, automatic values)
+  stays human text, per DOC-010.
+
+The earlier hand-written guides and `assemble_page_guides.py` are retired.
+`render_page_guides --check` runs in CI.

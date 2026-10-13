@@ -1,48 +1,103 @@
 # Initiative
 
-Records a concrete piece of work undertaken toward achieving or maintaining the state defined by its
-parent Specification.
+Records a concrete piece of work undertaken toward achieving or maintaining the state defined by its parent Specification.
 
-Use [**Specification**](specification.md) instead when defining the desired target state rather than the work toward it.
-Use [**Project**](project.md) instead when you merely need a public-facing presentation of a project rather than a
-governance work record.
+**Choose a different page type when:**
+
+- You are defining the desired target state rather than the work toward it; use Specification.
+- You merely need a public-facing presentation of a project; use Project.
+
+When you open a Initiative page in the editor, it has 3 tabs: **Content**, **SEO** and **Settings**.
 
 ## Content
 
+### Title
+
+*Required · text field*
+
+The page title as you'd like it to be seen by the public
+
 ### Summary
-Required, short (up to 300 characters).
+
+*Required · text field*
 
 ### Body
-Optional free text.
+
+*Optional · rich-text editor*
 
 ### Status
-Draft / Proposed / Adopted / On hold / Superseded / Completed / **Active** (Initiative adds this
-status on top of the set Specification uses). Defaults to Proposed.
+
+*Required · drop-down list · default: Proposed*
+
+Options: Draft, Proposed, Adopted, On hold, Superseded, Completed, Active.
 
 ### Priority
-Critical / High / Normal / Later. Defaults to Normal.
+
+*Required · drop-down list · default: Normal*
+
+Options: Critical, High, Normal, Later.
 
 ### Sequence
-Optional number, for ordering initiatives relative to each other.
+
+*Optional · number*
+
+A number for ordering Initiatives relative to each other.
 
 ### Dependencies
-Other Initiatives this one depends on. Optional, multiple allowed. This is one-directional — marking
-A as depending on B does not automatically mark B as depending on A.
+
+*Optional · search-as-you-type selector · select any number of Initiative pages*
+
+Works in one direction: marking this Initiative as depending on another leaves the other one unchanged.
 
 ### Legal refs
-Decision(s) associated with this Initiative. Optional, multiple allowed.
+
+*Optional · search-as-you-type selector · select any number of Decision pages*
 
 ### Status ref
-Optional. The Decision responsible for the current status, if any.
+
+*Optional · search-as-you-type selector · select one Decision page*
 
 ### Supersedes
-Optional. An earlier Initiative this one replaces.
+
+*Optional · search-as-you-type selector · select one Initiative page*
 
 ## SEO
-See [**SEO**](../shared/seo.md) (shared).
+
+The SEO tab sets the page's web address and how the page appears in search results and when it is shared on social media.
+
+See: [SEO and social sharing](../shared/seo.md).
+
+On this page the SEO tab contains:
+
+- Slug (required)
+- Google: Title tag, Meta description
+- Facebook: Facebook title, Facebook description, Og image
+- Twitter: Twitter title, Twitter description, Twitter image
+- Robot settings: No index, No follow, Canonical link
 
 ## Settings
-See [**Settings & publishing**](../shared/settings-publishing.md) (shared).
+
+The Settings tab holds scheduled publishing, comments and menu options.
+
+See: [Publishing and page settings](../shared/settings.md).
+
+On this page the Settings tab contains:
+
+- Go live date/time
+- Expiry date/time
+- Show in menus
+- Is nav group
 
 ## Page location
-An Initiative can be created under a [**Specification**](specification.md) only. It cannot contain child pages.
+
+A Initiative page can be created beneath: Specification.
+
+No pages can be created beneath a Initiative page.
+
+To see what can be created beneath a page, open it in the page explorer and choose **Add child page**: the list shows exactly the page types allowed there.
+
+## Related guidance
+
+- Choosing what to create (in preparation)
+- [SEO and social sharing](../shared/seo.md)
+- [Publishing and page settings](../shared/settings.md)

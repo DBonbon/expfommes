@@ -1,0 +1,56 @@
+# src/documentation/page_guides/guidance/pages/policy.yaml
+#
+# Human guidance for one Page Guide: only meaning that cannot be derived from the
+# backend. Tabs, fields, required/optional, controls, choices, defaults, blocks,
+# limits and page placement come from backend state and the Page Catalog.
+#
+#   tier                         guide sidebar section: content, governance or advanced
+#   fields.<field name>.text     meaning of a field on this page
+#   fields.<field name>.see      references: shared:<id> or page:<model label>
+#   inlines.<relation>.text/see  same, for an inline list
+#   tabs.<tab heading>.see       a tab explained by shared guidance
+#   notes                        page-specific notes (list of text)
+#
+
+model: main.PolicyPage
+tier: governance
+fields:
+  tier:
+    text: >-
+      A Tier 1 Principle needs a Legal ref (Relationships tab) before it can be published.
+  examples:
+    see: ['shared:block-guide']
+  draft:
+    see: ['shared:draft']
+  topic_tags:
+    text: >-
+      Free-form tags for this Policy. They are separate from the Topics and Categories used
+      on other page types.
+  applies_to:
+    text: >-
+      Which kinds of content this rule governs. Audience scope covers who it applies to.
+  audience_scope:
+    text: >-
+      Which groups of users this rule applies to. Applies to covers what it governs.
+  legal_ref:
+    text: >-
+      The norm(s) this Policy derives its authority from. Required for Tier 1 Principles:
+      a Tier 1 Principle can be published once this is set. Optional for Tier 0 and Tier 2.
+  cross_links:
+    see: ['shared:block-guide']
+  public_comment_period:
+    see: ['shared:block-guide']
+inlines:
+  footnotes:
+    see: ['shared:footnotes']
+  changelog_entries:
+    text: >-
+      Each entry records a Version and a Change reason. The date and editor are recorded automatically.
+notes:
+- >-
+  Status is filled in automatically, from Superseded by and the page's live state.
+tabs:
+  SEO:
+    see: ['shared:seo']
+  Settings:
+    see: ['shared:settings']

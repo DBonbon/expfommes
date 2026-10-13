@@ -1,41 +1,35 @@
 # src/documentation/page_guides/guidance/pages/section_landing.yaml
 #
-# Human guidance for the Section Landing page guide: only meaning that cannot be
-# derived safely from backend state. Tabs, fields, required/optional, controls,
-# block availability, limits and page placement are rendered from
-# page_guides/backend-state.json and the Page Catalog, never written here.
+# Human guidance for one Page Guide: only meaning that cannot be derived from the
+# backend. Tabs, fields, required/optional, controls, choices, defaults, blocks,
+# limits and page placement come from backend state and the Page Catalog.
 #
-#   fields.<field name>.text   meaning of a field for this page
-#   fields.<field name>.see    references: shared:<id> or page:<model label>
-#   tabs.<tab heading>.see     a tab explained by shared guidance
-#   notes                      page-specific notes/restrictions (list of text)
+#   tier                         guide sidebar section: content, governance or advanced
+#   fields.<field name>.text     meaning of a field on this page
+#   fields.<field name>.see      references: shared:<id> or page:<model label>
+#   inlines.<relation>.text/see  same, for an inline list
+#   tabs.<tab heading>.see       a tab explained by shared guidance
+#   notes                        page-specific notes (list of text)
+#
 
 model: main.SectionLandingPage
-
+tier: content
 fields:
+  intro:
+    text: >-
+      Use Intro for the short introduction that sets up the section before the main body.
   body:
-    see: [shared:block-guide]
+    see: ['shared:block-guide']
   topics:
-    text: >
-      Associate the page with the Topics it deals with. If you are unsure which
-      Topics apply, look through the existing Topic pages first. If the Topic you
-      need does not exist yet, create it separately as its own Topic page, then
-      come back and select it here.
-    see: [page:main.TopicPage]
+    see: ['shared:topics']
   draft:
-    text: >
-      Private editorial notes for you and other editors. Nothing in this field is
-      ever published on the site.
+    see: ['shared:draft']
   is_nav_group:
-    text: >
-      Turn this on only when the page should serve purely as a navigation grouping
-      node. Visitors are then redirected to the page's first live child page, so do
-      not add substantive content to a page in this mode.
-
+    text: >-
+      Turn this on when the page serves purely as a navigation group. Visitors are then redirected
+      to the page's first live child page, so keep substantive content on the child pages.
 tabs:
   SEO:
-    see: [shared:seo]
+    see: ['shared:seo']
   Settings:
-    see: [shared:settings]
-
-notes: []
+    see: ['shared:settings']

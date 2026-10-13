@@ -1,40 +1,86 @@
-# Fictionary Item
+# Fictionary
 
-<!-- catalog.yaml key for the frontend name "Fictionary" is main.FictionaryPage; keeping the file
-     named fictionary.md to avoid clashing with fictionary-index.md. -->
+A Fictionary content page supporting the community's contribution and presentation of equality-oriented words and vocabulary.
 
-A Fictionary content page supporting the community's contribution and presentation of
-equality-oriented words and vocabulary.
+**Choose a different page type when:**
 
-Use [**Topic**](topic.md) instead when defining a general reusable knowledge concept rather than contributing to
-the Fictionary specifically. Use [**Article**](article.md) instead for ordinary authored content.
+- You are defining a general reusable knowledge concept; use Topic.
+- You are publishing ordinary authored content; use Article.
+
+When you open a Fictionary page in the editor, it has 3 tabs: **Content**, **SEO** and **Settings**.
 
 ## Content
 
-### Body
-The entry itself — a single **Fictionary Item** block (this is the page's whole content surface,
-not a menu of components to choose between):
+### Title
 
-- **Part of speech** — Noun / Verb / Adjective / Adverb / Still life / Other. Required.
-- **Language** — required.
-- **Title** — required.
-- **Definition** — required.
-- **Motivation** — optional, longer explanatory text.
-- **Example** — optional.
-- **Synonyms** — optional list of alternative terms.
+*Required · text field*
+
+The page title as you'd like it to be seen by the public
+
+### Body
+
+*Optional · block editor*
+
+The Body holds the entry itself, as a Fictionary Item block.
+
+Blocks available here: Fictionary Item.
+
+See: Block Guide (in preparation).
 
 ### Topics
-See [**Topics**](../shared/topics.md) (shared).
+
+*Optional · checkboxes · select any number of Topic pages*
+
+See: [Topics](../shared/topics.md).
 
 ### Draft
-See [**Draft**](../shared/draft.md) (shared).
+
+*Optional · rich-text editor*
+
+Add here your draft notes – this field will not be published online. This field is optional and can remain blank.
+
+See: [Draft notes](../shared/draft.md).
 
 ## SEO
-See [**SEO**](../shared/seo.md) (shared).
+
+The SEO tab sets the page's web address and how the page appears in search results and when it is shared on social media.
+
+See: [SEO and social sharing](../shared/seo.md).
+
+On this page the SEO tab contains:
+
+- Slug (required)
+- Google: Title tag, Meta description
+- Facebook: Facebook title, Facebook description, Og image
+- Twitter: Twitter title, Twitter description, Twitter image
+- Robot settings: No index, No follow, Canonical link
 
 ## Settings
-See [**Settings & publishing**](../shared/settings-publishing.md) (shared).
+
+The Settings tab holds scheduled publishing, comments and menu options.
+
+See: [Publishing and page settings](../shared/settings.md).
+
+On this page the Settings tab contains:
+
+- Go live date/time
+- Expiry date/time
+- Show in menus
+- Is nav group
 
 ## Page location
-A Fictionary Item can be created under a [**Fictionary Index**](fictionary-index.md) or an [**Author**](author.md). It cannot contain
-child pages.
+
+A Fictionary page can be created beneath: Fictionary Index, Member.
+
+No pages can be created beneath a Fictionary page.
+
+To see what can be created beneath a page, open it in the page explorer and choose **Add child page**: the list shows exactly the page types allowed there.
+
+## Related guidance
+
+- Choosing what to create (in preparation)
+- Block Guide (in preparation)
+- [Topics](../shared/topics.md)
+- [Draft notes](../shared/draft.md)
+- [SEO and social sharing](../shared/seo.md)
+- [Publishing and page settings](../shared/settings.md)

@@ -1,57 +1,127 @@
 # Decision
 
-Records an act or record of a governance unit that is not itself a standing Policy, including
-general decisions, minutes, procedures, guidelines and architecture notes.
+Records an act or record of a governance unit that is not itself a standing Policy, including general decisions, minutes, procedures, guidelines and architecture notes.
 
-Use [**Policy**](policy.md) instead when establishing a standing normative rule. Use [**Mandate**](mandate.md) instead when
-delegating authority or appointing a person or role.
+**Choose a different page type when:**
+
+- You are establishing a standing normative rule; use Policy.
+- You are delegating authority or appointing a person or role; use Mandate.
+
+When you open a Decision page in the editor, it has 3 tabs: **Content**, **SEO** and **Settings**.
 
 ## Content
 
+### Title
+
+*Required · text field*
+
+The page title as you'd like it to be seen by the public
+
 ### Decision type
-**General**, **Minutes**, **Procedure**, **Architecture Note**, or **Guideline**. Defaults to
-General. This choice changes which other fields are required — see Explains policy, below.
+
+*Required · drop-down list · default: General*
+
+Options: General, Minutes, Procedure, Architecture Note, Guideline.
+
+The type decides which other fields are needed: Guideline and Procedure records also need Explains policy.
 
 ### Summary
-Required, short (up to 300 characters). Shown in listings/search to everyone permitted to read the
-record.
+
+*Required · text field*
+
+Shown in listings/search to everyone permitted to read the record.
 
 ### Public notice
-Optional. Shown publicly only when the decision is otherwise restricted but its existence may be
-disclosed.
+
+*Optional · text field*
+
+Shown publicly only when the decision is restricted but its existence may be disclosed.
 
 ### Decision text
-The actual content of the decision.
 
-### Source URL / Attachments
-Optional supporting link and document attachments.
+*Required · rich-text editor*
+
+### Source url
+
+*Optional · web address*
+
+### Attachments
+
+*Optional · multiple-choice list · select any number of documents*
 
 ### Explains policy
-The Policy this record explains or applies. **Required when Decision type is Guideline or
-Procedure**; not used for General, Minutes, or Architecture Note — saving a Guideline or Procedure
-without it is rejected.
 
-### Effective date / Expiry date
-Effective date defaults to the decision's (automatic) publish date if left unset. Expiry date is
-optional.
+*Optional · search-as-you-type selector · select one Policy page*
 
-### Superseded by / Revoked by
-Optional, each pointing to another Decision. Setting either automatically updates this record's
-status (see below) on save.
+The Policy this record explains or applies. Fill it in for Guideline and Procedure records: the page can be saved only once it is set. General, Minutes and Architecture Note records leave it empty.
+
+### Effective date
+
+*Optional · date picker*
+
+When left empty, the decision takes effect on its publication date.
+
+### Expiry date
+
+*Optional · date picker*
+
+### Superseded by
+
+*Optional · search-as-you-type selector · select one Decision page*
+
+If this record has been replaced, the record that replaces it. Setting this automatically marks this record's status as Superseded on save.
+
+### Revoked by
+
+*Optional · search-as-you-type selector · select one Decision page*
+
+If this record has been revoked, the record that revoked it. Setting this automatically marks this record's status as Revoked on save.
 
 ### Status note
-Freeform, optional.
 
-Note: **Decision date** and **Status** exist on the model but are **not editable fields on this
-form** — both are set automatically (decision date on first publish; status derived from
-Superseded by / Revoked by / live state, in that priority order) and don't appear as controls to
-fill in.
+*Optional · text field*
 
 ## SEO
-See [**SEO**](../shared/seo.md) (shared).
+
+The SEO tab sets the page's web address and how the page appears in search results and when it is shared on social media.
+
+See: [SEO and social sharing](../shared/seo.md).
+
+On this page the SEO tab contains:
+
+- Slug (required)
+- Google: Title tag, Meta description
+- Facebook: Facebook title, Facebook description, Og image
+- Twitter: Twitter title, Twitter description, Twitter image
+- Robot settings: No index, No follow, Canonical link
 
 ## Settings
-See [**Settings & publishing**](../shared/settings-publishing.md) (shared).
+
+The Settings tab holds scheduled publishing, comments and menu options.
+
+See: [Publishing and page settings](../shared/settings.md).
+
+On this page the Settings tab contains:
+
+- Go live date/time
+- Expiry date/time
+- Show in menus
+- Is nav group
+
+## Notes for this page
+
+- Decision date and Status are filled in automatically: the decision date on first publication, and the status from Superseded by, Revoked by and the page's live state.
 
 ## Page location
-A Decision can be created under a [**Domain**](domain.md) only. It cannot contain child pages.
+
+A Decision page can be created beneath: Domain.
+
+No pages can be created beneath a Decision page.
+
+To see what can be created beneath a page, open it in the page explorer and choose **Add child page**: the list shows exactly the page types allowed there.
+
+## Related guidance
+
+- Choosing what to create (in preparation)
+- [SEO and social sharing](../shared/seo.md)
+- [Publishing and page settings](../shared/settings.md)

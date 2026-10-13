@@ -1,47 +1,107 @@
 # Mandate
 
-Records a formal grant of authority, either by delegating authority to establish a governance unit
-or by appointing a person or role.
+Records a formal grant of authority, either by delegating authority to establish a governance unit or by appointing a person or role.
 
-Use [**Decision**](decision.md) instead when recording an ordinary governance decision that doesn't grant or
-appoint authority. Use [**Policy**](policy.md) instead when establishing a standing rule. See also
-[**Governmental Unit**](govunit.md).
+**Choose a different page type when:**
+
+- You are recording an ordinary governance decision without a grant or appointment of authority; use Decision.
+- You are establishing a standing rule; use Policy.
+
+When you open a Mandate page in the editor, it has 3 tabs: **Content**, **SEO** and **Settings**.
 
 ## Content
 
+### Title
+
+*Required · text field*
+
+The page title as you'd like it to be seen by the public
+
 ### Record type
-**Delegation** or **Appointment**. Defaults to Delegation. This choice changes which other fields
-are required — see below.
+
+*Required · drop-down list · default: Delegation*
+
+Options: Delegation, Appointment.
+
+The type decides which other fields are needed: an Appointment also needs Person and Role title.
 
 ### Status
-**Active** or **Revoked**. Defaults to Active. Unlike Decision and Policy, this is a plain editable
-field here, not automatically derived — set it directly.
+
+*Required · drop-down list · default: Active*
+
+Options: Active, Revoked.
+
+You set the status of a Mandate directly.
 
 ### Legal ref
-Optional. The Decision authorizing this Delegation.
+
+*Optional · search-as-you-type selector · select one Decision page*
+
+Optional — the Decision authorizing this Delegation.
 
 ### Person
-Required when Record type is **Appointment**; otherwise unused. Saving an Appointment without a
-Person is rejected.
+
+*Optional · drop-down list · select one item*
+
+Fill it in for an Appointment: an Appointment can be saved once it is set.
 
 ### Role title
-Required when Record type is **Appointment**; otherwise unused. Saving an Appointment without a
-Role title is rejected.
 
-### Start date / End date
-Optional dates.
+*Optional · text field*
+
+Fill it in for an Appointment: an Appointment can be saved once it is set.
+
+### Start date
+
+*Optional · date picker*
+
+### End date
+
+*Optional · date picker*
 
 ### Governing policy
-Optional. The Policy/Procedure governing this appointment, if any.
 
-Note: unlike most other pages in the population, Mandate has no Body, Topics, or Draft field.
+*Optional · search-as-you-type selector · select one Policy page*
+
+Optional — the Policy/Procedure governing this appointment, if any.
 
 ## SEO
-See [**SEO**](../shared/seo.md) (shared).
+
+The SEO tab sets the page's web address and how the page appears in search results and when it is shared on social media.
+
+See: [SEO and social sharing](../shared/seo.md).
+
+On this page the SEO tab contains:
+
+- Slug (required)
+- Google: Title tag, Meta description
+- Facebook: Facebook title, Facebook description, Og image
+- Twitter: Twitter title, Twitter description, Twitter image
+- Robot settings: No index, No follow, Canonical link
 
 ## Settings
-See [**Settings & publishing**](../shared/settings-publishing.md) (shared).
+
+The Settings tab holds scheduled publishing, comments and menu options.
+
+See: [Publishing and page settings](../shared/settings.md).
+
+On this page the Settings tab contains:
+
+- Go live date/time
+- Expiry date/time
+- Show in menus
+- Is nav group
 
 ## Page location
-A Mandate can be created under a [**Governmental Unit**](govunit.md) or a [**Domain**](domain.md). It cannot contain child
-pages.
+
+A Mandate page can be created beneath: Domain, Governance Unit.
+
+No pages can be created beneath a Mandate page.
+
+To see what can be created beneath a page, open it in the page explorer and choose **Add child page**: the list shows exactly the page types allowed there.
+
+## Related guidance
+
+- Choosing what to create (in preparation)
+- [SEO and social sharing](../shared/seo.md)
+- [Publishing and page settings](../shared/settings.md)

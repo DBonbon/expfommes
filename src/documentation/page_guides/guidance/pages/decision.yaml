@@ -1,0 +1,37 @@
+# src/documentation/page_guides/guidance/pages/decision.yaml
+#
+# Human guidance for one Page Guide: only meaning that cannot be derived from the
+# backend. Tabs, fields, required/optional, controls, choices, defaults, blocks,
+# limits and page placement come from backend state and the Page Catalog.
+#
+#   tier                         guide sidebar section: content, governance or advanced
+#   fields.<field name>.text     meaning of a field on this page
+#   fields.<field name>.see      references: shared:<id> or page:<model label>
+#   inlines.<relation>.text/see  same, for an inline list
+#   tabs.<tab heading>.see       a tab explained by shared guidance
+#   notes                        page-specific notes (list of text)
+#
+
+model: main.DecisionPage
+tier: governance
+fields:
+  decision_type:
+    text: >-
+      The type decides which other fields are needed: Guideline and Procedure records also
+      need Explains policy.
+  explains_policy:
+    text: >-
+      The Policy this record explains or applies. Fill it in for Guideline and Procedure records:
+      the page can be saved only once it is set. General, Minutes and Architecture Note records
+      leave it empty.
+  effective_date:
+    text: When left empty, the decision takes effect on its publication date.
+notes:
+- >-
+  Decision date and Status are filled in automatically: the decision date on first publication,
+  and the status from Superseded by, Revoked by and the page's live state.
+tabs:
+  SEO:
+    see: ['shared:seo']
+  Settings:
+    see: ['shared:settings']

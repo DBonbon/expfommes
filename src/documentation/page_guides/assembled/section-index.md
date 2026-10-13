@@ -1,42 +1,92 @@
 # Section Index
 
-A generated discovery or listing surface that presents selected existing content according to its
-configured content type and filters.
+A generated discovery or listing surface that presents selected existing content according to its configured content type and filters.
 
-Use [**Section Landing**](section-landing.md) instead when you need to manually compose a landing page. Use **Section
-Content** instead when you need a substantive explanatory page rather than a generated listing.
+**Choose a different page type when:**
+
+- You need to manually compose a landing page; use Section Landing.
+- You need a substantive explanatory page; use Section Content.
+
+When you open a Section Index page in the editor, it has 3 tabs: **Content**, **SEO** and **Settings**.
 
 ## Content
 
+### Title
+
+*Required · text field*
+
+The page title as you'd like it to be seen by the public
+
 ### Intro
-Optional introductory content.
+
+*Optional · rich-text editor*
 
 ### Page type
-Which kind of page to fetch and display as children: [**Article**](article.md), [**Tool**](tool.md), [**Project**](project.md), or
-[**Topic**](topic.md). Optional — leave blank if using one of the other filtering modes below instead.
+
+*Optional · drop-down list*
+
+Options: Article, Tool, Project, Topic.
+
+Choose a page type to list the child pages of that type. Leave it empty when you use Show author articles or Filter topics instead.
 
 ### Show author articles
-When enabled, shows all Articles belonging to the Author who owns this page's branch (found by
-walking up the tree to the nearest Author ancestor).
+
+*Optional · checkbox*
+
+Show all articles belonging to the author who owns this page's branch.
 
 ### Filter topics
-Optional. Shows all live Articles tagged with any of the selected Topics, site-wide (not limited to
-this page's branch).
 
-> **Known issue:** accessing this feature's underlying data from within the page's own listing logic
-> has been observed to blank the page entirely — a real, previously-documented backend bug, not
-> resolved as of the source consulted for this guide. Treat Filter topics as unreliable until this
-> is confirmed fixed; Show author articles and Page type do not share this problem.
+*Optional · checkboxes · select any number of Topic pages*
+
+Show all live articles tagged with any of these topics (site-wide).
 
 ### Draft
-See [**Draft**](../shared/draft.md) (shared).
+
+*Optional · rich-text editor*
+
+Add here your draft notes – this field will not be published online. This field is optional and can remain blank.
+
+See: [Draft notes](../shared/draft.md).
 
 ## SEO
-See [**SEO**](../shared/seo.md) (shared).
+
+The SEO tab sets the page's web address and how the page appears in search results and when it is shared on social media.
+
+See: [SEO and social sharing](../shared/seo.md).
+
+On this page the SEO tab contains:
+
+- Slug (required)
+- Google: Title tag, Meta description
+- Facebook: Facebook title, Facebook description, Og image
+- Twitter: Twitter title, Twitter description, Twitter image
+- Robot settings: No index, No follow, Canonical link
 
 ## Settings
-See [**Settings & publishing**](../shared/settings-publishing.md) (shared).
+
+The Settings tab holds scheduled publishing, comments and menu options.
+
+See: [Publishing and page settings](../shared/settings.md).
+
+On this page the Settings tab contains:
+
+- Go live date/time
+- Expiry date/time
+- Show in menus
+- Is nav group
 
 ## Page location
-A Section Index can be created under [**Section Landing**](section-landing.md), [**Section Content**](section-content.md), [**Author**](author.md),
-[**Governmental Unit**](govunit.md), or [**Authors**](authors.md). It cannot contain child pages.
+
+A Section Index page can be created beneath: Governance Unit, Member, Members, Section Content, Section Landing.
+
+No pages can be created beneath a Section Index page.
+
+To see what can be created beneath a page, open it in the page explorer and choose **Add child page**: the list shows exactly the page types allowed there.
+
+## Related guidance
+
+- Choosing what to create (in preparation)
+- [Draft notes](../shared/draft.md)
+- [SEO and social sharing](../shared/seo.md)
+- [Publishing and page settings](../shared/settings.md)
