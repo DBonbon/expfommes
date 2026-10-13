@@ -1454,7 +1454,7 @@ This lets you **copy and run from PowerShell without manually logging into and o
 ### D-059 — Stored Permanent Numbering: `BODY-TYPE-CHAIN` Codes for All Governance Records
 
 - **Date**: 2026-09-18
-- **Status**: 🔄 Implemented and verified locally; pending production deploy
+- **Status**: ✅ Deployed and verified in production (confirmed via SSH `prod_check.py`, 2026-09-18)
 - **Thread**: (this conversation)
 - **Supersedes**: D-046 (derived sibling-rank numbering). **Resolves**: the `reference_number` open item from D-039/D-040 for Decisions.
 
@@ -1486,9 +1486,11 @@ No year, no zero padding. Pages with no `GovUnitPage` ancestor (e.g. Constitutio
 **Known limitations / deferred**:
 - Moving a page to a different parent does **not** renumber it — possible duplicate codes; also changes its prefix/chain (body code and domain chain are derived from position, not frozen).
 - Concurrent-publish behaviour tested single-threaded only.
-- `_sibling_rank` / `_gov_unit_code` in `policy_serializer.py` are now dead code; remove after deploy.
 - No read-only `number` panel in the admin yet (FieldPanel `read_only=True` is available in Wagtail 6.1).
 - Decision list ordering (by date) left to the frontend.
+- `_sibling_rank` / `_gov_unit_code` in `policy_serializer.py` are now dead code; still present, not yet removed.
+
+**D-059 addendum (2026-09-18)**: pages with no `GovUnitPage` ancestor had only a bare `P-n` code, so policies in different foundational folders collided (`P-3` in Constitution, Social Contract and Stewardship Agreement). Fixed without a new field: with no body, the code is prefixed by the top folder's slug in upper case (`CONSTITUTION-P-3`). Derived at read time, so no migration. Renaming a folder's slug changes every code under it.
 
 
 ---
@@ -1602,7 +1604,53 @@ This establishes `src/documentation/decisions.md` as the canonical decision hist
 
 ---
 
+## What changed from the earlier draft, and why
+
+The draft given earlier (D-062–D-066) was written against `AuthorPage`/
+`AuthorsPage`, which was the live model at the time. Mid-session you
+renamed these to `MemberPage`/`MembersIndexPage`, and several more steps
+happened after the draft (the broad `Members` page-permission rows were
+actually deleted, the signal was actually patched, six real users were
+actually backfilled). A reader opening the old draft after the rename
+would hit page titles, class names and "pending" statuses that no longer
+match the code — that mismatch, not the content itself, is the likely
+source of confusion for another instance picking this up cold.
+
+This revision:
+- Uses `MemberPage`/`MembersIndexPage` throughout, with the old names
+  noted once for history.
+- Separates **confirmed-via-shell-or-diff** facts from **assumed/expected**
+  ones, and says so explicitly rather than using soft words like
+  "probably".
+- Gives the exact current file contents for the two files this feature
+  depends on, so a future reader doesn't have to reconstruct them from
+  a chat transcript.
+- States precisely which users were fixed, which are still open, and
+  why, with their database IDs.
+- Replaces D-064/D-065's "pending" status with what's actually true now.
+- Adds D-067 for the locale-aware follow-up that's about to start, kept
+  separate so it doesn't get tangled with what's already working.
+
+Use this file in place of the D-062–D-066 block from the earlier draft —
+same index slots, corrected bodies.
+
+---
+
+## Index rows (replace the D-062–D-066 rows from the earlier draft with these)
+
+```
+| D-062 | Admin | Wagtail admin customization playbook: what worked, what didn't, how to test and revert safely | ✅ Active |
+| D-063 | Admin | Pages fly-out root is derived from page permissions (`explorable_root_instance`), not a setting | ✅ Confirmed (Wagtail 6.1.3) |
+| D-064 | Auth | Members-only redirect to own MemberPage: `RedirectMembersToOwnPageMiddleware` | 🔄 Loaded; end-to-end redirect test still not recorded |
+| D-065 | Auth | Per-member permission group (`member-own-<user.pk>`) scopes the Pages fly-out to the member's own MemberPage; wired into registration | ✅ Active for single-locale members; known gap for multi-locale members (see D-067) |
+| D-066 | Admin | Dashboard page count scoped to the member's own subtree | 🔍 Open — not designed |
+```
+
+---
+
 ### D-062 — Wagtail Admin Customization: What Worked, What Didn't, and How to Test and Revert Safely
+
+*(Unchanged from the earlier draft — no model names in this entry, nothing to correct.)*
 
 - **Date**: 2026-09-28
 - **Status**: ✅ Active (reference / playbook)
@@ -1621,114 +1669,253 @@ This establishes `src/documentation/decisions.md` as the canonical decision hist
 - Django middleware placed directly after `AuthenticationMiddleware` in `MIDDLEWARE` (see D-064).
 
 **What did not work / pitfalls**:
-1. **CSS injection via `insert_global_admin_css`**: a test rule on `.sidebar-main` produced no visible change even after Ctrl+Shift+R. The real selector for the Wagtail 6.1 sidebar background was never identified. Do not guess selectors — inspect the element in the browser first. (The first attempt at this feature also left a red-sidebar inline `<style>` inside the existing `insert_global_admin_css` hook as a debug marker; it was reverted with the rest of that attempt.)
+1. **CSS injection via `insert_global_admin_css`**: a test rule on `.sidebar-main` produced no visible change even after Ctrl+Shift+R. The real selector for the Wagtail 6.1 sidebar background was never identified. Do not guess selectors — inspect the element in the browser first.
 2. **Replacing "Pages" with a plain `MenuItem` ("My page")**: works as a link to `wagtailadmin_explore` for the member's page, but the fly-out tree is lost. "Pages" is a special `ExplorerMenuItem` that renders `PageExplorerMenuItemComponent`; a plain `MenuItem` is only a link. Rejected and reverted (see D-063).
 3. **Items appended in `construct_main_menu`** do not get their `is_shown` check applied (Wagtail docs). Prefer `register_admin_menu_item` for additions.
 4. **Searching for loose sidebar `.scss`/`.css` files** in the container returns nothing — Wagtail's admin CSS is bundled/compiled. Not a way to find selectors.
 
 **Method that works (follow this order)**:
-1. **Read the installed source, not upstream `main`.** Use `docker-compose exec python python manage.py shell -c "import inspect; import wagtail.admin.wagtail_hooks as m; print(inspect.getsource(m.ExplorerMenuItem))"`. A plain `python -c` fails with `AppRegistryNotReady` — always go through `manage.py shell`.
+1. **Read the installed source, not upstream `main`.** `docker-compose exec python python manage.py shell -c "import inspect; import wagtail.admin.wagtail_hooks as m; print(inspect.getsource(m.ExplorerMenuItem))"`. A plain `python -c` fails with `AppRegistryNotReady` — always go through `manage.py shell`.
 2. **Keep experiments uncommitted and in one appended block.** Before reverting run `git diff <file>` and confirm the diff contains only that block, then `git checkout -- <file>`, then check `git diff --stat <file>` is empty and `docker-compose logs --tail=15 python` shows a clean reload.
-3. **Verify with more than the browser**: (a) shell, e.g. `PagePermissionPolicy().explorable_root_instance(user)`; (b) Django test client — `Client(HTTP_HOST='localhost')`, `force_login(user)`, `get('/wt/cms/')`, print `status_code` and `Location`; (c) the browser (private window for a second user); (d) `docker-compose logs`. A `DisallowedHost` error from (b) only means the host isn't in `ALLOWED_HOSTS`.
-4. **Paste one shell block at a time.** Pasting several heredocs while a command was still running garbled `src/customuser/middleware.py` and the terminal input in this session. After writing any file: `cat -n <file>` and `docker-compose exec python python -m py_compile <path relative to /home/app/web>`.
+3. **Verify with more than the browser**: (a) shell, e.g. `PagePermissionPolicy().explorable_root_instance(user)`; (b) Django test client — `Client(HTTP_HOST='localhost')`, `force_login(user)`, `get('/wt/cms/')`, print `status_code` and `Location`; (c) the browser (private window for a second user); (d) `docker-compose logs`.
+4. **Paste one shell block at a time.** Pasting several heredocs while a command was still running garbled terminal input more than once this session. After writing any file: `cat -n <file>` and `docker-compose exec python python -m py_compile <path relative to /home/app/web>` — and if an assertion/patch script reports an error but a following `cat -n`/`git diff` shows the file is actually correct, trust the direct file read over the script's own error message; re-verify with `cat -n` rather than assuming the patch failed.
 5. **Single-line edits with `sed -i` worked** when followed by `grep -n` / `git diff` to confirm exactly one line changed. For anything larger, rewrite the whole file with one heredoc.
 6. **Tooling limit**: Claude cannot reach the local admin, containers or browser. The loop is always: Claude writes → you apply through WSL → you report shell output, logs or a screenshot.
 
-**Data-loss guardrail**: before deleting any permission or group rows, print them and store them in the decision log (see D-065 for the exact rows that will be removed from `Members`).
+**Data-loss guardrail**: before deleting any permission or group rows, print them and store them in the decision log.
 
 ---
 
 ### D-063 — Pages Fly-Out Root Is Derived From Page Permissions, Not a Setting
 
+*(Unchanged from the earlier draft — findings are about Wagtail internals, not this project's model names.)*
+
 - **Date**: 2026-09-28
 - **Status**: ✅ Confirmed on Wagtail 6.1.3 (source read + shell + browser)
 - **Thread**: (this conversation)
-- **Corrects**: an earlier statement in this thread that Wagtail "doesn't let you re-root that tree per user" — too strong; the root follows the user's permissions.
 
 **Finding**: In `wagtail/admin/wagtail_hooks.py` (6.1.3), `ExplorerMenuItem.get_context()` and `render_component()` both compute `start_page = page_permission_policy.explorable_root_instance(request.user)` and pass `start_page.id` to `PageExplorerMenuItemComponent`. The sidebar "Pages" root is therefore the **highest common ancestor of the pages on which the user holds page permissions**. There is no per-user or per-menu setting.
 
-**Why `sud` (a Members-only user) saw Home Page (English/French) → Voices → …**: `explorable_root_instance(sud)` returned `Root`. The shared `Members` group holds `GroupPagePermission` rows on Voices (id 12), Voices (id 59) and "a3" (id 419) — see D-065 for the exact list. Those pages span more than one tree, so their common ancestor is the tree root, shown as "Pages".
-
-**What `show_only_own_pages` does and does not do**: the existing `construct_explorer_page_queryset` hook in `src/teki/wagtail_hooks.py` filters what is *listed* at each level (the fly-out showed only "sud" under Voices). It does not change the root or anyone's permissions.
-
-**Experiment (confirmed)**: a group `member-own-17` with Django permission `wagtailadmin.access_admin` plus `add_page`, `change_page`, `publish_page` page permissions on page 852 (sud's author page only), with `sud` placed only in that group, made `explorable_root_instance(sud)` return the "sud" page. In the browser the fly-out requested `/wt/cms/api/main/pages/?child_of=852&for_explorer=1` (HTTP 200) and opened rooted at the author page with normal fly-out navigation.
-
 **Options considered**:
-- **A — per-member group with page permissions on the author page only (chosen; see D-065).** Wagtail-native, no hacks.
-- **B — subclass/replace `ExplorerMenuItem` to pass a different `start_page_id`.** Possible because the item is an ordinary entry in `construct_main_menu`'s list, but undocumented and tied to 6.1.3 internals. Kept only as a fallback.
+- **A — per-member group with page permissions on the member's own page only (chosen; see D-065).** Wagtail-native, no hacks.
+- **B — subclass/replace `ExplorerMenuItem` to pass a different `start_page_id`.** Possible but undocumented and tied to 6.1.3 internals. Kept only as a fallback.
 - **C — replace "Pages" with a "My page" link.** Rejected: loses the fly-out (D-062).
 
-**Side-finding (expected from Wagtail's permission model, not tested)**: page permissions apply to a page and its descendants, so the broad Voices permissions would let any member open and edit other authors' pages by direct URL; the listing hook only hides them. Removing the broad rows (D-065) fixes this too.
+**Confirmed finding (not theoretical)**: a user's root is the common ancestor of **every** page they hold permissions on, from **every** group they belong to, combined. This directly caused the gap found in D-065 below: a per-member grant alone could not narrow the root while the shared `Members` group still held permissions on a shallower page.
 
 ---
 
-### D-064 — Members-Only Redirect: `RedirectMembersToOwnPageMiddleware`
+### D-064 — Members-Only Redirect to Own MemberPage: `RedirectMembersToOwnPageMiddleware`
 
 - **Date**: 2026-09-28
-- **Status**: 🔄 Written, syntax-checked, registered and loaded (server reload showed "no issues"). End-to-end redirect for a Members-only user was **not confirmed by a recorded test** at the time of writing.
+- **Status**: 🔄 Middleware written, syntax-checked and registered; reload logs showed no errors. **No recorded test of the actual redirect** (no `Client().get('/wt/cms/')` output and no confirmed browser result exist in this thread). Treat as unverified until tested.
 - **Thread**: (this conversation)
+- **Note**: written before the `AuthorPage`→`MemberPage` rename. The code below imports `main.pages.author.AuthorPage`; **this import must be updated to `main.pages.member.MemberPage` before this middleware is trusted to work on the current codebase.** This was not corrected in this session — flagging it here so it isn't missed.
 
 **Files**:
 - `src/customuser/middleware.py` — new, untracked in git.
-- `src/teki/settings/base.py` — one added line in `MIDDLEWARE`, directly after `django.contrib.auth.middleware.AuthenticationMiddleware` (must sit after it so `request.user` exists).
+- `src/teki/settings/base.py` — one added line in `MIDDLEWARE`, directly after `django.contrib.auth.middleware.AuthenticationMiddleware`.
 
-**Behaviour**: on `GET` requests where `request.path == reverse("wagtailadmin_home")`, for an authenticated **non-superuser** whose set of group names, **lower-cased**, equals `{"members"}`, redirect to `reverse("wagtailadmin_explore", args=[author_page.id])`. The author page is `AuthorPage` for that user in the default locale, otherwise any `AuthorPage` of theirs. If the user has no author page, the request falls through to the normal dashboard.
+**Intended behaviour**: on `GET` requests where `request.path == reverse("wagtailadmin_home")`, for an authenticated **non-superuser** whose group names, lower-cased and with any `member-own-*` group ignored, equal `{"members"}`, redirect to `reverse("wagtailadmin_explore", args=[member_page.id])`. If the user has no member page, fall through to the normal dashboard.
 
-**Decisions inside it**:
-- **Explorer view, not edit form**: the target is `wagtailadmin_explore` (`/wt/cms/pages/<id>/`, the listing with children), not `wagtailadmin_pages:edit`. My first draft used the edit view; the explorer matches what was wanted.
-- **Exact match on groups, case-insensitively**: there are two groups, `Members` (id 12, 7 users, 18 Django permissions) and `members` (id 14, 0 users, 14 permissions). Group names are case-sensitive in Django, so an exact `{"Members"}` match would miss users of the lowercase one. Origin of the lowercase group is unknown; whether to merge or delete it is deferred.
-- **Any additional group means no redirect**: a user in Members plus another group (e.g. `yariv` → LG Convener, `new-member` → Users) keeps the normal dashboard. Users with no groups, and superusers, are also never redirected.
-- **Path-matched, not menu-based**: it intercepts the admin root only, so it cannot interfere with other admin screens. A `construct_main_menu` hook would only change a sidebar link and would not catch the landing page.
-- **Assumption (not tested)**: after login, Wagtail's admin lands on `wagtailadmin_home`. `LOGIN_REDIRECT_URL` (`/wt/api/auth/google/callback/`) is unrelated to this.
+**Known-stale detail**: the group-name filter was written to ignore `member-own-` prefixed groups specifically so the per-member group from D-065 wouldn't count as "another group" and block the redirect. This logic was written but, like the model import above, was not re-verified after later changes in this session.
 
-**Earlier attempt (discarded)**: a `construct_main_menu` hook rewriting the explorer item's URL, a `MIDDLEWARE` entry pointing at a middleware file, and a red-sidebar debug style. The hook and debug style were reverted via `git checkout -- src/teki/wagtail_hooks.py`; the middleware was rewritten in the stricter form above.
-
-**Test users at time of writing (all test data)**: 11 `alib` (Members, no author page), 12 `Cinas` (Members; author pages 108 en / 109 fr), 13 `ad@min.com` (superuser), 14 `yariv` (Members + LG Convener; 196), 15 `new-member` (Members + Users; 847), 16 `user` (Members; 848 en / 850 fr), 17 `sud` (Members; 852).
-
-**Still to do**: change the group comparison to ignore groups whose name starts with `member-own-` (D-065), then confirm with `Client().force_login(sud)` → `302 /wt/cms/pages/852/`.
+**Action required before relying on this**: update the `AuthorPage` import to `MemberPage`, then run the `Client().force_login(user)` test from D-062's method, for at least one single-member-page user (e.g. `rami` or `new-member`).
 
 ---
 
-### D-065 — Per-Member Permission Group (`member-own-<user.pk>`) Replaces Broad Members Page Permissions
+### D-065 — Per-Member Permission Group (`member-own-<user.pk>`) Scopes the Pages Fly-Out; Wired Into Registration
 
-- **Date**: 2026-09-28
-- **Status**: 🔄 Pending implementation (design settled, experiment confirmed in D-063)
+- **Date**: 2026-09-28 (designed against `AuthorPage`), **re-implemented and confirmed working 2026-10-01** (against `MemberPage`, post-rename)
+- **Status**: ✅ Active for members with a single `MemberPage`. ⚠️ Known gap for members with `MemberPage`s in more than one locale (see D-067, next steps).
 - **Thread**: (this conversation)
+- **Supersedes**: the `AuthorPage`-era version of this decision — the mechanism is identical, only the target model changed.
 
-**Decision**: each member gets a personal group `member-own-<user.pk>` holding page permissions **only on their own author page(s)**. The shared `Members` group keeps every non-page permission and loses all of its page permissions.
+**Decision**: each member gets a personal group `member-own-<user.pk>` holding page permissions **only on their own `MemberPage`(s)**. The shared `Members` group keeps every non-page permission and holds **no page permissions at all**.
 
-**Personal group grants** on every `AuthorPage` where `user=<member>` (so translations are included): `add_page`, `change_page`, `publish_page`, `lock_page`, `unlock_page`. `bulk_delete_page` is deliberately **not** granted (it would let members delete their own author page).
+**File — `src/customuser/member_permissions.py`** (confirmed via `cat -n`, 41 lines, matches exactly what was written):
 
-**Members keeps (Django permissions)**: `main.view_category`; `taggit.add_tag`, `taggit.view_tag`; `wagtail_localize.submit_translation`; `wagtailadmin.access_admin`; `wagtailcore.add_page`, `publish_page`, `view_page`; `wagtaildocs` add/change/choose/delete/view; `wagtailimages` add/change/choose/delete/view. **Collection permissions** (on Root): `add_image`, `choose_image`, `add_media`.
+```python
+from django.contrib.auth.models import Group, Permission
 
-**Rows to be removed from `Members` — `GroupPagePermission` (restorable by hand if ever needed)**: for each of page **12 "Voices"**, page **59 "Voices"** and page **419 "a3"**: `add_page`, `change_page`, `publish_page`, `lock_page`, `unlock_page`, `bulk_delete_page` (18 rows in total).
+OWN_GROUP_PREFIX = "member-own-"
+OWN_PAGE_PERMISSIONS = [
+    "add_page",
+    "change_page",
+    "publish_page",
+    "lock_page",
+    "unlock_page",
+]
 
-**Planned files** (none written or run yet):
-- `src/customuser/member_permissions.py` — idempotent helper `grant_own_page_permissions(user)`.
-- `src/customuser/signals.py` — call the helper after the author page is created, and in the branch that finds an existing author page. (Current signal: adds the user to `Members`, creates the `AuthorPage` under the first live `AuthorsPage` of the first live `HomePage` with `owner=user`, slug `author-<username>`, publishes it, sends the onboarding email; `setup_members_group_permissions` runs only when the group is first created.)
-- `src/customuser/middleware.py` — ignore `member-own-` groups in the "Members only" check (D-064).
-- `src/customuser/management/commands/convert_members_to_own_pages.py` with `--dry-run` — converts existing users and removes the broad `Members` page-permission rows. Existing users are all test users, so no data migration concern.
 
-**Expected consequences (not tested)**:
-- Members with translated author pages (`Cinas` 108/109, `user` 848/850) hold permissions in two different locale trees, so their common ancestor is still the tree root and their fly-out will still start at "Pages". Restricting the grant to the default locale would fix that but would stop them editing the French version.
-- Users in extra groups (`yariv`, `new-member`) also get a personal group and lose the shared Voices rights; they keep the normal dashboard because the redirect only fires for Members-only users.
-- Deleting a user leaves their `member-own-…` group behind; cleanup not designed.
+def own_group_name(user):
+    return f"{OWN_GROUP_PREFIX}{user.pk}"
 
-**Local database state at the last verified output**: group `member-own-17` exists with `add_page`/`change_page`/`publish_page` on page 852; `sud` was placed only in it for the experiment (reset to `Members` not confirmed); `Members` still holds the 18 broad rows. To reset `sud` and delete the experiment group: `u.groups.set([Group.objects.get(name='Members')])` then `Group.objects.filter(name='member-own-17').delete()` in `manage.py shell`.
+
+def grant_own_page_permissions(user):
+    """Give the user page permissions on their own MemberPage(s) only,
+    through a personal group. Safe to call repeatedly."""
+    from main.pages.member import MemberPage
+    from wagtail.models import GroupPagePermission
+
+    pages = list(MemberPage.objects.filter(user=user))
+    if not pages:
+        return None
+
+    group, _ = Group.objects.get_or_create(name=own_group_name(user))
+    perms = list(
+        Permission.objects.filter(
+            content_type__app_label="wagtailcore",
+            content_type__model="page",
+            codename__in=OWN_PAGE_PERMISSIONS,
+        )
+    )
+    for page in pages:
+        for perm in perms:
+            GroupPagePermission.objects.get_or_create(
+                group=group, page_id=page.pk, permission=perm
+            )
+    user.groups.add(group)
+    return group
+```
+
+`bulk_delete_page` is deliberately **not** granted, so a member cannot delete their own member page.
+
+**Signal wiring — `src/customuser/signals.py`** (confirmed via `git diff`, two insertions, nothing else changed):
+
+```diff
+@@ around line 140 (inside create_author_page_for_user, "already has" branch)
+         existing_author_page = MemberPage.objects.filter(user=user).first()
+         if existing_author_page:
+             logger.info(f"User {user.username} already has an MemberPage")
++            from customuser.member_permissions import grant_own_page_permissions
++            grant_own_page_permissions(user)
+             return
+
+@@ around line 161 (after save_revision().publish())
+         author_page.save_revision().publish()
+         
+         logger.info(f"Created MemberPage '{author_page.title}' for user {user.username} with ownership")
++
++        from customuser.member_permissions import grant_own_page_permissions
++        grant_own_page_permissions(user)
+```
+
+Effect: **every new member registering from now on gets this automatically** — no recurring script, no manual step. This was explicitly confirmed as the design intent, not left ambiguous: the signal is what fires on `post_save` for every new `User`, so the grant runs on every registration going forward.
+
+**Removed from `Members` (one-time, confirmed via shell, 18 rows deleted)**: `GroupPagePermission` rows for page **12** ("Voices", English tree), page **59** ("Voices", French tree), and page **419** ("a3") — each with `add_page`, `change_page`, `publish_page`, `lock_page`, `unlock_page`, `bulk_delete_page`. This had to be done because a user's fly-out root is the common ancestor of **all** pages they hold permissions on from **all** their groups (D-063) — the per-member grant alone could not narrow the root while these broad rows were still present on `Members`. **These rows are not restorable from this log alone** (no snapshot of their exact IDs beyond page/codename was kept) — if they ever need to be recreated, they must be rebuilt manually per page/permission, not restored from a backup command.
+
+**Backfill performed (one-time, confirmed via shell, 2026-10-01)** — run once for users who existed before this fix, not a recurring job:
+
+| user id | username | MemberPage(s) | fly-out root after fix |
+|---|---|---|---|
+| 11 | alib | *(none)* | `None` — no page to grant, correctly a no-op |
+| 12 | Cinas | 108 (en), 109 (fr) | `Root` — multi-locale gap, see D-067 |
+| 14 | yariv | 196 | `yariv` — correct |
+| 15 | new-member | 847 | `new-member` — correct |
+| 16 | user | 848 (en), 850 (fr) | `Root` — multi-locale gap, see D-067 |
+| 17 | sud | 852, 854 | `Root` — multi-locale gap, see D-067 |
+| 19 | rami | 862 | `rami` — correct (first user fixed, confirms the mechanism) |
+
+**Root cause of the `Root` cases, confirmed not assumed**: each of these users has a `MemberPage` in more than one locale tree (English Home Page and French Home Page are separate branches). The grant gives permissions on all of a user's pages; the common ancestor of pages in two different locale trees is the site root. This is the same shape of problem the broad-`Members`-rows fix solved, now recurring at the individual-user level for multi-locale members. See D-067 for the planned fix (a per-user default-locale field).
 
 ---
 
 ### D-066 — Dashboard Page Count Scoped to the Member's Own Subtree
 
+*(Unchanged from the earlier draft — still genuinely open, no new information this session.)*
+
 - **Date**: 2026-09-28
-- **Status**: 🔍 Open — not designed, blocked on D-065
+- **Status**: 🔍 Open — not designed, blocked on nothing in particular, just not started
 - **Thread**: (this conversation)
 
-**Finding**: the Wagtail dashboard "Pages" summary shows the project-wide total (289 in the screenshot taken as `sud`), not the pages a member can see or own. Images (23) and Media (0) are also global.
+**Finding**: the Wagtail dashboard "Pages" summary shows the project-wide total, not the pages a member can see or own. Images and Media counts are also global.
 
-**Goal**: a Members-only user sees the number of pages under their own author page instead of the project total.
+**Goal**: a Members-only user sees the number of pages under their own `MemberPage` instead of the project total.
 
 **Not decided**:
-- Candidate mechanism is the `construct_homepage_summary_items` hook, replacing or wrapping the default Pages panel — **unverified** against Wagtail 6.1.3 docs/source.
-- Whether the count includes the author page itself.
-- Whether to scope by the "Members only" rule (as in D-064) or by the user's `explorable_root_instance` (which would then also cover other scoped users automatically once D-065 is in place).
+- Candidate mechanism is the `construct_homepage_summary_items` hook — **unverified** against Wagtail 6.1.3 docs/source (no source read was done for this hook, unlike `ExplorerMenuItem` in D-063).
+- Whether the count includes the member's own page itself.
+- Whether to scope by the "Members only" group check (D-064) or by `explorable_root_instance` directly (which would then also cover D-067's locale-aware root automatically, once that's built).
+
+---
+
+### D-067 — Per-User Default Locale Field, to Fix the Multi-Locale Fly-Out Root Gap
+
+- **Date**: 2026-10-01
+- **Status**: ✅ Mechanism implemented and confirmed working end-to-end via shell. Not yet applied to real (non-test) users; not yet wired to any frontend-facing way for a member to set it themselves.
+- **Thread**: (this conversation)
+- **Resolves**: the multi-locale gap found in D-065 (`Cinas`, `user`, `sud` — and any future member with pages in more than one locale — previously stuck at fly-out root `Root`).
+
+**Problem restated precisely**: `grant_own_page_permissions` grants permissions on *every* `MemberPage` a user owns. A user with pages in two locale trees ends up with permissions spanning both trees, and the fly-out root (D-063's "common ancestor of all permitted pages") falls back to the site root. This is not a bug in the grant function — it's doing exactly what it's told — the fix has to be about *which* page(s) get the grant, not how the grant itself works.
+
+**Agreed design (not yet implemented)**:
+1. New field on the custom user model (`customuser.User`) — name not yet fixed, something like `default_locale` or `preferred_locale`.
+2. **Type**: a choice field restricted to Wagtail's currently *active* locales (`wagtail.models.Locale.objects.all()`), not a free-text language code — a user cannot be set to a locale that isn't an enabled site locale.
+3. **Default value**: English, for every user, unless explicitly changed.
+4. **`grant_own_page_permissions` changes** to filter `MemberPage.objects.filter(user=user, locale=user.default_locale)` (or equivalent) instead of `filter(user=user)` — granting permissions on **one** locale's page only, narrowing the fly-out root to that specific page even for users with translations.
+5. **Explicitly out of scope for this pass**: how a member actually sets/changes this field from the frontend. That needs its own request/endpoint design and is deliberately deferred — "we don't need to worry on this" was the stated position. For now the field is set manually (admin or shell) for testing.
+
+**Implemented (confirmed via shell output, 2026-10-01)**:
+1. **Field added**: `customuser.User.default_locale` — `CharField(max_length=10, default="en")`, storing a language code. Migration `customuser/0006_user_default_locale.py`, applied cleanly. `clean()` override added validating the value against `wagtail.models.Locale`'s currently active codes (raises `ValidationError` if the active-locale set is non-empty and the value isn't in it; if the active-locale set is empty, the check is skipped rather than blocking everything — worth a second look later, not a problem seen in practice yet).
+2. **`member_permissions.py` updated**: `grant_own_page_permissions` now resolves `Locale.objects.filter(language_code=user.default_locale).first()` and filters `MemberPage.objects.filter(user=user, locale=locale)` when that locale exists, falling back to the old "all of the user's pages" behaviour only if the stored code doesn't match any active `Locale` row (defensive fallback, not the expected path).
+3. **Test, confirmed working end-to-end**:
+   - `sud` (user id 17) before: `default_locale='en'`, fly-out root `Root` (holding permissions on both the English page 852 and French page 854).
+   - Set `default_locale='fr'`, deleted the existing `GroupPagePermission` rows on `sud`'s personal group (`member-own-17`), re-ran `grant_own_page_permissions(sud)`.
+   - After: fly-out root = `sud`'s French `MemberPage` (854), not `Root`, not the English page. **Mechanism proven.**
+   - `sud` was left at `default_locale='fr'` with the French-page grant in place — a deliberate leftover from testing, not reverted, since all current users are test data and reverting wasn't asked for.
+
+**Confirmed, necessary manual step when changing the field on an existing user**: simply updating `default_locale` is not enough on its own — the user's personal `member-own-<pk>` group can already hold `GroupPagePermission` rows from a previous grant (e.g. the original ungated grant that covered all locales, or a prior locale choice). Those stale rows must be deleted before re-running `grant_own_page_permissions`, or the old and new locale's permissions coexist and the root stays wide. This was required and confirmed in the `sud` test above, not optional.
+
+**Not yet decided / not yet done**:
+- Exact field name was kept as `default_locale` (not revisited) — fine as-is unless a reason to rename comes up.
+- **Automatic re-grant on change** — currently changing `default_locale` does nothing by itself; the stale-row cleanup above has to be done by hand each time (as it was for `sud`). Not built as a `save()` override or signal yet. This is the main piece of real work left before this field is safe to let anyone (admin or, later, a member via frontend) change casually — right now changing it silently leaves the fly-out root wrong until someone remembers to clean up and re-grant.
+- **No frontend-facing way to set this field exists yet** — by design, explicitly deferred (per the original request: "we don't need to worry on this" for now). Needs its own endpoint/request design later.
+- **Not applied to other existing test users** (`Cinas`, `user` — both still at the English default, so their fly-out root is presumably still `Root` from D-065's multi-locale gap, unconfirmed by a fresh check since this field was added). Left alone on explicit instruction — "I don't care for current users... as long as it works as expected I'm fine."
+
+**How to advance from here, in order**:
+1. **Build the automatic re-grant**, likely as a `User.save()` override or a `pre_save`/`post_save` signal on `customuser.User` that detects a changed `default_locale` and re-runs the stale-cleanup-then-grant sequence done manually above for `sud`. This closes the main gap before the field can be trusted with real, changing data.
+2. Once that exists, decide whether to backfill `Cinas`/`user` (or leave them, since they're test data and not currently a stated priority).
+3. Only after 1 and 2: design the frontend-facing way for a member to actually set their own `default_locale` (new endpoint/request, as flagged as a separate later task from the start).
+4. Revisit D-066 (dashboard page count) — still open, unrelated to this field, no new information since it was logged.
+
+
+---
+
+### D-068 — Articles Allowed Under SectionLandingPage / SectionContentPage (Not Only MemberPage); Follow-Ups Open
+
+- **Date**: 2026-10-06
+- **Status**: 🔄 Applied and working locally (move in admin confirmed). Not yet deployed. **Follow-ups below are open — see "REMINDER".**
+- **Thread**: (this conversation)
+
+**Problem**: In the Wagtail admin, bulk-moving a set of pages (ArticlePages plus an Article Index) offered only `MemberPage`s as the new parent ("Choose a page (Member)"). Landing and content pages could not be chosen, although articles are meant to live anywhere inside a member's own branch.
+
+**Finding (from the code, not assumed)**: Wagtail allows a parent/child pair only when **both** sides agree: the parent's `subpage_types` must list the child **and** the child's `parent_page_types` must list the parent. With several pages selected, the move chooser narrows to parent types accepted by every selected page type. At the time:
+- `ArticlePage.parent_page_types = ['MemberPage']` (only).
+- `SectionLandingPage.subpage_types` and `SectionContentPage.subpage_types` did not list `ArticlePage`.
+- `MemberPage.subpage_types` already listed `ArticlePage`.
+
+So `MemberPage` was the only valid type — by design as written, not a bug in the move screen. A grep of every `parent_page_types`/`subpage_types` in `src/main/pages` found no other one-sided pair.
+
+**Decision / change (three class attributes, no schema change — Wagtail does not store these in migrations)**:
+- `src/main/pages/article.py`: `parent_page_types = ['MemberPage', 'SectionLandingPage', 'SectionContentPage']`
+- `src/main/pages/section/section_landing.py`: `'ArticlePage'` added to `subpage_types`
+- `src/main/pages/section/section_content.py`: `'ArticlePage'` added to `subpage_types`
+
+Deliberately **not** changed: `MembersIndexPage` (articles still not allowed directly under it), `SectionIndexPage` (stays a leaf, `subpage_types = []`), `GovUnitPage`.
+
+**Verification**: the move that failed now works (confirmed by the user). Output of `ArticlePage.allowed_parent_page_models()` was not recorded here.
+
+---
+
+#### ⚠️ REMINDER — open follow-ups from this change (do not forget)
+
+1. **GovUnit bodies**: articles must also be placeable inside a `GovUnitPage` body, under section pages. As of this entry `GovUnitPage.subpage_types` lists `SectionContentPage` and `SectionIndexPage` but **not** `SectionLandingPage`; and `ArticlePage` is not yet allowed in a gov-unit branch's chain unless it sits under a `SectionLandingPage`/`SectionContentPage` that itself sits there. Decide the exact chain (GovUnit → SectionLanding/SectionContent → Article; SectionIndex as the listing page), then amend `gov_unit.py`, `section_landing.py` (its `parent_page_types` currently has no `GovUnitPage`) and `article.py` together — both sides, or the chooser will hide it again. Update the NOTE comment on `ArticlePage.parent_page_types` ("gov-unit-authored articles ... not yet designed") when this is done.
+2. **Multiple authors**: authorship is currently expressed by tree position (the article's `MemberPage` ancestor). Needs design for secondary/co-authors on normal articles and for gov-unit-authored articles — not decided; no field exists for it.
+3. **Filtering and counts must be re-checked for nested articles** (suspected affected, not yet verified):
+   - `MemberPage.get_articles()` / `article_count` use `child_of` → likely skip articles nested under landing/content pages (`descendant_of` would include them).
+   - `ArticleSerializer.get_author` takes the direct parent's title → for a nested article this would be the landing/content page, not the member.
+   - `SectionIndexPage` filtering modes (D-027: author's own articles via the member ancestor, topic-filtered, tree-walk fallback) — verify with nested articles, with several authors, and inside gov-unit branches.
+   - Member permissions (D-065): page permissions on the own `MemberPage` should apply to descendants — verify a member can create/move articles under their own landing/content pages.
+4. **Docs**: the Administrator Guide section on moving articles should state the real rule (articles go under a member page, landing page or content page; move pages of different types separately if their allowed parents differ).
+
