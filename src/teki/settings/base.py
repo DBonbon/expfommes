@@ -102,6 +102,7 @@ TEMPLATES = [
         "DIRS": [
             "templates",
             os.path.join(BASE_DIR, 'customuser', 'templates'),
+            os.path.join(BASE_DIR, 'templates'),
             ],
         "OPTIONS": {
             "debug": DEBUG,
@@ -210,7 +211,7 @@ ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'http'
 LOGIN_REDIRECT_URL = '/wt/api/auth/google/callback/'
 
 # Wagtail
-WAGTAIL_SITE_NAME = "Company-Project"
+WAGTAIL_SITE_NAME = "Fommes"
 WAGTAILIMAGES_IMAGE_MODEL = "customimage.CustomImage"
 WAGTAILDOCS_DOCUMENT_MODEL = "customdocument.CustomDocument"
 WAGTAIL_ALLOW_UNICODE_SLUGS = False
