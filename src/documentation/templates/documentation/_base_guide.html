@@ -61,8 +61,12 @@
   .dg-nav-item.active a { background: var(--dg-accent-bg); color: var(--dg-accent); font-weight: 600; }
   .dg-nav-subgroup {
     margin: 0.8em 0 0.2em 0.6em; font-size: 0.72em; color: var(--dg-text-muted);
-    text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; cursor: pointer;
   }
+  .dg-nav-section { color: inherit; text-decoration: none; }
+  .dg-nav-section:hover, .dg-nav-section.active { color: var(--dg-accent); }
+  .dg-nav-subgroup-box > ul { margin-left: 0.6em; }
+  .dg-nav-planned { display: block; padding: 0.35em 0.6em; color: var(--dg-text-muted); font-size: 0.93em; }
 
   .dg-breadcrumb { color: var(--dg-text-muted); font-size: 0.9em; margin: 0 0 0.5em; }
 

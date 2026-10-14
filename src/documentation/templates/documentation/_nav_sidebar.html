@@ -1,18 +1,18 @@
 <input type="text" class="dg-filter" placeholder="Filter guides…"
        onkeyup="filterDocGuideNav(this.value)">
 <nav id="doc-guide-nav">
-    {% for tier in nav_tree %}
-    <details class="dg-nav-group" {% if tier.key == 'get_started' or tier.has_active %}open{% endif %}>
-        <summary>{{ tier.label }}</summary>
-        {% for subgroup in tier.subgroups %}
-            {% if subgroup.label %}<p class="dg-nav-subgroup">{{ subgroup.label }}</p>{% endif %}
-            <ul>
-                {% for entry in subgroup.entries %}
-                <li class="dg-nav-item {% if entry.active %}active{% endif %}">
-                    <a href="{{ entry.url }}">{{ entry.title }}</a>
-                </li>
-                {% endfor %}
-            </ul>
+    {% for section in nav_tree %}
+    <details class="dg-nav-group" {% if section.has_active %}open{% endif %}>
+        <summary><a class="dg-nav-section {% if section.is_current %}active{% endif %}" href="{{ section.url }}">{{ section.title }}</a></summary>
+        {% for group in section.groups %}
+            {% if group.title %}
+            <details class="dg-nav-subgroup-box" {% if group.open or group.has_active %}open{% endif %}>
+                <summary class="dg-nav-subgroup">{{ group.title }}</summary>
+                {% include "documentation/_nav_entries.html" with entries=group.entries %}
+            </details>
+            {% else %}
+                {% include "documentation/_nav_entries.html" with entries=group.entries %}
+            {% endif %}
         {% endfor %}
     </details>
     {% endfor %}
@@ -20,25 +20,27 @@
 <script>
 function filterDocGuideNav(query) {
     query = query.toLowerCase();
-    document.querySelectorAll('#doc-guide-nav .dg-nav-group').forEach(function(group) {
-        var anyVisible = false;
-        group.querySelectorAll('.dg-nav-item').forEach(function(item) {
-            var text = item.textContent.toLowerCase();
-            var match = text.indexOf(query) !== -1;
-            item.style.display = match ? '' : 'none';
-            if (match) anyVisible = true;
+    var boxes = document.querySelectorAll('#doc-guide-nav details');
+    boxes.forEach(function(box) {
+        if (!box.hasAttribute('data-default')) {
+            box.setAttribute('data-default', box.hasAttribute('open') ? 'open' : 'closed');
+        }
+    });
+    document.querySelectorAll('#doc-guide-nav .dg-nav-item').forEach(function(item) {
+        item.style.display = item.textContent.toLowerCase().indexOf(query) !== -1 ? '' : 'none';
+    });
+    boxes.forEach(function(box) {
+        var visible = Array.prototype.some.call(box.querySelectorAll('.dg-nav-item'), function(item) {
+            return item.style.display !== 'none';
         });
-        group.style.display = anyVisible ? '' : 'none';
         if (query.length > 0) {
-            if (anyVisible) group.setAttribute('open', '');
-        } else if (!group.hasAttribute('data-default-open')) {
-            group.removeAttribute('open');
+            box.style.display = visible ? '' : 'none';
+            if (visible) box.setAttribute('open', '');
+        } else {
+            box.style.display = '';
+            if (box.getAttribute('data-default') === 'open') box.setAttribute('open', '');
+            else box.removeAttribute('open');
         }
     });
 }
-document.addEventListener('DOMContentLoaded', function() {
-    document.querySelectorAll('#doc-guide-nav .dg-nav-group[open]').forEach(function(group) {
-        group.setAttribute('data-default-open', '');
-    });
-});
 </script>

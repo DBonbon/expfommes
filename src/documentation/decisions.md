@@ -369,3 +369,22 @@ writes `page_guides/assembled/` (read by the guide app) and `pages.json`.
 
 The earlier hand-written guides and `assemble_page_guides.py` are retired.
 `render_page_guides --check` runs in CI.
+
+---
+
+### DOC-014 — One navigation file and one build command for the Administrator Guide
+
+**Status:** Adopted
+
+The guide's structure lives in `src/documentation/navigation.yaml`: four sections
+(Getting started, How-to guides, What to create, Concepts), each with a short
+introduction shown when its title is clicked, and the entries it contains.
+Sidebar, breadcrumbs, previous/next links and landing cards are derived from it;
+nothing about the structure is typed into `admin_views.py` any more.
+
+`manage.py build_admin_guide` runs every step in order and stops at the first
+failure: Page Catalog, Page Guide facts, Page Guides, Wagtail-basics consistency,
+navigation. Its `--check` mode is the single documentation step in CI. The
+navigation check requires every page guide and every Wagtail-basics unit to be
+listed. The Wagtail upstream comparison (network) stays a separate, manual check:
+`python3 documentation/wagtail/check.py`.

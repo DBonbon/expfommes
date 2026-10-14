@@ -101,6 +101,4 @@ jobs:
           DATABASE_HOST: localhost
         run: |
           pytest documentation -v
-          python manage.py check_page_catalog --check
-          python manage.py page_guide_state --check
-          python manage.py render_page_guides --check
+          python manage.py build_admin_guide --check

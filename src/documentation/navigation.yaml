@@ -1,0 +1,87 @@
+# src/documentation/navigation.yaml
+#
+# The structure of the Administrator Guide: sections, their introductions and
+# what appears in each. The guide app's sidebar, breadcrumbs, previous/next links
+# and landing cards all come from this file. `build_admin_guide` checks that every
+# entry exists and that every page guide appears somewhere.
+#
+#   sections:
+#     - key: url-slug                 (required, unique)
+#       title: Sidebar title          (required)
+#       intro: >                      (required; shown when the section title is clicked)
+#       groups:
+#         - title: Group title        (optional; a collapsible sub-heading)
+#           open: true                (optional; group starts expanded)
+#           items:
+#             - wagtail:<file>        a Wagtail-basics unit (wagtail/adapted/<file>.md)
+#             - page:<slug>           one page guide (page_guides/assembled/<slug>.md)
+#             - pages:<tier>          every page guide whose tier is <tier>, by title
+#             - shared:<id>           a shared text (page_guides/assembled/shared/<id>.md)
+#             - planned: Title        listed as "in preparation", not linked
+
+sections:
+  - key: getting-started
+    title: Getting started
+    intro: >
+      Start here: a first look at the administration and how to find your way around it.
+    groups:
+      - items:
+          - wagtail:getting-started
+          - wagtail:navigation
+
+  - key: how-to
+    title: How-to guides
+    intro: >
+      Step-by-step instructions for everyday tasks. Beginner guides cover pages and images;
+      advanced guides cover documents, snippets and users.
+    groups:
+      - title: Beginner
+        open: true
+        items:
+          - wagtail:pages
+          - wagtail:page-status
+          - wagtail:history
+          - wagtail:page-actions
+          - wagtail:images
+      - title: Advanced
+        open: true
+        items:
+          - wagtail:documents
+          - wagtail:snippets
+          - wagtail:users-permissions
+
+  - key: what-to-create
+    title: What to create
+    intro: >
+      Choose the right page type, then fill it in. Each page guide lists the page's tabs and
+      fields, the blocks you can add, and where the page can be created.
+    groups:
+      - items:
+          - planned: Which page should I create?
+      - title: Content pages
+        items:
+          - pages:content
+      - title: Governance pages
+        items:
+          - pages:governance
+      - title: Other pages
+        items:
+          - pages:advanced
+      - items:
+          - planned: Which block should I use?
+
+  - key: concepts
+    title: Concepts
+    intro: >
+      Ideas and settings shared by many pages, explained once: search and social sharing,
+      publishing, drafts, topics, categories, footnotes and accessibility.
+    groups:
+      - items:
+          - shared:seo
+          - shared:settings
+          - shared:draft
+          - shared:topics
+          - shared:categories
+          - shared:footnotes
+          - shared:add-child-page
+          - wagtail:accessibility

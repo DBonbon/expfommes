@@ -1,0 +1,7 @@
+<ul>
+    {% for entry in entries %}
+    <li class="dg-nav-item {% if entry.active %}active{% endif %}">
+        {% if entry.url %}<a href="{{ entry.url }}">{{ entry.title }}</a>{% else %}<span class="dg-nav-planned">{{ entry.title }} (in preparation)</span>{% endif %}
+    </li>
+    {% endfor %}
+</ul>

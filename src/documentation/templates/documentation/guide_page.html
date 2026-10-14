@@ -2,7 +2,7 @@
 {% block titletag %}{{ page_title }} — Fommes Administrator Guide{% endblock %}
 {% block guide_content %}
     {% if breadcrumb_section %}
-    <p class="dg-breadcrumb">{{ breadcrumb_section }} &rsaquo; {{ page_title }}</p>
+    <p class="dg-breadcrumb">{% if breadcrumb_url %}<a href="{{ breadcrumb_url }}">{{ breadcrumb_section }}</a>{% else %}{{ breadcrumb_section }}{% endif %} &rsaquo; {{ page_title }}</p>
     {% endif %}
 
     {% if landing_cards %}
@@ -11,7 +11,7 @@
         <a class="dg-card" href="{{ card.url }}">
             <p class="dg-card-title">{{ card.title }}</p>
             <p class="dg-card-desc">{{ card.description }}</p>
-            <p class="dg-card-count">{{ card.count }} guide{{ card.count|pluralize }}</p>
+            <p class="dg-card-count">{{ card.count }} topic{{ card.count|pluralize }}</p>
         </a>
         {% endfor %}
     </div>
