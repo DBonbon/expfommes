@@ -4,6 +4,7 @@ src/documentation/admin_views.py
 Read-only admin views for the Fommes Administrator Guide. Content sources:
   - page_guides/assembled/  page guides and shared texts (render_page_guides)
   - wagtail/adapted/        Wagtail basics, adapted for Fommes
+  - static/documentation/screens/  screenshots, referenced as ![alt](shot:<id>)
 
 The guide's structure — sections, their introductions, groups and entries —
 comes from navigation.yaml (see documentation/navigation.py). Sidebar,
@@ -23,11 +24,13 @@ from pathlib import Path
 import markdown
 from django.http import Http404
 from django.shortcuts import render
+from django.templatetags.static import static
 from django.urls import reverse
 from django.utils.html import escape
 from django.utils.safestring import mark_safe
 
 from documentation import navigation
+from documentation.screens import spec as screens
 
 GUIDES_DIR = navigation.GUIDES_DIR
 WAGTAIL_DIR = navigation.WAGTAIL_DIR
@@ -138,6 +141,24 @@ def _resolve_images(md_text: str) -> str:
     return IMAGE_REF_RE.sub(_sub, md_text)
 
 
+def _resolve_shots(md_text: str) -> str:
+    """
+    Replace ![alt](shot:<id>) with the committed screenshot
+    static/documentation/screens/<id>.png (screens/shots.yaml). A missing
+    picture shows a visible marker; build_admin_guide --check reports it too.
+    """
+    def _sub(match):
+        alt, shot_id = match.group(1), match.group(2)
+        if screens.png_path(shot_id).exists():
+            try:
+                return f"![{alt}]({static(screens.STATIC_PREFIX + shot_id + '.png')})"
+            except ValueError:                      # not collected yet (manifest storage)
+                pass
+        return f'*[picture missing: {shot_id} — "{alt}"]*'
+
+    return screens.SHOT_REF_RE.sub(_sub, md_text)
+
+
 def _linkify_page_guide_hrefs(html: str) -> str:
     """
     Rewrites the relative .md links written by render_page_guides
@@ -186,7 +207,7 @@ def _linkify_wagtail_refs(html: str, current_slug: str = None) -> str:
 def _render_page_guide(path: Path, resolve_images: bool = True) -> str:
     if not path.is_file():
         raise Http404(f"Guide file not found: {path.name}")
-    text = path.read_text(encoding="utf-8")
+    text = _resolve_shots(path.read_text(encoding="utf-8"))
     if resolve_images:
         text = _resolve_images(text)
     html = markdown.markdown(text, extensions=MD_EXTENSIONS)
@@ -196,7 +217,7 @@ def _render_page_guide(path: Path, resolve_images: bool = True) -> str:
 def _render_wagtail_unit(path: Path, current_slug: str = None) -> str:
     if not path.is_file():
         raise Http404(f"Guide file not found: {path.name}")
-    text = path.read_text(encoding="utf-8")
+    text = _resolve_shots(path.read_text(encoding="utf-8"))
     html = markdown.markdown(text, extensions=MD_EXTENSIONS)
     return _linkify_wagtail_refs(html, current_slug=current_slug)
 
@@ -232,7 +253,7 @@ def section_view(request, key):
     if section is None:
         raise Http404(f"Unknown guide section: {key}")
     parts = [f"<h1>{escape(section['title'])}</h1>",
-             markdown.markdown(section["intro"], extensions=MD_EXTENSIONS)]
+             markdown.markdown(_resolve_shots(section["intro"]), extensions=MD_EXTENSIONS)]
     for group in section["groups"]:
         if group["title"]:
             parts.append(f"<h2>{escape(group['title'])}</h2>")

@@ -1,0 +1,89 @@
+# src/documentation/screens/shots.yaml
+#
+# Guide screenshots. Three parts:
+#   accounts  who is logged in (created locally by seed_guide_scenes)
+#   scenes    the demo content a picture needs, built beneath the account's
+#             own member page; `copy_of` copies a page and changes only what
+#             each copy lists (title, date, ...)
+#   shots     one entry per picture; a guide shows it with ![Alt](shot:<id>)
+#
+# Take pictures:  python3 src/documentation/screens/capture.py [ids...]
+# Check:          python manage.py build_admin_guide --check
+#
+# In `open`, {member} and {<page key>} become the page ids the scene built.
+# Selectors are Playwright selectors: CSS, or text=..., or role=button[name="..."].
+# crop: a selector to cut the picture to (plus `margin`, default 16 px);
+# without crop the whole window is kept, sidebar included.
+# Editor fields: each field sits in #panel-child-<tab>-<field>-section and its
+# input is #id_<field> (e.g. #panel-child-content-intro-section, #id_intro).
+
+display_host: fommes.org
+local_hosts: [localhost:3000]
+viewport: {width: 1440, height: 900, scale: 1}
+
+accounts:
+  member:
+    username: guide-member
+    first_name: Maya
+    last_name: Laurent
+  admin:
+    username: guide-admin
+    superuser: true
+
+scenes:
+  articles:
+    account: member
+    member_page:
+      title: Maya Laurent
+    pages:
+      - key: first-article
+        type: main.ArticlePage
+        title: Why community gardens matter
+        fields:
+          intro: "<p>Shared plots turn neighbours into collaborators.</p>"
+          post_date: "2026-10-01"
+          body:
+            - {type: h2, value: Growing together}
+      - copy_of: first-article
+        copies:
+          - {title: Starting a seed library, fields: {post_date: "2026-09-24"}}
+          - {title: What we learned from our first harvest, fields: {post_date: "2026-09-17"}}
+          - {title: Composting on a balcony, fields: {post_date: "2026-09-10"}}
+          - {title: Rainwater for small gardens, fields: {post_date: "2026-09-03"}}
+          - {title: Planning next spring, fields: {post_date: "2026-08-27"}}
+      - key: article-index
+        type: main.SectionIndexPage
+        title: Articles
+        fields:
+          page_type: article
+          show_author_articles: true
+
+shots:
+  S0-01:
+    title: A member's admin home
+    alt: The admin home page with the sidebar on the left; the Pages menu item is circled.
+    account: member
+    scene: articles
+    open: /wt/cms/
+    highlight: ['#wagtail-sidebar >> text=Pages']
+    draft: true
+
+  S0-02:
+    title: A member page and its articles
+    alt: The list of pages beneath the member page, showing six articles and an Articles index; the Add child page button is circled.
+    account: member
+    scene: articles
+    open: /wt/cms/pages/{member}/
+    highlight: ['role=link[name="Add child page"]']
+    draft: true
+
+  S0-03:
+    title: The article title field
+    alt: The top of the article editor; the Title field is circled.
+    account: member
+    scene: articles
+    open: /wt/cms/pages/{first-article}/edit/
+    crop: '#panel-child-content-title-section'
+    margin: 24
+    highlight: ['#id_title']
+    draft: true

@@ -7,6 +7,7 @@ from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
 
 from documentation import navigation
+from documentation.screens import spec as screens
 
 EXIT_FAILED = 1
 APP_ROOT = Path(navigation.__file__).resolve().parent
@@ -31,6 +32,21 @@ def _navigation(check, stdout):
     stdout.write(f"Navigation OK: {len(sections)} sections, {count} entries.")
 
 
+def _screenshots(check, stdout):
+    """shots.yaml valid; every shot a guide uses exists and has its picture; no unused or stray shots."""
+    try:
+        spec = screens.load()
+    except screens.ShotSpecError as exc:
+        raise CommandError(str(exc), returncode=EXIT_FAILED) from exc
+    errors, notes = screens.check(spec)
+    for note in notes:
+        stdout.write(f"  note: {note}")
+    if errors:
+        raise CommandError("Screenshot problems:\n  " + "\n  ".join(errors), returncode=EXIT_FAILED)
+    used = len(screens.find_references())
+    stdout.write(f"Screenshots OK: {len(spec['shots'])} shot(s), {used} used by the guide.")
+
+
 def _command(name):
     def run(check, stdout):
         call_command(name, *(["--check"] if check else []), stdout=stdout)
@@ -43,19 +59,21 @@ STEPS = [
     ("Page Guides", _command("render_page_guides")),
     ("Wagtail basics", _wagtail_basics),
     ("Navigation", _navigation),
+    ("Screenshots", _screenshots),
 ]
 
 
 class Command(BaseCommand):
     """
     Build and check the whole Administrator Guide, in order:
-    Page Catalog -> Page Guide facts -> Page Guides -> Wagtail basics -> navigation.
+    Page Catalog -> Page Guide facts -> Page Guides -> Wagtail basics -> navigation -> screenshots.
 
         manage.py build_admin_guide           # regenerate everything, then check
         manage.py build_admin_guide --check   # read-only: is everything current? (CI)
 
     Stops at the first failing step. Exit codes: 0 ok, 1 a step failed.
     The Wagtail upstream comparison (network) stays separate: python3 documentation/wagtail/check.py
+    Taking screenshots stays separate too (browser, local site): documentation/screens/capture.py
     """
 
     help = "Build and check the Administrator Guide."

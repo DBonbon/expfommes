@@ -388,3 +388,25 @@ navigation. Its `--check` mode is the single documentation step in CI. The
 navigation check requires every page guide and every Wagtail-basics unit to be
 listed. The Wagtail upstream comparison (network) stays a separate, manual check:
 `python3 documentation/wagtail/check.py`.
+
+## DOC-015 — Generated guide screenshots: scenes, shots, references by name
+
+- **Date**: 2026-10-14
+- **Status**: Accepted (phase 1: machinery + 3 draft shots)
+
+**Decision**: Guide pictures are generated from `screens/shots.yaml`, not taken by hand.
+- *Scenes* describe demo content, built by `seed_guide_scenes` beneath a guide member's own
+  member page on the local site (refuses to run without DEBUG). Repeated content is made by
+  copying one page and changing only title/date (`copy_of`).
+- *Shots* describe one picture each: account, scene, admin screen, steps, crop, highlight, alt.
+- `capture.py` (Playwright, WSL, outside Docker) seeds each scene, logs in, uses a fixed window
+  (1440x900, 100% zoom), rings highlighted elements, shows the local address as fommes.org, and
+  writes `static/documentation/screens/<id>.png`.
+- Guides refer to pictures by name: `![Alt](shot:<id>)`. Replacing a picture never changes a guide.
+- PNGs are committed and deploy as static files (WhiteNoise); no S3 upload. `wagtail-image:<id>`
+  remains for hand-made images in the Documentation collection.
+- `build_admin_guide --check` step "Screenshots": unknown references, used shots without a picture,
+  finished shots no guide uses, and stray PNGs fail; draft shots are reported only.
+
+**Why**: screenshots stay consistent (size, zoom, crop) and are regenerated in one command when
+the admin changes; local pictures in the Wagtail image library would not reach production.
