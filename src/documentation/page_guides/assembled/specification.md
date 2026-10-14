@@ -19,7 +19,7 @@ The page title as you'd like it to be seen by the public
 
 ### Summary
 
-*Required · text field*
+*Required · text field · up to 300 characters*
 
 ### Body
 

@@ -193,6 +193,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -419,6 +420,7 @@
           "form_field": "SlugField",
           "widget": "SlugInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "SlugField"
         },
         {
@@ -433,6 +435,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -461,6 +464,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -475,6 +479,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -508,6 +513,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -522,6 +528,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -585,6 +592,7 @@
           "form_field": "URLField",
           "widget": "URLInput",
           "read_only": false,
+          "max_length": 200,
           "model_field": "URLField"
         },
         {
@@ -942,6 +950,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -991,6 +1000,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -1004,6 +1014,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -1030,6 +1041,7 @@
           "form_field": "URLField",
           "widget": "URLInput",
           "read_only": false,
+          "max_length": 200,
           "model_field": "URLField"
         },
         {
@@ -1154,6 +1166,7 @@
           "form_field": "SlugField",
           "widget": "SlugInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "SlugField"
         },
         {
@@ -1168,6 +1181,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -1196,6 +1210,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -1210,6 +1225,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -1243,6 +1259,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -1257,6 +1274,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -1320,6 +1338,7 @@
           "form_field": "URLField",
           "widget": "URLInput",
           "read_only": false,
+          "max_length": 200,
           "model_field": "URLField"
         },
         {
@@ -1577,6 +1596,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -1590,6 +1610,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -1662,6 +1683,7 @@
           "form_field": "SlugField",
           "widget": "SlugInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "SlugField"
         },
         {
@@ -1676,6 +1698,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -1704,6 +1727,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -1718,6 +1742,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -1751,6 +1776,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -1765,6 +1791,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -1828,6 +1855,7 @@
           "form_field": "URLField",
           "widget": "URLInput",
           "read_only": false,
+          "max_length": 200,
           "model_field": "URLField"
         },
         {
@@ -2082,6 +2110,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -2158,6 +2187,7 @@
           "form_field": "SlugField",
           "widget": "SlugInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "SlugField"
         },
         {
@@ -2172,6 +2202,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -2200,6 +2231,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -2214,6 +2246,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -2247,6 +2280,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -2261,6 +2295,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -2324,6 +2359,7 @@
           "form_field": "URLField",
           "widget": "URLInput",
           "read_only": false,
+          "max_length": 200,
           "model_field": "URLField"
         },
         {
@@ -2564,6 +2600,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -2686,6 +2723,7 @@
           "form_field": "SlugField",
           "widget": "SlugInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "SlugField"
         },
         {
@@ -2700,6 +2738,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -2728,6 +2767,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -2742,6 +2782,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -2775,6 +2816,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -2789,6 +2831,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -2852,6 +2895,7 @@
           "form_field": "URLField",
           "widget": "URLInput",
           "read_only": false,
+          "max_length": 200,
           "model_field": "URLField"
         },
         {
@@ -3092,6 +3136,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -3165,6 +3210,7 @@
           "form_field": "SlugField",
           "widget": "SlugInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "SlugField"
         },
         {
@@ -3179,6 +3225,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -3207,6 +3254,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -3221,6 +3269,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -3254,6 +3303,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -3268,6 +3318,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -3331,6 +3382,7 @@
           "form_field": "URLField",
           "widget": "URLInput",
           "read_only": false,
+          "max_length": 200,
           "model_field": "URLField"
         },
         {
@@ -3571,6 +3623,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -3706,6 +3759,7 @@
           "form_field": "SlugField",
           "widget": "SlugInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "SlugField"
         },
         {
@@ -3720,6 +3774,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -3748,6 +3803,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -3762,6 +3818,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -3795,6 +3852,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -3809,6 +3867,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -3872,6 +3931,7 @@
           "form_field": "URLField",
           "widget": "URLInput",
           "read_only": false,
+          "max_length": 200,
           "model_field": "URLField"
         },
         {
@@ -4100,6 +4160,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -4113,6 +4174,7 @@
           "form_field": "SlugField",
           "widget": "SlugInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "SlugField"
         },
         {
@@ -4127,6 +4189,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -4155,6 +4218,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -4169,6 +4233,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -4202,6 +4267,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -4216,6 +4282,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -4279,6 +4346,7 @@
           "form_field": "URLField",
           "widget": "URLInput",
           "read_only": false,
+          "max_length": 200,
           "model_field": "URLField"
         },
         {
@@ -4541,6 +4609,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -4554,6 +4623,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 20,
           "model_field": "CharField"
         },
         {
@@ -4738,6 +4808,7 @@
           "form_field": "SlugField",
           "widget": "SlugInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "SlugField"
         },
         {
@@ -4752,6 +4823,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -4780,6 +4852,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -4794,6 +4867,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -4827,6 +4901,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -4841,6 +4916,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -4904,6 +4980,7 @@
           "form_field": "URLField",
           "widget": "URLInput",
           "read_only": false,
+          "max_length": 200,
           "model_field": "URLField"
         },
         {
@@ -5190,6 +5267,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -5203,6 +5281,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -5390,6 +5469,7 @@
           "form_field": "SlugField",
           "widget": "SlugInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "SlugField"
         },
         {
@@ -5404,6 +5484,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -5432,6 +5513,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -5446,6 +5528,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -5479,6 +5562,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -5493,6 +5577,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -5556,6 +5641,7 @@
           "form_field": "URLField",
           "widget": "URLInput",
           "read_only": false,
+          "max_length": 200,
           "model_field": "URLField"
         },
         {
@@ -5820,6 +5906,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -5917,6 +6004,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -5974,6 +6062,7 @@
           "form_field": "SlugField",
           "widget": "SlugInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "SlugField"
         },
         {
@@ -5988,6 +6077,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -6016,6 +6106,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -6030,6 +6121,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -6063,6 +6155,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -6077,6 +6170,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -6140,6 +6234,7 @@
           "form_field": "URLField",
           "widget": "URLInput",
           "read_only": false,
+          "max_length": 200,
           "model_field": "URLField"
         },
         {
@@ -6415,6 +6510,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -6600,6 +6696,7 @@
           "form_field": "SlugField",
           "widget": "SlugInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "SlugField"
         },
         {
@@ -6614,6 +6711,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -6642,6 +6740,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -6656,6 +6755,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -6689,6 +6789,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -6703,6 +6804,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -6766,6 +6868,7 @@
           "form_field": "URLField",
           "widget": "URLInput",
           "read_only": false,
+          "max_length": 200,
           "model_field": "URLField"
         },
         {
@@ -6834,6 +6937,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -7070,6 +7174,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -7096,6 +7201,7 @@
           "form_field": "SlugField",
           "widget": "SlugInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "SlugField"
         },
         {
@@ -7110,6 +7216,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -7138,6 +7245,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -7152,6 +7260,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -7185,6 +7294,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -7199,6 +7309,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -7262,6 +7373,7 @@
           "form_field": "URLField",
           "widget": "URLInput",
           "read_only": false,
+          "max_length": 200,
           "model_field": "URLField"
         },
         {
@@ -7490,6 +7602,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -7503,6 +7616,7 @@
           "form_field": "SlugField",
           "widget": "SlugInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "SlugField"
         },
         {
@@ -7517,6 +7631,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -7545,6 +7660,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -7559,6 +7675,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -7592,6 +7709,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -7606,6 +7724,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -7669,6 +7788,7 @@
           "form_field": "URLField",
           "widget": "URLInput",
           "read_only": false,
+          "max_length": 200,
           "model_field": "URLField"
         },
         {
@@ -8029,6 +8149,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -8533,6 +8654,7 @@
           "form_field": "SlugField",
           "widget": "SlugInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "SlugField"
         },
         {
@@ -8547,6 +8669,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -8575,6 +8698,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -8589,6 +8713,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -8622,6 +8747,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -8636,6 +8762,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -8699,6 +8826,7 @@
           "form_field": "URLField",
           "widget": "URLInput",
           "read_only": false,
+          "max_length": 200,
           "model_field": "URLField"
         },
         {
@@ -8847,6 +8975,7 @@
               "form_field": "CharField",
               "widget": "TextInput",
               "read_only": false,
+              "max_length": 255,
               "model_field": "CharField"
             }
           ],
@@ -9050,6 +9179,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -9063,6 +9193,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -9241,6 +9372,7 @@
           "form_field": "SlugField",
           "widget": "SlugInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "SlugField"
         },
         {
@@ -9255,6 +9387,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -9283,6 +9416,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -9297,6 +9431,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -9330,6 +9465,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -9344,6 +9480,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -9407,6 +9544,7 @@
           "form_field": "URLField",
           "widget": "URLInput",
           "read_only": false,
+          "max_length": 200,
           "model_field": "URLField"
         },
         {
@@ -9655,6 +9793,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -9807,6 +9946,7 @@
           "form_field": "SlugField",
           "widget": "SlugInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "SlugField"
         },
         {
@@ -9821,6 +9961,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -9849,6 +9990,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -9863,6 +10005,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -9896,6 +10039,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -9910,6 +10054,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -9973,6 +10118,7 @@
           "form_field": "URLField",
           "widget": "URLInput",
           "read_only": false,
+          "max_length": 200,
           "model_field": "URLField"
         },
         {
@@ -10270,6 +10416,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -10376,6 +10523,7 @@
           "form_field": "SlugField",
           "widget": "SlugInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "SlugField"
         },
         {
@@ -10390,6 +10538,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -10418,6 +10567,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -10432,6 +10582,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -10465,6 +10616,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -10479,6 +10631,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -10542,6 +10695,7 @@
           "form_field": "URLField",
           "widget": "URLInput",
           "read_only": false,
+          "max_length": 200,
           "model_field": "URLField"
         },
         {
@@ -10786,6 +10940,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -10939,6 +11094,7 @@
           "form_field": "SlugField",
           "widget": "SlugInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "SlugField"
         },
         {
@@ -10953,6 +11109,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -10981,6 +11138,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -10995,6 +11153,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -11028,6 +11187,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -11042,6 +11202,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -11105,6 +11266,7 @@
           "form_field": "URLField",
           "widget": "URLInput",
           "read_only": false,
+          "max_length": 200,
           "model_field": "URLField"
         },
         {
@@ -11333,6 +11495,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -11346,6 +11509,7 @@
           "form_field": "SlugField",
           "widget": "SlugInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "SlugField"
         },
         {
@@ -11360,6 +11524,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -11388,6 +11553,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -11402,6 +11568,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -11435,6 +11602,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -11449,6 +11617,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -11512,6 +11681,7 @@
           "form_field": "URLField",
           "widget": "URLInput",
           "read_only": false,
+          "max_length": 200,
           "model_field": "URLField"
         },
         {
@@ -11774,6 +11944,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -11787,6 +11958,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -11939,6 +12111,7 @@
           "form_field": "SlugField",
           "widget": "SlugInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "SlugField"
         },
         {
@@ -11953,6 +12126,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -11981,6 +12155,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -11995,6 +12170,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -12028,6 +12204,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -12042,6 +12219,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -12105,6 +12283,7 @@
           "form_field": "URLField",
           "widget": "URLInput",
           "read_only": false,
+          "max_length": 200,
           "model_field": "URLField"
         },
         {
@@ -12357,6 +12536,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -12370,6 +12550,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -12548,6 +12729,7 @@
           "form_field": "SlugField",
           "widget": "SlugInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "SlugField"
         },
         {
@@ -12562,6 +12744,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -12590,6 +12773,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -12604,6 +12788,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -12637,6 +12822,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -12651,6 +12837,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -12714,6 +12901,7 @@
           "form_field": "URLField",
           "widget": "URLInput",
           "read_only": false,
+          "max_length": 200,
           "model_field": "URLField"
         },
         {
@@ -12962,6 +13150,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -13129,6 +13318,7 @@
           "form_field": "SlugField",
           "widget": "SlugInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "SlugField"
         },
         {
@@ -13143,6 +13333,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 255,
           "model_field": "CharField"
         },
         {
@@ -13171,6 +13362,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -13185,6 +13377,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -13218,6 +13411,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 40,
           "model_field": "CharField"
         },
         {
@@ -13232,6 +13426,7 @@
           "form_field": "CharField",
           "widget": "TextInput",
           "read_only": false,
+          "max_length": 300,
           "model_field": "CharField"
         },
         {
@@ -13295,6 +13490,7 @@
           "form_field": "URLField",
           "widget": "URLInput",
           "read_only": false,
+          "max_length": 200,
           "model_field": "URLField"
         },
         {

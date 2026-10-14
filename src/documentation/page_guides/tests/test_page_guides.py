@@ -309,3 +309,8 @@ def test_command_bad_input(paths):
     with pytest.raises(CommandError) as exc:
         run(paths, "--model", "main.NoSuchPage")
     assert exc.value.returncode == 2
+
+
+def test_max_length_comes_from_the_admin_form(guide):
+    assert _field(guide, "title")["max_length"] == 255          # Wagtail page title
+    assert "max_length" not in _field(guide, "body")             # StreamField: no limit

@@ -221,6 +221,8 @@ class _Walker:
                 "widget": type(form_field.widget).__name__,
                 "read_only": bool(getattr(panel, "read_only", False)),
             })
+            if getattr(form_field, "max_length", None):
+                facts["max_length"] = form_field.max_length
             if isinstance(form_field, forms.ChoiceField) and not isinstance(form_field, forms.ModelChoiceField):
                 facts["choices"] = [[str(k), str(v)] for k, v in form_field.choices
                                     if not isinstance(v, (list, tuple))]

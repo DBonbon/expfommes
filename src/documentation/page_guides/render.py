@@ -41,6 +41,10 @@ CONTROLS = {
 }
 
 
+# The standard limit of titles and SEO fields; it is generic and not shown to readers.
+GENERIC_TEXT_LIMIT = 255
+
+
 def slug(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
@@ -83,6 +87,8 @@ class Renderer:
         control = CONTROLS.get(field.get("widget"))
         if control:
             parts.append(control)
+        if field.get("max_length") and field["max_length"] != GENERIC_TEXT_LIMIT:
+            parts.append(f"up to {field['max_length']} characters")
         rel = field.get("relation")
         if rel:
             parts.append(self.relation_text(rel))

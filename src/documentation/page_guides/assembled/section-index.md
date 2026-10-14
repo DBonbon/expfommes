@@ -27,19 +27,19 @@ The page title as you'd like it to be seen by the public
 
 Options: Article, Tool, Project, Topic.
 
-Choose a page type to list the child pages of that type. Leave it empty when you use Show author articles or Filter topics instead.
+The kind of page this index lists. With no further option, it lists the pages of that type found beneath this page's parent.
 
 ### Show author articles
 
 *Optional · checkbox*
 
-Show all articles belonging to the author who owns this page's branch.
+With Page type set to Article, lists every live article in the branch of the member page this index sits under, in the same language as this page. Use it for an "all my articles" page.
 
 ### Filter topics
 
 *Optional · checkboxes · select any number of Topic pages*
 
-Show all live articles tagged with any of these topics (site-wide).
+With Page type set to Article, lists every live article on the site tagged with any of the selected Topics, in the same language as this page. When Show author articles is also on, that option takes priority.
 
 ### Draft
 

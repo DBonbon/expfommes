@@ -101,13 +101,13 @@ How strictly this is enforced.
 
 *Optional · text area*
 
-Which kinds of content this rule governs. Audience scope covers who it applies to.
+Which kinds of content this rule governs. A rule normally applies to everything; fill this in only for a special case.
 
 ### Audience scope
 
 *Optional · text area*
 
-Which groups of users this rule applies to. Applies to covers what it governs.
+Which members this rule applies to. A rule normally applies to all members, or to all members of the group concerned; fill this in only for a special case.
 
 ### Jurisdiction
 

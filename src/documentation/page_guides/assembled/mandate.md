@@ -31,7 +31,7 @@ The type decides which other fields are needed: an Appointment also needs Person
 
 Options: Active, Revoked.
 
-You set the status of a Mandate directly.
+You set the status of a Mandate directly. Publishing a Delegation with status Revoked deactivates the Governance Unit it created, together with all units beneath it; each deactivated unit records this Mandate in Deactivated by.
 
 ### Legal ref
 

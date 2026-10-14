@@ -243,3 +243,12 @@ def test_command_refuses_stale_state(cmd):
     with pytest.raises(CommandError) as exc:
         cmd()
     assert exc.value.returncode == 2 and "page_guide_state" in str(exc.value)
+
+
+def test_short_length_limits_are_shown():
+    renderer = Renderer({"pages": {}}, {"pages": {}}, {}, load_guidance())
+    summary = renderer.meta({"required": True, "widget": "TextInput", "max_length": 300})
+    code = renderer.meta({"required": True, "widget": "TextInput", "max_length": 20})
+    generic = renderer.meta({"required": True, "widget": "TextInput", "max_length": 255})
+    assert "up to 300 characters" in summary and "up to 20 characters" in code
+    assert "characters" not in generic

@@ -19,7 +19,7 @@ The page title as you'd like it to be seen by the public
 
 ### Code
 
-*Required · text field*
+*Required · text field · up to 20 characters*
 
 Each code is unique among the Governmental Units of the same language; the page can be saved once its code is unique.
 
@@ -27,7 +27,7 @@ Each code is unique among the Governmental Units of the same language; the page 
 
 *Optional · search-as-you-type selector · select one Mandate page*
 
-The Delegation Act (Mandate) record that establishes this Governmental Unit. Required unless this is a constitutional body — see the 'Is constitutional level' setting below.
+The Mandate that established this unit. Every unit has one, except the founding bodies created by the Constitution itself, which are marked Is constitutional level in the Settings tab.
 
 ### Is active
 

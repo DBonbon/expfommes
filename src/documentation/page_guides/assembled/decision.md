@@ -27,13 +27,13 @@ The type decides which other fields are needed: Guideline and Procedure records 
 
 ### Summary
 
-*Required · text field*
+*Required · text field · up to 300 characters*
 
 Shown in listings/search to everyone permitted to read the record.
 
 ### Public notice
 
-*Optional · text field*
+*Optional · text field · up to 300 characters*
 
 Shown publicly only when the decision is restricted but its existence may be disclosed.
 
@@ -43,7 +43,7 @@ Shown publicly only when the decision is restricted but its existence may be dis
 
 ### Source url
 
-*Optional · web address*
+*Optional · web address · up to 200 characters*
 
 ### Attachments
 

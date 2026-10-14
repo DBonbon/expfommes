@@ -28,10 +28,12 @@ fields:
       on other page types.
   applies_to:
     text: >-
-      Which kinds of content this rule governs. Audience scope covers who it applies to.
+      Which kinds of content this rule governs. A rule normally applies to everything; fill
+      this in only for a special case.
   audience_scope:
     text: >-
-      Which groups of users this rule applies to. Applies to covers what it governs.
+      Which members this rule applies to. A rule normally applies to all members, or to all
+      members of the group concerned; fill this in only for a special case.
   legal_ref:
     text: >-
       The norm(s) this Policy derives its authority from. Required for Tier 1 Principles:

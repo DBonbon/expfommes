@@ -15,6 +15,11 @@
 model: main.GovUnitPage
 tier: governance
 fields:
+  legal_ref:
+    text: >-
+      The Mandate that established this unit. Every unit has one, except the founding bodies
+      created by the Constitution itself, which are marked Is constitutional level in the
+      Settings tab.
   code:
     text: >-
       Each code is unique among the Governmental Units of the same language; the page can

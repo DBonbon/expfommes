@@ -74,6 +74,8 @@ See: [Footnotes](../shared/footnotes.md).
 
 *Optional · checkbox*
 
+Marks the article as an editorial recommendation: for example an especially useful introduction, a significant publication, or an article relevant to an ongoing debate. It is a recommendation, not a measure of quality or lasting importance. Where and how featured articles are highlighted depends on the site's design.
+
 ### Topics
 
 *Optional · checkboxes · select any number of Topic pages*
