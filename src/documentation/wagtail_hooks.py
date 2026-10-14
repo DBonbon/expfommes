@@ -32,6 +32,7 @@ def register_documentation_urls():
         path("documentation/", admin_views.guide_index_view, name="documentation_guide_index"),
         path("documentation/images/", admin_views.doc_images_view, name="documentation_images"),
         path("documentation/section/<slug:key>/", admin_views.section_view, name="documentation_section"),
+        path("documentation/story/<slug:slug>/", admin_views.story_detail_view, name="documentation_story_detail"),
         path("documentation/shared/<slug:slug>/", admin_views.shared_detail_view, name="documentation_shared_detail"),
         path("documentation/wagtail/<slug:slug>/", admin_views.wagtail_detail_view, name="documentation_wagtail_detail"),
         path("documentation/<slug:slug>/", admin_views.guide_detail_view, name="documentation_guide_detail"),

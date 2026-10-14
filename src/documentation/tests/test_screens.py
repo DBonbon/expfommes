@@ -37,6 +37,15 @@ def test_shipped_shot_list_is_valid():
     assert screens.validate(screens.load()) == []
 
 
+def test_anonymous_frontend_shot_and_scene_images_are_valid():
+    s = spec()
+    s["scenes"]["base"]["images"] = [{"key": "photo", "file": "photo.jpg", "title": "Photo"}]
+    s["scenes"]["base"]["pages"][0]["fields"] = {"cover_image": "@photo"}
+    s["shots"]["S1-03"] = {"title": "t", "alt": "a", "account": "anonymous", "site": "frontend",
+                           "scene": "base", "open": "{url_a1}", "hide": ["footer"], "draft": True}
+    assert screens.validate(s) == []
+
+
 def test_example_spec_is_valid_and_extends_in_order():
     assert screens.validate(spec()) == []
     assert screens.scene_order(spec(), "more") == ["base", "more"]
@@ -53,6 +62,9 @@ def test_example_spec_is_valid_and_extends_in_order():
     (lambda s: s["scenes"]["base"]["pages"][0].update({"parent": "later"}), "parent 'later'"),
     (lambda s: s["scenes"]["more"].update({"extends": ["ghost"]}), "extends unknown scene 'ghost'"),
     (lambda s: s["scenes"]["base"].update({"extends": ["more"]}), "loops back"),
+    (lambda s: s["shots"]["S1-01"].update({"site": "mobile"}), "site must be one of"),
+    (lambda s: s["shots"]["S1-01"].update({"hide": "footer"}), "`hide` must be a list"),
+    (lambda s: s["scenes"]["base"].update({"images": [{"key": "img"}]}), "missing file"),
 ])
 def test_invalid_spec_is_reported(mutate, message):
     s = spec()

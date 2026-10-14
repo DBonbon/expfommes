@@ -10,8 +10,14 @@
 # Take pictures:  python3 src/documentation/screens/capture.py [ids...]
 # Check:          python manage.py build_admin_guide --check
 #
-# In `open`, {member} and {<page key>} become the page ids the scene built.
+# account: a name under accounts, or `anonymous` (not signed in, e.g. the sign-in screen).
+# site: admin (default, --base-url) or frontend (the public site, --frontend-url).
+# In `open`, {member} and {<page key>} become the page ids the scene built, and
+# {url_<page key>} its address (for site: frontend), e.g. open: "{url_first-article}".
+# Scene images: images: [{key, file, title}] with files in screens/media/; in
+# page fields and blocks, "@<key>" means that image or page.
 # Selectors are Playwright selectors: CSS, or text=..., or role=button[name="..."].
+# hide: selectors made invisible for this picture (e.g. the sticky save bar).
 # crop: a selector to cut the picture to (plus `margin`, default 16 px);
 # without crop the whole window is kept, sidebar included.
 # Editor fields: each field sits in #panel-child-<tab>-<field>-section and its
@@ -87,3 +93,4 @@ shots:
     margin: 24
     highlight: ['#id_title']
     draft: true
+

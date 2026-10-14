@@ -68,7 +68,8 @@ RING_JS = """
 def parse_args():
     p = argparse.ArgumentParser(description="Take the guide screenshots listed in shots.yaml.")
     p.add_argument("ids", nargs="*", help="Shot ids (default: all).")
-    p.add_argument("--base-url", default="http://localhost:8081", help="Local site address.")
+    p.add_argument("--base-url", default="http://localhost:8081", help="Local admin (backend) address.")
+    p.add_argument("--frontend-url", default="http://localhost:3000", help="Local site (Next.js) address.")
     p.add_argument("--seed-cmd", default=DEFAULT_SEED, help="Command that runs seed_guide_scenes.")
     p.add_argument("--compose-dir", default=str(REPO_ROOT), help="Where --seed-cmd runs (docker-compose folder).")
     p.add_argument("--no-seed", action="store_true", help="Use the demo content as it is.")
@@ -101,13 +102,16 @@ def read_local(name):
 
 
 def login(browser, args, spec, account):
-    accounts = read_local("accounts.json")
-    if account not in accounts:
-        fail(f"No password for account {account} in screens/local/accounts.json; run seed_guide_scenes.")
+    """A browser tab signed in as `account` (or not signed in, for "anonymous")."""
     view = spec.get("viewport") or {}
     context = browser.new_context(viewport={"width": view.get("width", 1440), "height": view.get("height", 900)},
                                   device_scale_factor=view.get("scale", 1), locale="en-GB")
     page = context.new_page()
+    if account == shots.ANONYMOUS:
+        return page
+    accounts = read_local("accounts.json")
+    if account not in accounts:
+        fail(f"No password for account {account} in screens/local/accounts.json; run seed_guide_scenes.")
     page.goto(args.base_url + LOGIN_PATH)
     page.fill("input[name=username]", accounts[account]["login"])
     page.fill("input[name=password]", accounts[account]["password"])
@@ -140,14 +144,18 @@ def take(page, args, spec, shot_id, shot, ids):
     try:
         path = shot["open"].format(**ids)
     except KeyError as exc:
-        raise RuntimeError(f"`open` names page {exc} that scene {shot.get('scene')!r} does not build")
-    page.goto(args.base_url + path)
+        raise RuntimeError(f"`open` names {exc}, which scene {shot.get('scene')!r} does not build")
+    base = args.frontend_url if shot.get("site") == "frontend" else args.base_url
+    page.goto(base + path)
     page.wait_for_load_state("networkidle")
     for step in shot.get("steps") or []:
         run_step(page, step)
     page.evaluate("() => document.querySelectorAll('.guide-shot-ring').forEach(r => r.remove())")
-    hosts = [urlsplit(args.base_url).netloc] + list(spec.get("local_hosts") or [])
+    hosts = [urlsplit(args.base_url).netloc, urlsplit(args.frontend_url).netloc] + list(spec.get("local_hosts") or [])
     page.evaluate(PREPARE_JS, [hosts, spec.get("display_host", "fommes.org")])
+
+    if shot.get("hide"):
+        page.add_style_tag(content=", ".join(shot["hide"]) + " { visibility: hidden !important; }")
 
     clip = None
     crop = shot.get("crop")
@@ -187,9 +195,11 @@ def main():
             print(f"{i}: {s['title']} [{s['account']}, scene {s.get('scene') or '-'}]{' (draft)' if s.get('draft') else ''}")
         return
 
-    by_scene = {}
+    by_scene = {None: []}                                   # shots without a scene first
     for i in selected:
         by_scene.setdefault(spec["shots"][i].get("scene"), []).append(i)
+    if not by_scene[None]:
+        del by_scene[None]
 
     from playwright.sync_api import sync_playwright
 
@@ -198,7 +208,13 @@ def main():
         browser = pw.chromium.launch(headless=not args.headed)
         for scene, ids_ in by_scene.items():
             seed(args, scene)
-            page_ids = read_local("scene-ids.json")["pages"] if scene else {}
+            page_ids = {}
+            if scene:
+                built = read_local("scene-ids.json")
+                page_ids = dict(built["pages"])
+                for key, url in (built.get("urls") or {}).items():       # {url_<key>}: the page's path
+                    if url:
+                        page_ids[f"url_{key}"] = urlsplit(url).path
             sessions = {}
             for shot_id in ids_:
                 shot = spec["shots"][shot_id]

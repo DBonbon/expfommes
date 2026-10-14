@@ -11,11 +11,14 @@ from django.db import transaction
 from django.db.models.signals import post_save
 from django.utils import timezone
 from django.utils.text import slugify
-from wagtail.models import Page
+from django.core.files import File
+from wagtail.images import get_image_model
+from wagtail.models import Collection, Page
 
 from documentation.screens import spec as shots
 
 MEMBER_PAGE_MODEL = "main.MemberPage"
+IMAGE_COLLECTION = "Guide demo"                  # scene images live here; wiped on every run
 EXIT_FAILED = 1
 
 
@@ -34,7 +37,9 @@ class Command(BaseCommand):
     Passwords are generated once into screens/local/accounts.json (git-ignored),
     where capture.py reads them. Everything a scene creates lives beneath the
     scene account's own member page; nothing else on the site is touched.
-    Page ids are written to screens/local/scene-ids.json for capture.py.
+    Scene images (screens/media/<file>) go into the "Guide demo" image collection,
+    which is emptied on every run. Page ids and addresses are written to
+    screens/local/scene-ids.json for capture.py.
     Refuses to run unless DEBUG is on.
     """
 
@@ -66,13 +71,15 @@ class Command(BaseCommand):
             for account in sorted(scene_accounts):
                 removed = self.wipe(self.member_page(users[account], account))
                 self.stdout.write(f"Removed {removed} demo page(s) beneath the member page of {users[account].username}.")
+            self.wipe_images()
             if options["reset"]:
-                ids = {}
+                ids, urls = {}, {}
             else:
-                ids = self.build(spec, name, users)
+                ids, urls = self.build(spec, name, users)
         shots.LOCAL_DIR.mkdir(exist_ok=True)
         (shots.LOCAL_DIR / "scene-ids.json").write_text(
-            json.dumps({"scene": None if options["reset"] else name, "pages": ids}, indent=2), encoding="utf-8")
+            json.dumps({"scene": None if options["reset"] else name, "pages": ids, "urls": urls}, indent=2),
+            encoding="utf-8")
         if not options["reset"]:
             built = Page.objects.get(id=ids["member"]).get_descendants().count()
             self.stdout.write(f"Scene {name}: {built} page(s) built. Page ids in screens/local/scene-ids.json.")
@@ -146,33 +153,71 @@ class Command(BaseCommand):
         member = self.member_page(user, scene["account"]).specific
         ids = {"member": member.id}
         pages = {"member": member}
+        refs = {"member": member}                         # "@key" targets: pages and images
 
         for scene_name in shots.scene_order(spec, name):
             current = spec["scenes"][scene_name]
+            for image in current.get("images") or []:
+                refs[image["key"]] = self.add_image(image, user)
             if current.get("member_page"):
-                self.update_member_page(member, current["member_page"], pages, user)
+                self.update_member_page(member, current["member_page"], refs, user)
             for entry in current.get("pages") or []:
                 if "copy_of" in entry:
                     source = pages[entry["copy_of"]]
                     parent = pages[entry.get("parent")] if entry.get("parent") else source.get_parent()
                     for copy in entry["copies"]:
-                        page = self.copy(source, parent, copy, pages, user)
+                        page = self.copy(source, parent, copy, refs, user)
                         if copy.get("key"):
-                            pages[copy["key"]] = page
+                            pages[copy["key"]] = refs[copy["key"]] = page
                             ids[copy["key"]] = page.id
                     continue
-                page = self.create(entry, pages[entry.get("parent", "member")], pages, user)
-                pages[entry["key"]] = page
+                page = self.create(entry, pages[entry.get("parent", "member")], refs, user)
+                pages[entry["key"]] = refs[entry["key"]] = page
                 ids[entry["key"]] = page.id
-        return ids
+        urls = {key: (Page.objects.get(id=pk).get_url() or "") for key, pk in ids.items()}
+        return ids, urls
+
+    # ---------------------------------------------------------------- images
+    def _collection(self):
+        existing = Collection.objects.filter(name=IMAGE_COLLECTION).first()
+        return existing or Collection.get_first_root_node().add_child(name=IMAGE_COLLECTION)
+
+    def wipe_images(self):
+        collection = Collection.objects.filter(name=IMAGE_COLLECTION).first()
+        if collection:
+            for image in get_image_model().objects.filter(collection=collection):
+                image.delete()                              # also removes the file and renditions
+
+    def add_image(self, entry, user):
+        path = shots.MEDIA_DIR / entry["file"]
+        if not path.is_file():
+            raise CommandError(f"Scene image {path} not found.", returncode=EXIT_FAILED)
+        with path.open("rb") as handle:
+            image = get_image_model()(title=entry.get("title") or path.stem, collection=self._collection(),
+                                      uploaded_by_user=user)
+            image.file.save(path.name, File(handle), save=False)
+            image.save()
+        return image
 
     def _values(self, model, fields, pages):
         """
         Field values from YAML, converted by the model field itself (dates,
         numbers, choices...). "@key", or a list of them, means that scene page.
         """
+        def nested(value):                                   # inside blocks: "@key" -> its id
+            if isinstance(value, str) and value.startswith("@"):
+                return pages[value[1:]].pk
+            if isinstance(value, list):
+                return [nested(v) for v in value]
+            if isinstance(value, dict):
+                return {k: nested(v) for k, v in value.items()}
+            return value
+
         values = {}
         for name, value in (fields or {}).items():
+            if isinstance(value, (list, dict)) and not (
+                    isinstance(value, list) and value and all(isinstance(v, str) and v.startswith("@") for v in value)):
+                value = nested(value)
             if isinstance(value, str) and value.startswith("@"):
                 values[name] = pages[value[1:]]
                 continue

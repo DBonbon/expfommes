@@ -12,9 +12,10 @@ APP_ROOT = Path(__file__).resolve().parent
 NAV_FILE = APP_ROOT / "navigation.yaml"
 GUIDES_DIR = APP_ROOT / "page_guides" / "assembled"
 WAGTAIL_DIR = APP_ROOT / "wagtail" / "adapted"
+STORIES_DIR = APP_ROOT / "getting_started"
 SECTION_KEYS = {"key", "title", "intro", "groups"}
 GROUP_KEYS = {"title", "open", "items"}
-KINDS = {"wagtail", "page", "pages", "shared"}
+KINDS = {"wagtail", "page", "pages", "shared", "story"}
 
 
 class NavigationError(Exception):
@@ -54,9 +55,9 @@ def _item(raw):
     return (kind, value) if sep else (None, str(raw))
 
 
-def resolve(sections, guides_dir=GUIDES_DIR, wagtail_dir=WAGTAIL_DIR):
+def resolve(sections, guides_dir=GUIDES_DIR, wagtail_dir=WAGTAIL_DIR, stories_dir=STORIES_DIR):
     """Sections with concrete entries: {"kind", "slug", "title"}; unknown items are skipped."""
-    guides_dir, wagtail_dir = Path(guides_dir), Path(wagtail_dir)
+    guides_dir, wagtail_dir, stories_dir = Path(guides_dir), Path(wagtail_dir), Path(stories_dir)
     manifest = page_manifest(guides_dir)
     resolved = []
     for section in sections:
@@ -75,6 +76,8 @@ def resolve(sections, guides_dir=GUIDES_DIR, wagtail_dir=WAGTAIL_DIR):
                 elif kind == "shared" and (guides_dir / "shared" / f"{value}.md").is_file():
                     entries.append({"kind": "shared", "slug": value,
                                     "title": read_h1(guides_dir / "shared" / f"{value}.md")})
+                elif kind == "story" and (stories_dir / f"{value}.md").is_file():
+                    entries.append({"kind": "story", "slug": value, "title": read_h1(stories_dir / f"{value}.md")})
                 elif kind == "planned":
                     entries.append({"kind": "planned", "slug": None, "title": value})
             groups.append({"title": group.get("title"), "open": bool(group.get("open")), "entries": entries})
@@ -83,9 +86,9 @@ def resolve(sections, guides_dir=GUIDES_DIR, wagtail_dir=WAGTAIL_DIR):
     return resolved
 
 
-def validate(sections, guides_dir=GUIDES_DIR, wagtail_dir=WAGTAIL_DIR):
+def validate(sections, guides_dir=GUIDES_DIR, wagtail_dir=WAGTAIL_DIR, stories_dir=STORIES_DIR):
     """List of problems: unknown keys or items, duplicates, guides missing from the navigation."""
-    guides_dir, wagtail_dir = Path(guides_dir), Path(wagtail_dir)
+    guides_dir, wagtail_dir, stories_dir = Path(guides_dir), Path(wagtail_dir), Path(stories_dir)
     manifest = page_manifest(guides_dir)
     errors, seen_keys, listed = [], set(), set()
     if not manifest:
@@ -114,6 +117,7 @@ def validate(sections, guides_dir=GUIDES_DIR, wagtail_dir=WAGTAIL_DIR):
                     or (kind == "page" and value in manifest)
                     or (kind == "pages" and any(p.get("tier") == value for p in manifest.values()))
                     or (kind == "shared" and (guides_dir / "shared" / f"{value}.md").is_file())
+                    or (kind == "story" and (stories_dir / f"{value}.md").is_file())
                 )
                 if not ok:
                     errors.append(f"{where}: unknown item {raw!r}")
@@ -131,4 +135,8 @@ def validate(sections, guides_dir=GUIDES_DIR, wagtail_dir=WAGTAIL_DIR):
         missing_units = sorted(p.stem for p in wagtail_dir.glob("*.md") if ("wagtail", p.stem) not in listed)
         if missing_units:
             errors.append(f"Wagtail-basics units not in the navigation: {', '.join(missing_units)}")
+    if stories_dir.is_dir():
+        missing_stories = sorted(p.stem for p in stories_dir.glob("*.md") if ("story", p.stem) not in listed)
+        if missing_stories:
+            errors.append(f"Getting started stories not in the navigation: {', '.join(missing_stories)}")
     return errors

@@ -28,9 +28,11 @@ def test_shipped_navigation_lists_every_page_guide_once():
 # ------------------------------------------------------------------ validation rules
 @pytest.fixture
 def dirs(tmp_path):
-    guides, wagtail = tmp_path / "assembled", tmp_path / "adapted"
+    guides, wagtail, stories = tmp_path / "assembled", tmp_path / "adapted", tmp_path / "getting_started"
     (guides / "shared").mkdir(parents=True)
     wagtail.mkdir()
+    stories.mkdir()
+    (stories / "first-article.md").write_text("# Add your first article\n")
     (guides / "pages.json").write_text(json.dumps({
         "alpha": {"title": "Alpha", "tier": "content"},
         "beta": {"title": "Beta", "tier": "governance"}}))
@@ -38,7 +40,7 @@ def dirs(tmp_path):
         (guides / f"{slug}.md").write_text(f"# {slug.title()}\n")
     (guides / "shared" / "seo.md").write_text("# SEO\n")
     (wagtail / "pages.md").write_text("# Working with pages\n")
-    return guides, wagtail
+    return guides, wagtail, stories
 
 
 def section(*items, key="s"):
@@ -46,14 +48,18 @@ def section(*items, key="s"):
 
 
 def test_valid_navigation_resolves(dirs):
-    nav = [section("wagtail:pages", "pages:content", "page:beta", "shared:seo", {"planned": "Later"})]
+    nav = [section("story:first-article", "wagtail:pages", "pages:content", "page:beta", "shared:seo",
+                   {"planned": "Later"})]
     assert navigation.validate(nav, *dirs) == []
     titles = [e["title"] for e in navigation.resolve(nav, *dirs)[0]["groups"][0]["entries"]]
-    assert titles == ["Working with pages", "Alpha", "Beta", "SEO", "Later"]
+    assert titles == ["Add your first article", "Working with pages", "Alpha", "Beta", "SEO", "Later"]
 
 
 @pytest.mark.parametrize("nav, message", [
-    ([section("wagtail:pages", "pages:content")], "not in the navigation: beta"),
+    ([section("story:first-article", "wagtail:pages", "pages:content")], "not in the navigation: beta"),
+    ([section("wagtail:pages", "pages:content", "page:beta")], "stories not in the navigation: first-article"),
+    ([section("story:first-article", "story:nope", "wagtail:pages", "pages:content", "page:beta")],
+     "unknown item 'story:nope'"),
     ([section("wagtail:pages", "pages:content", "page:beta", "page:gamma")], "unknown item 'page:gamma'"),
     ([section("pages:content", "page:beta")], "Wagtail-basics units not in the navigation: pages"),
     ([section("wagtail:pages", "pages:content", "page:beta", "shared:missing")], "unknown item 'shared:missing'"),

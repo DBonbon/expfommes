@@ -4,6 +4,7 @@ src/documentation/admin_views.py
 Read-only admin views for the Fommes Administrator Guide. Content sources:
   - page_guides/assembled/  page guides and shared texts (render_page_guides)
   - wagtail/adapted/        Wagtail basics, adapted for Fommes
+  - getting_started/        Getting started stories
   - static/documentation/screens/  screenshots, referenced as ![alt](shot:<id>)
 
 The guide's structure — sections, their introductions, groups and entries —
@@ -63,6 +64,8 @@ def _entry_url(kind: str, slug: str):
         return reverse("documentation_guide_detail", args=[slug])
     if kind == "shared":
         return reverse("documentation_shared_detail", args=[slug])
+    if kind == "story":
+        return reverse("documentation_story_detail", args=[slug])
     return None                                            # planned: not linked
 
 
@@ -288,6 +291,15 @@ def shared_detail_view(request, slug):
     section, entry = _find(nav_tree, "shared", slug)
     title = entry["title"] if entry else slug.replace("-", " ").title()
     return _page(request, nav_tree, html, title, section, "shared", slug)
+
+
+def story_detail_view(request, slug):
+    """A Getting started story (getting_started/<slug>.md): steps with screenshots."""
+    path = navigation.STORIES_DIR / f"{slug}.md"
+    html = _render_page_guide(path, resolve_images=False)
+    nav_tree = _build_nav_tree("story", slug)
+    section, _ = _find(nav_tree, "story", slug)
+    return _page(request, nav_tree, html, navigation.read_h1(path), section, "story", slug)
 
 
 def doc_images_view(request):

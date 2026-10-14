@@ -17,6 +17,7 @@
 #             - page:<slug>           one page guide (page_guides/assembled/<slug>.md)
 #             - pages:<tier>          every page guide whose tier is <tier>, by title
 #             - shared:<id>           a shared text (page_guides/assembled/shared/<id>.md)
+#             - story:<slug>          a Getting started story (getting_started/<slug>.md)
 #             - planned: Title        listed as "in preparation", not linked
 
 sections:

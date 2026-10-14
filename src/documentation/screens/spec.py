@@ -18,6 +18,9 @@ SCREENS_DIR = Path(__file__).resolve().parent
 APP_ROOT = SCREENS_DIR.parent
 SHOTS_FILE = SCREENS_DIR / "shots.yaml"
 LOCAL_DIR = SCREENS_DIR / "local"                       # git-ignored: passwords, page ids
+MEDIA_DIR = SCREENS_DIR / "media"                       # demo images used by scenes
+ANONYMOUS = "anonymous"                                 # shot account: not signed in
+SITES = ("admin", "frontend")
 PNG_DIR = APP_ROOT / "static" / "documentation" / "screens"
 STATIC_PREFIX = "documentation/screens/"
 
@@ -26,12 +29,13 @@ ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]*$")
 
 TOP_KEYS = {"display_host", "local_hosts", "viewport", "accounts", "scenes", "shots"}
 ACCOUNT_KEYS = {"username", "email", "superuser", "first_name", "last_name"}
-SCENE_KEYS = {"account", "extends", "member_page", "pages"}
+SCENE_KEYS = {"account", "extends", "member_page", "images", "pages"}
+IMAGE_KEYS = {"key", "file", "title"}
 PAGE_KEYS = {"key", "type", "parent", "title", "slug", "live", "fields"}
 COPY_KEYS = {"copy_of", "parent", "copies"}
 COPY_ITEM_KEYS = {"key", "title", "slug", "live", "fields"}
-SHOT_KEYS = {"title", "alt", "account", "scene", "open", "steps", "crop", "margin",
-             "highlight", "draft"}
+SHOT_KEYS = {"title", "alt", "account", "site", "scene", "open", "steps", "crop", "margin",
+             "highlight", "hide", "draft"}
 STEP_KINDS = {"click", "fill", "hover", "wait_for", "scroll_to", "press"}
 
 # Guide sources that may contain shot references.
@@ -108,6 +112,8 @@ def validate(spec):
                 errors.append(f"{where}: extends unknown scene {parent!r}")
         try:
             keys = {"member"}
+            for other in scene_order(spec, name):
+                keys |= {i.get("key") for i in spec["scenes"][other].get("images") or [] if isinstance(i, dict)}
             for other in scene_order(spec, name)[:-1]:
                 keys |= {p.get("key") for p in spec["scenes"][other].get("pages") or []}
                 keys |= {c.get("key") for p in spec["scenes"][other].get("pages") or []
@@ -115,6 +121,11 @@ def validate(spec):
         except (ShotSpecError, KeyError) as exc:
             errors.append(str(exc))
             continue
+        for i, image in enumerate(scene.get("images") or []):
+            if _unknown(f"{where}.images[{i}]", image, IMAGE_KEYS, errors):
+                for required in ("key", "file"):
+                    if not image.get(required):
+                        errors.append(f"{where}.images[{i}]: missing {required}")
         for i, page in enumerate(scene.get("pages") or []):
             pwhere = f"{where}.pages[{i}]"
             if isinstance(page, dict) and "copy_of" in page:
@@ -153,15 +164,18 @@ def validate(spec):
         for required in ("title", "alt", "account", "open"):
             if not shot.get(required):
                 errors.append(f"{where}: missing {required}")
-        if shot.get("account") and shot["account"] not in accounts:
+        if shot.get("site", "admin") not in SITES:
+            errors.append(f"{where}: site must be one of {list(SITES)}")
+        if shot.get("account") and shot["account"] != ANONYMOUS and shot["account"] not in accounts:
             errors.append(f"{where}: account {shot['account']!r} is not under accounts")
         if shot.get("scene") and shot["scene"] not in spec["scenes"]:
             errors.append(f"{where}: scene {shot['scene']!r} is not under scenes")
         for i, step in enumerate(shot.get("steps") or []):
             if not isinstance(step, dict) or len(step) != 1 or next(iter(step)) not in STEP_KINDS:
                 errors.append(f"{where}.steps[{i}]: expected one of {sorted(STEP_KINDS)}")
-        if not isinstance(shot.get("highlight") or [], list):
-            errors.append(f"{where}: `highlight` must be a list of selectors")
+        for key in ("highlight", "hide"):
+            if not isinstance(shot.get(key) or [], list):
+                errors.append(f"{where}: `{key}` must be a list of selectors")
     return errors
 
 
