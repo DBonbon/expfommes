@@ -31,6 +31,25 @@ class GovLandingPage(HeadlessPreviewMixin, BasePage):
     subpage_types = ['main.PolicyIndexPage', 'main.GovUnitIndexPage']
     max_count_per_parent = 1
 
+    @classmethod
+    def can_create_at(cls, parent):
+        """
+        Same as the default check, plus: when the parent is a MemberPage, that
+        member must have governance_enabled turned on. Off by default - a member
+        only gets their own governance root once a superuser (or, later, a points
+        threshold) flips the flag. Fommes's own root under HomePage is unaffected.
+        """
+        if not super().can_create_at(parent):
+            return False
+
+        from main.pages.member import MemberPage
+
+        parent = parent.specific
+        if isinstance(parent, MemberPage) and not parent.governance_enabled:
+            return False
+
+        return True
+
     content_panels = BasePage.content_panels + [
         FieldPanel("intro"),
         FieldPanel("body"),

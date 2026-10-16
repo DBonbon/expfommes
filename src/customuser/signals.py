@@ -140,6 +140,8 @@ def create_author_page_for_user(user):
         existing_author_page = MemberPage.objects.filter(user=user).first()
         if existing_author_page:
             logger.info(f"User {user.username} already has an MemberPage")
+            from customuser.member_permissions import grant_own_page_permissions
+            grant_own_page_permissions(user)
             return
         
         # Create new MemberPage
@@ -159,6 +161,9 @@ def create_author_page_for_user(user):
         author_page.save_revision().publish()
         
         logger.info(f"Created MemberPage '{author_page.title}' for user {user.username} with ownership")
+
+        from customuser.member_permissions import grant_own_page_permissions
+        grant_own_page_permissions(user)
         
     except Exception as e:
         logger.error(f"Error creating MemberPage for user {user.username}: {e}")

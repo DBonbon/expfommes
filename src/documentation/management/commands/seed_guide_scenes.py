@@ -6,9 +6,11 @@ import secrets
 from django.apps import apps
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.core.exceptions import FieldDoesNotExist
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.db.models.signals import post_save
+from django.test.utils import override_settings
 from django.utils import timezone
 from django.utils.text import slugify
 from django.core.files import File
@@ -101,7 +103,8 @@ class Command(BaseCommand):
                 if acc.get("superuser"):
                     user = self._create_without_signup_handler(User, fields, entry["password"])
                 else:
-                    user = User.objects.create_user(password=entry["password"], **fields)
+                    with override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend"):
+                        user = User.objects.create_user(password=entry["password"], **fields)  # no welcome email
                 self.stdout.write(f"Created account {acc['username']}.")
             else:
                 user.set_password(entry["password"])
@@ -189,6 +192,12 @@ class Command(BaseCommand):
                 image.delete()                              # also removes the file and renditions
 
     def add_image(self, entry, user):
+        if entry.get("existing"):                           # an image already in the local library
+            image = get_image_model().objects.filter(title=entry["existing"]).order_by("id").first()
+            if image is None:
+                raise CommandError(f"No image titled {entry['existing']!r} in the image library.",
+                                   returncode=EXIT_FAILED)
+            return image
         path = shots.MEDIA_DIR / entry["file"]
         if not path.is_file():
             raise CommandError(f"Scene image {path} not found.", returncode=EXIT_FAILED)
@@ -219,12 +228,20 @@ class Command(BaseCommand):
                     isinstance(value, list) and value and all(isinstance(v, str) and v.startswith("@") for v in value)):
                 value = nested(value)
             if isinstance(value, str) and value.startswith("@"):
-                values[name] = pages[value[1:]]
+                target = pages[value[1:]]
+                related = model._meta.get_field(name).related_model
+                if related is not None and not isinstance(target, related):
+                    raise CommandError(f"{model.__name__}.{name} takes a {related.__name__}, not a "
+                                       f"{type(target).__name__} ({value}, shots.yaml).", returncode=EXIT_FAILED)
+                values[name] = target
                 continue
             if isinstance(value, list) and value and all(isinstance(v, str) and v.startswith("@") for v in value):
                 values[name] = [pages[v[1:]] for v in value]
                 continue
-            field = model._meta.get_field(name)
+            try:
+                field = model._meta.get_field(name)
+            except FieldDoesNotExist:
+                raise CommandError(f"{model.__name__} has no field {name!r} (shots.yaml).", returncode=EXIT_FAILED)
             if not field.is_relation:
                 value = field.to_python(value)
                 if isinstance(value, datetime.datetime) and settings.USE_TZ and timezone.is_naive(value):
@@ -262,5 +279,8 @@ class Command(BaseCommand):
             member.title = settings_["title"]
         for field, value in self._values(member.specific_class, settings_.get("fields"), pages).items():
             setattr(member, field, value)
-        member.save()
-        self._publish(member, True, user)
+        if settings_.get("publish", True):
+            member.save()
+            self._publish(member, True, user)
+        else:                                               # a draft: only a new revision, live page unchanged
+            member.save_revision(user=user)

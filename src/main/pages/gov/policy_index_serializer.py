@@ -22,7 +22,11 @@ class PolicyIndexPageSerializer(BasePageSerializer):
 
     def get_bodies(self, page):
         from main.pages.gov.gov_unit import GovUnitPage
-        bodies = GovUnitPage.objects.live().specific()
+        # page is always a PolicyIndexPage; its parent is always its GovLandingPage
+        # (see main/pages/gov/policy_index.py). Scoping to that root keeps a member's
+        # bodies out of Fommes's own registry, and out of any other member's.
+        gov_landing = page.get_parent()
+        bodies = GovUnitPage.objects.live().descendant_of(gov_landing).specific()
         return [
             {"id": b.id, "title": b.title, "code": b.code, "url": b.get_url()}
             for b in bodies

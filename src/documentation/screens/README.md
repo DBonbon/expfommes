@@ -7,7 +7,7 @@ Pictures in the Administrator Guide are generated, not taken by hand.
 | What to show | `shots.yaml` (accounts, scenes, shots) | — |
 | Demo content | `manage.py seed_guide_scenes <scene>` | python container, local only |
 | Pictures | `capture.py` → `../static/documentation/screens/<id>.png` | WSL, outside Docker |
-| Use in a guide | `![Alt text](shot:<id>)` | any guide Markdown or guidance |
+| Use in a guide | `![Alt text](shot:<id>)` | any guide Markdown or guidance, e.g. `getting_started/*.md` |
 | Check | `manage.py build_admin_guide --check` (step "Screenshots") | container, CI |
 
 Pictures are committed and deploy with the code as static files (WhiteNoise),

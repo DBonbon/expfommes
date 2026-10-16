@@ -64,7 +64,10 @@ def test_example_spec_is_valid_and_extends_in_order():
     (lambda s: s["scenes"]["base"].update({"extends": ["more"]}), "loops back"),
     (lambda s: s["shots"]["S1-01"].update({"site": "mobile"}), "site must be one of"),
     (lambda s: s["shots"]["S1-01"].update({"hide": "footer"}), "`hide` must be a list"),
-    (lambda s: s["scenes"]["base"].update({"images": [{"key": "img"}]}), "missing file"),
+    (lambda s: s["scenes"]["base"].update({"images": [{"key": "img"}]}), "either file"),
+    (lambda s: s["scenes"]["base"].update({"member_page": {"titel": "x"}}), "member_page: unknown keys"),
+    (lambda s: s["shots"]["S1-01"].update({"steps": [{"type": {"#x": "y"}}, {"select": {"#s": "a"}}]}) or
+     s["shots"]["S1-01"].update({"steps": [{"drag": "x"}]}), "steps[0]"),
 ])
 def test_invalid_spec_is_reported(mutate, message):
     s = spec()

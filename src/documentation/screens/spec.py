@@ -30,13 +30,14 @@ ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]*$")
 TOP_KEYS = {"display_host", "local_hosts", "viewport", "accounts", "scenes", "shots"}
 ACCOUNT_KEYS = {"username", "email", "superuser", "first_name", "last_name"}
 SCENE_KEYS = {"account", "extends", "member_page", "images", "pages"}
-IMAGE_KEYS = {"key", "file", "title"}
+IMAGE_KEYS = {"key", "file", "title", "existing"}
+MEMBER_PAGE_KEYS = {"title", "fields", "publish"}
 PAGE_KEYS = {"key", "type", "parent", "title", "slug", "live", "fields"}
 COPY_KEYS = {"copy_of", "parent", "copies"}
 COPY_ITEM_KEYS = {"key", "title", "slug", "live", "fields"}
 SHOT_KEYS = {"title", "alt", "account", "site", "scene", "open", "steps", "crop", "margin",
              "highlight", "hide", "draft"}
-STEP_KINDS = {"click", "fill", "hover", "wait_for", "scroll_to", "press"}
+STEP_KINDS = {"sign_in", "click", "click_if", "fill", "type", "select", "hover", "wait_for", "scroll_to", "press", "wait"}
 
 # Guide sources that may contain shot references.
 REFERENCE_GLOBS = [
@@ -123,9 +124,12 @@ def validate(spec):
             continue
         for i, image in enumerate(scene.get("images") or []):
             if _unknown(f"{where}.images[{i}]", image, IMAGE_KEYS, errors):
-                for required in ("key", "file"):
-                    if not image.get(required):
-                        errors.append(f"{where}.images[{i}]: missing {required}")
+                if not image.get("key"):
+                    errors.append(f"{where}.images[{i}]: missing key")
+                if bool(image.get("file")) == bool(image.get("existing")):
+                    errors.append(f"{where}.images[{i}]: give either file (screens/media) or existing (an image title)")
+        if scene.get("member_page") is not None:
+            _unknown(f"{where}.member_page", scene["member_page"], MEMBER_PAGE_KEYS, errors)
         for i, page in enumerate(scene.get("pages") or []):
             pwhere = f"{where}.pages[{i}]"
             if isinstance(page, dict) and "copy_of" in page:

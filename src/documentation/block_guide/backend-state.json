@@ -1,0 +1,2136 @@
+{
+  "app": "main",
+  "blocks": {
+    "FAQ": {
+      "class": "main.blocks.blocks.FAQItemsBlock",
+      "fields": {
+        "faqs": {
+          "class": "wagtail.blocks.list_block.ListBlock",
+          "help_text": "Frequently asked questions and answers",
+          "item": {
+            "class": "wagtail.blocks.struct_block.StructBlock",
+            "kind": "group of fields",
+            "label": null,
+            "required": false
+          },
+          "kind": "list",
+          "label": "Faqs",
+          "required": false
+        },
+        "heading": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "help_text": "Section heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": false
+        },
+        "sub_heading": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "help_text": "Section subheading",
+          "kind": "text",
+          "label": "Sub heading",
+          "required": false
+        }
+      },
+      "group": "Components",
+      "icon": "help",
+      "kind": "group of fields",
+      "label": "FAQ Items",
+      "name": "FAQ",
+      "required": false,
+      "used_by": [
+        {
+          "field": "body",
+          "page": "main.GovLandingPage",
+          "page_name": "Governance Landing"
+        },
+        {
+          "field": "body",
+          "page": "main.GovUnitPage",
+          "page_name": "Governmental Unit"
+        },
+        {
+          "field": "sections",
+          "page": "main.HomePage",
+          "page_name": "Home"
+        },
+        {
+          "field": "body",
+          "page": "main.MemberPage",
+          "page_name": "Member"
+        },
+        {
+          "field": "body",
+          "page": "main.SectionContentPage",
+          "page_name": "Section Content"
+        },
+        {
+          "field": "body",
+          "page": "main.SectionLandingPage",
+          "page_name": "Section Landing"
+        },
+        {
+          "field": "body",
+          "page": "main.TopicPage",
+          "page_name": "Topic"
+        }
+      ]
+    },
+    "carousel_image": {
+      "class": "main.blocks.blocks.CarouselBlock",
+      "fields": {
+        "slides": {
+          "class": "wagtail.blocks.list_block.ListBlock",
+          "item": {
+            "class": "main.blocks.blocks.CarouselSlide",
+            "kind": "group of fields",
+            "label": "Carousel Slide",
+            "required": false
+          },
+          "kind": "list",
+          "label": "Slides",
+          "required": false
+        }
+      },
+      "group": "Media",
+      "icon": "placeholder",
+      "kind": "group of fields",
+      "label": "Carousel image",
+      "name": "carousel_image",
+      "required": false,
+      "used_by": [
+        {
+          "field": "body",
+          "page": "main.ArticlePage",
+          "page_name": "Article"
+        },
+        {
+          "field": "body",
+          "page": "main.FictionaryIndexPage",
+          "page_name": "FictionaryIndex"
+        },
+        {
+          "field": "body",
+          "page": "main.ProjectPage",
+          "page_name": "Project"
+        },
+        {
+          "field": "body",
+          "page": "main.ToolPage",
+          "page_name": "Tool"
+        }
+      ]
+    },
+    "code": {
+      "class": "main.blocks.blocks.CodeBlock",
+      "fields": {
+        "code": {
+          "class": "wagtail.blocks.field_block.TextBlock",
+          "kind": "text area",
+          "label": "Code",
+          "required": true
+        },
+        "language": {
+          "choices": [
+            "Bash/Shell",
+            "CSS",
+            "Django templating language",
+            "HTML",
+            "Javascript",
+            "Python",
+            "SCSS"
+          ],
+          "class": "wagtail.blocks.field_block.ChoiceBlock",
+          "kind": "choice",
+          "label": "Language",
+          "required": true
+        }
+      },
+      "group": "Data",
+      "icon": "code",
+      "kind": "group of fields",
+      "label": "Code",
+      "name": "code",
+      "required": false,
+      "used_by": [
+        {
+          "field": "body",
+          "page": "main.ArticlePage",
+          "page_name": "Article"
+        },
+        {
+          "field": "body",
+          "page": "main.FictionaryIndexPage",
+          "page_name": "FictionaryIndex"
+        }
+      ]
+    },
+    "cross_link": {
+      "class": "main.blocks.policy_blocks.CrossLinkBlock",
+      "fields": {
+        "relation_type": {
+          "choices": [
+            "Related",
+            "Overlaps",
+            "Depends on",
+            "Triggers"
+          ],
+          "class": "wagtail.blocks.field_block.ChoiceBlock",
+          "kind": "choice",
+          "label": "Relation type",
+          "required": true
+        },
+        "rule": {
+          "class": "wagtail.blocks.field_block.PageChooserBlock",
+          "kind": "page",
+          "label": "Rule",
+          "required": true
+        }
+      },
+      "group": null,
+      "icon": "link",
+      "kind": "group of fields",
+      "label": "Cross Link",
+      "name": "cross_link",
+      "required": false,
+      "used_by": [
+        {
+          "field": "cross_links",
+          "page": "main.PolicyPage",
+          "page_name": "Policy Page"
+        }
+      ]
+    },
+    "cta": {
+      "class": "main.blocks.blocks.CTABlock",
+      "fields": {
+        "cta_page": {
+          "class": "wagtail.blocks.field_block.PageChooserBlock",
+          "kind": "page",
+          "label": "CTA page",
+          "required": false
+        },
+        "cta_url": {
+          "class": "wagtail.blocks.field_block.URLBlock",
+          "kind": "web address",
+          "label": "CTA URL",
+          "required": false
+        },
+        "text": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "kind": "text",
+          "label": "CTA text",
+          "max_length": 255,
+          "required": false
+        }
+      },
+      "group": "Call to action",
+      "icon": "placeholder",
+      "kind": "group of fields",
+      "label": "CTA",
+      "name": "cta",
+      "required": true,
+      "used_by": [
+        {
+          "field": "body",
+          "page": "main.GovUnitPage",
+          "page_name": "Governmental Unit"
+        },
+        {
+          "field": "body",
+          "page": "main.SectionContentPage",
+          "page_name": "Section Content"
+        },
+        {
+          "field": "body",
+          "page": "main.TopicPage",
+          "page_name": "Topic"
+        }
+      ]
+    },
+    "diagram": {
+      "class": "main.blocks.blocks.DiagramBlock",
+      "fields": {
+        "caption": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "help_text": "Optional caption shown below the diagram.",
+          "kind": "text",
+          "label": "Caption",
+          "required": false
+        },
+        "diagram": {
+          "class": "wagtail.documents.blocks.DocumentChooserBlock",
+          "help_text": "Upload an SVG file via Documents, then select it here.",
+          "kind": "document",
+          "label": "Diagram",
+          "required": true
+        }
+      },
+      "group": "Media",
+      "icon": "image",
+      "kind": "group of fields",
+      "label": "Diagram",
+      "name": "diagram",
+      "required": false,
+      "used_by": [
+        {
+          "field": "body",
+          "page": "main.ArticlePage",
+          "page_name": "Article"
+        },
+        {
+          "field": "body",
+          "page": "main.FictionaryIndexPage",
+          "page_name": "FictionaryIndex"
+        },
+        {
+          "field": "body",
+          "page": "main.GovUnitPage",
+          "page_name": "Governmental Unit"
+        },
+        {
+          "field": "body",
+          "page": "main.SectionContentPage",
+          "page_name": "Section Content"
+        },
+        {
+          "field": "body",
+          "page": "main.TopicPage",
+          "page_name": "Topic"
+        }
+      ]
+    },
+    "embed": {
+      "class": "wagtail.embeds.blocks.EmbedBlock",
+      "group": "Media",
+      "icon": "media",
+      "kind": "web address",
+      "label": "Embed",
+      "name": "embed",
+      "required": false,
+      "used_by": [
+        {
+          "field": "body",
+          "page": "main.GovLandingPage",
+          "page_name": "Governance Landing"
+        },
+        {
+          "field": "sections",
+          "page": "main.HomePage",
+          "page_name": "Home"
+        },
+        {
+          "field": "body",
+          "page": "main.MemberPage",
+          "page_name": "Member"
+        },
+        {
+          "field": "body",
+          "page": "main.ProjectPage",
+          "page_name": "Project"
+        },
+        {
+          "field": "body",
+          "page": "main.SectionLandingPage",
+          "page_name": "Section Landing"
+        },
+        {
+          "field": "body",
+          "page": "main.ToolPage",
+          "page_name": "Tool"
+        }
+      ]
+    },
+    "example": {
+      "class": "main.blocks.policy_blocks.RuleExampleBlock",
+      "fields": {
+        "is_violation": {
+          "class": "wagtail.blocks.field_block.BooleanBlock",
+          "help_text": "Check if this is a 'don't' example",
+          "kind": "checkbox",
+          "label": "Is violation",
+          "required": false
+        },
+        "text": {
+          "class": "wagtail.blocks.field_block.TextBlock",
+          "kind": "text area",
+          "label": "Text",
+          "required": true
+        }
+      },
+      "group": null,
+      "icon": "help",
+      "kind": "group of fields",
+      "label": "Example",
+      "name": "example",
+      "required": false,
+      "used_by": [
+        {
+          "field": "examples",
+          "page": "main.PolicyPage",
+          "page_name": "Policy Page"
+        }
+      ]
+    },
+    "h1": {
+      "class": "wagtail.blocks.field_block.CharBlock",
+      "group": "Text",
+      "icon": "placeholder",
+      "kind": "text",
+      "label": "H1",
+      "name": "h1",
+      "required": true,
+      "used_by": [
+        {
+          "field": "body",
+          "page": "main.ArticlePage",
+          "page_name": "Article"
+        },
+        {
+          "field": "body",
+          "page": "main.FictionaryIndexPage",
+          "page_name": "FictionaryIndex"
+        }
+      ]
+    },
+    "h2": {
+      "class": "wagtail.blocks.field_block.CharBlock",
+      "group": "Text",
+      "icon": "placeholder",
+      "kind": "text",
+      "label": "H2",
+      "name": "h2",
+      "required": true,
+      "used_by": [
+        {
+          "field": "body",
+          "page": "main.ArticlePage",
+          "page_name": "Article"
+        },
+        {
+          "field": "body",
+          "page": "main.FictionaryIndexPage",
+          "page_name": "FictionaryIndex"
+        }
+      ]
+    },
+    "headline": {
+      "class": "main.blocks.blocks.HeadlineBlock",
+      "fields": {
+        "cta": {
+          "class": "main.blocks.blocks.OptionalCTABlock",
+          "fields": {
+            "cta_page": {
+              "class": "wagtail.blocks.field_block.PageChooserBlock",
+              "kind": "page",
+              "label": "CTA page",
+              "required": false
+            },
+            "cta_url": {
+              "class": "wagtail.blocks.field_block.URLBlock",
+              "kind": "web address",
+              "label": "CTA URL",
+              "required": false
+            },
+            "text": {
+              "class": "wagtail.blocks.field_block.CharBlock",
+              "kind": "text",
+              "label": "CTA text",
+              "max_length": 255,
+              "required": false
+            }
+          },
+          "kind": "group of fields",
+          "label": "CTA",
+          "required": false
+        },
+        "dark_background": {
+          "class": "wagtail.blocks.field_block.BooleanBlock",
+          "kind": "checkbox",
+          "label": "Dark background",
+          "required": false
+        },
+        "heading": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "kind": "text",
+          "label": "Heading",
+          "max_length": 255,
+          "required": true
+        },
+        "heading_label": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "kind": "text",
+          "label": "Heading label",
+          "max_length": 255,
+          "required": false
+        },
+        "icon": {
+          "class": "main.blocks.blocks.IconBlock",
+          "fields": {
+            "icon_name": {
+              "class": "wagtail.blocks.field_block.CharBlock",
+              "help_text": "Find and copy the full icon name from: <a href=\"https://react-icons.github.io/react-icons/\" target=\"_blank\" rel=\"noopener noreferrer\">React Icons Library</a> (e.g., FaRocket, HiHome, MdStar, AiFillHeart)",
+              "kind": "text",
+              "label": "Icon Name",
+              "max_length": 100,
+              "required": false
+            }
+          },
+          "kind": "group of fields",
+          "label": "Icon",
+          "required": false
+        },
+        "intro": {
+          "class": "wagtail.blocks.field_block.RichTextBlock",
+          "help_text": "Short descriptive text",
+          "kind": "rich text",
+          "label": "Intro",
+          "required": false
+        },
+        "sub_heading": {
+          "class": "wagtail.blocks.field_block.TextBlock",
+          "kind": "text area",
+          "label": "Sub heading",
+          "required": false
+        }
+      },
+      "group": "Text",
+      "icon": "placeholder",
+      "kind": "group of fields",
+      "label": "Headline",
+      "name": "headline",
+      "required": false,
+      "used_by": [
+        {
+          "field": "body",
+          "page": "main.GovLandingPage",
+          "page_name": "Governance Landing"
+        },
+        {
+          "field": "body",
+          "page": "main.GovUnitPage",
+          "page_name": "Governmental Unit"
+        },
+        {
+          "field": "sections",
+          "page": "main.HomePage",
+          "page_name": "Home"
+        },
+        {
+          "field": "body",
+          "page": "main.MemberPage",
+          "page_name": "Member"
+        },
+        {
+          "field": "body",
+          "page": "main.ProjectPage",
+          "page_name": "Project"
+        },
+        {
+          "field": "body",
+          "page": "main.SectionContentPage",
+          "page_name": "Section Content"
+        },
+        {
+          "field": "body",
+          "page": "main.SectionLandingPage",
+          "page_name": "Section Landing"
+        },
+        {
+          "field": "body",
+          "page": "main.ToolPage",
+          "page_name": "Tool"
+        },
+        {
+          "field": "body",
+          "page": "main.TopicPage",
+          "page_name": "Topic"
+        }
+      ]
+    },
+    "hero": {
+      "class": "main.blocks.blocks.HeroBlock",
+      "fields": {
+        "cta": {
+          "class": "main.blocks.blocks.CTABlock",
+          "fields": {
+            "cta_page": {
+              "class": "wagtail.blocks.field_block.PageChooserBlock",
+              "kind": "page",
+              "label": "CTA page",
+              "required": false
+            },
+            "cta_url": {
+              "class": "wagtail.blocks.field_block.URLBlock",
+              "kind": "web address",
+              "label": "CTA URL",
+              "required": false
+            },
+            "text": {
+              "class": "wagtail.blocks.field_block.CharBlock",
+              "kind": "text",
+              "label": "CTA text",
+              "max_length": 255,
+              "required": false
+            }
+          },
+          "kind": "group of fields",
+          "label": "CTA",
+          "required": true
+        },
+        "heading": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "kind": "text",
+          "label": "Heading",
+          "required": false
+        },
+        "icon": {
+          "class": "main.blocks.blocks.IconBlock",
+          "fields": {
+            "icon_name": {
+              "class": "wagtail.blocks.field_block.CharBlock",
+              "help_text": "Find and copy the full icon name from: <a href=\"https://react-icons.github.io/react-icons/\" target=\"_blank\" rel=\"noopener noreferrer\">React Icons Library</a> (e.g., FaRocket, HiHome, MdStar, AiFillHeart)",
+              "kind": "text",
+              "label": "Icon Name",
+              "max_length": 100,
+              "required": false
+            }
+          },
+          "kind": "group of fields",
+          "label": "Icon",
+          "required": false
+        },
+        "image": {
+          "class": "main.blocks.blocks.CustomImageChooserBlock",
+          "help_text": "Hero image (desktop)",
+          "kind": "image",
+          "label": "Image",
+          "required": false
+        },
+        "image_position": {
+          "class": "wagtail.blocks.field_block.BooleanBlock",
+          "help_text": "Tick to place image BELOW the text (default: image covers the full container as background)",
+          "kind": "checkbox",
+          "label": "Image position",
+          "required": false
+        },
+        "intro": {
+          "class": "wagtail.blocks.field_block.RichTextBlock",
+          "help_text": "Short descriptive text",
+          "kind": "rich text",
+          "label": "Intro",
+          "required": false
+        },
+        "media": {
+          "class": "main.blocks.blocks.MediaBlock",
+          "fields": {
+            "caption": {
+              "class": "wagtail.blocks.field_block.CharBlock",
+              "help_text": "Optional caption.",
+              "kind": "text",
+              "label": "Caption",
+              "required": false
+            },
+            "diagram": {
+              "class": "wagtail.documents.blocks.DocumentChooserBlock",
+              "help_text": "⚠️ Use this OR Diagram below — not both.",
+              "kind": "document",
+              "label": "Diagram",
+              "required": false
+            },
+            "image": {
+              "class": "main.blocks.blocks.CustomImageChooserBlock",
+              "help_text": "⚠️ Use this OR Diagram below — not both.",
+              "kind": "image",
+              "label": "Image",
+              "required": false
+            }
+          },
+          "kind": "group of fields",
+          "label": "Media",
+          "required": false
+        },
+        "mobile_image": {
+          "class": "main.blocks.blocks.MediaBlock",
+          "fields": {
+            "caption": {
+              "class": "wagtail.blocks.field_block.CharBlock",
+              "help_text": "Optional caption.",
+              "kind": "text",
+              "label": "Caption",
+              "required": false
+            },
+            "diagram": {
+              "class": "wagtail.documents.blocks.DocumentChooserBlock",
+              "help_text": "⚠️ Use this OR Diagram below — not both.",
+              "kind": "document",
+              "label": "Diagram",
+              "required": false
+            },
+            "image": {
+              "class": "main.blocks.blocks.CustomImageChooserBlock",
+              "help_text": "⚠️ Use this OR Diagram below — not both.",
+              "kind": "image",
+              "label": "Image",
+              "required": false
+            }
+          },
+          "help_text": "Hero image (mobile)",
+          "kind": "group of fields",
+          "label": "Media",
+          "required": false
+        },
+        "sub_heading": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "kind": "text",
+          "label": "Sub heading",
+          "required": false
+        }
+      },
+      "group": "Text",
+      "icon": "placeholder",
+      "kind": "group of fields",
+      "label": "Hero",
+      "name": "hero",
+      "required": false,
+      "used_by": [
+        {
+          "field": "body",
+          "limits": {
+            "max_num": 1
+          },
+          "page": "main.GovLandingPage",
+          "page_name": "Governance Landing"
+        },
+        {
+          "field": "sections",
+          "limits": {
+            "max_num": 1
+          },
+          "page": "main.HomePage",
+          "page_name": "Home"
+        },
+        {
+          "field": "body",
+          "limits": {
+            "max_num": 1
+          },
+          "page": "main.MemberPage",
+          "page_name": "Member"
+        },
+        {
+          "field": "body",
+          "limits": {
+            "max_num": 1
+          },
+          "page": "main.ProjectPage",
+          "page_name": "Project"
+        },
+        {
+          "field": "body",
+          "limits": {
+            "max_num": 1
+          },
+          "page": "main.SectionLandingPage",
+          "page_name": "Section Landing"
+        },
+        {
+          "field": "body",
+          "limits": {
+            "max_num": 1
+          },
+          "page": "main.ToolPage",
+          "page_name": "Tool"
+        }
+      ]
+    },
+    "highlight": {
+      "class": "main.blocks.blocks.HighlightBlock",
+      "fields": {
+        "cta": {
+          "class": "main.blocks.blocks.OptionalCTABlock",
+          "fields": {
+            "cta_page": {
+              "class": "wagtail.blocks.field_block.PageChooserBlock",
+              "kind": "page",
+              "label": "CTA page",
+              "required": false
+            },
+            "cta_url": {
+              "class": "wagtail.blocks.field_block.URLBlock",
+              "kind": "web address",
+              "label": "CTA URL",
+              "required": false
+            },
+            "text": {
+              "class": "wagtail.blocks.field_block.CharBlock",
+              "kind": "text",
+              "label": "CTA text",
+              "max_length": 255,
+              "required": false
+            }
+          },
+          "kind": "group of fields",
+          "label": "CTA",
+          "required": false
+        },
+        "heading": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "help_text": "Heading of the highlighted section",
+          "kind": "text",
+          "label": "Heading",
+          "required": true
+        },
+        "heading_label": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "kind": "text",
+          "label": "Heading label",
+          "max_length": 255,
+          "required": false
+        },
+        "image": {
+          "class": "main.blocks.blocks.CustomImageChooserBlock",
+          "help_text": "Optional teaser image",
+          "kind": "image",
+          "label": "Image",
+          "required": false
+        },
+        "image_on_right": {
+          "class": "wagtail.blocks.field_block.BooleanBlock",
+          "kind": "checkbox",
+          "label": "Image on right",
+          "required": false
+        },
+        "intro": {
+          "class": "wagtail.blocks.field_block.RichTextBlock",
+          "kind": "rich text",
+          "label": "Intro",
+          "required": false
+        },
+        "media": {
+          "class": "main.blocks.blocks.MediaBlock",
+          "fields": {
+            "caption": {
+              "class": "wagtail.blocks.field_block.CharBlock",
+              "help_text": "Optional caption.",
+              "kind": "text",
+              "label": "Caption",
+              "required": false
+            },
+            "diagram": {
+              "class": "wagtail.documents.blocks.DocumentChooserBlock",
+              "help_text": "⚠️ Use this OR Diagram below — not both.",
+              "kind": "document",
+              "label": "Diagram",
+              "required": false
+            },
+            "image": {
+              "class": "main.blocks.blocks.CustomImageChooserBlock",
+              "help_text": "⚠️ Use this OR Diagram below — not both.",
+              "kind": "image",
+              "label": "Image",
+              "required": false
+            }
+          },
+          "kind": "group of fields",
+          "label": "Media",
+          "required": false
+        },
+        "sub_heading": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "help_text": "Heading of the highlighted section",
+          "kind": "text",
+          "label": "Sub heading",
+          "required": false
+        }
+      },
+      "group": "Text",
+      "icon": "placeholder",
+      "kind": "group of fields",
+      "label": "Highlight",
+      "name": "highlight",
+      "required": false,
+      "used_by": [
+        {
+          "field": "body",
+          "page": "main.GovLandingPage",
+          "page_name": "Governance Landing"
+        },
+        {
+          "field": "body",
+          "page": "main.GovUnitPage",
+          "page_name": "Governmental Unit"
+        },
+        {
+          "field": "sections",
+          "page": "main.HomePage",
+          "page_name": "Home"
+        },
+        {
+          "field": "body",
+          "page": "main.MemberPage",
+          "page_name": "Member"
+        },
+        {
+          "field": "body",
+          "page": "main.ProjectPage",
+          "page_name": "Project"
+        },
+        {
+          "field": "body",
+          "page": "main.SectionContentPage",
+          "page_name": "Section Content"
+        },
+        {
+          "field": "body",
+          "page": "main.SectionLandingPage",
+          "page_name": "Section Landing"
+        },
+        {
+          "field": "body",
+          "page": "main.ToolPage",
+          "page_name": "Tool"
+        },
+        {
+          "field": "body",
+          "page": "main.TopicPage",
+          "page_name": "Topic"
+        }
+      ]
+    },
+    "icon_bullets": {
+      "class": "main.blocks.blocks.IconBulletsBlock",
+      "fields": {
+        "heading": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "kind": "text",
+          "label": "Heading",
+          "max_length": 255,
+          "required": true
+        },
+        "heading_label": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "kind": "text",
+          "label": "Heading label",
+          "max_length": 255,
+          "required": false
+        },
+        "horizontal_layout": {
+          "class": "wagtail.blocks.field_block.BooleanBlock",
+          "help_text": "Tick to display icon bullets horizontally (default: vertical)",
+          "kind": "checkbox",
+          "label": "Horizontal layout",
+          "required": false
+        },
+        "icon_bullets": {
+          "class": "wagtail.blocks.list_block.ListBlock",
+          "item": {
+            "class": "main.blocks.blocks.IconBulletBlock",
+            "kind": "group of fields",
+            "label": "Icon bullet",
+            "required": false
+          },
+          "kind": "list",
+          "label": "Icon bullets",
+          "required": false
+        },
+        "intro": {
+          "class": "wagtail.blocks.field_block.RichTextBlock",
+          "help_text": "Short descriptive text",
+          "kind": "rich text",
+          "label": "Intro",
+          "required": false
+        },
+        "sub_heading": {
+          "class": "wagtail.blocks.field_block.TextBlock",
+          "kind": "text area",
+          "label": "Sub heading",
+          "required": false
+        }
+      },
+      "group": "Components",
+      "icon": "placeholder",
+      "kind": "group of fields",
+      "label": "Icon bullets",
+      "name": "icon_bullets",
+      "required": false,
+      "used_by": [
+        {
+          "field": "body",
+          "page": "main.GovLandingPage",
+          "page_name": "Governance Landing"
+        },
+        {
+          "field": "body",
+          "page": "main.GovUnitPage",
+          "page_name": "Governmental Unit"
+        },
+        {
+          "field": "sections",
+          "page": "main.HomePage",
+          "page_name": "Home"
+        },
+        {
+          "field": "body",
+          "page": "main.MemberPage",
+          "page_name": "Member"
+        },
+        {
+          "field": "body",
+          "page": "main.ProjectPage",
+          "page_name": "Project"
+        },
+        {
+          "field": "body",
+          "page": "main.SectionContentPage",
+          "page_name": "Section Content"
+        },
+        {
+          "field": "body",
+          "page": "main.SectionLandingPage",
+          "page_name": "Section Landing"
+        },
+        {
+          "field": "body",
+          "page": "main.ToolPage",
+          "page_name": "Tool"
+        },
+        {
+          "field": "body",
+          "page": "main.TopicPage",
+          "page_name": "Topic"
+        }
+      ]
+    },
+    "image_text": {
+      "class": "main.blocks.blocks.ImageText",
+      "fields": {
+        "image": {
+          "class": "main.blocks.blocks.CustomImageChooserBlock",
+          "kind": "image",
+          "label": "Image",
+          "required": true
+        },
+        "reverse": {
+          "class": "wagtail.blocks.field_block.BooleanBlock",
+          "kind": "checkbox",
+          "label": "Reverse",
+          "required": false
+        },
+        "text": {
+          "class": "wagtail.blocks.field_block.RichTextBlock",
+          "kind": "rich text",
+          "label": "Text",
+          "required": true
+        }
+      },
+      "group": "Media",
+      "icon": "placeholder",
+      "kind": "group of fields",
+      "label": "Image with Text",
+      "name": "image_text",
+      "required": false,
+      "used_by": [
+        {
+          "field": "body",
+          "page": "main.ArticlePage",
+          "page_name": "Article"
+        },
+        {
+          "field": "body",
+          "page": "main.FictionaryIndexPage",
+          "page_name": "FictionaryIndex"
+        }
+      ]
+    },
+    "item": {
+      "class": "main.blocks.blocks.FictionaryItemBlock",
+      "fields": {
+        "definition": {
+          "class": "wagtail.blocks.field_block.TextBlock",
+          "kind": "text area",
+          "label": "Definition",
+          "max_length": 1000,
+          "required": true
+        },
+        "example": {
+          "class": "wagtail.blocks.field_block.TextBlock",
+          "kind": "text area",
+          "label": "Example",
+          "max_length": 5000,
+          "required": false
+        },
+        "language": {
+          "choices": [
+            "English",
+            "French",
+            "Hebrew",
+            "German",
+            "Japanese"
+          ],
+          "class": "wagtail.blocks.field_block.ChoiceBlock",
+          "kind": "choice",
+          "label": "Language",
+          "required": true
+        },
+        "motivation": {
+          "class": "wagtail.blocks.field_block.TextBlock",
+          "kind": "text area",
+          "label": "Motivation",
+          "max_length": 5000,
+          "required": false
+        },
+        "pos": {
+          "choices": [
+            "Noun",
+            "Verb",
+            "Adjective",
+            "Adverb",
+            "Still life",
+            "Other"
+          ],
+          "class": "wagtail.blocks.field_block.ChoiceBlock",
+          "kind": "choice",
+          "label": "Part of Speech",
+          "required": true
+        },
+        "synonyms": {
+          "class": "wagtail.blocks.list_block.ListBlock",
+          "item": {
+            "class": "wagtail.blocks.field_block.CharBlock",
+            "kind": "text",
+            "label": "Synonym",
+            "required": false
+          },
+          "kind": "list",
+          "label": "Synonyms",
+          "required": false
+        },
+        "title": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "kind": "text",
+          "label": "Title",
+          "max_length": 255,
+          "required": true
+        }
+      },
+      "group": null,
+      "icon": "doc-full",
+      "kind": "group of fields",
+      "label": "Fictionary Item",
+      "name": "item",
+      "required": false,
+      "used_by": [
+        {
+          "field": "body",
+          "page": "main.FictionaryPage",
+          "page_name": "Fictionary"
+        }
+      ]
+    },
+    "logos": {
+      "class": "main.blocks.blocks.LogoGridBlock",
+      "fields": {
+        "heading": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "kind": "text",
+          "label": "Heading",
+          "required": false
+        },
+        "logos": {
+          "class": "wagtail.blocks.list_block.ListBlock",
+          "help_text": "List of logos to display",
+          "item": {
+            "class": "main.blocks.blocks.CustomImageChooserBlock",
+            "kind": "image",
+            "label": null,
+            "required": true
+          },
+          "kind": "list",
+          "label": "Logos",
+          "required": false
+        }
+      },
+      "group": "Media",
+      "icon": "placeholder",
+      "kind": "group of fields",
+      "label": "Logos",
+      "name": "logos",
+      "required": false,
+      "used_by": [
+        {
+          "field": "body",
+          "page": "main.GovLandingPage",
+          "page_name": "Governance Landing"
+        },
+        {
+          "field": "sections",
+          "page": "main.HomePage",
+          "page_name": "Home"
+        },
+        {
+          "field": "body",
+          "page": "main.MemberPage",
+          "page_name": "Member"
+        },
+        {
+          "field": "body",
+          "page": "main.ProjectPage",
+          "page_name": "Project"
+        },
+        {
+          "field": "body",
+          "page": "main.SectionLandingPage",
+          "page_name": "Section Landing"
+        },
+        {
+          "field": "body",
+          "page": "main.ToolPage",
+          "page_name": "Tool"
+        }
+      ]
+    },
+    "manual_table": {
+      "class": "main.blocks.blocks.ManualTableBlock",
+      "fields": {
+        "caption": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "kind": "text",
+          "label": "Caption",
+          "required": false
+        },
+        "rows": {
+          "class": "wagtail.blocks.list_block.ListBlock",
+          "item": {
+            "class": "main.blocks.blocks.TableRowBlock",
+            "kind": "group of fields",
+            "label": "Table Row",
+            "required": false
+          },
+          "kind": "list",
+          "label": "Rows",
+          "required": false
+        }
+      },
+      "group": "Data",
+      "icon": "table",
+      "kind": "group of fields",
+      "label": "Manual Table",
+      "name": "manual_table",
+      "required": false,
+      "used_by": [
+        {
+          "field": "body",
+          "page": "main.ArticlePage",
+          "page_name": "Article"
+        },
+        {
+          "field": "body",
+          "page": "main.FictionaryIndexPage",
+          "page_name": "FictionaryIndex"
+        },
+        {
+          "field": "body",
+          "page": "main.GovUnitPage",
+          "page_name": "Governmental Unit"
+        },
+        {
+          "field": "body",
+          "page": "main.SectionContentPage",
+          "page_name": "Section Content"
+        },
+        {
+          "field": "body",
+          "page": "main.TopicPage",
+          "page_name": "Topic"
+        }
+      ]
+    },
+    "meta": {
+      "class": "main.blocks.blocks.AppMetaBlock",
+      "fields": {
+        "developers": {
+          "class": "wagtail.blocks.list_block.ListBlock",
+          "item": {
+            "class": "wagtail.blocks.field_block.CharBlock",
+            "kind": "text",
+            "label": "Developer Name or Email",
+            "required": true
+          },
+          "kind": "list",
+          "label": "Developers",
+          "required": false
+        },
+        "project_type": {
+          "choices": [
+            "Interactive Application",
+            "Educational Game",
+            "Interactive Quiz",
+            "Development Tool",
+            "Interactive Media",
+            "Learning Tutorial",
+            "API/Service",
+            "Creative Experiment",
+            "Artistic Project",
+            "Sport Project"
+          ],
+          "class": "wagtail.blocks.field_block.ChoiceBlock",
+          "help_text": "Type of project",
+          "kind": "choice",
+          "label": "Project type",
+          "required": false
+        },
+        "release_date": {
+          "class": "wagtail.blocks.field_block.DateBlock",
+          "kind": "date",
+          "label": "Release date",
+          "required": false
+        },
+        "start_date": {
+          "class": "wagtail.blocks.field_block.DateBlock",
+          "kind": "date",
+          "label": "Start date",
+          "required": false
+        },
+        "status": {
+          "choices": [
+            "In The Pipeline",
+            "In Development",
+            "Released",
+            "Archived"
+          ],
+          "class": "wagtail.blocks.field_block.ChoiceBlock",
+          "kind": "choice",
+          "label": "Status",
+          "required": false
+        },
+        "technologies": {
+          "class": "wagtail.blocks.list_block.ListBlock",
+          "item": {
+            "class": "wagtail.blocks.field_block.CharBlock",
+            "kind": "text",
+            "label": null,
+            "required": true
+          },
+          "kind": "list",
+          "label": "Technologies",
+          "required": false
+        },
+        "version": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "kind": "text",
+          "label": "Version",
+          "required": false
+        }
+      },
+      "group": null,
+      "icon": "placeholder",
+      "kind": "group of fields",
+      "label": "App Meta",
+      "name": "meta",
+      "required": false,
+      "used_by": [
+        {
+          "field": "meta",
+          "page": "main.ProjectPage",
+          "page_name": "Project"
+        },
+        {
+          "field": "meta",
+          "page": "main.ToolPage",
+          "page_name": "Tool"
+        }
+      ]
+    },
+    "paragraph": {
+      "class": "main.blocks.blocks.ConceptTaggedRichTextWithFootnotes",
+      "group": "Text",
+      "icon": "doc-full",
+      "kind": "rich text",
+      "label": "Paragraph",
+      "name": "paragraph",
+      "required": true,
+      "used_by": [
+        {
+          "field": "body",
+          "page": "main.ArticlePage",
+          "page_name": "Article"
+        },
+        {
+          "field": "body",
+          "page": "main.FictionaryIndexPage",
+          "page_name": "FictionaryIndex"
+        },
+        {
+          "field": "body",
+          "page": "main.GovUnitPage",
+          "page_name": "Governmental Unit"
+        },
+        {
+          "field": "body",
+          "page": "main.ProjectPage",
+          "page_name": "Project"
+        },
+        {
+          "field": "body",
+          "page": "main.SectionContentPage",
+          "page_name": "Section Content"
+        },
+        {
+          "field": "body",
+          "page": "main.ToolPage",
+          "page_name": "Tool"
+        },
+        {
+          "field": "body",
+          "page": "main.TopicPage",
+          "page_name": "Topic"
+        }
+      ]
+    },
+    "period": {
+      "class": "main.blocks.policy_blocks.PublicCommentPeriodBlock",
+      "fields": {
+        "end_date": {
+          "class": "wagtail.blocks.field_block.DateBlock",
+          "kind": "date",
+          "label": "End date",
+          "required": false
+        },
+        "start_date": {
+          "class": "wagtail.blocks.field_block.DateBlock",
+          "kind": "date",
+          "label": "Start date",
+          "required": false
+        },
+        "status": {
+          "choices": [
+            "Scheduled",
+            "Open",
+            "Closed"
+          ],
+          "class": "wagtail.blocks.field_block.ChoiceBlock",
+          "kind": "choice",
+          "label": "Status",
+          "required": false
+        }
+      },
+      "group": null,
+      "icon": "date",
+      "kind": "group of fields",
+      "label": "Public Comment Period",
+      "name": "period",
+      "required": false,
+      "used_by": [
+        {
+          "field": "public_comment_period",
+          "page": "main.PolicyPage",
+          "page_name": "Policy Page"
+        }
+      ]
+    },
+    "quiz": {
+      "class": "main.blocks.blocks_app.QuizBlock",
+      "fields": {
+        "boolean_settings": {
+          "class": "main.blocks.blocks_app.BooleanAnswerSettingsBlock",
+          "fields": {
+            "option_a": {
+              "class": "wagtail.blocks.field_block.CharBlock",
+              "help_text": "First option (e.g., 'Yes', 'True', 'Boy', 'Masculine')",
+              "kind": "text",
+              "label": "Option a",
+              "max_length": 50,
+              "required": true
+            },
+            "option_b": {
+              "class": "wagtail.blocks.field_block.CharBlock",
+              "help_text": "Second option (e.g., 'No', 'False', 'Girl', 'Feminine')",
+              "kind": "text",
+              "label": "Option b",
+              "max_length": 50,
+              "required": true
+            }
+          },
+          "help_text": "⚠️ ONLY fill this if quiz_answer_type = 'boolean'",
+          "kind": "group of fields",
+          "label": "Boolean Options",
+          "required": false
+        },
+        "collect_user_name": {
+          "class": "wagtail.blocks.field_block.BooleanBlock",
+          "help_text": "Ask for user's name before starting? (for future analytics)",
+          "kind": "checkbox",
+          "label": "Collect user name",
+          "required": false
+        },
+        "dual_scale_settings": {
+          "class": "main.blocks.blocks_app.DualScaleAnswerSettingsBlock",
+          "fields": {
+            "left_label": {
+              "class": "wagtail.blocks.field_block.CharBlock",
+              "help_text": "Label for left scale (e.g., 'Masculine', 'Feminine traits')",
+              "kind": "text",
+              "label": "Left label",
+              "max_length": 100,
+              "required": true
+            },
+            "right_label": {
+              "class": "wagtail.blocks.field_block.CharBlock",
+              "help_text": "Label for right scale (e.g., 'Feminine', 'Masculine traits')",
+              "kind": "text",
+              "label": "Right label",
+              "max_length": 100,
+              "required": true
+            }
+          },
+          "help_text": "⚠️ ONLY fill this if quiz_answer_type = 'dual_scale'",
+          "kind": "group of fields",
+          "label": "Dual Scale Labels (Two 1-5 scales)",
+          "required": false
+        },
+        "instructions": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "help_text": "Instructions shown to users",
+          "kind": "text",
+          "label": "Instructions",
+          "max_length": 300,
+          "required": false
+        },
+        "multiple_choice_settings": {
+          "class": "main.blocks.blocks_app.MultipleChoiceAnswerSettingsBlock",
+          "fields": {
+            "allow_multiple_selection": {
+              "class": "wagtail.blocks.field_block.BooleanBlock",
+              "help_text": "Allow users to select multiple options?",
+              "kind": "checkbox",
+              "label": "Allow multiple selection",
+              "required": false
+            },
+            "choices": {
+              "class": "wagtail.blocks.list_block.ListBlock",
+              "help_text": "Add 2-6 choice options (ONLY if quiz_answer_type = 'multiple_choice')",
+              "kind": "list",
+              "label": "Choices",
+              "required": false
+            }
+          },
+          "help_text": "⚠️ ONLY fill this if quiz_answer_type = 'multiple_choice'",
+          "kind": "group of fields",
+          "label": "Multiple Choice Options",
+          "required": false
+        },
+        "questions": {
+          "class": "wagtail.blocks.list_block.ListBlock",
+          "help_text": "Add your quiz questions (answer format is determined by quiz_answer_type above)",
+          "item": {
+            "class": "wagtail.blocks.struct_block.StructBlock",
+            "kind": "group of fields",
+            "label": null,
+            "required": false
+          },
+          "kind": "list",
+          "label": "Questions",
+          "min_num": 1,
+          "required": false
+        },
+        "quiz_answer_type": {
+          "choices": [
+            "Boolean (Two options: Yes/No, True/False, etc.)",
+            "Scale (1-5 rating)",
+            "Dual Scale (Two opposing 1-5 scales)",
+            "Multiple Choice (Custom options)"
+          ],
+          "class": "wagtail.blocks.field_block.ChoiceBlock",
+          "help_text": "Choose the answer type for this quiz (applies to all questions)",
+          "kind": "choice",
+          "label": "Quiz answer type",
+          "required": true
+        },
+        "quiz_description": {
+          "class": "wagtail.blocks.field_block.TextBlock",
+          "help_text": "Brief description shown before quiz starts",
+          "kind": "text area",
+          "label": "Quiz description",
+          "required": false
+        },
+        "quiz_title": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "help_text": "Main quiz title (e.g., 'Gender Bias Awareness Quiz')",
+          "kind": "text",
+          "label": "Quiz title",
+          "max_length": 200,
+          "required": true
+        },
+        "result_high": {
+          "class": "wagtail.blocks.field_block.TextBlock",
+          "help_text": "Message for high scores (67-100%)",
+          "kind": "text area",
+          "label": "Result high",
+          "required": false
+        },
+        "result_low": {
+          "class": "wagtail.blocks.field_block.TextBlock",
+          "help_text": "Message for low scores (0-33%)",
+          "kind": "text area",
+          "label": "Result low",
+          "required": false
+        },
+        "result_medium": {
+          "class": "wagtail.blocks.field_block.TextBlock",
+          "help_text": "Message for medium scores (34-66%)",
+          "kind": "text area",
+          "label": "Result medium",
+          "required": false
+        },
+        "scale_settings": {
+          "class": "main.blocks.blocks_app.ScaleAnswerSettingsBlock",
+          "fields": {
+            "scale_label_high": {
+              "class": "wagtail.blocks.field_block.CharBlock",
+              "help_text": "Label for value 5 (highest)",
+              "kind": "text",
+              "label": "Scale label high",
+              "max_length": 100,
+              "required": false
+            },
+            "scale_label_low": {
+              "class": "wagtail.blocks.field_block.CharBlock",
+              "help_text": "Label for value 1 (lowest)",
+              "kind": "text",
+              "label": "Scale label low",
+              "max_length": 100,
+              "required": false
+            }
+          },
+          "help_text": "⚠️ ONLY fill this if quiz_answer_type = 'scale'",
+          "kind": "group of fields",
+          "label": "Scale Labels (1-5)",
+          "required": false
+        },
+        "show_score": {
+          "class": "wagtail.blocks.field_block.BooleanBlock",
+          "help_text": "Show numerical score to user at the end?",
+          "kind": "checkbox",
+          "label": "Show score",
+          "required": false
+        }
+      },
+      "group": null,
+      "icon": "form",
+      "kind": "group of fields",
+      "label": "Interactive Quiz",
+      "name": "quiz",
+      "required": false,
+      "used_by": [
+        {
+          "field": "body",
+          "limits": {
+            "max_num": 1
+          },
+          "page": "main.FendAppPage",
+          "page_name": "FendApp"
+        }
+      ]
+    },
+    "spreadsheet": {
+      "class": "main.blocks.blocks.SpreadsheetBlock",
+      "fields": {
+        "caption": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "kind": "text",
+          "label": "Caption",
+          "required": false
+        },
+        "data_start_row": {
+          "class": "wagtail.blocks.field_block.IntegerBlock",
+          "help_text": "Row number where data begins (1 = first row of the file, 2 = second, etc.)",
+          "kind": "number",
+          "label": "Data start row",
+          "required": true
+        },
+        "file": {
+          "class": "wagtail.documents.blocks.DocumentChooserBlock",
+          "help_text": "Upload a .csv or .xlsx file via the Documents section first",
+          "kind": "document",
+          "label": "File",
+          "required": true
+        },
+        "headers": {
+          "class": "wagtail.blocks.list_block.ListBlock",
+          "help_text": "Enter column headers — these define the columns shown to the frontend",
+          "item": {
+            "class": "wagtail.blocks.field_block.CharBlock",
+            "kind": "text",
+            "label": "Column header",
+            "required": true
+          },
+          "kind": "list",
+          "label": "Headers",
+          "required": false
+        },
+        "sheet_name": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "help_text": "Sheet/tab name to display (leave empty for first sheet)",
+          "kind": "text",
+          "label": "Sheet name",
+          "required": false
+        }
+      },
+      "group": "Data",
+      "icon": "doc-full",
+      "kind": "group of fields",
+      "label": "Spreadsheet Upload",
+      "name": "spreadsheet",
+      "required": false,
+      "used_by": [
+        {
+          "field": "body",
+          "page": "main.ArticlePage",
+          "page_name": "Article"
+        },
+        {
+          "field": "body",
+          "page": "main.FictionaryIndexPage",
+          "page_name": "FictionaryIndex"
+        },
+        {
+          "field": "body",
+          "page": "main.GovUnitPage",
+          "page_name": "Governmental Unit"
+        },
+        {
+          "field": "body",
+          "page": "main.SectionContentPage",
+          "page_name": "Section Content"
+        },
+        {
+          "field": "body",
+          "page": "main.TopicPage",
+          "page_name": "Topic"
+        }
+      ]
+    },
+    "standalone_cta": {
+      "class": "main.blocks.blocks.StandaloneCTABlock",
+      "fields": {
+        "button_style": {
+          "choices": [
+            "Primary Button",
+            "Secondary Button",
+            "Outline Button"
+          ],
+          "class": "wagtail.blocks.field_block.ChoiceBlock",
+          "help_text": "Style of the CTA button — used only when no CTA cards are added below",
+          "kind": "choice",
+          "label": "Button style",
+          "required": false
+        },
+        "cta": {
+          "class": "main.blocks.blocks.OptionalCTABlock",
+          "fields": {
+            "cta_page": {
+              "class": "wagtail.blocks.field_block.PageChooserBlock",
+              "kind": "page",
+              "label": "CTA page",
+              "required": false
+            },
+            "cta_url": {
+              "class": "wagtail.blocks.field_block.URLBlock",
+              "kind": "web address",
+              "label": "CTA URL",
+              "required": false
+            },
+            "text": {
+              "class": "wagtail.blocks.field_block.CharBlock",
+              "kind": "text",
+              "label": "CTA text",
+              "max_length": 255,
+              "required": false
+            }
+          },
+          "kind": "group of fields",
+          "label": "CTA",
+          "required": false
+        },
+        "cta_items": {
+          "class": "wagtail.blocks.list_block.ListBlock",
+          "help_text": "Add exactly 2 CTA cards for a dual-CTA layout, or leave empty to use the single CTA above.",
+          "item": {
+            "class": "main.blocks.blocks.CTAItemBlock",
+            "kind": "group of fields",
+            "label": "CTA Card",
+            "required": false
+          },
+          "kind": "list",
+          "label": "Cta items",
+          "required": false
+        },
+        "heading": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "kind": "text",
+          "label": "Heading",
+          "required": false
+        },
+        "intro": {
+          "class": "wagtail.blocks.field_block.RichTextBlock",
+          "help_text": "Short descriptive text",
+          "kind": "rich text",
+          "label": "Intro",
+          "required": false
+        },
+        "sub_heading": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "kind": "text",
+          "label": "Sub heading",
+          "required": false
+        }
+      },
+      "group": "Call to action",
+      "icon": "placeholder",
+      "kind": "group of fields",
+      "label": "Standalone CTA",
+      "name": "standalone_cta",
+      "required": false,
+      "used_by": [
+        {
+          "field": "body",
+          "page": "main.GovLandingPage",
+          "page_name": "Governance Landing"
+        },
+        {
+          "field": "body",
+          "page": "main.GovUnitPage",
+          "page_name": "Governmental Unit"
+        },
+        {
+          "field": "sections",
+          "page": "main.HomePage",
+          "page_name": "Home"
+        },
+        {
+          "field": "body",
+          "page": "main.MemberPage",
+          "page_name": "Member"
+        },
+        {
+          "field": "body",
+          "page": "main.SectionContentPage",
+          "page_name": "Section Content"
+        },
+        {
+          "field": "body",
+          "page": "main.SectionLandingPage",
+          "page_name": "Section Landing"
+        },
+        {
+          "field": "body",
+          "page": "main.TopicPage",
+          "page_name": "Topic"
+        }
+      ]
+    },
+    "teaser": {
+      "class": "main.blocks.blocks.TeaserBlock",
+      "fields": {
+        "heading": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "help_text": "Teaser title",
+          "kind": "text",
+          "label": "Heading",
+          "required": true
+        },
+        "image": {
+          "class": "main.blocks.blocks.CustomImageChooserBlock",
+          "help_text": "Optional teaser image",
+          "kind": "image",
+          "label": "Image",
+          "required": false
+        },
+        "link_page": {
+          "class": "wagtail.blocks.field_block.PageChooserBlock",
+          "help_text": "Internal page link",
+          "kind": "page",
+          "label": "Link page",
+          "required": false
+        },
+        "link_url": {
+          "class": "wagtail.blocks.field_block.URLBlock",
+          "help_text": "External URL link",
+          "kind": "web address",
+          "label": "Link url",
+          "required": false
+        },
+        "sub_heading": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "help_text": "Teaser subtitle",
+          "kind": "text",
+          "label": "Sub heading",
+          "required": false
+        }
+      },
+      "group": "Components",
+      "icon": "placeholder",
+      "kind": "group of fields",
+      "label": "Teaser",
+      "name": "teaser",
+      "required": false,
+      "used_by": [
+        {
+          "field": "body",
+          "limits": {
+            "max_num": 6
+          },
+          "page": "main.GovLandingPage",
+          "page_name": "Governance Landing"
+        },
+        {
+          "field": "body",
+          "page": "main.GovUnitPage",
+          "page_name": "Governmental Unit"
+        },
+        {
+          "field": "sections",
+          "limits": {
+            "max_num": 6
+          },
+          "page": "main.HomePage",
+          "page_name": "Home"
+        },
+        {
+          "field": "body",
+          "limits": {
+            "max_num": 6
+          },
+          "page": "main.MemberPage",
+          "page_name": "Member"
+        },
+        {
+          "field": "body",
+          "page": "main.SectionContentPage",
+          "page_name": "Section Content"
+        },
+        {
+          "field": "body",
+          "limits": {
+            "max_num": 6
+          },
+          "page": "main.SectionLandingPage",
+          "page_name": "Section Landing"
+        },
+        {
+          "field": "body",
+          "page": "main.TopicPage",
+          "page_name": "Topic"
+        }
+      ]
+    },
+    "text": {
+      "class": "wagtail_footnotes.blocks.RichTextBlockWithFootnotes",
+      "group": null,
+      "icon": "pilcrow",
+      "kind": "rich text",
+      "label": "Text",
+      "name": "text",
+      "required": true,
+      "used_by": [
+        {
+          "field": "body_how",
+          "page": "main.PolicyPage",
+          "page_name": "Policy Page"
+        },
+        {
+          "field": "body_why",
+          "page": "main.PolicyPage",
+          "page_name": "Policy Page"
+        },
+        {
+          "field": "content",
+          "page": "main.PolicyPage",
+          "page_name": "Policy Page"
+        }
+      ]
+    },
+    "thumbnail_gallery": {
+      "class": "wagtail.blocks.list_block.ListBlock",
+      "group": "Media",
+      "icon": "placeholder",
+      "item": {
+        "class": "main.blocks.blocks.CustomImageChooserBlock",
+        "kind": "image",
+        "label": null,
+        "required": true
+      },
+      "kind": "list",
+      "label": "Thumbnail gallery",
+      "name": "thumbnail_gallery",
+      "required": false,
+      "used_by": [
+        {
+          "field": "body",
+          "page": "main.ArticlePage",
+          "page_name": "Article"
+        },
+        {
+          "field": "body",
+          "page": "main.FictionaryIndexPage",
+          "page_name": "FictionaryIndex"
+        }
+      ]
+    },
+    "tools_showcase": {
+      "class": "main.blocks.blocks.ToolsShowcaseBlock",
+      "fields": {
+        "heading": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "help_text": "Main heading for tools section",
+          "kind": "text",
+          "label": "Heading",
+          "required": false
+        },
+        "intro": {
+          "class": "wagtail.blocks.field_block.TextBlock",
+          "help_text": "Introductory text",
+          "kind": "text area",
+          "label": "Intro",
+          "required": false
+        },
+        "sub_heading": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "help_text": "Subheading for tools section",
+          "kind": "text",
+          "label": "Sub heading",
+          "required": false
+        },
+        "tools": {
+          "class": "wagtail.blocks.list_block.ListBlock",
+          "help_text": "List of tool teasers to showcase",
+          "item": {
+            "class": "main.blocks.blocks.TeaserBlock",
+            "kind": "group of fields",
+            "label": "Teaser",
+            "required": false
+          },
+          "kind": "list",
+          "label": "Tools",
+          "required": false
+        }
+      },
+      "group": "Components",
+      "icon": "grip",
+      "kind": "group of fields",
+      "label": "Tools Showcase",
+      "name": "tools_showcase",
+      "required": false,
+      "used_by": [
+        {
+          "field": "body",
+          "page": "main.GovLandingPage",
+          "page_name": "Governance Landing"
+        },
+        {
+          "field": "sections",
+          "page": "main.HomePage",
+          "page_name": "Home"
+        },
+        {
+          "field": "body",
+          "page": "main.MemberPage",
+          "page_name": "Member"
+        },
+        {
+          "field": "body",
+          "page": "main.ProjectPage",
+          "page_name": "Project"
+        },
+        {
+          "field": "body",
+          "page": "main.SectionLandingPage",
+          "page_name": "Section Landing"
+        },
+        {
+          "field": "body",
+          "page": "main.ToolPage",
+          "page_name": "Tool"
+        }
+      ]
+    },
+    "video": {
+      "class": "main.blocks.blocks.VideoBlock",
+      "fields": {
+        "heading": {
+          "class": "wagtail.blocks.field_block.CharBlock",
+          "kind": "text",
+          "label": "Heading",
+          "required": false
+        },
+        "sub_heading": {
+          "class": "wagtail.blocks.field_block.TextBlock",
+          "kind": "text area",
+          "label": "Sub heading",
+          "required": false
+        },
+        "video": {
+          "class": "wagtailmedia.blocks.VideoChooserBlock",
+          "kind": "other",
+          "label": "Video",
+          "required": false
+        }
+      },
+      "group": "Media",
+      "icon": "media",
+      "kind": "group of fields",
+      "label": "Video",
+      "name": "video",
+      "required": false,
+      "used_by": [
+        {
+          "field": "body",
+          "page": "main.GovLandingPage",
+          "page_name": "Governance Landing"
+        },
+        {
+          "field": "body",
+          "page": "main.GovUnitPage",
+          "page_name": "Governmental Unit"
+        },
+        {
+          "field": "sections",
+          "page": "main.HomePage",
+          "page_name": "Home"
+        },
+        {
+          "field": "body",
+          "page": "main.MemberPage",
+          "page_name": "Member"
+        },
+        {
+          "field": "body",
+          "page": "main.ProjectPage",
+          "page_name": "Project"
+        },
+        {
+          "field": "body",
+          "page": "main.SectionContentPage",
+          "page_name": "Section Content"
+        },
+        {
+          "field": "body",
+          "page": "main.SectionLandingPage",
+          "page_name": "Section Landing"
+        },
+        {
+          "field": "body",
+          "page": "main.ToolPage",
+          "page_name": "Tool"
+        },
+        {
+          "field": "body",
+          "page": "main.TopicPage",
+          "page_name": "Topic"
+        }
+      ]
+    }
+  },
+  "version": 1
+}

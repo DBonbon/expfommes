@@ -69,7 +69,7 @@ def parse_args():
     p = argparse.ArgumentParser(description="Take the guide screenshots listed in shots.yaml.")
     p.add_argument("ids", nargs="*", help="Shot ids (default: all).")
     p.add_argument("--base-url", default="http://localhost:8081", help="Local admin (backend) address.")
-    p.add_argument("--frontend-url", default="http://localhost:3000", help="Local site (Next.js) address.")
+    p.add_argument("--frontend-url", default="http://localhost:8081", help="Local public site address (Next.js behind nginx).")
     p.add_argument("--seed-cmd", default=DEFAULT_SEED, help="Command that runs seed_guide_scenes.")
     p.add_argument("--compose-dir", default=str(REPO_ROOT), help="Where --seed-cmd runs (docker-compose folder).")
     p.add_argument("--no-seed", action="store_true", help="Use the demo content as it is.")
@@ -84,14 +84,18 @@ def fail(message, code=2):
 
 
 def seed(args, scene):
+    """Rebuild the scene; False (with the reason printed) when that fails."""
     if args.no_seed:
-        return
+        return True
     cmd = shlex.split(args.seed_cmd) + ([scene] if scene else ["--reset"])
     print(f"-- scene {scene or '(none)'}: {' '.join(cmd)}")
     result = subprocess.run(cmd, cwd=args.compose_dir, text=True, capture_output=True)
     print(result.stdout.rstrip())
     if result.returncode != 0:
-        fail(f"Seeding failed:\n{result.stderr.strip()}")
+        lines = [l for l in result.stderr.strip().splitlines() if l.strip()]
+        print(f"   scene {scene} FAILED: {lines[-1] if lines else 'see above'}", file=sys.stderr)
+        return False
+    return True
 
 
 def read_local(name):
@@ -109,28 +113,58 @@ def login(browser, args, spec, account):
     page = context.new_page()
     if account == shots.ANONYMOUS:
         return page
-    accounts = read_local("accounts.json")
-    if account not in accounts:
-        fail(f"No password for account {account} in screens/local/accounts.json; run seed_guide_scenes.")
     page.goto(args.base_url + LOGIN_PATH)
-    page.fill("input[name=username]", accounts[account]["login"])
-    page.fill("input[name=password]", accounts[account]["password"])
-    page.click("button[type=submit], input[type=submit]")
-    page.wait_for_load_state("networkidle")
+    sign_in(page, account)
     if LOGIN_PATH in page.url:
         fail(f"Login as {account} failed at {args.base_url}.")
     return page
 
 
+def sign_in(page, account):
+    """Fill in and send the sign-in form on the current page (one retry if it is slow to appear)."""
+    accounts = read_local("accounts.json")
+    if account not in accounts:
+        fail(f"No password for account {account} in screens/local/accounts.json; run seed_guide_scenes.")
+    for attempt in (1, 2):
+        try:
+            page.wait_for_selector("input[name=username]", timeout=15000)
+            break
+        except Exception:
+            if attempt == 2:
+                raise
+            page.reload()
+    page.fill("input[name=username]", accounts[account]["login"])
+    page.fill("input[name=password]", accounts[account]["password"])
+    page.click("button[type=submit], input[type=submit]")
+    page.wait_for_load_state("networkidle")
+
+
 def run_step(page, step):
     (kind, value), = step.items()
-    if kind == "click":
+    if kind == "sign_in":                                  # the sign-in form, as a person fills it in
+        sign_in(page, value)
+    elif kind == "click":
         page.locator(value).first.click()
+    elif kind == "click_if":                               # click only when it is there
+        target = page.locator(value).first
+        if target.count() and target.is_visible():
+            target.click()
     elif kind == "hover":
         page.locator(value).first.hover()
     elif kind == "fill":
         for selector, text in value.items():
             page.locator(selector).first.fill(str(text))
+    elif kind == "type":                                   # rich-text editors: click, type, leave the field
+        for selector, text in value.items():
+            page.locator(selector).first.click()
+            page.keyboard.type(str(text))
+            page.evaluate("() => document.activeElement && document.activeElement.blur()")
+            page.wait_for_timeout(400)                     # the editor stores its text on leaving
+    elif kind == "select":
+        for selector, option in value.items():
+            page.locator(selector).first.select_option(str(option))
+    elif kind == "wait":
+        page.wait_for_timeout(int(value))
     elif kind == "press":
         page.keyboard.press(value)
     elif kind == "wait_for":
@@ -159,6 +193,8 @@ def take(page, args, spec, shot_id, shot, ids):
 
     clip = None
     crop = shot.get("crop")
+    if not crop and shot.get("highlight"):                 # bring what is ringed into the window
+        page.locator(shot["highlight"][0]).first.scroll_into_view_if_needed()
     if crop:
         target = page.locator(crop).first
         target.scroll_into_view_if_needed()
@@ -180,6 +216,7 @@ def take(page, args, spec, shot_id, shot, ids):
 
 
 def main():
+    sys.stdout.reconfigure(line_buffering=True)            # keep output in order when piped
     args = parse_args()
     spec = shots.load()
     errors = shots.validate(spec)
@@ -207,7 +244,11 @@ def main():
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=not args.headed)
         for scene, ids_ in by_scene.items():
-            seed(args, scene)
+            if not seed(args, scene):
+                failed.extend(ids_)
+                for shot_id in ids_:
+                    print(f"   {shot_id}: FAILED: scene {scene} could not be built", file=sys.stderr)
+                continue
             page_ids = {}
             if scene:
                 built = read_local("scene-ids.json")

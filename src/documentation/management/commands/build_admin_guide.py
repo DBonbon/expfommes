@@ -57,6 +57,7 @@ STEPS = [
     ("Page Catalog", _command("check_page_catalog")),
     ("Page Guide facts", _command("page_guide_state")),
     ("Page Guides", _command("render_page_guides")),
+    ("Block Guide facts", _command("block_guide_state")),
     ("Wagtail basics", _wagtail_basics),
     ("Navigation", _navigation),
     ("Screenshots", _screenshots),
@@ -66,7 +67,8 @@ STEPS = [
 class Command(BaseCommand):
     """
     Build and check the whole Administrator Guide, in order:
-    Page Catalog -> Page Guide facts -> Page Guides -> Wagtail basics -> navigation -> screenshots.
+    Page Catalog -> Page Guide facts -> Page Guides -> Block Guide facts -> Wagtail basics -> navigation
+    -> screenshots.
 
         manage.py build_admin_guide           # regenerate everything, then check
         manage.py build_admin_guide --check   # read-only: is everything current? (CI)

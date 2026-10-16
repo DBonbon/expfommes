@@ -24,11 +24,21 @@ sections:
   - key: getting-started
     title: Getting started
     intro: >
-      Start here: a first look at the administration and how to find your way around it.
+      Start here: a first look at the administration, then five short stories that take you
+      from your first homepage to a site with its own structure and brand.
     groups:
       - items:
           - wagtail:getting-started
           - wagtail:navigation
+      - title: Your first site, step by step
+        open: true
+        items:
+          - story:publish-your-homepage
+          - story:add-your-first-article
+          - story:show-your-articles
+          - story:organize-your-pages
+          - story:put-your-name-on-the-sidebar
+          - story:where-to-next
 
   - key: how-to
     title: How-to guides

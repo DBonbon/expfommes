@@ -37,9 +37,21 @@ class GovLandingPageTest(WagtailPageTests):
     def test_allowed_under_home(self):
         self.assertTrue(GovLandingPage.can_create_at(self.home))
 
-    def test_allowed_under_member_page(self):
-        # step 4 adds no gate yet - governance_enabled is checked starting step 5
+    def test_blocked_under_member_page_by_default(self):
+        # governance_enabled defaults False - step 5's phase gate
+        self.assertFalse(GovLandingPage.can_create_at(self.member_page))
+
+    def test_allowed_under_member_page_once_enabled(self):
+        self.member_page.governance_enabled = True
+        self.member_page.save()
         self.assertTrue(GovLandingPage.can_create_at(self.member_page))
+
+    def test_blocked_again_once_disabled(self):
+        self.member_page.governance_enabled = True
+        self.member_page.save()
+        self.member_page.governance_enabled = False
+        self.member_page.save()
+        self.assertFalse(GovLandingPage.can_create_at(self.member_page))
 
     def test_not_allowed_under_a_plain_landing_page(self):
         self.assertFalse(GovLandingPage.can_create_at(self.site_landing))
@@ -47,7 +59,9 @@ class GovLandingPageTest(WagtailPageTests):
     def test_max_one_per_parent(self):
         self.home.add_child(instance=GovLandingPage(title="Governance", slug="governance"))
         self.assertFalse(GovLandingPage.can_create_at(self.home))
-        # a member's own root is a separate parent - still allowed
+        # a member's own root is a separate parent - but still gated by governance_enabled
+        self.member_page.governance_enabled = True
+        self.member_page.save()
         self.assertTrue(GovLandingPage.can_create_at(self.member_page))
 
     # ---- the two loopholes this step closes ----

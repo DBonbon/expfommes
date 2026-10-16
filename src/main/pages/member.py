@@ -5,7 +5,7 @@ from django.conf import settings
 from django.forms import CheckboxSelectMultiple
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
-from wagtail.admin.panels import FieldPanel, InlinePanel
+from wagtail.admin.panels import FieldPanel, InlinePanel, MultiFieldPanel
 from .base import BasePage
 from wagtail.fields import RichTextField, StreamField
 import logging
@@ -83,6 +83,28 @@ class MemberPage(HeadlessPreviewMixin, BasePage):
         verbose_name=("Article section"),
     )"""
    
+    brand_name = models.CharField(
+        max_length=255,
+        blank=True,
+        help_text="Optional brand display name",
+    )
+    logo = models.ForeignKey(
+        "customimage.CustomImage",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        help_text="Optional logo for this member section",
+    )
+
+    settings_panels = BasePage.settings_panels + [
+        MultiFieldPanel(
+            [FieldPanel("brand_name"), FieldPanel("logo")],
+            heading="Sidebar brand",
+            classname="collapsed",
+        ),
+    ]
+
     content_panels = BasePage.content_panels + [
         FieldPanel("intro"),
         FieldPanel("body"),

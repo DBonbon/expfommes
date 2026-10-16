@@ -41,6 +41,7 @@ class SectionLandingPage(HeadlessPreviewMixin, BasePage):
         'ProjectPage',
         'ToolPage',
         'TopicPage',
+        'ArticlePage',
     ]
     serializer_class = "main.pages.SectionLandingPageSerializer"
     objects: PageManager

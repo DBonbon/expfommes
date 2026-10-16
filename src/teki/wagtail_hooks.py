@@ -159,3 +159,31 @@ def register_subscript_feature(features):
         'from_database_format': {'sub': InlineStyleElementHandler('SUBSCRIPT')},
         'to_database_format': {'style_map': {'SUBSCRIPT': 'sub'}},
     })
+
+# --- Members-only "Dashboard" sidebar link -------------------------------
+# Members land on their own page after login (RedirectMembersToOwnPage-
+# Middleware); this gives them a visible way back to the dashboard.
+from django.urls import reverse as _reverse_dash
+from wagtail import hooks as _hooks_dash
+from wagtail.admin.menu import MenuItem as _MenuItemDash
+
+
+class MemberDashboardMenuItem(_MenuItemDash):
+    def is_shown(self, request):
+        user = request.user
+        if not user.is_authenticated or user.is_superuser:
+            return False
+        names = {n.lower() for n in user.groups.values_list("name", flat=True)}
+        names = {n for n in names if not n.startswith("member-own-")}
+        return names == {"members"}
+
+
+@_hooks_dash.register("register_admin_menu_item")
+def register_member_dashboard_menu_item():
+    return MemberDashboardMenuItem(
+        "Dashboard",
+        _reverse_dash("wagtailadmin_home") + "?dashboard=1",
+        name="member-dashboard",
+        icon_name="home",
+        order=50,
+    )

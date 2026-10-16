@@ -40,6 +40,7 @@ class SectionContentPage(HeadlessPreviewMixin, BasePage):
         'SectionContentPage',
         'SectionIndexPage',
         'TopicPage',
+        'ArticlePage',
     ]
     serializer_class = "main.pages.SectionContentPageSerializer"
     objects: PageManager
