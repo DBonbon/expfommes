@@ -1,0 +1,36 @@
+{% extends "documentation/_base_guide.html" %}
+{% block titletag %}{{ page_title }} — Fommes Administrator Guide{% endblock %}
+{% block guide_content %}
+    {% if breadcrumb_section %}
+    <p class="dg-breadcrumb">{% if breadcrumb_url %}<a href="{{ breadcrumb_url }}">{{ breadcrumb_section }}</a>{% else %}{{ breadcrumb_section }}{% endif %} &rsaquo; {{ page_title }}</p>
+    {% endif %}
+
+    {% if landing_cards %}
+    <div class="dg-cards">
+        {% for card in landing_cards %}
+        <a class="dg-card" href="{{ card.url }}">
+            <p class="dg-card-title">{{ card.title }}</p>
+            <p class="dg-card-desc">{{ card.description }}</p>
+            <p class="dg-card-count">{{ card.count }} topic{{ card.count|pluralize }}</p>
+        </a>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="dg-body">
+        {{ content }}
+    </div>
+
+    {% if prev_item or next_item %}
+    <div class="dg-prevnext">
+        {% if prev_item %}
+            <a href="{{ prev_item.url }}">&larr; {{ prev_item.title }}</a>
+        {% else %}
+            <span></span>
+        {% endif %}
+        {% if next_item %}
+            <a href="{{ next_item.url }}" class="dg-next">{{ next_item.title }} &rarr;</a>
+        {% endif %}
+    </div>
+    {% endif %}
+{% endblock %}

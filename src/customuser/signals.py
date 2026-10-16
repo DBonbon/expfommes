@@ -24,7 +24,7 @@ def user_registration_handler(sender, instance, created, **kwargs):
         # 1. Add user to members group
         add_user_to_members_group(instance)
         
-        # 2. Create AuthorPage for the user
+        # 2. Create MemberPage for the user
         create_author_page_for_user(instance)
         
         # 3. Send welcome/onboarding email
@@ -37,7 +37,7 @@ def add_user_to_members_group(user):
         from django.contrib.auth.models import Permission
         
         # Get or create the members group
-        members_group, created = Group.objects.get_or_create(name='members')
+        members_group, created = Group.objects.get_or_create(name='Members')
         
         if created:
             logger.info("Created 'members' group")
@@ -105,7 +105,7 @@ def setup_members_group_permissions(members_group):
 
 
 def create_author_page_for_user(user):
-    """Create an AuthorPage under AuthorsPage for the new user.
+    """Create an MemberPage under MembersIndexPage for the new user.
     
     With ownership-based permissions, the user who creates the page automatically
     gets editing rights for it, while group permissions handle admin access.
@@ -113,37 +113,39 @@ def create_author_page_for_user(user):
     try:
         # Import here to avoid circular imports
         from main.pages.home import HomePage
-        from main.pages.authors import AuthorsPage
-        from main.pages.author import AuthorPage
+        from main.pages.members_index import MembersIndexPage
+        from main.pages.member import MemberPage
         
         # Find the homepage
         try:
             homepage = HomePage.objects.live().first()
             if not homepage:
-                logger.error("No HomePage found - cannot create AuthorPage")
+                logger.error("No HomePage found - cannot create MemberPage")
                 return
         except Exception as e:
             logger.error(f"Error finding HomePage: {e}")
             return
         
-        # Find AuthorsPage under homepage
+        # Find MembersIndexPage under homepage
         try:
-            authors_page = AuthorsPage.objects.live().child_of(homepage).first()
+            authors_page = MembersIndexPage.objects.live().child_of(homepage).first()
             if not authors_page:
-                logger.error("No AuthorsPage found under HomePage - cannot create AuthorPage")
+                logger.error("No MembersIndexPage found under HomePage - cannot create MemberPage")
                 return
         except Exception as e:
-            logger.error(f"Error finding AuthorsPage: {e}")
+            logger.error(f"Error finding MembersIndexPage: {e}")
             return
         
-        # Check if user already has an AuthorPage
-        existing_author_page = AuthorPage.objects.filter(user=user).first()
+        # Check if user already has an MemberPage
+        existing_author_page = MemberPage.objects.filter(user=user).first()
         if existing_author_page:
-            logger.info(f"User {user.username} already has an AuthorPage")
+            logger.info(f"User {user.username} already has an MemberPage")
+            from customuser.member_permissions import grant_own_page_permissions
+            grant_own_page_permissions(user)
             return
         
-        # Create new AuthorPage
-        author_page = AuthorPage(
+        # Create new MemberPage
+        author_page = MemberPage(
             title=user.username,  # Use username as page title
             slug=f"author-{user.username.lower()}",  # Create URL-friendly slug
             user=user,  # Link to the user
@@ -152,16 +154,19 @@ def create_author_page_for_user(user):
             show_in_menus=False,
         )
         
-        # Add as child of AuthorsPage
+        # Add as child of MembersIndexPage
         authors_page.add_child(instance=author_page)
         
         # Publish the page
         author_page.save_revision().publish()
         
-        logger.info(f"Created AuthorPage '{author_page.title}' for user {user.username} with ownership")
+        logger.info(f"Created MemberPage '{author_page.title}' for user {user.username} with ownership")
+
+        from customuser.member_permissions import grant_own_page_permissions
+        grant_own_page_permissions(user)
         
     except Exception as e:
-        logger.error(f"Error creating AuthorPage for user {user.username}: {e}")
+        logger.error(f"Error creating MemberPage for user {user.username}: {e}")
 
 
 def send_onboarding_email(user):

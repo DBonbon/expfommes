@@ -1,0 +1,35 @@
+# src/documentation/page_guides/guidance/pages/section_landing.yaml
+#
+# Human guidance for one Page Guide: only meaning that cannot be derived from the
+# backend. Tabs, fields, required/optional, controls, choices, defaults, blocks,
+# limits and page placement come from backend state and the Page Catalog.
+#
+#   tier                         guide sidebar section: content, governance or advanced
+#   fields.<field name>.text     meaning of a field on this page
+#   fields.<field name>.see      references: shared:<id> or page:<model label>
+#   inlines.<relation>.text/see  same, for an inline list
+#   tabs.<tab heading>.see       a tab explained by shared guidance
+#   notes                        page-specific notes (list of text)
+#
+
+model: main.SectionLandingPage
+tier: content
+fields:
+  intro:
+    text: >-
+      Use Intro for the short introduction that sets up the section before the main body.
+  body:
+    see: ['shared:block-guide']
+  topics:
+    see: ['shared:topics']
+  draft:
+    see: ['shared:draft']
+  is_nav_group:
+    text: >-
+      Turn this on when the page serves purely as a navigation group. Visitors are then redirected
+      to the page's first live child page, so keep substantive content on the child pages.
+tabs:
+  SEO:
+    see: ['shared:seo']
+  Settings:
+    see: ['shared:settings']

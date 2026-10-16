@@ -43,6 +43,22 @@ class User(AbstractUser):
         blank=True,
         help_text=_("List of social media links")
     )
+    default_locale = models.CharField(
+        verbose_name=_("Default locale"),
+        max_length=10,
+        default="en",
+        help_text=_("Language code. Must be one of the site's currently active Wagtail locales."),
+    )
+
+    def clean(self):
+        super().clean()
+        from wagtail.models import Locale
+        from django.core.exceptions import ValidationError
+        active_codes = set(Locale.objects.values_list("language_code", flat=True))
+        if active_codes and self.default_locale not in active_codes:
+            raise ValidationError(
+                {"default_locale": _("Must be one of the site's active locales: %(codes)s") % {"codes": ", ".join(sorted(active_codes))}}
+            )
 
     class Meta:
         ordering = ['last_name']

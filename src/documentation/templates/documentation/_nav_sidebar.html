@@ -1,0 +1,46 @@
+<input type="text" class="dg-filter" placeholder="Filter guides…"
+       onkeyup="filterDocGuideNav(this.value)">
+<nav id="doc-guide-nav">
+    {% for section in nav_tree %}
+    <details class="dg-nav-group" {% if section.has_active %}open{% endif %}>
+        <summary><a class="dg-nav-section {% if section.is_current %}active{% endif %}" href="{{ section.url }}">{{ section.title }}</a></summary>
+        {% for group in section.groups %}
+            {% if group.title %}
+            <details class="dg-nav-subgroup-box" {% if group.open or group.has_active %}open{% endif %}>
+                <summary class="dg-nav-subgroup">{{ group.title }}</summary>
+                {% include "documentation/_nav_entries.html" with entries=group.entries %}
+            </details>
+            {% else %}
+                {% include "documentation/_nav_entries.html" with entries=group.entries %}
+            {% endif %}
+        {% endfor %}
+    </details>
+    {% endfor %}
+</nav>
+<script>
+function filterDocGuideNav(query) {
+    query = query.toLowerCase();
+    var boxes = document.querySelectorAll('#doc-guide-nav details');
+    boxes.forEach(function(box) {
+        if (!box.hasAttribute('data-default')) {
+            box.setAttribute('data-default', box.hasAttribute('open') ? 'open' : 'closed');
+        }
+    });
+    document.querySelectorAll('#doc-guide-nav .dg-nav-item').forEach(function(item) {
+        item.style.display = item.textContent.toLowerCase().indexOf(query) !== -1 ? '' : 'none';
+    });
+    boxes.forEach(function(box) {
+        var visible = Array.prototype.some.call(box.querySelectorAll('.dg-nav-item'), function(item) {
+            return item.style.display !== 'none';
+        });
+        if (query.length > 0) {
+            box.style.display = visible ? '' : 'none';
+            if (visible) box.setAttribute('open', '');
+        } else {
+            box.style.display = '';
+            if (box.getAttribute('data-default') === 'open') box.setAttribute('open', '');
+            else box.removeAttribute('open');
+        }
+    });
+}
+</script>

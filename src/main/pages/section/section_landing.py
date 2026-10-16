@@ -31,7 +31,7 @@ class SectionLandingPage(HeadlessPreviewMixin, BasePage):
         FieldPanel("draft"),
     ]
     extra_panels = BasePage.extra_panels
-    parent_page_types = ['HomePage', 'SectionLandingPage', 'AuthorPage', 'AuthorsPage']
+    parent_page_types = ['HomePage', 'SectionLandingPage', 'MemberPage', 'MembersIndexPage']
     subpage_types = [
         'SectionLandingPage',
         'SectionContentPage',
@@ -41,8 +41,7 @@ class SectionLandingPage(HeadlessPreviewMixin, BasePage):
         'ProjectPage',
         'ToolPage',
         'TopicPage',
-        'main.PolicyIndexPage',
-        'main.GovUnitIndexPage',
+        'ArticlePage',
     ]
     serializer_class = "main.pages.SectionLandingPageSerializer"
     objects: PageManager

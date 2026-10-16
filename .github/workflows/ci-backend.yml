@@ -100,5 +100,5 @@ jobs:
           DATABASE_PASSWORD: postgres
           DATABASE_HOST: localhost
         run: |
-          pytest documentation/page_catalog/tests -v
-          python manage.py check_page_catalog --check
+          pytest documentation -v
+          python manage.py build_admin_guide --check

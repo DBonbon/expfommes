@@ -1,4 +1,4 @@
-./.githooks/deploy-release.sh "modify - unit_code_for - for level 0 policies code" "modify - unit_code_for - for level 0 policies code"
+./.githooks/deploy-release.sh "Page Guides: inline child extraction; Item 3 extraction contract stable" "Page Guides: inline child extraction; Item 3 extraction contract stable"
 and if from the frontend :
     ../.githooks/deploy-release.sh "footnotes comp and css rulss,, paragraph comp and styling for articlepage and sectioncontentpage""" "footnotes comp and css rulss,, paragraph comp and styling for articlepage and sectioncontentpage"""
 
@@ -25,8 +25,8 @@ docker-compose exec python ./manage.py new_page --name=KnowledgeAbout --dir=knwo
 
 docker-compose exec python ./manage.py new_page --name=FendApp
 
-npm run new:container MandatePage
 
+npm run new:container SpecificationPage
 npm run new Button
 
 
@@ -40,285 +40,57 @@ IMPORT_DRY_RUN=1 IMPORT_JSON_PATH=scripts/tmp/fommes_topics_import_v1.json pytho
 IMPORT_JSON_PATH=scripts/tmp/fommes_topics_import_v1.json python manage.py shell < scripts/tmp/import_topics.py
 # settings.py
 
-EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-EMAIL_HOST = "mail.privateemail.com"
-EMAIL_PORT = 587           # or 465 with SSL
-EMAIL_HOST_USER = "contact@fommes.org"
-EMAIL_HOST_PASSWORD = "xyL8"
-EMAIL_USE_TLS = True     # True for 587; use EMAIL_USE_SSL=True for 465
-DEFAULT_FROM_EMAIL = "contact@fommes.org"
-
-namecheap password: T4rl
-
-python3 - << 'EOF'
-import subprocess, os
-
-# Step 1: find every file mentioning DecisionIndexPage anywhere under main/
-result = subprocess.run(
-    ["grep", "-rl", "DecisionIndexPage", "src/main/"],
-    capture_output=True, text=True
-)
-hits = [line for line in result.stdout.splitlines() if line]
-print("Files referencing DecisionIndexPage:")
-for h in hits:
-    print(" -", h)
-
-if not hits:
-    print("\nNo references found — DecisionIndexPage is already fully absent from src/main/. Nothing to do.")
-EOF
 
 
+
+wsl and docker-desktop integration:
+
+    wsl --install -d docker-desktop
+    wsl --install -d docker-desktop-data
+    wsl --set-default-version 2
+    wsl --list --verbose
+
+
+Sounds like the Docker Desktop backend process is stuck or the service isn't starting. Try these in order:
+
+**1. Kill leftover processes**
+Open PowerShell as Administrator:
+```powershell
+taskkill /f /im "Docker Desktop.exe" 2>$null
+taskkill /f /im "com.docker.backend.exe" 2>$null
 wsl --shutdown
-Restart-Service LxssManager -ErrorAction SilentlyContinue
-Restart-Service WslService -ErrorAction SilentlyContinue
-wsl
-
-
-
-
-The strongest confederation is the one that remove burdon from local actors, not controlling them. 
-
-Empower them to focus on their mission. 
-
-Here are the tools, training, legal protections, and resources you need. Use them to solve your local challenges."
-
-shared backbone, local autonomy. 
-
-You gain the capabilities of a much larger organization without having to become one.
-
-Alone you can solve local problems. Together you can also shape the environment in which those problems exist.  - tjos seems tjough more for the cta section, desire.
-
-Stay local. Gain collective strength
-
-
-how to activate the solution - rather than what fommes offers
-
-
-
-
-
-What membership means
-Powerful tools, unconditionally. And an open door to something larger.
-
-Right now, your work stops at your edges. Imagine it didn't. As a member, 
-you get a publishing platform built in. Your content reaches beyond your current walls 
-— referenced, discoverable, linked to others making the same argument in different cities. 
-Readers become followers. Activists doing adjacent work become collaborators. 
-When trolls show up, they meet a strategy, not just a response. And when the 
-confederation moves as a unit — on policy, on exposure, on a campaign — 
-the weight is different. Institutions that once calculated how long they could 
-stall now calculate something else: what happens if they do. This is 
-not a series of battles. It is a direction — and it compounds.
-
-
-Membership means two things.
-Powerful tools, yours unconditionally. A publishing platform, a network, resources 
-built for activists — available from day one,  no conditions attached. This is only the beginnig. 
-there^s A confederation that works for you — removing burden, not adding it - Your impact compounds. 
-
-And an open door to something larger  femenism compounds as twell. the confederation holds the overall vision 
-so you don't have to. it acts at the scale no single organisation can reach alone.
-
-But there is something beyond even that. Closing the gap is not a project for the next century. It is achievable — in your lifetime, with the right structure behind it. That is what Fommes is building.
-Prove us wrong. Or join us.
-
-
-empathy:
-FOMMES is built by feminists, for feminists — 
-aligned with feminist purpose, not commercial 
-incentives or advertising models.
-
-legitimcacy: Fommes is constructing the conditions under which a self-governing global feminist 
-coalition can emerge, operate, and grow. 
-
-personal story, though i'm not feel fully comfortable with placeing another male story on the front...:
-
-after years of doing back stage support activity, mainly drowned i the belief that
-this problem is so deep and so unsovlable, that it'll take 50o years at best to asolve it, 
-and thus, why to bother... I built an i came with the understanding that shattered my perception, 
-
-that this is actually possible, and feasable, and can be done in our life time, 
-fommes expresses what i came up with. 
-
-Fommes is constructing the conditions under which a self-governing global feminist coalition can emerge, 
-operate, and grow until it closes the gap. 
-
-what i can feel conformataable to say:
-
-legitimacy cannot be reclaimed, and cannot be gained by past credits. 
-judge and evaluate us, every day, by our actions.
-we can only ask you to jusdge, evaluate us by the the statement we made, and if they are aligned
-to our actions, our engagements. every day, 
-we are here for your, with you. 
-we cannot do all, but we are here to move mountains for you. 
-
-evaluate us by what we offer, and how this corresponds to reality.
-
-we hope this sound ambitious and even pretentious, prove us wrong or join us
-
-
-something like this...
-
-
-
-Fommes was created to address this.
-Built by feminists for femnists, not by commercial incentives.
-
-Fommes connects local feminist initiatives, like yours, into a global movement.
-
-We do not claim legitimacy in advance. Judge us by what we offer and whether it matches what we do.
-
-sTAETING WITH OUT INITAL commitment TO YOU: strengthen local actionS, worldwide, and open a path to lasting global change. 
-
-expand their global impact.
-
- Built by feminists, for feminists — not commercial incentives, not advertising models.
-Fommes is a platform for irreversible global feminism, built with and through local initiatives worldwide.
-We cannot claim legitimacy in advance. Judge us by what we offer and whether it matches what we do.
-We start with this: we will strengthen your local action and open a path to global impact.
-
-
-
-
-
-Feminism has never lacked effort. It has lacked a structure to make it irreversible.
-You do real work — under-resourced, against resistance, called extreme for stating facts. You win ground and watch it slide back. Victories don't compound. Movements don't connect.
-This is not a failure of feminism. It is a structural failure — and one that can be solved.
-
-
-"Fommes has two parts: an architecture that preserves progress, 
-and a movement that produces it. You are the movement."
-
-A movement without a coordinating body cannot close the gap.
-
-
-This preserves and compounds progress. It is the design of Fommes as a system.
-
-. The answer: a community — built deliberately, with governance, moderation, incentives, 
-conflict resolution, collective identity. This populates and sustains Layer 1.
- Without it Layer 1 is empty architecture. This is the social movement dimension.
-
-
-Fommes is built on one structural insight: a feminist organism made of two layers. 
-a coordinateing body and a movement-confederation. 
-the coordinating body is the body the compound feminst actino - 
-one that holds the knowledge, address ressistende, maps the all biases and continue to addres them 
-without resetting (improve the last statemrnt) 
-That body is the confederation - led and composed by its members, Local feminist initiatives 
-Tthis ensures that this body works to enhance local initiative and supoort them, and allow to compound
-a global change. 
-One body. One movement. Compounding toward the same outcome.
-
-then the rest wil. c ome in n ext section - 
-wqhat members get. 
-authonomous tools, resources, opportunity to lead... who they are (journaliste etc)
-:
-join as they are — autonomous, 
-with their own identity, priorities, and voice. What they gain is a global network, 
-shared resources, and tools built specifically for feminist action.
-The confederation is run by the movement itself. Activists, organisations, scholars, 
-journalists — shaping its governance, setting its direction, leading from within.
-
-
-what do you say?
-
-
-
-
-A feminist organism - a confederation movment
-A coordinating body that tracks progress, acts on what isn't working, 
-and keeps the whole moving toward the outcome, and a movement to run it.
-
-The confederation iu composed and led by its members. Local feminist initiatives like yours 
-you are that movement. 
-The confederation carries the shared resources - that is those that a single organisation
-doesn't have the capacity to build on its own.
-empoering you so you can focus on your mission.
-
-Together this body keeps growing and never stops. 
-That is what irreversible means here — not sudden victory, 
-but a process that keeps closing the gap until it is closed.
-
-
-what members get
-confederation means that you presever full authonomy. 
-What you gain is the capacity of a much larger organisation. 
-
-These resources are you to use or not - and are there from day one. no conditions attached.
-
-From day one, you gain a publishing platform built for feminist action — designed to help turn visitors into followers, followers into communities, and communities into collective action. Alongside it, civic tools designed to support and strengthen your work.
-
-And when you are ready, a path to lead. Not only locally, but at the scale the challenge requires.
-
-
-
-A feminist confederation.
-A coordinating body that tracks progress, acts on what isn't working, 
-and keeps the whole moving toward the outcome — and a movement to run it.
-The confederation is composed and led by its members — local feminist initiatives like yours. 
-
-The confederation carries the shared resources that a single organisation cannot build alone — 
-empowering you to focus on your mission. it prepares the same time the ground for the next campgains, actions.
-Rather than resetting, this body keeps growing. Together.
- That is what irreversible means here — not sudden victory,
- but a process that keeps closing the gap until it is closed.
-
-
-
-Confederation means you preserve full autonomy.
-What you gain is the capacity of a much larger organisation. 
-These resources are yours to use or not, and are there from day one. No conditions attached.
-
-From day one you get a powerful publishing platform built for feminist action — designed to help turn visitors into followers, followers into communities, and communities into collective action. 
-Alongside it, civic tools designed to support and strengthen your work. And this is just the first step.
-we are here for you with you every day.
-And when you are ready, a path to lead. Not only locally, but at the scale the challenge requires.
-
-
-Fommes is built on one structural insight: feminist action needs two things to 
-become irreversible — a coordinating body, and a movement to run it.
-
-The coordinating body holds what feminism has won. It compounds knowledge, 
-maps systemic bias, addresses resistance, and keeps progress from resetting — 
-building continuously on what came before.
-
-That body is the confederation — composed and led by its members. Local feminist initiatives, working together under shared protocols, shaping the direction from within. A global body that exists to strengthen local action, not replace it.
-
-One body. One movement. Compounding toward the same outcome.
-
-
-
-
-# 1. copy the .md to the server (already there from the last run? confirm with `ls /tmp/` first)
-scp "C:\Users\yrfri\pycharmProjects\fommes\src\scripts\tmp\why-this-goal-fommes.md" render:/tmp/
-
-# 2. SSH in, one cd, run against page 410
-ssh render
-cd src
-FOOTNOTE_PAGE_ID=414 FOOTNOTE_MD_PATH=/tmp/why-this-goal-fommes.md python manage.py shell < scripts/attach_footnotes.py
-
-# 3. clean up
-rm /tmp/article-a-why-organizations-need-one-goal.md
-
-
-Move-Item "$env:C:\Users\Downloads\audience-declaration.md" "codebase-dna\governance\audience-declaration.md"
-
-
-
-python add_path_headers.py src/scripts/tnp --dry-run
-
-
-
-
-
-
-
-
-
-
-
-
-
+```
+Then launch Docker Desktop again. This fixes the vast majority of "won't reopen" cases — closing the window doesn't always kill the backend, and a second instance refuses to start.
+
+**2. Restart the required services**
+Still in admin PowerShell:
+```powershell
+Restart-Service com.docker.service -Force
+```
+If it's not running, start it and set it to Automatic:
+```powershell
+Set-Service com.docker.service -StartupType Automatic
+Start-Service com.docker.service
+```
+
+**3. Check WSL (most common root cause on Win 11)**
+Docker Desktop's backend runs on WSL2. Check it's healthy:
+```powershell
+wsl --status
+wsl --update
+```
+Then reboot the machine (a real reboot — not just WSL shutdown — often resolves a hung `vmcompute`/WSL VM).
+
+**4. Check the logs if it still fails**
+Look at `%LOCALAPPDATA%\Docker\log\host\` and `%APPDATA%\Docker\` (`log.txt`), and `C:\ProgramData\DockerDesktop\` for errors. Key things to look for:
+- "WSL2" errors → WSL kernel issue, fix with `wsl --update` + reboot
+- Virtualization errors → make sure virtualization is enabled in BIOS and "Virtual Machine Platform" Windows feature is on
+- Port/hyper-v conflicts
+
+**5. Repair/reset if needed**
+Settings → Apps → Docker Desktop → Modify → Repair. As a last resort, Docker Desktop's own Troubleshoot menu (if you can get the GUI open) has "Reset to factory defaults", which keeps your images usually in WSL.
+
+In practice: step 1 (`wsl --shutdown` + kill processes) + a reboot solves ~90% of these. If you get an error message when it fails to open, share it and I can pinpoint the exact fix.
 
 
 

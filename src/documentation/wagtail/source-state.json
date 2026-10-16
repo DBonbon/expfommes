@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "upstream": "https://guide.wagtail.org/en/",
+  "units": {
+    "getting_started": {
+      "title": "Getting started with Wagtail",
+      "sources": [
+        {
+          "source": "getting-started/markdown",
+          "sha256": "4c362a95d5ff74d7f87c3b44428825dd74df46c859cb9158612a6736f0f70b25"
+        },
+        {
+          "source": "getting-started/overview/markdown",
+          "sha256": "29ebc93ae007f836800f62625a05c93379174ee5ca60cd222d9565295b0791d3"
+        }
+      ]
+    },
+    "navigation": {
+      "title": "Finding your way around",
+      "sources": [
+        {
+          "source": "how-to-guides/find-your-way-around/markdown",
+          "sha256": "5cec4bed27dd9f6fa243d1d2ad698e446fd3e726e06582d64ccc3911878b2a81"
+        },
+        {
+          "source": "concepts/wagtail-interfaces/markdown",
+          "sha256": "8f72438b592ae5c015551ef4eff39d8287257e17fb03af2fe264f38af4e830ba"
+        }
+      ]
+    },
+    "pages": {
+      "title": "Working with pages",
+      "sources": [
+        {
+          "source": "concepts/pages/markdown",
+          "sha256": "0882a2942d67a94f854c8ad92c559fa5e267af23a1bcec0c2f7467b779783951"
+        },
+        {
+          "source": "how-to-guides/manage-pages/markdown",
+          "sha256": "f69e7fc44e80c9928b96f35993e09bd24c5f394a054b2ef3bca02c32f39be9c0"
+        }
+      ]
+    },
+    "page_status": {
+      "title": "Page status and publishing",
+      "sources": [
+        {
+          "source": "concepts/page-status/markdown",
+          "sha256": "81e7739bed8f0db4446323edba529b61eb4c727d10d94eda06a3d22764c8d958"
+        },
+        {
+          "source": "concepts/scheduled-publishing/markdown",
+          "sha256": "d926bd761f1fe0eb0c9c2028ffeff21630625bc544c75551994ce83b9e11fb14"
+        }
+      ]
+    },
+    "images": {
+      "title": "Working with images",
+      "sources": [
+        {
+          "source": "how-to-guides/manage-images/markdown",
+          "sha256": "44daa388bae398312dc4188f5e8e1269a847b76d01ac613ee48cc65068dab6d0"
+        }
+      ]
+    },
+    "documents": {
+      "title": "Working with documents",
+      "sources": [
+        {
+          "source": "how-to-guides/manage-documents/markdown",
+          "sha256": "8a49085fdd95edb51f8ed5a168c5ed8e299664c38e2adbf06b7105028fc41dc7"
+        }
+      ]
+    },
+    "snippets": {
+      "title": "Working with snippets",
+      "sources": [
+        {
+          "source": "how-to-guides/manage-snippets/markdown",
+          "sha256": "1fecda46bf37a69889844e9b187edcbafce9c790bfde75c4915bb51dfa6ffed3"
+        }
+      ]
+    },
+    "users_permissions": {
+      "title": "Users and roles",
+      "sources": [
+        {
+          "source": "how-to-guides/manage-users-and-roles/markdown",
+          "sha256": "817fdf4dcc1215381b8b4b97362f52fcd9aff87a74787cfcd3c412bc346295de"
+        },
+        {
+          "source": "concepts/users-status/markdown",
+          "sha256": "38c3c85e2d6d6e9ad9429f900169abf6ef1b25da11fb53d46d51ab0254260553"
+        }
+      ]
+    },
+    "accessibility": {
+      "title": "Editor accessibility",
+      "sources": [
+        {
+          "source": "concepts/accessibility-features/markdown",
+          "sha256": "264ff4cd8d73bb2c04f39e8aa8e2fe43059d72eee32461d4a2dd23fc6ea68d95"
+        }
+      ]
+    },
+    "content_checks": {
+      "title": "Content checks",
+      "sources": [
+        {
+          "source": "reference/content-checks/markdown",
+          "sha256": "9b08427c6522ef6cbb7eb5505bba976c8a86885e8c4f2e86d8f7dfc91503fe2c"
+        }
+      ]
+    }
+  }
+}

@@ -52,7 +52,7 @@ pages:
   # ---------------------------------------------------------------------------
 
   - model: main.SectionLandingPage
-    reviewed_fingerprint: "3f7ce7314478"
+    reviewed_fingerprint: "c83f7d6d995b"
     name: Section Landing
     category: editorial
     purpose: >
@@ -69,7 +69,7 @@ pages:
       - main.SectionIndexPage
 
   - model: main.SectionContentPage
-    reviewed_fingerprint: "2f8ebaf572bb"
+    reviewed_fingerprint: "29fe0720caec"
     name: Section Content
     category: editorial
     purpose: >
@@ -89,7 +89,7 @@ pages:
       - main.SectionIndexPage
 
   - model: main.SectionIndexPage
-    reviewed_fingerprint: "2c02cde2ddd1"
+    reviewed_fingerprint: "1d99707c44bc"
     name: Section Index
     category: editorial
     purpose: >
@@ -106,7 +106,7 @@ pages:
       - main.SectionContentPage
 
   - model: main.ArticlePage
-    reviewed_fingerprint: "0de9ae73f6c0"
+    reviewed_fingerprint: "6fe18306a199"
     name: Article
     category: editorial
     purpose: >
@@ -123,7 +123,7 @@ pages:
       - main.SectionLandingPage
 
   - model: main.TopicPage
-    reviewed_fingerprint: "08a6d4f67542"
+    reviewed_fingerprint: "535cc0a870c3"
     name: Topic
     category: knowledge
     purpose: >
@@ -204,7 +204,7 @@ pages:
       - main.FictionaryPage
 
   - model: main.FictionaryPage
-    reviewed_fingerprint: "af71f4c2dfd1"
+    reviewed_fingerprint: "ac7a7a4531b9"
     name: Fictionary
     category: application
     purpose: >
@@ -219,33 +219,34 @@ pages:
       - main.FictionaryIndexPage
       - main.TopicPage
 
-  - model: main.AuthorsPage
-    reviewed_fingerprint: "f36e045daa73"
-    name: Authors
+  - model: main.MembersIndexPage
+    reviewed_fingerprint: "ccb0c72a5a06"
+    previous_models: [main.AuthorsPage]
+    name: Members
     category: structure
     purpose: >
-      The structural index and parent for Fommes author pages.
+      The structural parent of all member pages.
     choose_when:
-      - You are establishing the authors area that contains individual Author pages.
+      - You are establishing the members area of the site.
     do_not_choose_when:
-      - You are creating the profile or content space for an individual author; use Author.
+      - You are creating an individual member's page; members get theirs on registration.
     compare_with:
-      - main.AuthorPage
+      - main.MemberPage
 
-  - model: main.AuthorPage
-    reviewed_fingerprint: "cb2e79271d23"
-    name: Author
+  - model: main.MemberPage
+    reviewed_fingerprint: "03bd5c441adb"
+    previous_models: [main.AuthorPage]
+    name: Member
     category: editorial
     purpose: >
-      The page representing an individual Fommes author and providing the
-      author context under which authored publications can be created.
+      A member's own homepage on Fommes: their public presence and the space
+      beneath which their own content is created.
     choose_when:
-      - A person needs an author presence from which their authored content can be published.
+      - A member page is created automatically when someone registers; create one by hand only to repair or set up a member manually.
     do_not_choose_when:
-      - You are publishing the authored work itself; create an Article under the appropriate Author.
-      - You only need an ordinary site user account rather than a public author presence.
+      - You are publishing the content itself; create it beneath the member's page.
     compare_with:
-      - main.AuthorsPage
+      - main.MembersIndexPage
       - main.ArticlePage
 
   - model: main.DirectoryPage
@@ -255,12 +256,27 @@ pages:
   # Governance pages
   # ---------------------------------------------------------------------------
 
+  - model: main.GovLandingPage
+    reviewed_fingerprint: "07f36d41a4c0"
+    name: Governance Landing
+    category: governance
+    purpose: >
+      The root of a governance space — Fommes's own, or a member's — beneath which
+      its governance unit and policy registries are organized.
+    choose_when:
+      - You are establishing a governance space.
+    do_not_choose_when:
+      - You are creating a governance unit or a policy registry; create it beneath this page.
+    compare_with:
+      - main.GovUnitIndexPage
+      - main.PolicyIndexPage
+
   - model: main.GovUnitIndexPage
-    reviewed_fingerprint: "5bc44b8398b3"
+    reviewed_fingerprint: "83a87e337e45"
     name: Governance Unit Index
     category: governance
     purpose: >
-      The structural root and registry area for Fommes governance units.
+      The registry area for the governance units of a governance space.
     choose_when:
       - You are establishing the container under which top-level governance units are organized.
     do_not_choose_when:
@@ -303,12 +319,12 @@ pages:
       - main.MandatePage
 
   - model: main.PolicyIndexPage
-    reviewed_fingerprint: "97bde8a870c9"
+    reviewed_fingerprint: "e34c8ebb6053"
     name: Policy Index
     category: governance
     purpose: >
-      The structural registry and entry point for Fommes policies, domains
-      and related governance records.
+      The registry and entry point for the policies, domains and related
+      records of a governance space.
     choose_when:
       - You are establishing the policy/governance-record registry within the permitted site structure.
     do_not_choose_when:

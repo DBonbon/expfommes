@@ -1,8 +1,8 @@
 # src/main/factories/_page.py
 from wagtail_factories import PageFactory
 from ..pages.article import ArticlePage
-from ..pages.author import AuthorPage
-from ..pages.authors import AuthorsPage
+from ..pages.member import MemberPage
+from ..pages.members_index import MembersIndexPage
 from ..pages.fictionary import FictionaryPage
 from ..pages.fictionary_index import FictionaryIndexPage
 from .base_page import BasePageFactory
@@ -11,13 +11,13 @@ class ArticlePageFactory(BasePageFactory):
     class Meta:
         model = ArticlePage
 
-class AuthorPageFactory(BasePageFactory):
+class MemberPageFactory(BasePageFactory):
     class Meta:
-        model = AuthorPage
+        model = MemberPage
 
-class AuthorsPageFactory(BasePageFactory):
+class MembersIndexPageFactory(BasePageFactory):
     class Meta:
-        model = AuthorsPage
+        model = MembersIndexPage
 
 class FictionaryPageFactory(BasePageFactory):
     class Meta:

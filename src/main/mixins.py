@@ -357,3 +357,28 @@ class ToolItemMixin:
 
     # backwards compatibility for old migrations
 ProjectItemMixin = ToolItemMixin
+
+class NotUnderMemberTreeMixin:
+    """
+    Blocks page creation anywhere inside a member's own tree - directly under a
+    MemberPage/MembersIndexPage, or under any page a member created underneath one
+    (e.g. a SectionLandingPage they added). Members build content pages under
+    their own MemberPage; these page types stay Fommes-only.
+
+    Import of MemberPage/MembersIndexPage is deferred to call time to avoid a
+    circular import (member.py imports BasePage from base.py; this mixin is used
+    by page types that also import from base.py).
+    """
+
+    @classmethod
+    def can_create_at(cls, parent):
+        if not super().can_create_at(parent):
+            return False
+
+        from main.pages.member import MemberPage
+        from main.pages.members_index import MembersIndexPage
+
+        if parent.get_ancestors(inclusive=True).type(MemberPage, MembersIndexPage).exists():
+            return False
+
+        return True

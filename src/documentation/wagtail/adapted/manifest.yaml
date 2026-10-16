@@ -1,0 +1,64 @@
+version: 1
+units:
+  getting_started:
+    title: Getting started with the Fommes administration
+    file: getting-started.md
+    upstream_units:
+    - getting_started
+  navigation:
+    title: Navigating the Fommes administration
+    file: navigation.md
+    upstream_units:
+    - navigation
+  pages:
+    title: Working with pages
+    file: pages.md
+    upstream_units:
+    - pages
+  page_status:
+    title: Page status and publishing
+    file: page-status.md
+    upstream_units:
+    - page_status
+  history:
+    title: History and revisions
+    file: history.md
+    upstream_units:
+    - pages
+  page_actions:
+    title: Page actions
+    file: page-actions.md
+    upstream_units:
+    - pages
+  images:
+    title: Working with images
+    file: images.md
+    upstream_units:
+    - images
+  documents:
+    title: Working with documents
+    file: documents.md
+    upstream_units:
+    - documents
+  snippets:
+    title: Working with snippets
+    file: snippets.md
+    upstream_units:
+    - snippets
+  users_permissions:
+    title: Users and permissions
+    file: users-permissions.md
+    upstream_units:
+    - users_permissions
+  accessibility:
+    title: Accessibility in the administration interface
+    file: accessibility.md
+    upstream_units:
+    - accessibility
+excluded_current_units:
+  content_checks:
+    reason: 'Current upstream documentation contains functionality introduced after
+      the installed Wagtail 6.1.3 version. Do not publish a Fommes unit until applicable
+      functionality has been verified.
+
+      '

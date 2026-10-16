@@ -1,4 +1,6 @@
 # src/main/pages/rules/__init__.py
+from .gov_landing import *  # NOQA
+from .gov_landing_serializer import *  # NOQA
 from .policy import *  # NOQA
 from .policy_serializer import *  # NOQA
 from .policy_index import *  # NOQA

@@ -1,0 +1,38 @@
+# src/documentation/page_guides/guidance/pages/section_index.yaml
+#
+# Human guidance for one Page Guide: only meaning that cannot be derived from the
+# backend. Tabs, fields, required/optional, controls, choices, defaults, blocks,
+# limits and page placement come from backend state and the Page Catalog.
+#
+#   tier                         guide sidebar section: content, governance or advanced
+#   fields.<field name>.text     meaning of a field on this page
+#   fields.<field name>.see      references: shared:<id> or page:<model label>
+#   inlines.<relation>.text/see  same, for an inline list
+#   tabs.<tab heading>.see       a tab explained by shared guidance
+#   notes                        page-specific notes (list of text)
+#
+
+model: main.SectionIndexPage
+tier: content
+fields:
+  page_type:
+    text: >-
+      The kind of page this index lists. With no further option, it lists the pages of that
+      type found beneath this page's parent.
+  show_author_articles:
+    text: >-
+      With Page type set to Article, lists every live article in the branch of the member
+      page this index sits under, in the same language as this page. Use it for an "all my
+      articles" page.
+  filter_topics:
+    text: >-
+      With Page type set to Article, lists every live article on the site tagged with any
+      of the selected Topics, in the same language as this page. When Show author articles
+      is also on, that option takes priority.
+  draft:
+    see: ['shared:draft']
+tabs:
+  SEO:
+    see: ['shared:seo']
+  Settings:
+    see: ['shared:settings']

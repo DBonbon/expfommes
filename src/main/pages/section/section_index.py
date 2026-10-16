@@ -53,7 +53,7 @@ class SectionIndexPage(HeadlessPreviewMixin, BasePage):
     ]
     extra_panels = BasePage.extra_panels
 
-    parent_page_types = ['SectionLandingPage', 'SectionContentPage', 'AuthorPage', 'GovUnitPage', 'AuthorsPage']
+    parent_page_types = ['SectionLandingPage', 'SectionContentPage', 'MemberPage', 'GovUnitPage', 'MembersIndexPage']
     subpage_types = []
     serializer_class = "main.pages.SectionIndexPageSerializer"
     objects: PageManager

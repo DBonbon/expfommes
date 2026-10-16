@@ -1,0 +1,8 @@
+{% extends "wagtailadmin/base.html" %}
+{% load static %}
+
+{% block branding_logo %}
+  <span style="display:flex;align-items:center;justify-content:center;width:80px;max-width:100%;aspect-ratio:1/1;margin:0 auto;border-radius:50%;background:#fff;border:3px solid #dcecf1;box-sizing:border-box;">
+    <img src="{% static 'images/logo.png' %}" alt="Fommes" style="display:block;width:70%;height:auto;" />
+  </span>
+{% endblock %}

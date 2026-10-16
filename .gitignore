@@ -83,3 +83,9 @@ audit/
 
 draftnotes.txt
 rendershell.txt
+src/documentation/page_guides/tmp/
+
+# local artefacts
+*.bak-*
+src/customuser/customuser_dump.txt
+src/documentation/wagtail/upstream/

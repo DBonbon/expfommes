@@ -1,0 +1,37 @@
+# src/documentation/page_guides/guidance/pages/mandate.yaml
+#
+# Human guidance for one Page Guide: only meaning that cannot be derived from the
+# backend. Tabs, fields, required/optional, controls, choices, defaults, blocks,
+# limits and page placement come from backend state and the Page Catalog.
+#
+#   tier                         guide sidebar section: content, governance or advanced
+#   fields.<field name>.text     meaning of a field on this page
+#   fields.<field name>.see      references: shared:<id> or page:<model label>
+#   inlines.<relation>.text/see  same, for an inline list
+#   tabs.<tab heading>.see       a tab explained by shared guidance
+#   notes                        page-specific notes (list of text)
+#
+
+model: main.MandatePage
+tier: governance
+fields:
+  record_type:
+    text: >-
+      The type decides which other fields are needed: an Appointment also needs Person and
+      Role title.
+  status:
+    text: >-
+      You set the status of a Mandate directly. Publishing a Delegation with status Revoked
+      deactivates the Governance Unit it created, together with all units beneath it; each
+      deactivated unit records this Mandate in Deactivated by.
+  person:
+    text: >-
+      Fill it in for an Appointment: an Appointment can be saved once it is set.
+  role_title:
+    text: >-
+      Fill it in for an Appointment: an Appointment can be saved once it is set.
+tabs:
+  SEO:
+    see: ['shared:seo']
+  Settings:
+    see: ['shared:settings']

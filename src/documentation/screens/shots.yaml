@@ -1,0 +1,672 @@
+# src/documentation/screens/shots.yaml
+#
+# Guide screenshots. Three parts:
+#   accounts  who is logged in (created locally by seed_guide_scenes)
+#   scenes    the demo content a picture needs, built beneath the account's
+#             own member page; `copy_of` copies a page and changes only what
+#             each copy lists (title, date, ...)
+#   shots     one entry per picture; a guide shows it with ![Alt](shot:<id>)
+#
+# Take pictures:  python3 src/documentation/screens/capture.py [ids...]
+# Check:          python manage.py build_admin_guide --check
+#
+# account: a name under accounts, or `anonymous` (not signed in, e.g. the sign-in screen).
+# site: admin (default, --base-url) or frontend (the public site, --frontend-url).
+# In `open`, {member} and {<page key>} become the page ids the scene built, and
+# {url_<page key>} its address (for site: frontend), e.g. open: "{url_first-article}".
+# Scene images: images: [{key, file, title}] with files in screens/media/, or
+# [{key, existing: <title>}] for an image already in the local library; in
+# page fields and blocks, "@<key>" means that image or page.
+# member_page: {title, fields, publish}; publish: false saves a draft only.
+# Selectors are Playwright selectors: CSS, or text=..., or role=button[name="..."].
+# steps: sign_in <account>, click, click_if (only when present), hover, fill {selector: text}, type {selector: text} (rich text),
+# select {selector: value}, press <key>, wait_for <selector>, scroll_to <selector>, wait <ms>.
+# hide: selectors made invisible for this picture (e.g. the sticky save bar).
+# crop: a selector to cut the picture to (plus `margin`, default 16 px);
+# without crop the whole window is kept, sidebar included.
+# Editor fields: each field sits in #panel-child-<tab>-<field>-section and its
+# input is #id_<field> (e.g. #panel-child-content-intro-section, #id_intro).
+# Demo people have clearly female names. ArticlePage.cover_image takes Wagtail's base
+# Image, not library (CustomImage) images: vary the gallery through the body instead.
+# Gallery cards take the first image_text image (get_first_image); carousel_image is not read there.
+
+display_host: fommes.org
+local_hosts: [localhost:3000]
+viewport: {width: 1440, height: 900, scale: 1}
+
+accounts:
+  member:
+    username: maya
+    first_name: Maya
+    last_name: Laurent
+  admin:
+    username: guide-admin
+    superuser: true
+
+# ---------------------------------------------------------------- scenes
+scenes:
+  # Story 1: a member's page as it arrives (title = username, nothing else).
+  home-new:
+    account: member
+    member_page:
+      title: maya
+      fields: {intro: "", body: [], brand_name: "", logo: null}
+
+  # Story 1, step 6: a Teaser being written, image still to choose (draft).
+  home-teaser:
+    account: member
+    extends: [home-new]
+    member_page:
+      title: Maya Laurent
+      publish: false
+      fields:
+        intro: "<p>Notes on work, care and the commons.</p>"
+        body:
+          - type: teaser
+            value:
+              heading: "You've reached my homepage"
+              sub_heading: "Nothing here is invisible: not the labour, not the guidelines."
+
+  # Story 1, steps 6-7: the same Teaser with its image (draft).
+  home-teaser-image:
+    account: member
+    extends: [home-new]
+    images:
+      - {key: puzzle, existing: climb-puzzle-head}
+    member_page:
+      title: Maya Laurent
+      publish: false
+      fields:
+        intro: "<p>Notes on work, care and the commons.</p>"
+        body:
+          - type: teaser
+            value:
+              heading: "You've reached my homepage"
+              sub_heading: "Nothing here is invisible: not the labour, not the guidelines."
+              image: "@puzzle"
+
+  # Story 1 done: the homepage is published.
+  home:
+    account: member
+    extends: [home-new]
+    images:
+      - {key: puzzle, existing: climb-puzzle-head}
+    member_page:
+      title: Maya Laurent
+      fields:
+        intro: "<p>Notes on work, care and the commons.</p>"
+        body:
+          - type: teaser
+            value:
+              heading: "You've reached my homepage"
+              sub_heading: "Nothing here is invisible: not the labour, not the guidelines."
+              image: "@puzzle"
+
+  # Story 2: the first article, saved as a draft with its blocks.
+  article-draft:
+    account: member
+    extends: [home]
+    images:
+      - {key: climber, existing: woman-climbs-lead_composite}
+      - {key: silhouettes, existing: color-sillouettes}
+    pages:
+      - key: clarity
+        type: main.ArticlePage
+        title: Clarity is a superpower
+        live: false
+        fields:
+          intro: "<p>(and a political act)</p>"
+          post_date: "2026-10-01"
+          show_in_menus: true
+          body:
+            - &para
+              type: paragraph
+              value: "<p>We like our ideas revolutionary and our documentation surgical. No useless jargon, no information hoarding: just the right amount of structure to fuel our ambitions.</p>"
+            - type: carousel_image
+              value:
+                slides:
+                  - {image: "@climber", heading: Irony degree, subtitle: ""}
+                  - {image: "@silhouettes", heading: Impostor syndrome, subtitle: ""}
+            - type: paragraph
+              value: "<h2>A toast to mediocre men</h2><p>We buy books, attend seminars and practise power poses, all to feel we finally deserve a seat at the table. The goal is not to be twice as good. The goal is to channel the confidence of those who never asked.</p>"
+
+  # Story 2 done: the article is published.
+  article:
+    account: member
+    extends: [home]
+    images:
+      - {key: climber, existing: woman-climbs-lead_composite}
+      - {key: silhouettes, existing: color-sillouettes}
+    pages:
+      - key: clarity
+        type: main.ArticlePage
+        title: Clarity is a superpower
+        fields:
+          intro: "<p>(and a political act)</p>"
+          post_date: "2026-10-01"
+          show_in_menus: true
+          body:
+            - type: paragraph
+              value: "<p>We like our ideas revolutionary and our documentation surgical. No useless jargon, no information hoarding: just the right amount of structure to fuel our ambitions.</p>"
+            - type: carousel_image
+              value:
+                slides:
+                  - {image: "@climber", heading: Irony degree, subtitle: ""}
+                  - {image: "@silhouettes", heading: Impostor syndrome, subtitle: ""}
+            - type: paragraph
+              value: "<h2>A toast to mediocre men</h2><p>We buy books, attend seminars and practise power poses, all to feel we finally deserve a seat at the table. The goal is not to be twice as good. The goal is to channel the confidence of those who never asked.</p>"
+
+  # Story 3: a productive session, six articles (one written, five copies).
+  articles:
+    account: member
+    extends: [article]
+    images:
+      - {key: invisible, existing: invisiblewoman}
+      - {key: puzzles, existing: 4-puzzle-heads-with-hands}
+    pages:
+      - copy_of: clarity
+        copies:
+          - {key: fuel, title: "Structured to fuel ambitions, not fragile egos", fields: {post_date: "2026-09-24", body: [{type: image_text, value: {reverse: false, image: "@puzzles", text: "<p>Notes from the field.</p>"}}, *para]}}
+          - {key: instructions, title: "Read the instructions. Build the revolution", fields: {post_date: "2026-09-17", body: [{type: image_text, value: {reverse: false, image: "@invisible", text: "<p>Notes from the field.</p>"}}, *para]}}
+          - {key: surgical, title: "Surgical precision. Zero mansplaining", fields: {post_date: "2026-09-10", body: [{type: image_text, value: {reverse: false, image: "@puzzle", text: "<p>Notes from the field.</p>"}}, *para]}}
+          - {key: career, title: "A thriving career and a 5-step skincare routine", fields: {post_date: "2026-09-03", body: [{type: image_text, value: {reverse: false, image: "@silhouettes", text: "<p>Notes from the field.</p>"}}, *para]}}
+          - {key: rip, title: "RIP to the \"woman who has it all\"", fields: {post_date: "2026-08-27", body: [{type: image_text, value: {reverse: false, image: "@climber", text: "<p>Notes from the field.</p>"}}, *para]}}
+
+  # Story 3 done: the index page lists them.
+  article-index:
+    account: member
+    extends: [articles]
+    pages:
+      - key: index
+        type: main.SectionIndexPage
+        title: Article index
+        fields:
+          intro: "<p>Leave the dishes. Ignore the email. Order the takeout.</p>"
+          page_type: article
+          show_in_menus: true
+
+  # Story 4: four section pages beside the articles.
+  sections:
+    account: member
+    extends: [article-index]
+    pages:
+      - {key: about, type: main.SectionContentPage, title: About us, fields: {show_in_menus: true}}
+      - {key: contact, type: main.SectionContentPage, title: Contact, fields: {show_in_menus: true}}
+      - {key: projects, type: main.SectionContentPage, title: Projects, fields: {show_in_menus: true}}
+      - {key: publications, type: main.SectionContentPage, title: Publications, fields: {show_in_menus: true}}
+
+  # Story 4 done: articles and index moved into Publications.
+  organized:
+    account: member
+    extends: [home]
+    images:
+      - {key: climber, existing: woman-climbs-lead_composite}
+      - {key: silhouettes, existing: color-sillouettes}
+      - {key: invisible, existing: invisiblewoman}
+      - {key: puzzles, existing: 4-puzzle-heads-with-hands}
+    pages:
+      - {key: about, type: main.SectionContentPage, title: About us, fields: {show_in_menus: true}}
+      - {key: contact, type: main.SectionContentPage, title: Contact, fields: {show_in_menus: true}}
+      - {key: projects, type: main.SectionContentPage, title: Projects, fields: {show_in_menus: true}}
+      - {key: publications, type: main.SectionContentPage, title: Publications, fields: {show_in_menus: true}}
+      - key: clarity
+        type: main.ArticlePage
+        parent: publications
+        title: Clarity is a superpower
+        fields:
+          intro: "<p>(and a political act)</p>"
+          post_date: "2026-10-01"
+          show_in_menus: true
+          body:
+            - type: paragraph
+              value: "<p>We like our ideas revolutionary and our documentation surgical. No useless jargon, no information hoarding: just the right amount of structure to fuel our ambitions.</p>"
+            - type: carousel_image
+              value:
+                slides:
+                  - {image: "@climber", heading: Irony degree, subtitle: ""}
+                  - {image: "@silhouettes", heading: Impostor syndrome, subtitle: ""}
+      - copy_of: clarity
+        copies:
+          - {title: "Structured to fuel ambitions, not fragile egos", fields: {post_date: "2026-09-24", body: [{type: image_text, value: {reverse: false, image: "@puzzles", text: "<p>Notes from the field.</p>"}}, *para]}}
+          - {title: "Read the instructions. Build the revolution", fields: {post_date: "2026-09-17", body: [{type: image_text, value: {reverse: false, image: "@invisible", text: "<p>Notes from the field.</p>"}}, *para]}}
+          - {title: "Surgical precision. Zero mansplaining", fields: {post_date: "2026-09-10", body: [{type: image_text, value: {reverse: false, image: "@puzzle", text: "<p>Notes from the field.</p>"}}, *para]}}
+      - key: index
+        type: main.SectionIndexPage
+        parent: publications
+        title: Article index
+        fields: {page_type: article, show_in_menus: true}
+
+  # Story 5: the brand being set (draft), then published.
+  brand-draft:
+    account: member
+    extends: [organized]
+    images:
+      - {key: logo, existing: logo}
+    member_page:
+      publish: false
+      fields: {brand_name: Maya Laurent, logo: "@logo"}
+
+  brand:
+    account: member
+    extends: [organized]
+    images:
+      - {key: logo, existing: logo}
+    member_page:
+      fields: {brand_name: Maya Laurent, logo: "@logo"}
+
+# ---------------------------------------------------------------- shots
+shots:
+  # -- Story 1: Publish your homepage
+  S1-01:
+    title: Sign in
+    alt: The sign-in form with Username, Password and the Sign in button.
+    account: anonymous
+    open: /wt/cms/login/
+
+  S1-02:
+    title: Your homepage after signing in
+    alt: The page list of your homepage, titled with your username, with the menu on the left.
+    account: anonymous
+    scene: home-new
+    open: /wt/cms/login/
+    steps: [{sign_in: member}]
+
+  S1-03:
+    title: The page menu
+    alt: The menu opened from the three dots next to the page title; Edit is circled.
+    account: member
+    scene: home-new
+    open: /wt/cms/pages/{member}/
+    steps: [{click: 'header button[aria-label="Actions"]'}, {wait: 300}]
+    highlight: ['[data-tippy-root] a:has-text("Edit")']
+
+  S1-04:
+    title: Title and Intro
+    alt: The editor with the title field and the Intro field.
+    account: member
+    scene: home-new
+    open: /wt/cms/pages/{member}/edit/
+    steps: [{fill: {'#id_title': Maya Laurent}}]
+    crop: '#panel-child-content-intro-section'
+    margin: 140
+
+  S1-05:
+    title: The block list
+    alt: The list of blocks opened from the + icon under Body; Teaser is circled.
+    account: member
+    scene: home-new
+    open: /wt/cms/pages/{member}/edit/
+    steps: [{click: '#panel-child-content-body-section button.c-sf-add-button'}, {wait: 300}]
+    highlight: ['[role=option]:has-text("Teaser")']
+
+  S1-06:
+    title: The Teaser block
+    alt: The Teaser block with Heading and Sub heading filled in; Choose an image is circled.
+    account: member
+    scene: home-teaser
+    open: /wt/cms/pages/{member}/edit/
+    steps: [{click: '#panel-child-content-body-section button.w-panel__toggle >> nth=1'}, {wait: 300}]
+    crop: '#panel-child-content-body-section'
+    hide: ['footer']
+    highlight: ['#panel-child-content-body-section button:has-text("Choose an image")']
+
+  S1-07:
+    title: The image chooser
+    alt: The image chooser with its Search and Upload tabs and the latest images.
+    account: member
+    scene: home-teaser
+    open: /wt/cms/pages/{member}/edit/
+    steps:
+      - {click: '#panel-child-content-body-section button.w-panel__toggle >> nth=1'}
+      - {click: '#panel-child-content-body-section button:has-text("Choose an image")'}
+      - {wait_for: '.modal-content'}
+      - {wait: 500}
+    crop: '.modal-content'
+
+  S1-08:
+    title: Image selected
+    alt: The Teaser block with its image chosen.
+    account: member
+    scene: home-teaser-image
+    open: /wt/cms/pages/{member}/edit/
+    steps: [{click: '#panel-child-content-body-section button.w-panel__toggle >> nth=1'}, {wait: 300}]
+    crop: '#panel-child-content-body-section'
+    hide: ['footer']
+
+  S1-09:
+    title: The publish menu
+    alt: The menu opened next to Save draft; Publish is circled.
+    account: member
+    scene: home-teaser-image
+    open: /wt/cms/pages/{member}/edit/
+    steps: [{click: 'footer .w-dropdown--dropdown-button button.w-dropdown__toggle'}, {wait: 300}]
+    crop: '[data-tippy-root]'
+    margin: 10
+    highlight: ['button[name="action-publish"]']
+
+  S1-10:
+    title: Published
+    alt: The confirmation that the page has been published, above the page list.
+    account: member
+    scene: home-teaser-image
+    open: /wt/cms/pages/{member}/edit/
+    steps:
+      - {click: 'footer .w-dropdown--dropdown-button button.w-dropdown__toggle'}
+      - {click: 'button[name="action-publish"]'}
+      - {wait_for: '.messages'}
+    crop: 'main'
+    highlight: ['.messages a:has-text("View live")']
+
+  S1-11:
+    title: The live homepage
+    alt: The homepage on the site, with the Teaser and its image.
+    account: anonymous
+    site: frontend
+    hide: ['nextjs-portal']
+    scene: home
+    open: "{url_member}"
+
+  # -- Story 2: Add your first article
+  S2-01:
+    title: Page types
+    alt: The list of page types you can create beneath your homepage; Article is circled.
+    account: member
+    scene: home
+    open: /wt/cms/pages/{member}/add_subpage/
+    highlight: ['main a:has-text("Article")']
+
+  S2-02:
+    title: A new article
+    alt: The new article form with its title and Intro filled in.
+    account: member
+    scene: home
+    open: /wt/cms/pages/add/main/articlepage/{member}/
+    steps:
+      - {fill: {'#id_title': Clarity is a superpower}}
+      - {type: {'#panel-child-content-intro-section .public-DraftEditor-content': (and a political act)}}
+
+  S2-03:
+    title: A required field
+    alt: The message "This field is required." under Body; the red star next to Body is circled.
+    account: member
+    scene: home
+    open: /wt/cms/pages/add/main/articlepage/{member}/
+    steps:
+      - {fill: {'#id_title': Clarity is a superpower}}
+      - {type: {'#panel-child-content-intro-section .public-DraftEditor-content': (and a political act)}}
+      - {click: 'footer button.action-save'}
+      - {wait_for: '.messages'}
+    highlight: ['#panel-child-content-body-heading .w-required-mark']
+
+  S2-04:
+    title: Paragraph block
+    alt: A Paragraph block with text, in the article editor.
+    account: member
+    scene: article-draft
+    open: /wt/cms/pages/{clarity}/edit/
+    crop: '#panel-child-content-body-section'
+    hide: ['footer']
+
+  S2-05:
+    title: Carousel
+    alt: The Carousel image block with two slides, each with an image and a heading.
+    account: member
+    scene: article-draft
+    open: /wt/cms/pages/{clarity}/edit/
+    steps: [{scroll_to: '#panel-child-content-body-section >> text=Carousel Slide'}, {wait: 300}]
+    hide: ['footer']
+
+  S2-06:
+    title: Collapsed blocks
+    alt: The article's blocks collapsed into a list below the title and Intro.
+    account: member
+    scene: article-draft
+    open: /wt/cms/pages/{clarity}/edit/
+    steps:
+      - {click: '#panel-child-content-body-section button.w-panel__toggle >> nth=5'}
+      - {click: '#panel-child-content-body-section button.w-panel__toggle >> nth=2'}
+      - {click: '#panel-child-content-body-section button.w-panel__toggle >> nth=1'}
+      - {scroll_to: '#panel-child-content-body-section'}
+      - {wait: 400}
+    hide: ['footer']
+
+  S2-07:
+    title: Block arrows
+    alt: The collapsed blocks; the up and down arrows of the first block are circled.
+    account: member
+    scene: article-draft
+    open: /wt/cms/pages/{clarity}/edit/
+    steps:
+      - {click: '#panel-child-content-body-section button.w-panel__toggle >> nth=5'}
+      - {click: '#panel-child-content-body-section button.w-panel__toggle >> nth=2'}
+      - {click: '#panel-child-content-body-section button.w-panel__toggle >> nth=1'}
+      - {scroll_to: '#panel-child-content-body-section'}
+      - {wait: 400}
+    crop: '#panel-child-content-body-section'
+    hide: ['footer']
+    highlight: ['#panel-child-content-body-section button[title="Move down"] >> nth=0']
+
+  S2-08:
+    title: Article published
+    alt: The confirmation that the article has been published, and the article in the page list with the status LIVE.
+    account: member
+    scene: article-draft
+    open: /wt/cms/pages/{clarity}/edit/
+    steps:
+      - {click: 'footer .w-dropdown--dropdown-button button.w-dropdown__toggle'}
+      - {click: 'button[name="action-publish"]'}
+      - {wait_for: '.messages'}
+
+  S2-09:
+    title: The live article
+    alt: The article on the site, with its title, Intro and first paragraph.
+    account: anonymous
+    site: frontend
+    hide: ['nextjs-portal']
+    scene: article
+    open: "{url_clarity}"
+
+  S2-10:
+    title: Carousel on the site
+    alt: The article's carousel and text on the site.
+    account: anonymous
+    site: frontend
+    hide: ['nextjs-portal']
+    scene: article
+    open: "{url_clarity}"
+    steps: [{press: End}, {wait: 600}]
+
+  # -- Story 3: Show all your articles automatically
+  S3-01:
+    title: Your articles
+    alt: The page list of your homepage with six articles.
+    account: member
+    scene: articles
+    open: /wt/cms/pages/{member}/
+
+  S3-02:
+    title: Section Index in the page types
+    alt: The list of page types; Section Index is circled.
+    account: member
+    scene: articles
+    open: /wt/cms/pages/{member}/add_subpage/
+    highlight: ['main a:has-text("Section Index")']
+
+  S3-03:
+    title: The Section Index form
+    alt: The Section Index form with its title, Intro and Page type set to Article; Page type is circled.
+    account: member
+    scene: articles
+    open: /wt/cms/pages/add/main/sectionindexpage/{member}/
+    steps:
+      - {fill: {'#id_title': Article index}}
+      - {select: {'#id_page_type': article}}
+    highlight: ['#id_page_type']
+    hide: ['footer']
+
+  S3-04:
+    title: The article gallery
+    alt: The index page on the site, showing every article as a card.
+    account: anonymous
+    site: frontend
+    hide: ['nextjs-portal']
+    scene: article-index
+    open: "{url_index}"
+
+  # -- Story 4: Organize your pages
+  S4-01:
+    title: Section Content in the page types
+    alt: The list of page types; Section Content is circled.
+    account: member
+    scene: article-index
+    open: /wt/cms/pages/{member}/add_subpage/
+    highlight: ['main a:has-text("Section Content")']
+
+  S4-02:
+    title: Pages selected
+    alt: The page list with the articles and the index ticked, and the bar at the bottom with Move.
+    account: member
+    scene: sections
+    open: /wt/cms/pages/{member}/
+    steps:
+      - {click: 'tr:has-text("Clarity is a superpower") input.bulk-action-checkbox'}
+      - {click: 'tr:has-text("Structured to fuel ambitions") input.bulk-action-checkbox'}
+      - {click: 'tr:has-text("Read the instructions") input.bulk-action-checkbox'}
+      - {click: 'tr:has-text("Surgical precision") input.bulk-action-checkbox'}
+      - {click: 'tr:has-text("A thriving career") input.bulk-action-checkbox'}
+      - {click: 'tr:has-text("RIP to the") input.bulk-action-checkbox'}
+      - {click: 'tr:has-text("Article index") input.bulk-action-checkbox'}
+      - {wait: 400}
+
+  S4-03:
+    title: Move
+    alt: The Move screen listing the selected pages, with Choose a page under Select a new parent page.
+    account: member
+    scene: sections
+    open: /wt/cms/pages/{member}/
+    steps:
+      - {click: 'tr:has-text("Clarity is a superpower") input.bulk-action-checkbox'}
+      - {click: 'tr:has-text("Structured to fuel ambitions") input.bulk-action-checkbox'}
+      - {click: 'tr:has-text("Read the instructions") input.bulk-action-checkbox'}
+      - {click: 'tr:has-text("Surgical precision") input.bulk-action-checkbox'}
+      - {click: 'tr:has-text("A thriving career") input.bulk-action-checkbox'}
+      - {click: 'tr:has-text("RIP to the") input.bulk-action-checkbox'}
+      - {click: 'tr:has-text("Article index") input.bulk-action-checkbox'}
+      - {click: '.bulk-actions-choices >> text=Move'}
+      - {wait_for: '.chooser'}
+    crop: 'main'
+    highlight: ['.chooser']
+
+  S4-04:
+    title: Choose a page
+    alt: The page chooser showing the pages inside your homepage; Publications is circled.
+    account: member
+    scene: sections
+    open: /wt/cms/pages/{member}/
+    steps:
+      - {click: 'tr:has-text("Clarity is a superpower") input.bulk-action-checkbox'}
+      - {click: 'tr:has-text("Structured to fuel ambitions") input.bulk-action-checkbox'}
+      - {click: 'tr:has-text("Read the instructions") input.bulk-action-checkbox'}
+      - {click: 'tr:has-text("Surgical precision") input.bulk-action-checkbox'}
+      - {click: 'tr:has-text("A thriving career") input.bulk-action-checkbox'}
+      - {click: 'tr:has-text("RIP to the") input.bulk-action-checkbox'}
+      - {click: 'tr:has-text("Article index") input.bulk-action-checkbox'}
+      - {click: '.bulk-actions-choices >> text=Move'}
+      - {wait_for: '.chooser'}
+      - {click_if: '.chooser button:has-text("Choose a page"):visible'}
+      - {click_if: '.chooser [data-w-dropdown-target="toggle"]:visible'}
+      - {click_if: 'text=Choose another page'}
+      - {wait_for: '.modal-content'}
+      - {wait: 500}
+      # members-only accounts start on their homepage; others click down to it
+      - {click_if: '.modal-content tr:has-text("Home Page") a.navigate-pages'}
+      - {wait: 800}
+      - {click_if: '.modal-content tr:has-text("Voices") a.navigate-pages'}
+      - {wait: 800}
+      - {click_if: '.modal-content tr:has-text("Maya Laurent") a.navigate-pages'}
+      - {wait: 800}
+    crop: '.modal-content'
+    highlight: ['.modal-content a.choose-page:has-text("Publications")']
+
+  S4-05:
+    title: The arrow on Publications
+    alt: The page list of your homepage; the arrow on the Publications row is circled.
+    account: member
+    scene: organized
+    open: /wt/cms/pages/{member}/
+    steps: [{hover: 'tr:has-text("Publications") a[aria-label^="Explore child pages"]'}, {wait: 400}]
+    highlight: ['tr:has-text("Publications") a[aria-label^="Explore child pages"]']
+
+  S4-06:
+    title: Pages inside Publications
+    alt: The page list of Publications with the articles and the index.
+    account: member
+    scene: organized
+    open: /wt/cms/pages/{publications}/
+
+  S4-07:
+    title: The breadcrumb
+    alt: The breadcrumb open above the page list of Publications; the arrow left of the title is circled.
+    account: member
+    scene: organized
+    open: /wt/cms/pages/{publications}/
+    steps: [{hover: 'button[aria-label="Toggle breadcrumbs"]'}, {wait: 500}]
+    crop: 'header'
+    margin: 24
+    highlight: ['button[aria-label="Toggle breadcrumbs"]']
+
+  S4-08:
+    title: The sidebar on the site
+    alt: Your homepage on the site, with the sidebar listing About us, Contact, Projects and Publications.
+    account: anonymous
+    site: frontend
+    hide: ['nextjs-portal']
+    scene: organized
+    open: "{url_member}"
+
+  S4-09:
+    title: Publications open in the sidebar
+    alt: An article on the site, with Publications open in the sidebar and the article in bold.
+    account: anonymous
+    site: frontend
+    hide: ['nextjs-portal']
+    scene: organized
+    open: "{url_clarity}"
+
+  # -- Story 5: Put your name on the sidebar
+  S5-01:
+    title: The page menu
+    alt: The menu opened from the three dots next to your homepage's title; Edit is circled.
+    account: member
+    scene: organized
+    open: /wt/cms/pages/{member}/
+    steps: [{click: 'header button[aria-label="Actions"]'}, {wait: 300}]
+    highlight: ['[data-tippy-root] a:has-text("Edit")']
+
+  S5-02:
+    title: Sidebar brand in Settings
+    alt: The Settings tab of your homepage; Sidebar brand is circled.
+    account: member
+    scene: organized
+    open: /wt/cms/pages/{member}/edit/
+    steps: [{click: '#tab-label-settings'}, {wait: 300}]
+    hide: ['footer']
+    highlight: ['#tab-settings >> text=Sidebar brand']
+
+  S5-03:
+    title: Brand name and logo
+    alt: Sidebar brand open, with Brand name filled in and a logo chosen.
+    account: member
+    scene: brand-draft
+    open: /wt/cms/pages/{member}/edit/
+    steps: [{click: '#tab-label-settings'}, {click: '#tab-settings >> text=Sidebar brand'}, {wait: 400}]
+    hide: ['footer']
+
+  S5-04:
+    title: Your brand on the site
+    alt: Your homepage on the site, with your logo and name at the top of the sidebar.
+    account: anonymous
+    site: frontend
+    hide: ['nextjs-portal']
+    scene: brand
+    open: "{url_member}"

@@ -76,7 +76,7 @@ class SectionIndexPageSerializer(BasePageSerializer):
         from main.pages.tool import ToolPage
         from main.pages.project import ProjectPage
         from main.pages.topic import TopicPage
-        from main.pages.author import AuthorPage  # adjust import if needed
+        from main.pages.member import MemberPage  # adjust import if needed
 
         PAGE_TYPE_MAP = {
             'article': ArticlePage,
@@ -94,11 +94,11 @@ class SectionIndexPageSerializer(BasePageSerializer):
         if not page_class:
             return []
 
-        # Mode 1: author's own articles — walk up to find the AuthorPage ancestor
+        # Mode 1: author's own articles — walk up to find the MemberPage ancestor
         if page_type == 'article' and obj.show_author_articles:
             author_page = (
                 obj.get_ancestors()
-                .type(AuthorPage)
+                .type(MemberPage)
                 .last()
             )
             if not author_page:

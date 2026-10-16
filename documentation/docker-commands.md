@@ -96,7 +96,7 @@ docker-compose exec python python manage.py migrate wagtailusers
 docker-compose exec python ./manage.py new_page --name=S --dir=knwoledge_section
 
 docker-compose exec python ./manage.py new_page --name=Mandate --dir=gov
-docker-compose exec python ./manage.py new_page --name=Mandate --dir=gov
+docker-compose exec python ./manage.py new_page --name=GovLanding --dir=gov
 docker-compose exec python ./manage.py new_page --name=SpecificationIndex --dir=gov
 
 

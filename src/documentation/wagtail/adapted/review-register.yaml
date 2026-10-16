@@ -1,0 +1,67 @@
+version: 1
+
+items:
+  collections:
+    status: deferred
+
+  redirects:
+    status: deferred
+
+  workflow:
+    status: deferred
+
+  tasks:
+    status: deferred
+
+  page_privacy:
+    status: verify_deferred
+
+  alias_pages:
+    status: verify_deferred
+
+  scheduled_publishing:
+    status: verify
+    note: "Verify that the required backend scheduler is configured."
+
+  image_upload_configuration:
+    status: verify
+    note: "Verify Fommes file formats and upload limits; do not inherit Wagtail defaults."
+
+  mini_map:
+    status: verify
+    note: "Verify availability in Wagtail 6.1.3 / Fommes."
+
+  command_palette:
+    status: verify
+    note: "Verify availability in Wagtail 6.1.3 / Fommes."
+
+  keyboard_shortcut_dialog:
+    status: verify
+    note: "Verify availability in Fommes."
+
+  checks_side_panel:
+    status: verify
+    note: "Verify availability in Wagtail 6.1.3 / Fommes."
+
+  rich_text_shortcuts:
+    status: configuration_dependent
+    note: "Do not enumerate generically."
+
+  session_timeout:
+    status: configuration_dependent
+    note: "Do not state Wagtail default as Fommes behaviour."
+
+  content_metrics:
+    status: deferred_version
+    minimum_wagtail: "6.2"
+
+  readability:
+    status: deferred_version
+    minimum_wagtail: "7.2"
+
+  content_checker:
+    status: verify
+    note: "Verify version and Fommes configuration."
+
+  custom_content_checks:
+    status: deferred

@@ -1,0 +1,33 @@
+# src/documentation/page_guides/guidance/pages/section_content.yaml
+#
+# Human guidance for one Page Guide: only meaning that cannot be derived from the
+# backend. Tabs, fields, required/optional, controls, choices, defaults, blocks,
+# limits and page placement come from backend state and the Page Catalog.
+#
+#   tier                         guide sidebar section: content, governance or advanced
+#   fields.<field name>.text     meaning of a field on this page
+#   fields.<field name>.see      references: shared:<id> or page:<model label>
+#   inlines.<relation>.text/see  same, for an inline list
+#   tabs.<tab heading>.see       a tab explained by shared guidance
+#   notes                        page-specific notes (list of text)
+#
+
+model: main.SectionContentPage
+tier: content
+fields:
+  body:
+    see: ['shared:block-guide']
+  topics:
+    text: >-
+      The list offers live Topics in English, whatever the language of this page.
+    see: ['shared:topics']
+  draft:
+    see: ['shared:draft']
+inlines:
+  footnotes:
+    see: ['shared:footnotes']
+tabs:
+  SEO:
+    see: ['shared:seo']
+  Settings:
+    see: ['shared:settings']

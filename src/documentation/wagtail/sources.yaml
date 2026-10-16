@@ -1,0 +1,62 @@
+version: 1
+
+upstream:
+  base: "https://guide.wagtail.org/en/"
+  local_root: "editor_guide/guide.wagtail.org/en"
+
+units:
+
+  getting_started:
+    title: "Getting started with Wagtail"
+    sources:
+      - getting-started/markdown
+      - getting-started/overview/markdown
+
+  navigation:
+    title: "Finding your way around"
+    sources:
+      - how-to-guides/find-your-way-around/markdown
+      - concepts/wagtail-interfaces/markdown
+
+  pages:
+    title: "Working with pages"
+    sources:
+      - concepts/pages/markdown
+      - how-to-guides/manage-pages/markdown
+
+  page_status:
+    title: "Page status and publishing"
+    sources:
+      - concepts/page-status/markdown
+      - concepts/scheduled-publishing/markdown
+
+  images:
+    title: "Working with images"
+    sources:
+      - how-to-guides/manage-images/markdown
+
+  documents:
+    title: "Working with documents"
+    sources:
+      - how-to-guides/manage-documents/markdown
+
+  snippets:
+    title: "Working with snippets"
+    sources:
+      - how-to-guides/manage-snippets/markdown
+
+  users_permissions:
+    title: "Users and roles"
+    sources:
+      - how-to-guides/manage-users-and-roles/markdown
+      - concepts/users-status/markdown
+
+  accessibility:
+    title: "Editor accessibility"
+    sources:
+      - concepts/accessibility-features/markdown
+
+  content_checks:
+    title: "Content checks"
+    sources:
+      - reference/content-checks/markdown

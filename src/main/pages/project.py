@@ -52,6 +52,7 @@ class ProjectPage(HeadlessPreviewMixin, BasePage):
 
     parent_page_types = ['SectionLandingPage']
     subpage_types = []
+    subpage_types = []
     extra_panels = BasePage.extra_panels
     serializer_class = "main.pages.ProjectPageSerializer"
     objects: PageManager

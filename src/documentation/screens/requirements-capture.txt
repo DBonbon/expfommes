@@ -1,0 +1,5 @@
+# src/documentation/screens/requirements-capture.txt
+# For capture.py only. Installed in a WSL virtual environment, never in the
+# container or on production (see screens/README.md).
+playwright==1.56.0
+PyYAML==6.0.2

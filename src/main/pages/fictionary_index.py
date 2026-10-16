@@ -8,12 +8,12 @@ from wagtail.rich_text import expand_db_html
 from main.blocks.page_blocks import ArticleBlock
 from wagtail.fields import RichTextField, StreamField
 from wagtail.admin.panels import FieldPanel, InlinePanel, MultiFieldPanel, FieldRowPanel
-from main.mixins import ToolItemMixin  # ← Import the mixin
+from main.mixins import ToolItemMixin, NotUnderMemberTreeMixin  # ← Import the mixin
 
 
 from .base import BasePage
 
-class FictionaryIndexPage(ToolItemMixin, HeadlessPreviewMixin, BasePage):
+class FictionaryIndexPage(NotUnderMemberTreeMixin, ToolItemMixin, HeadlessPreviewMixin, BasePage):
     intro = RichTextField(blank=True, help_text="Describe your page, briefly")
     body = StreamField(ArticleBlock(), use_json_field=True, default=list)
     draft = RichTextField(
