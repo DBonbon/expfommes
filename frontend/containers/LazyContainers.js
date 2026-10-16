@@ -1,14 +1,10 @@
-import GovUnitPage from './Gov/GovUnitPage';
-
 // containers/LazyContainers.js
 const containers = {
     AboutPage: () => import('./AboutPage'),
     ArticlePage: () => import('./ArticlePage'),
     ArticleIndexPage: () => import('./ArticleIndexPage'),
-    MemberPage: () => import('./MemberPage'),
-    AuthorPage: () => import('./MemberPage'), // TRANSITIONAL alias - remove after backend deploy
-    MembersIndexPage: () => import('./MembersIndexPage'),
-    AuthorsPage: () => import('./MembersIndexPage'), // TRANSITIONAL alias - remove after backend deploy
+    AuthorPage: () => import('./AuthorPage'),
+    AuthorsPage: () => import('./AuthorsPage'),
     BasePage: () => import('./BasePage'),
     ContactPage: () => import('./ContactPage'),
     CategoriesPage: () => import('./CategoriesPage'),
@@ -18,11 +14,7 @@ const containers = {
     FendAppPage: () => import('./FendAppPage'),
     FictionaryPage: () => import('./FictionaryPage'),
     FictionaryIndexPage: () => import('./FictionaryIndexPage'),
-    GovLandingPage: () => import('./Gov/GovLandingPage/GovLandingPage'),
     HomePage: () => import('./HomePage'),
-    InitiativePage: () => import('./Gov/InitiativePage/InitiativePage'),
-    SpecificationPage: () => import('./Gov/SpecificationPage/SpecificationPage'),
-    SpecificationIndexPage: () => import('./Gov/SpecificationIndexPage/SpecificationIndexPage'),
     PlatformPage: () => import('./PlatformPage'),
     ProjectPage: () => import('./ProjectPage'),
     ProjectIndexPage: () => import('./ProjectIndexPage'),

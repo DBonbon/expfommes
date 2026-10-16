@@ -1,9 +1,10 @@
-﻿// contexts/AuthContext.js
+// contexts/AuthContext.js
 import React, { createContext, useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import axios from 'axios';
-import { ensureCsrfToken } from '../utils/getCsrfToken';
+import Cookies from 'js-cookie';
 
+// Create the context with default values
 export const AuthContext = createContext({
   user: null,
   token: null,
@@ -20,65 +21,74 @@ export const AuthContext = createContext({
   deleteAccount: async () => {},
 });
 
+// API URL from environment variable or fallback
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8081';
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const router = useRouter();
 
-  // The real login/register/profile pages use Django session cookies, not
-  // a stored token - so authentication state is determined by asking the
-  // backend whether a valid session cookie is present, not by reading
-  // localStorage (which the real pages never write to).
+  // Initialize auth state from localStorage on component mount
   useEffect(() => {
-    let cancelled = false;
+    try {
+      const storedToken = localStorage.getItem('authToken');
+      const storedUser = localStorage.getItem('user');
 
-    const checkSession = async () => {
-      try {
-        const response = await fetch(`${API_URL}/wt/api/auth/user/`, {
-          method: 'GET',
-          credentials: 'include',
-        });
-        if (!cancelled) {
-          if (response.ok) {
-            const data = await response.json();
-            setUser(data);
-          } else {
-            setUser(null);
-          }
+      if (storedToken && storedUser) {
+        try {
+          const parsedUser = JSON.parse(storedUser);
+          setToken(storedToken);
+          setUser(parsedUser);
+          
+          // Set axios default headers
+          axios.defaults.headers.common['Authorization'] = `Token ${storedToken}`;
+        } catch (parseError) {
+          // Clear corrupted data
+          localStorage.removeItem('authToken');
+          localStorage.removeItem('user');
         }
-      } catch {
-        if (!cancelled) setUser(null);
-      } finally {
-        if (!cancelled) setLoading(false);
       }
-    };
-
-    checkSession();
-    return () => { cancelled = true; };
+    } catch (error) {
+      // In case localStorage is completely inaccessible
+    }
   }, []);
 
-  axios.defaults.withCredentials = true;
+  // Setup CSRF token handling
+  useEffect(() => {
+    const csrftoken = Cookies.get('csrftoken');
+    if (csrftoken) {
+      axios.defaults.headers.common['X-CSRFToken'] = csrftoken;
+    }
+    
+    // Enable withCredentials for all requests to support CSRF cookies
+    axios.defaults.withCredentials = true;
+  }, []);
 
+  // Login function
   const login = async (username, password) => {
     try {
       setLoading(true);
-      const csrfToken = await ensureCsrfToken();
       const response = await axios.post(`${API_URL}/wt/api/auth/login/`, {
-        username, password,
-      }, {
-        headers: { 'X-CSRFToken': csrfToken },
-        withCredentials: true,
+        username,
+        password,
       });
-      const data = response.data;
-      if (data?.user) setUser(data.user);
-      if (data?.token) {
-        setToken(data.token);
-        axios.defaults.headers.common['Authorization'] = `Token ${data.token}`;
-      }
-      return data;
+      
+      const { token, user } = response.data;
+      
+      // Store auth data
+      localStorage.setItem('authToken', token);
+      localStorage.setItem('user', JSON.stringify(user));
+      
+      // Update state
+      setToken(token);
+      setUser(user);
+      
+      // Set axios default headers
+      axios.defaults.headers.common['Authorization'] = `Token ${token}`;
+      
+      return response.data;
     } catch (error) {
       throw error;
     } finally {
@@ -86,21 +96,26 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  // Register function
   const register = async (userData) => {
     try {
       setLoading(true);
-      const csrfToken = await ensureCsrfToken();
-      const response = await axios.post(`${API_URL}/wt/api/auth/register/`, userData, {
-        headers: { 'X-CSRFToken': csrfToken },
-        withCredentials: true,
-      });
-      const data = response.data;
-      if (data?.user) setUser(data.user);
-      if (data?.token) {
-        setToken(data.token);
-        axios.defaults.headers.common['Authorization'] = `Token ${data.token}`;
-      }
-      return data;
+      const response = await axios.post(`${API_URL}/wt/api/auth/register/`, userData);
+      
+      const { token, user } = response.data;
+      
+      // Store auth data
+      localStorage.setItem('authToken', token);
+      localStorage.setItem('user', JSON.stringify(user));
+      
+      // Update state
+      setToken(token);
+      setUser(user);
+      
+      // Set axios default headers
+      axios.defaults.headers.common['Authorization'] = `Token ${token}`;
+      
+      return response.data;
     } catch (error) {
       throw error;
     } finally {
@@ -108,32 +123,41 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  // Logout function
   const logout = async () => {
     try {
-      const csrfToken = await ensureCsrfToken();
-      await axios.post(`${API_URL}/wt/api/auth/logout/`, {}, {
-        headers: { 'X-CSRFToken': csrfToken },
-        withCredentials: true,
-      });
+      if (token) {
+        await axios.post(`${API_URL}/wt/api/auth/logout/`);
+      }
     } catch (error) {
       // Continue with logout even if the API call fails
     } finally {
+      // Clear local storage
+      localStorage.removeItem('authToken');
+      localStorage.removeItem('user');
+      
+      // Update state
       setToken(null);
       setUser(null);
+      
+      // Remove axios default headers
       delete axios.defaults.headers.common['Authorization'];
-      router.push('/auth/login');
+      
+      // Redirect to home/login
+      router.push('/login');
     }
   };
 
+  // Update profile function
   const updateProfile = async (userData) => {
     try {
       setLoading(true);
-      const csrfToken = await ensureCsrfToken();
-      const response = await axios.patch(`${API_URL}/wt/api/auth/user/update/`, userData, {
-        headers: { 'X-CSRFToken': csrfToken },
-        withCredentials: true,
-      });
+      const response = await axios.patch(`${API_URL}/wt/api/auth/user/update/`, userData);
+      
+      // Update stored user data
       setUser(response.data);
+      localStorage.setItem('user', JSON.stringify(response.data));
+      
       return response.data;
     } catch (error) {
       throw error;
@@ -142,14 +166,23 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  // Password reset function
   const resetPassword = async (email) => {
     try {
       setLoading(true);
-      const csrfToken = await ensureCsrfToken();
-      const response = await axios.post(`${API_URL}/wt/api/auth/password/reset/`, { email }, {
-        headers: { 'X-CSRFToken': csrfToken },
-        withCredentials: true,
-      });
+      
+      // Get the CSRF token from cookies
+      const csrftoken = Cookies.get('csrftoken');
+      
+      // Create a config object with CSRF token and credentials
+      const config = {
+        headers: {
+          'X-CSRFToken': csrftoken
+        },
+        withCredentials: true
+      };
+      
+      const response = await axios.post(`${API_URL}/wt/api/auth/password/reset/`, { email }, config);
       return response.data;
     } catch (error) {
       throw error;
@@ -158,16 +191,25 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  // Confirm password reset function
   const confirmPasswordReset = async (uid, token, new_password1, new_password2) => {
     try {
       setLoading(true);
-      const csrfToken = await ensureCsrfToken();
+      // Get the CSRF token from cookies
+      const csrftoken = Cookies.get('csrftoken');
+      
+      // Create a config object with CSRF token
+      const config = {
+        headers: {
+          'X-CSRFToken': csrftoken
+        },
+        withCredentials: true
+      };
+      
       const response = await axios.post(`${API_URL}/wt/api/auth/password/reset/confirm/`, {
         uid, token, new_password1, new_password2
-      }, {
-        headers: { 'X-CSRFToken': csrfToken },
-        withCredentials: true,
-      });
+      }, config);
+      
       return response.data;
     } catch (error) {
       throw error;
@@ -176,14 +218,22 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  // Email verification function
   const verifyEmail = async (key) => {
     try {
       setLoading(true);
-      const csrfToken = await ensureCsrfToken();
-      const response = await axios.post(`${API_URL}/wt/api/auth/email/verify/`, { key }, {
-        headers: { 'X-CSRFToken': csrfToken },
-        withCredentials: true,
-      });
+      // Get the CSRF token from cookies
+      const csrftoken = Cookies.get('csrftoken');
+      
+      // Create a config object with CSRF token
+      const config = {
+        headers: {
+          'X-CSRFToken': csrftoken
+        },
+        withCredentials: true
+      };
+      
+      const response = await axios.post(`${API_URL}/wt/api/auth/email/verify/`, { key }, config);
       return response.data;
     } catch (error) {
       throw error;
@@ -192,12 +242,11 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  // Check email verification status
   const checkEmailVerificationStatus = async () => {
     try {
       setLoading(true);
-      const response = await axios.get(`${API_URL}/wt/api/auth/email/verify/status/`, {
-        withCredentials: true,
-      });
+      const response = await axios.get(`${API_URL}/wt/api/auth/email/verify/status/`);
       return response.data;
     } catch (error) {
       throw error;
@@ -206,18 +255,23 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  // Delete account function
   const deleteAccount = async () => {
     try {
       setLoading(true);
-      const csrfToken = await ensureCsrfToken();
-      await axios.delete(`${API_URL}/wt/api/auth/user/delete/`, {
-        headers: { 'X-CSRFToken': csrfToken },
-        withCredentials: true,
-      });
-      setToken(null);
-      setUser(null);
-      delete axios.defaults.headers.common['Authorization'];
-      router.push('/auth/login');
+      // Get the CSRF token from cookies
+      const csrftoken = Cookies.get('csrftoken');
+      
+      // Create a config object with CSRF token
+      const config = {
+        headers: {
+          'X-CSRFToken': csrftoken
+        },
+        withCredentials: true
+      };
+      
+      await axios.delete(`${API_URL}/wt/api/auth/user/delete/`, config);
+      logout(); // Log out after successful deletion
       return { success: true };
     } catch (error) {
       throw error;
@@ -231,7 +285,7 @@ export const AuthProvider = ({ children }) => {
       value={{
         user,
         token,
-        isAuthenticated: !!user,
+        isAuthenticated: !!token,
         loading,
         login,
         register,
@@ -249,4 +303,5 @@ export const AuthProvider = ({ children }) => {
   );
 };
 
+// Custom hook to use auth context
 export const useAuth = () => React.useContext(AuthContext);
