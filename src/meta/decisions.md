@@ -73,9 +73,9 @@
 | D-061 | Documentation | Documentation Subsystem Owns Its Detailed Decision Log | ✅ Active |
 | D-062 | Admin | Wagtail admin customization playbook: what worked, what didn't, how to test and revert safely | ✅ Active |
 | D-063 | Admin | Pages fly-out root is derived from page permissions (`explorable_root_instance`), not a setting | ✅ Confirmed (Wagtail 6.1.3) |
-| D-064 | Auth | Members-only redirect: `RedirectMembersToOwnPageMiddleware` | 🔄 Loaded; end-to-end redirect test pending |
+| D-064 | Auth | Members-only redirect to own MemberPage: `RedirectMembersToOwnPageMiddleware`, once per login session, `?dashboard=1` bypass | ✅ Verified locally (2026-10-16) |
 | D-065 | Auth | Per-member permission group (`member-own-<user.pk>`) replaces broad Members page permissions | 🔄 Pending implementation |
-| D-066 | Admin | Dashboard page count scoped to the member's own subtree | 🔍 Open |
+| D-066 | Admin | Dashboard page count scoped to the member's own subtree | 🔍 Partly observed — not designed, not verified for a second member |
 
 ## Audit Log — 2026-09-14
 
@@ -1644,6 +1644,7 @@ same index slots, corrected bodies.
 | D-064 | Auth | Members-only redirect to own MemberPage: `RedirectMembersToOwnPageMiddleware` | 🔄 Loaded; end-to-end redirect test still not recorded |
 | D-065 | Auth | Per-member permission group (`member-own-<user.pk>`) scopes the Pages fly-out to the member's own MemberPage; wired into registration | ✅ Active for single-locale members; known gap for multi-locale members (see D-067) |
 | D-066 | Admin | Dashboard page count scoped to the member's own subtree | 🔍 Open — not designed |
+| D-070 | Admin | Members can reach the dashboard: sidebar "Dashboard" link + site name for the welcome line | ✅ Working locally; production site name still to set |
 ```
 
 ---
@@ -1707,20 +1708,30 @@ same index slots, corrected bodies.
 
 ### D-064 — Members-Only Redirect to Own MemberPage: `RedirectMembersToOwnPageMiddleware`
 
-- **Date**: 2026-09-28
-- **Status**: 🔄 Middleware written, syntax-checked and registered; reload logs showed no errors. **No recorded test of the actual redirect** (no `Client().get('/wt/cms/')` output and no confirmed browser result exist in this thread). Treat as unverified until tested.
-- **Thread**: (this conversation)
-- **Note**: written before the `AuthorPage`→`MemberPage` rename. The code below imports `main.pages.author.AuthorPage`; **this import must be updated to `main.pages.member.MemberPage` before this middleware is trusted to work on the current codebase.** This was not corrected in this session — flagging it here so it isn't missed.
+- **Date**: 2026-09-28, revised 2026-10-16
+- **Status**: ✅ Verified locally. Shell test and browser check both done on 2026-10-16.
+- **Supersedes**: the 2026-09-28 body, which listed the redirect as untested and flagged a stale `AuthorPage` import.
 
 **Files**:
-- `src/customuser/middleware.py` — new, untracked in git.
-- `src/teki/settings/base.py` — one added line in `MIDDLEWARE`, directly after `django.contrib.auth.middleware.AuthenticationMiddleware`.
+- `src/customuser/middleware.py` (untracked in git, so there is no `git checkout` revert for it).
+- `src/teki/settings/base.py`: one line in `MIDDLEWARE`, after `AuthenticationMiddleware` (and therefore after `SessionMiddleware`, which the session flag needs). Confirmed by `grep` on 2026-10-16.
 
-**Intended behaviour**: on `GET` requests where `request.path == reverse("wagtailadmin_home")`, for an authenticated **non-superuser** whose group names, lower-cased and with any `member-own-*` group ignored, equal `{"members"}`, redirect to `reverse("wagtailadmin_explore", args=[member_page.id])`. If the user has no member page, fall through to the normal dashboard.
+**Behaviour now**: on `GET` of `reverse("wagtailadmin_home")` for an authenticated non-superuser whose groups, ignoring `member-own-*`, equal `{"members"}`:
+1. If the URL carries `?dashboard=1`, no redirect (dashboard is shown).
+2. Otherwise, if the member has a `MemberPage` (default locale first, any locale as fallback) and `request.session["member_home_redirected"]` is not set: set the flag and redirect to `wagtailadmin_explore` for that page.
+3. Otherwise the normal dashboard.
 
-**Known-stale detail**: the group-name filter was written to ignore `member-own-` prefixed groups specifically so the per-member group from D-065 wouldn't count as "another group" and block the redirect. This logic was written but, like the model import above, was not re-verified after later changes in this session.
+The flag is per session, so logout and login redirects again. Before this change the redirect fired on every visit to `/wt/cms/`, which made the dashboard unreachable for members.
 
-**Action required before relying on this**: update the `AuthorPage` import to `MemberPage`, then run the `Client().force_login(user)` test from D-062's method, for at least one single-member-page user (e.g. `rami` or `new-member`).
+**Corrections to the earlier body**: the file already imported `main.pages.member.MemberPage` (the `AuthorPage` import was no longer there). The `member-own-*` filter works: `rami` has groups `Members` and `member-own-19` and is redirected.
+
+**Verification (shell, `Client(HTTP_HOST='localhost')`, user `rami`, id 19, page 862)**:
+- Before the change: two requests to `/wt/cms/` gave `302 /wt/cms/pages/862/` both times.
+- After the once-per-login change: `302`, then `200`, then `200`.
+- With `?dashboard=1`: `200`; plain `/wt/cms/` on a fresh client: `302 /wt/cms/pages/862/`.
+- Browser check reported as working by the user.
+
+**Not tested**: behaviour across a real logout/login cycle in the browser was not reported separately; it relies on Django flushing the session at logout.
 
 ---
 
@@ -1838,6 +1849,13 @@ Effect: **every new member registering from now on gets this automatically** —
 - Whether the count includes the member's own page itself.
 - Whether to scope by the "Members only" group check (D-064) or by `explorable_root_instance` directly (which would then also cover D-067's locale-aware root automatically, once that's built).
 
+#### D-066 status note, 2026-10-16
+
+- **Status**: 🔍 Partly observed. Design not started.
+- **Observation (screenshot)**: the `rami` dashboard showed **12 pages**, while `admin` shows **329**. Images were 27 for both, and media files were 0 for `rami` versus 1 for `admin`.
+- **Suspected, not verified**: the pages count follows the user's page permissions or explorable root, so a members-only user already gets a scoped count without a hook. The reason media differs was not looked into.
+- **Still open**: check a second member, ideally one with several pages and one with only the `MemberPage`, and compare the number with the real count under their `MemberPage`. Images are not scoped and a hook would still be needed if that matters. `construct_homepage_summary_items` remains unread against 6.1.3.
+
 ---
 
 ### D-067 — Per-User Default Locale Field, to Fix the Multi-Locale Fly-Out Root Gap
@@ -1919,3 +1937,73 @@ Deliberately **not** changed: `MembersIndexPage` (articles still not allowed dir
    - Member permissions (D-065): page permissions on the own `MemberPage` should apply to descendants — verify a member can create/move articles under their own landing/content pages.
 4. **Docs**: the Administrator Guide section on moving articles should state the real rule (articles go under a member page, landing page or content page; move pages of different types separately if their allowed parents differ).
 
+
+---
+
+### D-069 — Custom Admin Logo (Sidebar + Login Page): Template Override Needs a `TEMPLATES` `DIRS` Entry
+
+- **Date**: 2026-10-14
+- **Status**: ✅ Working locally (reported working after the `DIRS` fix; sidebar and login page were not reported separately). Production not yet verified — see "Before deploy".
+- **Thread**: (this conversation)
+
+**Decision**: Replace Wagtail's default logo with the Fommes logo through Django template overrides in the central `teki` app, with `teki/templates` registered in `TEMPLATES[0]["DIRS"]`.
+
+**Files** (all under `src/teki/`):
+- `templates/wagtailadmin/base.html` — extends `wagtailadmin/base.html`, overrides `{% block branding_logo %}` with `logo-50.png` (sidebar).
+- `templates/wagtailadmin/login.html` — extends `wagtailadmin/login.html`, overrides `branding_logo` with `logo-165.png` (login page).
+- `static/images/logo-50.png`, `static/images/logo-165.png`.
+- `settings/base.py` — one line added to `TEMPLATES[0]["DIRS"]`: `os.path.join(BASE_DIR, 'templates')`.
+- `templates/wagtailadmin/logo.html` (created early on) is not a Wagtail template and has no effect; safe to delete.
+
+**How Wagtail 6.1.3 picks the logo (read from the 6.1.3 source)**: `wagtailadmin/base.html` renders `<template data-wagtail-sidebar-branding-logo>{% block branding_logo %}{% endblock %}</template>`. The sidebar component (`WagtailBranding.tsx`, compiled into `sidebar.js`) draws the default animated Wagtail logo when that element is empty and injects its HTML when it is not. The default logo is therefore not an image file in the project.
+
+**Why the first attempts failed (consistent with the fix working; no shell check of the resolved template path was ever recorded)**: `teki` is listed after `wagtail.admin` in `INSTALLED_APPS`. The `app_directories` loader searches in that order, so Wagtail's own `base.html` / `login.html` were found first. Wagtail's docs require the overriding app to come before `wagtail.admin`. Fix chosen: a `DIRS` entry (the filesystem loader runs before the app loader) instead of reordering `INSTALLED_APPS`, which would change precedence project-wide.
+
+**Pitfall that cost an hour**: `BASE_DIR` in `base.py` is `dirname(dirname(__file__))` of `src/teki/settings/base.py`, i.e. `src/teki`, not `src`. The first `DIRS` attempt (`os.path.join(BASE_DIR, 'teki', 'templates')`) pointed at `src/teki/teki/templates`, which does not exist, and silently did nothing. Check what `BASE_DIR` resolves to before adding path entries.
+
+**Observation, not changed**: the existing `DIRS` entry `os.path.join(BASE_DIR, 'customuser', 'templates')` resolves to `src/teki/customuser/templates`, while `customuser` lives at `src/customuser`. Whether that entry is intended or needed was not checked (customuser templates may still be found through the app loader).
+
+**Before deploy (unverified)**: `stage.py` / `prod.py` use `CompressedManifestStaticFilesStorage`. Admin pages now call `{% static 'images/logo-50.png' %}`; if `collectstatic` has not run on deploy with these files, `static()` raises and every admin page extending `base.html` fails. Confirm `collectstatic` runs in the Render build before deploying.
+
+**Debugging note**: browser cache and a container restart were ruled out early; the cause was only found by reading `base.py` (app order, then `BASE_DIR`). Read the settings first for template/static problems.
+
+
+---
+
+### D-070 — Members Can Reach the Dashboard: Sidebar Link and Site Name
+
+- **Date**: 2026-10-16
+- **Status**: ✅ Working locally (user confirmed in the browser). Production: the site name must be set there too, see "Before deploy".
+- **Related**: D-064 (redirect), D-062 (hooks method), D-066 (dashboard counts).
+
+**Problem**: after login a members-only user is sent to their own page, and nothing in the UI told them a dashboard existed. Their welcome line also read "Welcome to the localhost Wagtail CMS".
+
+**Changes**:
+1. **Sidebar "Dashboard" item for members-only users.** Appended block at the end of `src/teki/wagtail_hooks.py`: `MemberDashboardMenuItem(MenuItem)` with an `is_shown()` that returns `True` only for authenticated, non-superuser users whose groups, ignoring `member-own-*`, equal `{"members"}` (same rule as D-064). Registered with `@hooks.register("register_admin_menu_item")`, label "Dashboard", URL `reverse("wagtailadmin_home") + "?dashboard=1"`, `name="member-dashboard"`, `icon_name="home"`, `order=50`. Registered through `register_admin_menu_item`, not `construct_main_menu`, so `is_shown` is honoured (D-062, pitfall 3).
+2. **Redirect bypass**: one added line in `src/customuser/middleware.py`, `and not request.GET.get("dashboard")`, so clicking the item never bounces back to the member's page.
+3. **Site name**: Settings → Sites → site id 1 (`localhost:8081`, default site, root page "Home Page") had an empty **Site name**; set to `Fommes`. This is a database value, not code.
+
+**Why the welcome line differed (consistent with the fix working; the Wagtail source was not read)**: `admin` has the tree root as its explorable root, which belongs to no site, so the line used `WAGTAIL_SITE_NAME`. A member's root is a page under the site, whose empty `site_name` falls back to the hostname.
+
+**Verification (shell, 2026-10-16)**:
+- `rami` with `?dashboard=1`: `200`, and `member-dashboard` is present in the page.
+- `rami` plain `/wt/cms/`: `302 /wt/cms/pages/862/`.
+- `admin` plain `/wt/cms/`: `200`, `member-dashboard` absent.
+- Browser: link visible for the member, dashboard opens without a bounce, welcome line shows the new name (user confirmed "both work as expected").
+
+**Revert**: the hooks block is the last block of `src/teki/wagtail_hooks.py` (remove it, or `git diff` that file and revert it). For the middleware, remove the single `dashboard` line. It is untracked, so there is no `git checkout`.
+
+**Before deploy**:
+- Set the Site name in the production admin (Settings → Sites). A local database value does not carry over.
+- No new static files or settings were added.
+
+---
+
+### D-071 — ArticlePage Image Findings From the Guide Screenshots
+
+- **Date**: 2026-10-16
+- **Status**: 🔍 Open — observed locally while generating guide pictures; nothing changed
+- **Related**: documentation log (Getting started stories with generated screenshots)
+
+1. **Cover image cannot take library images.** Seeding an article with a library image in `cover_image` failed with `Cannot assign "<CustomImage: …>": "ArticlePage.cover_image" must be a "Image" instance`. The field points to `wagtailimages.Image`, while the project's image model is `customimage.CustomImage` (`WAGTAILIMAGES_IMAGE_MODEL`). In the editor the field shows as a drop-down (`---------`) instead of an image chooser. Suspected fix: point the foreign key at the project image model (`get_image_model_string()`), which needs a migration. Not verified.
+2. **Gallery cards skip carousel images.** In the Section Index gallery, articles starting with an Image with Text block show their picture; the article with only a carousel shows none (confirmed on the generated picture). In the copy of `article.py` seen, `get_first_image()` checks `image_text`, `image_carousel` and `teaser`, while `ArticleBlock` names the carousel `carousel_image` and stores its images under `slides`. Suspected fix: check `carousel_image` and take `value["slides"][0]["image"]`. Check the current `article.py` first.

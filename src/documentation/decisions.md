@@ -410,3 +410,33 @@ listed. The Wagtail upstream comparison (network) stays a separate, manual check
 
 **Why**: screenshots stay consistent (size, zoom, crop) and are regenerated in one command when
 the admin changes; local pictures in the Wagtail image library would not reach production.
+
+---
+
+## DOC-016 — Getting started stories with generated screenshots
+
+- **Date**: 2026-10-16
+- **Status**: ✅ Working locally: 5 stories + "Where to next", 38 generated pictures, `build_admin_guide --check` passes
+- **Extends**: the generated-screenshots decision (screens/shots.yaml, seed_guide_scenes, capture.py)
+
+**Decision**
+- Stories live in `src/documentation/getting_started/<slug>.md` and appear in `navigation.yaml` as `story:<slug>`, under Getting started → "Your first site, step by step". The build fails if a story file is missing from the navigation. Stories link to page guides as `<slug>.md` and to sections by relative address.
+- Every picture rebuilds exactly the state it shows: 12 scenes in story order (`home-new` … `brand`), each `extends` the earlier ones. A scene can save the member page as a draft only (`publish: false`), copy a page changing only listed fields (`copy_of`), and use images already in the library (`existing: <title>`).
+- Pictures are taken the way a person works: `sign_in`, `click`, `click_if` (only when present), `type` (rich text; the field is left so the editor stores it), `select`, `hover`, `wait_for`; plus `hide`, `crop` and the orange ring.
+- Demo member: account `maya` (Maya Laurent), members-only, created like a real sign-up (member page, Members group and own-page permissions come from the sign-up handler). Demo people have clearly female names.
+- Live-site pictures use `http://localhost:8081` (nginx in front of Next.js); `localhost:3000` is not reachable from WSL.
+- Seeding sends no welcome email; a scene that cannot be built marks only its own pictures as failed.
+
+**Behaviour the stories rely on (as confirmed by the user, 2026-10-16)**
+- Members-only users land on their homepage after sign-in and have a sidebar **Dashboard** item; members in more than one group land on the dashboard.
+- Members-only users see only their own locale's tree; English users see only theirs.
+- For members-only users the page chooser (Move) opens on their homepage.
+- The members index is titled "Voices" for now; the stories do not name it, and the Move picture works with or without it.
+
+**Local setup lessons (WSL)**
+- `unzip` is not installed: use `python3 -m zipfile -e <zip> .`
+- `playwright install --with-deps` fails because apt's command-not-found helper crashes (`apt_pkg`); use `playwright install chromium`, then `sudo apt-get install` of the libraries Playwright names.
+
+**Open**
+- Gallery cards skip carousel images, and an article's cover image cannot take library images (backend findings, recorded in the central log).
+- Story wording is written for members-only accounts.
