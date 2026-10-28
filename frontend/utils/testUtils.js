@@ -21,11 +21,6 @@ export function getComponentNameFromTestPath(testPath) {
 
 export function getComponentProps(Component) {
   const componentName = Component.displayName || Component.name;
-  const unwrappedName = componentName.replace(/^Base\((.+)\)$/, '$1');
-  
-  if (componentName.includes('CategoriesPage') || unwrappedName === 'CategoriesPage') {
-    return {};
-  }
   
   const propTypes = Component.propTypes || {};
   const mockProps = {};

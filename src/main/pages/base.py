@@ -17,6 +17,20 @@ from ..mixins import EnhancedPanelMixin, SeoMixin
 from main.forms import BasePageForm
 
 
+class PageKind(models.TextChoices):
+    HOME = "home", "Home"
+    HUB = "hub", "Hub"
+    CONTENT = "content", "Content"
+    LISTING = "listing", "Listing"
+    DETAIL = "detail", "Detail"
+    DOCS = "docs", "Docs"
+    SEARCH = "search", "Search"
+    FORM = "form", "Form"
+    DASHBOARD = "dashboard", "Dashboard"
+    UTILITY = "utility", "Utility"
+    ERROR = "error", "Error"
+
+
 class BasePage(EnhancedPanelMixin, SeoMixin, Page):
     is_creatable = False
     show_in_menus_default = True
@@ -29,6 +43,9 @@ class BasePage(EnhancedPanelMixin, SeoMixin, Page):
 
     base_form_class = BasePageForm
 
+    PAGE_KIND = ""  # set per page model in code; copied to page_kind on save
+    page_kind = models.CharField(max_length=20, choices=PageKind.choices, blank=True, default="", editable=False)
+
     extra_panels: List[Tuple[str, str]] = []
     serializer_class = "main.pages.BasePageSerializer"
     objects: PageManager
@@ -37,6 +54,10 @@ class BasePage(EnhancedPanelMixin, SeoMixin, Page):
         FieldPanel("show_in_menus"),
         FieldPanel("is_nav_group"),
     ]
+
+    def save(self, *args, **kwargs):
+        self.page_kind = self.PAGE_KIND
+        super().save(*args, **kwargs)
 
     def __init__(self, *args, **kwargs):
         self.template = "pages/empty.html"

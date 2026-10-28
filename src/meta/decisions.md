@@ -2007,3 +2007,40 @@ Deliberately **not** changed: `MembersIndexPage` (articles still not allowed dir
 
 1. **Cover image cannot take library images.** Seeding an article with a library image in `cover_image` failed with `Cannot assign "<CustomImage: …>": "ArticlePage.cover_image" must be a "Image" instance`. The field points to `wagtailimages.Image`, while the project's image model is `customimage.CustomImage` (`WAGTAILIMAGES_IMAGE_MODEL`). In the editor the field shows as a drop-down (`---------`) instead of an image chooser. Suspected fix: point the foreign key at the project image model (`get_image_model_string()`), which needs a migration. Not verified.
 2. **Gallery cards skip carousel images.** In the Section Index gallery, articles starting with an Image with Text block show their picture; the article with only a carousel shows none (confirmed on the generated picture). In the copy of `article.py` seen, `get_first_image()` checks `image_text`, `image_carousel` and `teaser`, while `ArticleBlock` names the carousel `carousel_image` and stores its images under `slides`. Suspected fix: check `carousel_image` and take `value["slides"][0]["image"]`. Check the current `article.py` first.
+
+
+### D-071 — `page_kind`: Code-Defined Page Type Sent to the Frontend
+
+- **Date**: 2026-10-27
+- **Status**: 🔄 Applied and verified locally (docker); pending production deploy and backfill
+- **Thread**: (this conversation)
+
+**Decision**: Every page carries a `page_kind` value (home, hub, content, listing, detail, docs, search, form, dashboard, utility, error). It is set in code only, has no admin panel (`editable=False`), and is serialized as `page_kind` (frontend: `pageKind`).
+
+**Mechanism**:
+- `PageKind` (`TextChoices`) and `BasePage.page_kind` (`CharField(max_length=20, choices, blank=True, default="", editable=False)`) live in `main/pages/base.py`. Migration: `main/0248_page_kind`.
+- Each page model declares `PAGE_KIND = PageKind.X`. `BasePage.save()` copies it into `page_kind`. `BasePage.PAGE_KIND` defaults to `""`.
+- `BasePageSerializer.Meta.fields` includes `"page_kind"`.
+- A new page type needs only its own `PAGE_KIND` line. `BasePage` changes only when a new kind is invented (new choice, new migration).
+
+**Mapping**: home: HomePage, SectionLandingPage, GovLandingPage. hub: SectionContentPage. content: ArticlePage, PolicyPage, DecisionPage, ProjectPage, ToolPage, TopicPage, DomainPage, GovUnitPage, MandatePage, InitiativePage, SpecificationPage. listing: SectionIndexPage, FictionaryIndexPage, PolicyIndexPage, GovUnitIndexPage, SpecificationIndexPage, MembersIndexPage. detail: MemberPage, FictionaryPage, FendAppPage. form: LoginPage, RegisterPage, PasswordResetPage, PasswordResetConfirmPage, EmailVerificationPage, VerificationSentPage, ProfilePage. No kind: DirectoryPage (navigation node). dashboard, docs, search, utility and error are defined but unused by any backend page.
+
+**Verified locally (shell)**: every page type returned the correct `page_kind` through its serializer (first instance of each type). Existing rows were backfilled with `Model.objects.update(page_kind=Model.PAGE_KIND)`. Rows still blank afterwards: 7 DirectoryPage (intended) and about 60 rows of legacy types no longer in the code (UtilityPage, PlatformPage, AboutPage, Knowledge*, Member*, Dev*, ToolIndexPage and similar). Not investigated further.
+
+**Production deploy requires**: (1) the migration runs on deploy; (2) the backfill is run once afterwards, because existing rows stay `""` until re-saved; (3) the change goes through git (D-036).
+
+**Not yet done**: a drift-script check for page models without `PAGE_KIND` (a new page left untagged gets `""` silently); frontend use of `pageKind`.
+
+---
+
+### D-073 — ToolPage and FictionaryPage Serializers: Declared Fields Missing from `fields`
+
+- **Date**: 2026-10-27
+- **Status**: 🔄 Fixed locally; pending deploy
+- **Found while**: verifying D-069.
+
+**Finding**: DRF refuses a serializer that declares a field not listed in `Meta.fields`. `FictionaryPageSerializer` declared `topics` (not listed). `ToolPageSerializer` declared `topics` and `children` (neither listed, own `fields` list empty), and its `ChildPageSerializer` had `model = Page` with no `fields`. Established: `git show HEAD:...base_serializer.py` has no `topics`, and `git diff HEAD` showed both serializer files untouched, so the failure predates D-069. Not checked: whether the live API returned errors for these two page types.
+
+**Fix**: `'topics'` added to `FictionaryPageSerializer.Meta.fields`. `"topics"` and `"children"` added to `ToolPageSerializer.Meta.fields`. `ChildPageSerializer` given `fields = ['id', 'title', 'url', 'full_url']` (same list as the FictionaryIndexPage child serializer; chosen, not specified by the original code).
+
+**Commit**: keep separate from D-072.

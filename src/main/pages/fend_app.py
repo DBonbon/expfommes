@@ -6,12 +6,14 @@ from wagtail.admin.panels import FieldPanel
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 from main.mixins import ToolItemMixin, NotUnderMemberTreeMixin
 from wagtail.fields import RichTextField
+from main.pages.base import PageKind
 from .base import BasePage
 from main.blocks.blocks_app import FendAppStreamBlock
 from modelcluster.fields import ParentalManyToManyField
 from django.forms import CheckboxSelectMultiple
 
 class FendAppPage(NotUnderMemberTreeMixin, ToolItemMixin, HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.DETAIL
     parent_page_types = ['SectionLandingPage']
     subpage_types = []
     subpage_types = []

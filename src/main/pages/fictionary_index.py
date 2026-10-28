@@ -11,9 +11,11 @@ from wagtail.admin.panels import FieldPanel, InlinePanel, MultiFieldPanel, Field
 from main.mixins import ToolItemMixin, NotUnderMemberTreeMixin  # ← Import the mixin
 
 
+from main.pages.base import PageKind
 from .base import BasePage
 
 class FictionaryIndexPage(NotUnderMemberTreeMixin, ToolItemMixin, HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.LISTING
     intro = RichTextField(blank=True, help_text="Describe your page, briefly")
     body = StreamField(ArticleBlock(), use_json_field=True, default=list)
     draft = RichTextField(

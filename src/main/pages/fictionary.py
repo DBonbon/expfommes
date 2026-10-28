@@ -7,10 +7,12 @@ from wagtail.fields import RichTextField, StreamField
 from wagtail.admin.panels import FieldPanel, InlinePanel, MultiFieldPanel, FieldRowPanel
 from modelcluster.fields import ParentalManyToManyField
 from django.forms import CheckboxSelectMultiple
+from main.pages.base import PageKind
 from .base import BasePage
 
 
 class FictionaryPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.DETAIL
     parent_page_types = ['FictionaryIndexPage', 'main.MemberPage']
     subpage_types = []
 

@@ -10,6 +10,7 @@ from wagtail.fields import StreamField, RichTextField
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtailautocomplete.edit_handlers import AutocompletePanel
+from main.pages.base import PageKind
 from main.pages.base import BasePage
 from main.pages.gov.numbering import NumberedPageMixin
 from main.snippets.sanction_rung import SanctionRung
@@ -56,6 +57,7 @@ class PolicyTag(TaggedItemBase):
 
 
 class PolicyPage(NumberedPageMixin, HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.CONTENT
     number_kind = "policy"
     parent_page_types = ["main.PolicyIndexPage", "main.DomainPage"]
     subpage_types = []

@@ -6,9 +6,11 @@ from wagtail.fields import RichTextField, StreamField
 from wagtail.admin.panels import FieldPanel, InlinePanel, MultiFieldPanel, FieldRowPanel
 from main.blocks.page_blocks import HomePageStoryBlock
 
+from main.pages.base import PageKind
 from .base import BasePage
 
 class HomePage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.HOME
     intro = RichTextField(blank=True, null=True, verbose_name=_("Intro"))
 
     sections = StreamField(HomePageStoryBlock(), use_json_field=True, blank=True, default=list, collapsed=True)

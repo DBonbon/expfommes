@@ -4,10 +4,12 @@ from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtail.admin.panels import FieldPanel
 from wagtail.fields import RichTextField
+from main.pages.base import PageKind
 from .base import BasePage
 
 
 class MembersIndexPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.LISTING
     parent_page_types = ['HomePage']
     subpage_types = [
         "MemberPage",

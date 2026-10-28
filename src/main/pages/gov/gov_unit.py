@@ -9,6 +9,7 @@ from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtailautocomplete.edit_handlers import AutocompletePanel
 from main.blocks.page_blocks import PillarBlock
 from wagtail.fields import RichTextField, StreamField
+from main.pages.base import PageKind
 from main.pages.base import BasePage
 
 
@@ -24,6 +25,7 @@ class GovUnitPageForm(WagtailAdminPageForm):
 
 
 class GovUnitPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.CONTENT
     parent_page_types = ["main.GovUnitIndexPage", "main.GovUnitPage"]
     subpage_types = [
         "main.MandatePage",

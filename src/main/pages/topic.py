@@ -7,6 +7,7 @@ from wagtail.fields import RichTextField, StreamField
 from wagtail.admin.panels import FieldPanel, InlinePanel
 from wagtail.search import index
 from django.db import models
+from main.pages.base import PageKind
 from .base import BasePage
 from main.blocks.page_blocks import PillarBlock
 
@@ -19,6 +20,7 @@ TOPIC_TYPES = [
 
 
 class TopicPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.CONTENT
     parent_page_types = ['main.SectionLandingPage', 'main.SectionContentPage', 'main.MemberPage']
     subpage_types = []
 

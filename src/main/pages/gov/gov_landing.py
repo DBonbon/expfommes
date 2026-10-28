@@ -7,9 +7,11 @@ from wagtail_headless_preview.models import HeadlessPreviewMixin
 
 from main.blocks.page_blocks import HomePageStoryBlock
 from main.pages.base import BasePage
+from main.pages.base import PageKind
 
 
 class GovLandingPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.HOME
     """
     Dedicated root for a governance registry: exactly one PolicyIndexPage and one
     GovUnitIndexPage live under it. One instance is allowed under HomePage (the

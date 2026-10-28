@@ -6,12 +6,14 @@ from wagtail.fields import RichTextField, StreamField
 from wagtail.admin.panels import FieldPanel, InlinePanel
 from main.blocks.page_blocks import PillarBlock
 from main.pages.base import BasePage
+from main.pages.base import PageKind
 from modelcluster.fields import ParentalManyToManyField
 from django.forms import CheckboxSelectMultiple
 from main.forms import TopicsFilteredForm
 
 
 class SectionContentPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.HUB
     intro = RichTextField(blank=True, null=True, verbose_name=_("Intro"))
     body = StreamField(PillarBlock(), use_json_field=True, default=list, blank=True, collapsed=True)
     draft = RichTextField(

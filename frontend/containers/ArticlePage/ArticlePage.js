@@ -2,15 +2,16 @@ import PropTypes from 'prop-types';
 import PageBody from '../../components/Templates/PageBody'
 import { StreamField } from '../../components/Utilities';
 
-const ArticlePage = ({ title, intro, body = [] }) => (
+const ArticlePage = ({ pageKind, title, intro, body = [] }) => (
   
-  <PageBody title={title} intro={intro} variant="article">
+  <PageBody kind={pageKind} title={title} intro={intro}>
     <StreamField streamField={body} />
   </PageBody>
 
 );
 
 ArticlePage.propTypes = {
+  pageKind: PropTypes.string,
   title: PropTypes.string.isRequired,
   intro: PropTypes.string,
   body: PropTypes.array,

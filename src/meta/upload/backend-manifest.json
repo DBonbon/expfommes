@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-09-29T13:40:41.363626+00:00",
+  "generated_at": "2026-10-27T14:51:57.620966+00:00",
   "base_fields": [
     "title",
     "last_published_at",
@@ -977,6 +977,11 @@
           "name": "reference",
           "kind": "method",
           "note": "return build_reference(obj)"
+        },
+        {
+          "name": "requirements",
+          "kind": "method",
+          "note": "return ["
         }
       ]
     },

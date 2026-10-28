@@ -33,6 +33,7 @@ class BasePageSerializer(serializers.ModelSerializer):
     class Meta:
         model = BasePage
         fields: List[str] = [
+            "page_kind",
             "title",
             "last_published_at",
             "seo_title",

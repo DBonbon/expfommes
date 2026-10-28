@@ -3,10 +3,12 @@ from django.utils.translation import gettext_lazy as _
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 
+from main.pages.base import PageKind
 from main.pages.base import BasePage
 
 
 class GovUnitIndexPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.LISTING
     parent_page_types = ["main.GovLandingPage"]
     subpage_types = ["main.GovUnitPage"]
     max_count_per_parent = 1

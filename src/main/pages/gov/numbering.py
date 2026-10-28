@@ -26,6 +26,7 @@ TYPE_TOKENS = {
     "mandate": "M",
     "specification": "S",
     "initiative": "I",
+    "requirement": "R",
 }
 
 
@@ -49,6 +50,18 @@ def next_number(kind, parent_pk):
         counter.last_value += 1
         counter.save(update_fields=["last_value"])
         return counter.last_value
+
+
+def reserve_number(kind, parent_pk, value):
+    """Make sure the counter for this scope is at least `value`, so a row that arrives
+    with a number already set (a copy, a translation) is never followed by a duplicate."""
+    with transaction.atomic():
+        counter, _created = ReferenceCounter.objects.select_for_update().get_or_create(
+            scope=f"{kind}:{parent_pk}", defaults={"last_value": 0}
+        )
+        if counter.last_value < value:
+            counter.last_value = value
+            counter.save(update_fields=["last_value"])
 
 
 class NumberedPageMixin(models.Model):
@@ -180,3 +193,11 @@ def build_reference(page):
     else:
         chain = str(page.number)
     return reference_flat(kind, chain, unit_code_for(page))
+
+
+def requirement_reference(requirement):
+    """Citation for a specification requirement: BODY-R-<spec number>.<requirement number>."""
+    spec = requirement.specification
+    if requirement.number is None or spec.number is None:
+        return None
+    return reference_flat("requirement", f"{spec.number}.{requirement.number}", unit_code_for(spec))

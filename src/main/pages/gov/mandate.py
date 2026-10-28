@@ -7,6 +7,7 @@ from wagtail.admin.panels import FieldPanel
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtailautocomplete.edit_handlers import AutocompletePanel
+from main.pages.base import PageKind
 from main.pages.base import BasePage
 from main.pages.gov.numbering import NumberedPageMixin
 
@@ -34,6 +35,7 @@ class MandatePageForm(WagtailAdminPageForm):
 
 
 class MandatePage(NumberedPageMixin, HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.CONTENT
     number_kind = "mandate"
     number_scope = "body"
     parent_page_types = ["main.GovUnitPage", "main.DomainPage"]
