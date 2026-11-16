@@ -2,7 +2,7 @@
 
 > **Purpose**: Record architectural and implementation decisions to avoid reinventing the wheel, provide rationale for future contributors, and serve as a reference when evaluating similar future work.
 >
-> **How to use**: Add this file to the project's shared files so Claude can read and update it at the start of each session.
+> **How to use**: Read the Index first, then only the entries relevant to the task. Add an entry only when a decision is made.
 
 ---
 

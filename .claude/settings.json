@@ -1,17 +1,14 @@
 {
   "permissions": {
-    "allow": [
-      "Read",
-      "Write",
-      "Edit",
-      "Bash(git:*)"
-    ],
     "deny": [
       "Read(./.env)",
-      "Read(./.env.*)",
-      "Read(./secrets/**)",
-      "Bash(rm:*)",
-      "Bash(sudo:*)"
+      "Read(./**/.env)",
+      "Read(./docker/config/python.env)",
+      "Read(./secrets/**)"
+    ],
+    "ask": [
+      "Edit(/src/teki/settings/base.py)",
+      "Edit(/src/teki/urls.py)"
     ]
   }
 }
