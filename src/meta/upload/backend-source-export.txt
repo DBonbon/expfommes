@@ -8344,6 +8344,7 @@ from wagtail.fields import RichTextField, StreamField
 from wagtail.images import get_image_model
 from wagtail.images.models import Image
 from main.blocks.page_blocks import ArticleBlock
+from main.pages.base import PageKind
 from .base import BasePage
 from django.db import models
 from modelcluster.fields import ParentalManyToManyField, ParentalKey
@@ -8362,6 +8363,7 @@ from django.forms import CheckboxSelectMultiple
 
 
 class ArticlePage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.CONTENT
     parent_page_types = ['MemberPage', 'SectionLandingPage', 'SectionContentPage']  # NOTE: gov-unit-authored articles need GovUnit -> SectionLanding/Content -> Article path, not yet designed (see hierarchy log)
     subpage_types = []
     
@@ -8609,10 +8611,12 @@ from django.utils.translation import gettext_lazy as _
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 
+from main.pages.base import PageKind
 from ..base import BasePage
 
 
 class EmailVerificationPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.FORM
     extra_panels = BasePage.extra_panels
     serializer_class = "main.pages.EmailVerificationPageSerializer"
 
@@ -8641,10 +8645,12 @@ from django.utils.translation import gettext_lazy as _
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 
+from main.pages.base import PageKind
 from ..base import BasePage
 
 
 class LoginPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.FORM
     extra_panels = BasePage.extra_panels
     serializer_class = "main.pages.LoginPageSerializer"
 
@@ -8673,10 +8679,12 @@ from django.utils.translation import gettext_lazy as _
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 
+from main.pages.base import PageKind
 from ..base import BasePage
 
 
 class PasswordResetPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.FORM
     extra_panels = BasePage.extra_panels
     serializer_class = "main.pages.PasswordResetPageSerializer"
 
@@ -8692,10 +8700,12 @@ from django.utils.translation import gettext_lazy as _
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 
+from main.pages.base import PageKind
 from ..base import BasePage
 
 
 class PasswordResetConfirmPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.FORM
     extra_panels = BasePage.extra_panels
     serializer_class = "main.pages.PasswordResetConfirmPageSerializer"
 
@@ -8737,10 +8747,12 @@ from django.utils.translation import gettext_lazy as _
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 
+from main.pages.base import PageKind
 from ..base import BasePage
 
 
 class ProfilePage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.FORM
     extra_panels = BasePage.extra_panels
     serializer_class = "main.pages.ProfilePageSerializer"
 
@@ -8769,10 +8781,12 @@ from django.utils.translation import gettext_lazy as _
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 
+from main.pages.base import PageKind
 from ..base import BasePage
 
 
 class RegisterPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.FORM
     extra_panels = BasePage.extra_panels
     serializer_class = "main.pages.RegisterPageSerializer"
 
@@ -8801,10 +8815,12 @@ from django.utils.translation import gettext_lazy as _
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 
+from main.pages.base import PageKind
 from ..base import BasePage
 
 
 class VerificationSentPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.FORM
     extra_panels = BasePage.extra_panels
     serializer_class = "main.pages.VerificationSentPageSerializer"
 
@@ -8847,6 +8863,20 @@ from ..mixins import EnhancedPanelMixin, SeoMixin
 from main.forms import BasePageForm
 
 
+class PageKind(models.TextChoices):
+    HOME = "home", "Home"
+    HUB = "hub", "Hub"
+    CONTENT = "content", "Content"
+    LISTING = "listing", "Listing"
+    DETAIL = "detail", "Detail"
+    DOCS = "docs", "Docs"
+    SEARCH = "search", "Search"
+    FORM = "form", "Form"
+    DASHBOARD = "dashboard", "Dashboard"
+    UTILITY = "utility", "Utility"
+    ERROR = "error", "Error"
+
+
 class BasePage(EnhancedPanelMixin, SeoMixin, Page):
     is_creatable = False
     show_in_menus_default = True
@@ -8859,6 +8889,9 @@ class BasePage(EnhancedPanelMixin, SeoMixin, Page):
 
     base_form_class = BasePageForm
 
+    PAGE_KIND = ""  # set per page model in code; copied to page_kind on save
+    page_kind = models.CharField(max_length=20, choices=PageKind.choices, blank=True, default="", editable=False)
+
     extra_panels: List[Tuple[str, str]] = []
     serializer_class = "main.pages.BasePageSerializer"
     objects: PageManager
@@ -8867,6 +8900,10 @@ class BasePage(EnhancedPanelMixin, SeoMixin, Page):
         FieldPanel("show_in_menus"),
         FieldPanel("is_nav_group"),
     ]
+
+    def save(self, *args, **kwargs):
+        self.page_kind = self.PAGE_KIND
+        super().save(*args, **kwargs)
 
     def __init__(self, *args, **kwargs):
         self.template = "pages/empty.html"
@@ -8986,6 +9023,7 @@ class BasePageSerializer(serializers.ModelSerializer):
     class Meta:
         model = BasePage
         fields: List[str] = [
+            "page_kind",
             "title",
             "last_published_at",
             "seo_title",
@@ -9164,12 +9202,14 @@ from wagtail.admin.panels import FieldPanel
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 from main.mixins import ToolItemMixin, NotUnderMemberTreeMixin
 from wagtail.fields import RichTextField
+from main.pages.base import PageKind
 from .base import BasePage
 from main.blocks.blocks_app import FendAppStreamBlock
 from modelcluster.fields import ParentalManyToManyField
 from django.forms import CheckboxSelectMultiple
 
 class FendAppPage(NotUnderMemberTreeMixin, ToolItemMixin, HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.DETAIL
     parent_page_types = ['SectionLandingPage']
     subpage_types = []
     subpage_types = []
@@ -9252,10 +9292,12 @@ from wagtail.fields import RichTextField, StreamField
 from wagtail.admin.panels import FieldPanel, InlinePanel, MultiFieldPanel, FieldRowPanel
 from modelcluster.fields import ParentalManyToManyField
 from django.forms import CheckboxSelectMultiple
+from main.pages.base import PageKind
 from .base import BasePage
 
 
 class FictionaryPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.DETAIL
     parent_page_types = ['FictionaryIndexPage', 'main.MemberPage']
     subpage_types = []
 
@@ -9305,9 +9347,11 @@ from wagtail.admin.panels import FieldPanel, InlinePanel, MultiFieldPanel, Field
 from main.mixins import ToolItemMixin, NotUnderMemberTreeMixin  # ← Import the mixin
 
 
+from main.pages.base import PageKind
 from .base import BasePage
 
 class FictionaryIndexPage(NotUnderMemberTreeMixin, ToolItemMixin, HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.LISTING
     intro = RichTextField(blank=True, help_text="Describe your page, briefly")
     body = StreamField(ArticleBlock(), use_json_field=True, default=list)
     draft = RichTextField(
@@ -9377,7 +9421,7 @@ class FictionaryPageSerializer(BasePageSerializer):
     topics = serializers.SerializerMethodField()
     class Meta:
         model = FictionaryPage
-        fields = BasePageSerializer.Meta.fields + ['body',]
+        fields = BasePageSerializer.Meta.fields + ['body', 'topics']
 
     def get_topics(self, obj):
         return [
@@ -9398,6 +9442,7 @@ from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtailautocomplete.edit_handlers import AutocompletePanel
 
+from main.pages.base import PageKind
 from main.pages.base import BasePage
 from main.pages.gov.numbering import NumberedPageMixin
 
@@ -9431,6 +9476,7 @@ class DecisionPageForm(WagtailAdminPageForm):
 
 
 class DecisionPage(NumberedPageMixin, HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.CONTENT
     number_kind = "decision"
     number_scope = "body"
     parent_page_types = ["main.DomainPage"]
@@ -9626,6 +9672,7 @@ from django.db import models
 from wagtail.admin.forms import WagtailAdminPageForm
 from wagtail.admin.panels import FieldPanel
 from wagtailautocomplete.edit_handlers import AutocompletePanel
+from main.pages.base import PageKind
 from main.pages.base import BasePage
 from main.pages.gov.numbering import NumberedPageMixin
 
@@ -9642,6 +9689,7 @@ class DomainPageForm(WagtailAdminPageForm):
 
 
 class DomainPage(NumberedPageMixin, BasePage):
+    PAGE_KIND = PageKind.CONTENT
     number_kind = "domain"
     parent_page_types = ["main.GovUnitPage", "main.PolicyIndexPage", "main.DomainPage"]
     subpage_types = ["main.DomainPage", "main.PolicyPage", "main.DecisionPage", "main.MandatePage"]
@@ -9785,9 +9833,11 @@ from wagtail_headless_preview.models import HeadlessPreviewMixin
 
 from main.blocks.page_blocks import HomePageStoryBlock
 from main.pages.base import BasePage
+from main.pages.base import PageKind
 
 
 class GovLandingPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.HOME
     """
     Dedicated root for a governance registry: exactly one PolicyIndexPage and one
     GovUnitIndexPage live under it. One instance is allowed under HomePage (the
@@ -9885,6 +9935,7 @@ from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtailautocomplete.edit_handlers import AutocompletePanel
 from main.blocks.page_blocks import PillarBlock
 from wagtail.fields import RichTextField, StreamField
+from main.pages.base import PageKind
 from main.pages.base import BasePage
 
 
@@ -9900,6 +9951,7 @@ class GovUnitPageForm(WagtailAdminPageForm):
 
 
 class GovUnitPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.CONTENT
     parent_page_types = ["main.GovUnitIndexPage", "main.GovUnitPage"]
     subpage_types = [
         "main.MandatePage",
@@ -9989,10 +10041,12 @@ from django.utils.translation import gettext_lazy as _
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 
+from main.pages.base import PageKind
 from main.pages.base import BasePage
 
 
 class GovUnitIndexPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.LISTING
     parent_page_types = ["main.GovLandingPage"]
     subpage_types = ["main.GovUnitPage"]
     max_count_per_parent = 1
@@ -10066,6 +10120,7 @@ from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtailautocomplete.edit_handlers import AutocompletePanel
 
 from main.pages.base import BasePage
+from main.pages.base import PageKind
 from main.pages.gov.numbering import NumberedPageMixin
 from main.pages.gov.specification import STATUS_CHOICES as SPEC_STATUS_CHOICES, PRIORITY_CHOICES
 
@@ -10074,6 +10129,7 @@ STATUS_CHOICES = SPEC_STATUS_CHOICES + [("active", _("Active"))]
 
 
 class InitiativePage(NumberedPageMixin, HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.CONTENT
     number_kind = "initiative"
     parent_page_types = ["main.SpecificationPage"]
     subpage_types = []
@@ -10150,6 +10206,7 @@ from wagtail.admin.panels import FieldPanel
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtailautocomplete.edit_handlers import AutocompletePanel
+from main.pages.base import PageKind
 from main.pages.base import BasePage
 from main.pages.gov.numbering import NumberedPageMixin
 
@@ -10177,6 +10234,7 @@ class MandatePageForm(WagtailAdminPageForm):
 
 
 class MandatePage(NumberedPageMixin, HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.CONTENT
     number_kind = "mandate"
     number_scope = "body"
     parent_page_types = ["main.GovUnitPage", "main.DomainPage"]
@@ -10494,6 +10552,7 @@ from wagtail.fields import StreamField, RichTextField
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtailautocomplete.edit_handlers import AutocompletePanel
+from main.pages.base import PageKind
 from main.pages.base import BasePage
 from main.pages.gov.numbering import NumberedPageMixin
 from main.snippets.sanction_rung import SanctionRung
@@ -10540,6 +10599,7 @@ class PolicyTag(TaggedItemBase):
 
 
 class PolicyPage(NumberedPageMixin, HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.CONTENT
     number_kind = "policy"
     parent_page_types = ["main.PolicyIndexPage", "main.DomainPage"]
     subpage_types = []
@@ -10742,10 +10802,12 @@ from django.utils.translation import gettext_lazy as _
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 
+from main.pages.base import PageKind
 from main.pages.base import BasePage
 
 
 class PolicyIndexPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.LISTING
     subpage_types = ["main.DomainPage", "main.PolicyPage"]
     parent_page_types = ["main.GovLandingPage"]
     max_count_per_parent = 1
@@ -10926,6 +10988,7 @@ from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtailautocomplete.edit_handlers import AutocompletePanel
 
 from main.pages.base import BasePage
+from main.pages.base import PageKind
 from main.pages.gov.numbering import NumberedPageMixin, next_number, reserve_number
 
 
@@ -10948,6 +11011,7 @@ PRIORITY_CHOICES = [
 
 # specification.py
 class SpecificationPage(NumberedPageMixin, HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.CONTENT
     number_kind = "specification"
     number_scope = "body"
     parent_page_types = ["main.SpecificationIndexPage"]
@@ -11105,9 +11169,11 @@ from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 
 from main.pages.base import BasePage
+from main.pages.base import PageKind
 
 
 class SpecificationIndexPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.LISTING
     subpage_types = ["main.SpecificationPage"]
     parent_page_types = ["main.GovUnitPage"]
     max_count_per_parent = 1
@@ -11138,9 +11204,31 @@ from main.pages.base_serializer import BasePageSerializer
 from main.pages.gov.numbering import build_reference, requirement_reference
 
 
+def version_chain(spec):
+    """All specifications chained by `supersedes`, oldest first (derived, never stored)."""
+    chain, seen, node = [spec], {spec.pk}, spec
+    while node.supersedes_id and node.supersedes_id not in seen:
+        node = node.supersedes
+        seen.add(node.pk)
+        chain.insert(0, node)
+    node = spec
+    while True:
+        nxt = node.superseded_by_spec.filter(live=True).exclude(pk__in=seen).order_by("pk").first()
+        if nxt is None:
+            break
+        seen.add(nxt.pk)
+        chain.append(nxt)
+        node = nxt
+    return chain
+
+
 class SpecificationPageSerializer(BasePageSerializer):
     reference = serializers.SerializerMethodField()
     requirements = serializers.SerializerMethodField()
+    progress = serializers.SerializerMethodField()
+    version = serializers.SerializerMethodField()
+    is_current = serializers.SerializerMethodField()
+    versions = serializers.SerializerMethodField()
 
     def get_reference(self, obj):
         return build_reference(obj)
@@ -11168,11 +11256,38 @@ class SpecificationPageSerializer(BasePageSerializer):
             for r in obj.requirements.all()
         ]
 
+    def get_progress(self, obj):
+        states = [r.assessment for r in obj.requirements.all()]
+        return {
+            "total": len(states),
+            "established": states.count("established"),
+            "in_progress": states.count("in_progress"),
+            "missing": states.count("missing"),
+        }
+
+    def get_version(self, obj):
+        return [p.pk for p in version_chain(obj)].index(obj.pk) + 1
+
+    def get_is_current(self, obj):
+        return not obj.superseded_by_spec.filter(live=True).exists()
+
+    def get_versions(self, obj):
+        chain = version_chain(obj)
+        last = len(chain) - 1
+        return [
+            {
+                "id": p.pk, "version": i + 1, "title": p.title, "reference": build_reference(p),
+                "status": p.status, "is_current": i == last, "is_this": p.pk == obj.pk,
+            }
+            for i, p in enumerate(chain)
+            if p.live or p.pk == obj.pk
+        ]
+
     class Meta(BasePageSerializer.Meta):
         model = SpecificationPage
         fields = BasePageSerializer.Meta.fields + [
             "summary", "body", "status", "priority", "number", "reference",
-            "requirements",
+            "requirements", "progress", "version", "is_current", "versions",
         ]
 
 # ===== main\pages\home.py =====
@@ -11184,9 +11299,11 @@ from wagtail.fields import RichTextField, StreamField
 from wagtail.admin.panels import FieldPanel, InlinePanel, MultiFieldPanel, FieldRowPanel
 from main.blocks.page_blocks import HomePageStoryBlock
 
+from main.pages.base import PageKind
 from .base import BasePage
 
 class HomePage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.HOME
     intro = RichTextField(blank=True, null=True, verbose_name=_("Intro"))
 
     sections = StreamField(HomePageStoryBlock(), use_json_field=True, blank=True, default=list, collapsed=True)
@@ -11276,6 +11393,7 @@ from django.forms import CheckboxSelectMultiple
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtail.admin.panels import FieldPanel, InlinePanel, MultiFieldPanel
+from main.pages.base import PageKind
 from .base import BasePage
 from wagtail.fields import RichTextField, StreamField
 import logging
@@ -11286,6 +11404,7 @@ from main.blocks.page_blocks import HomePageStoryBlock
 logger = logging.getLogger(__name__)
 
 class MemberPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.DETAIL
     parent_page_types = ['MembersIndexPage']
     subpage_types = [
         'main.GovLandingPage',
@@ -11591,10 +11710,12 @@ from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtail.admin.panels import FieldPanel
 from wagtail.fields import RichTextField
+from main.pages.base import PageKind
 from .base import BasePage
 
 
 class MembersIndexPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.LISTING
     parent_page_types = ['HomePage']
     subpage_types = [
         "MemberPage",
@@ -11690,11 +11811,13 @@ from wagtail.fields import RichTextField
 from main.blocks.page_blocks import DevBlock
 from django.db import models
 from django.conf import settings
+from main.pages.base import PageKind
 from .base import BasePage
 from modelcluster.fields import ParentalManyToManyField
 from django.forms import CheckboxSelectMultiple
 
 class ProjectPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.CONTENT
     intro = models.CharField(max_length=255, blank=True, null=True)
     body = StreamField(DevBlock(), use_json_field=True, default=list, blank=True)
     meta = StreamField(
@@ -11788,12 +11911,14 @@ from wagtail.fields import RichTextField, StreamField
 from wagtail.admin.panels import FieldPanel, InlinePanel
 from main.blocks.page_blocks import PillarBlock
 from main.pages.base import BasePage
+from main.pages.base import PageKind
 from modelcluster.fields import ParentalManyToManyField
 from django.forms import CheckboxSelectMultiple
 from main.forms import TopicsFilteredForm
 
 
 class SectionContentPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.HUB
     intro = RichTextField(blank=True, null=True, verbose_name=_("Intro"))
     body = StreamField(PillarBlock(), use_json_field=True, default=list, blank=True, collapsed=True)
     draft = RichTextField(
@@ -11879,11 +12004,13 @@ from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtail.fields import RichTextField
 from wagtail.admin.panels import FieldPanel
 from main.pages.base import BasePage
+from main.pages.base import PageKind
 from django.forms import CheckboxSelectMultiple
 from modelcluster.fields import ParentalManyToManyField
 
 
 class SectionIndexPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.LISTING
 
     PAGE_TYPE_CHOICES = [
         ('article', 'Article'),
@@ -12064,10 +12191,12 @@ from wagtail.fields import RichTextField, StreamField
 from wagtail.admin.panels import FieldPanel
 from main.blocks.page_blocks import HomePageStoryBlock
 from main.pages.base import BasePage
+from main.pages.base import PageKind
 from modelcluster.fields import ParentalManyToManyField
 from django.forms import CheckboxSelectMultiple
 
 class SectionLandingPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.HOME
     is_sidebar_root = True
     intro = RichTextField(blank=True, null=True, verbose_name=_("Intro"))
     body = StreamField(HomePageStoryBlock(), use_json_field=True, default=list, blank=True, collapsed=True)
@@ -12155,6 +12284,7 @@ from main.blocks.blocks import AppMetaBlock
 from main.blocks.page_blocks import DevBlock
 from django.db import models
 from django.conf import settings
+from main.pages.base import PageKind
 from .base import BasePage
 from main.mixins import ToolItemMixin, NotUnderMemberTreeMixin
 from wagtail.fields import RichTextField
@@ -12163,6 +12293,7 @@ from django.forms import CheckboxSelectMultiple
 
 
 class ToolPage(NotUnderMemberTreeMixin, ToolItemMixin, HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.CONTENT
     intro = models.CharField(max_length=255, blank=True, null=True)
     body = StreamField(DevBlock(), use_json_field=True, default=list, blank=True)
     meta = StreamField(
@@ -12220,6 +12351,7 @@ from wagtail.models import Page
 class ChildPageSerializer(serializers.ModelSerializer):
     class Meta:
         model = Page
+        fields = ['id', 'title', 'url', 'full_url']
 
 class ToolPageSerializer(BasePageSerializer):
     children = serializers.SerializerMethodField()
@@ -12228,6 +12360,8 @@ class ToolPageSerializer(BasePageSerializer):
     class Meta:
         model = ToolPage
         fields = [
+            "topics",
+            "children",
         ] + BasePageSerializer.Meta.fields
 
     def get_children(self, obj):
@@ -12251,6 +12385,7 @@ from wagtail.fields import RichTextField, StreamField
 from wagtail.admin.panels import FieldPanel, InlinePanel
 from wagtail.search import index
 from django.db import models
+from main.pages.base import PageKind
 from .base import BasePage
 from main.blocks.page_blocks import PillarBlock
 
@@ -12263,6 +12398,7 @@ TOPIC_TYPES = [
 
 
 class TopicPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.CONTENT
     parent_page_types = ['main.SectionLandingPage', 'main.SectionContentPage', 'main.MemberPage']
     subpage_types = []
 
@@ -17528,6 +17664,686 @@ print(
 # ===== scripts\tmp\dump_topics.py =====
 # src/scripts/tmp/dump_topics.py
 
+# ===== scripts\tmp\export_import_schema.py =====
+# Generates the import contract for import_pages.py straight from the live page models, so it cannot go stale:
+#   import_schema.json       machine-readable: envelope rules, shared fields, every page type (fields, blocks, parents)
+#   import_dictionary.md     the human/AI-readable field guide to hand to the content project
+#   import_template.json     an empty payload plus one example node per page type
+#   import_targets.json      snapshot of existing pages (ids, types, parents) = the valid parent_id / reference targets
+#   import_schema_changes.txt what changed since the previous schema (written only when something changed)
+#
+# Run from the Django root (stdin script, like import_pages.py):
+#   [SCHEMA_OUT=dir] [RULES_FILE=path] [TARGETS=0] [CHECK=1] python manage.py shell < scripts/export_import_schema.py
+#
+#   SCHEMA_OUT  output folder (default scripts/import_schema). Holds the committed copy of all generated files.
+#   RULES_FILE  hand-written conditional rules (default <SCHEMA_OUT>/import_schema_rules.json); checked for drift.
+#   TARGETS=0   skip the page snapshot (it reads every page; run it on the environment the JSON will be imported into).
+#   CHECK=1     write nothing; report whether the committed schema still matches the code (exit code 1 if not).
+
+import datetime
+import hashlib
+import json
+import os
+import sys
+
+from django.apps import apps
+from django.contrib.contenttypes.fields import GenericRelation
+from django.db.models import ForeignKey, ManyToManyField, OneToOneField
+from modelcluster.fields import ParentalKey
+from taggit.models import TaggedItemBase
+from wagtail import blocks
+from wagtail.fields import RichTextField, StreamField
+from wagtail.models import Page
+
+APP_LABEL = "main"
+OUT_DIR = os.getenv("SCHEMA_OUT", "scripts/import_schema")
+RULES_FILE = os.getenv("RULES_FILE", os.path.join(OUT_DIR, "import_schema_rules.json"))
+CHECK = os.getenv("CHECK", "0") == "1"
+TARGETS = os.getenv("TARGETS", "1") == "1"
+
+# Page types that are not content to import (created by code / by signals).
+EXCLUDE_MODELS = {
+    "BasePage", "DirectoryPage", "LoginPage", "RegisterPage", "ProfilePage", "EmailVerificationPage",
+    "PasswordResetPage", "PasswordResetConfirmPage", "VerificationSentPage",
+}
+# Wagtail's own page fields that a JSON node may set (everything else on Page is managed by Wagtail).
+CORE_FIELDS = ["title", "slug", "seo_title", "search_description", "show_in_menus"]
+# Attributes copied into the targets snapshot when a page type has them.
+TARGET_EXTRAS = ["tier", "code", "number", "decision_type", "record_type", "is_constitutional_level", "status"]
+# Keys that do not change what a JSON file must look like; ignored by the fingerprint.
+NON_SHAPE_KEYS = {"help_text", "verbose_name", "label", "purpose", "note", "docs"}
+
+ENVELOPE_MD = """\
+## How the import file works
+
+The file is one JSON object: `{"pages": [...], "relationships": [...]}`.
+
+**Page node**
+
+| key | meaning |
+|---|---|
+| `model` | the page type name, exactly as listed below (for example `DomainPage`) |
+| `action` | `create` or `update` |
+| `client_key` | your own unique label for this node. Needed only if another node refers to it |
+| `parent_id` | `create` only: id of an existing page to place the new page under |
+| `parent_ref` | `create` only: `client_key` of an EARLIER node in the same file. Give exactly one of `parent_id` / `parent_ref` |
+| `page_id` | `update` only: id of the existing page. An update never moves a page, so it carries no parent |
+| `fields` | the page's fields, by the names in the field tables below |
+
+**Rules**
+
+1. A parent must come before its children in the file.
+2. A page type may only be created under the parent types listed for it, and some types allow only a limited number of pages (shown per type).
+3. A foreign-key field takes one id or `client_key`; a many-to-many field takes a list of them. A `client_key` can only point to a page defined in the same file. Ids must belong to an existing page of the right type, and must meet any filter shown in the field's description.
+4. Fields marked **automated** (not editable, or not in the admin form) are filled by the system. Do not supply them. Numbers and references are assigned when a page is first published, so do not put numbers in titles.
+5. A stream field is a list of blocks: `{"type": "<block name>", "value": ...}`. Only the block names shown for that field are valid. Inside a stream field, a page chooser needs the id of an existing page; a `client_key` does not work there.
+6. A rich text field takes HTML; plain text is wrapped in `<p>` for you. Inside stream blocks, rich text must already be HTML.
+7. Dates are `YYYY-MM-DD`; date-times are ISO 8601.
+8. An update changes only the fields you give, starting from the newest draft of the page.
+9. The file does not say whether pages are published. Everything arrives as a draft unless the import is run with publishing switched on.
+10. Where a page type has conditional requirements (shown per type), the import checks them when publishing.
+11. Not supported in this file: inline child items (shown per type as "not supported"), tags, and image / document / snippet records that do not exist yet.
+"""
+
+
+# ---------------------------------------------------------------- helpers
+
+def json_default(o):
+    return str(o)
+
+
+def strip_shape(obj):
+    if isinstance(obj, dict):
+        return {k: strip_shape(v) for k, v in obj.items() if k not in NON_SHAPE_KEYS}
+    if isinstance(obj, list):
+        return [strip_shape(v) for v in obj]
+    return obj
+
+
+def fingerprint(*parts):
+    blob = json.dumps(strip_shape(list(parts)), sort_keys=True, default=json_default)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:16]
+
+
+def flat_choices(choices):
+    out = []
+    try:
+        for value, label in choices:
+            if isinstance(label, (list, tuple)):
+                out.extend(v for v, _ in label if v != "")
+            elif value != "":
+                out.append(value)
+    except Exception:
+        return None
+    return out
+
+
+def page_models():
+    found = []
+    for m in apps.get_app_config(APP_LABEL).get_models():
+        if issubclass(m, Page) and m is not Page and not m._meta.abstract and not m._meta.proxy \
+                and m.__name__ not in EXCLUDE_MODELS:
+            found.append(m)
+    return sorted(found, key=lambda m: m.__name__)
+
+
+# ---------------------------------------------------------------- blocks
+
+BLOCK_KINDS = [
+    (blocks.TextBlock, "text"), (blocks.CharBlock, "string"), (blocks.URLBlock, "url"),
+    (blocks.EmailBlock, "email"), (blocks.IntegerBlock, "integer"), (blocks.FloatBlock, "number"),
+    (blocks.DecimalBlock, "decimal"), (blocks.BooleanBlock, "boolean"), (blocks.DateBlock, "date"),
+    (blocks.DateTimeBlock, "datetime"), (blocks.TimeBlock, "time"), (blocks.RawHTMLBlock, "html"),
+    (blocks.RegexBlock, "string"), (blocks.StaticBlock, "static"),
+]
+
+
+def describe_block(block, depth=0):
+    d = {"block_class": type(block).__name__}
+    if depth > 8:
+        d["kind"] = "too_deep"
+        return d
+    help_text = getattr(block.meta, "help_text", "")
+    if help_text:
+        d["help_text"] = str(help_text)
+    required = getattr(block, "required", None)
+    if required is not None:
+        d["required"] = bool(required)
+
+    if isinstance(block, blocks.StreamBlock):
+        d["kind"] = "stream"
+        d["blocks"] = {n: describe_block(b, depth + 1) for n, b in block.child_blocks.items()}
+        for attr in ("min_num", "max_num"):
+            v = getattr(block.meta, attr, None)
+            if v is not None:
+                d[attr] = v
+    elif isinstance(block, blocks.StructBlock):
+        d["kind"] = "struct"
+        d["fields"] = {n: describe_block(b, depth + 1) for n, b in block.child_blocks.items()}
+    elif isinstance(block, blocks.ListBlock):
+        d["kind"] = "list"
+        d["item"] = describe_block(block.child_block, depth + 1)
+    elif isinstance(block, blocks.RichTextBlock):
+        d["kind"] = "richtext"
+    elif isinstance(block, blocks.ChoiceBlock):
+        d["kind"] = "choice"
+        d["choices"] = flat_choices(block.field.choices)
+    elif isinstance(block, blocks.PageChooserBlock):
+        d["kind"] = "page"
+        try:
+            d["target"] = sorted(m.__name__ for m in block.target_models)
+        except Exception:
+            d["target"] = ["Page"]
+    elif isinstance(block, blocks.ChooserBlock):
+        d["kind"] = "chooser"
+        try:
+            d["target"] = [block.target_model.__name__]
+        except Exception:
+            d["target"] = []
+    else:
+        d["kind"] = next((k for cls, k in BLOCK_KINDS if isinstance(block, cls)), type(block).__name__.lower())
+        max_length = getattr(getattr(block, "field", None), "max_length", None)
+        if max_length:
+            d["max_length"] = max_length
+    return d
+
+
+def sample_block(d):
+    k = d.get("kind")
+    if k == "stream":
+        name, child = next(iter(d["blocks"].items()), (None, None))
+        return [] if name is None else [{"type": name, "value": sample_block(child)}]
+    if k == "struct":
+        return {n: sample_block(c) for n, c in d["fields"].items()}
+    if k == "list":
+        return [sample_block(d["item"])]
+    if k == "richtext":
+        return "<p>text</p>"
+    if k == "choice":
+        return (d.get("choices") or ["<choice>"])[0]
+    if k == "page":
+        return f"<id of an existing {' / '.join(d.get('target') or ['page'])}>"
+    if k == "chooser":
+        return f"<id of an existing {' / '.join(d.get('target') or ['record'])}>"
+    if k == "boolean":
+        return False
+    return f"<{k}>"
+
+
+# ---------------------------------------------------------------- fields
+
+def describe_field(field, admin_names=None):
+    cls = type(field).__name__
+    d = {"name": field.name, "django_type": cls}
+    if cls in ("TaggableManager", "ClusterTaggableManager"):
+        d.update(kind="tags", required=False, supported=False, note="Tags are not supported by the import.")
+        return d
+    if isinstance(field, StreamField):
+        d["kind"] = "stream"
+        d["structure"] = describe_block(field.stream_block)
+    elif isinstance(field, RichTextField):
+        d["kind"] = "richtext"
+    elif isinstance(field, (ForeignKey, OneToOneField)):
+        d["kind"] = "fk"
+    elif isinstance(field, ManyToManyField):
+        d["kind"] = "m2m"
+    else:
+        internal = field.get_internal_type()
+        d["kind"] = {
+            "BooleanField": "boolean", "NullBooleanField": "boolean", "JSONField": "json",
+            "IntegerField": "integer", "PositiveIntegerField": "integer", "SmallIntegerField": "integer",
+            "PositiveSmallIntegerField": "integer", "BigIntegerField": "integer", "FloatField": "number",
+            "DecimalField": "decimal", "DateField": "date", "DateTimeField": "datetime", "TimeField": "time",
+            "TextField": "text", "URLField": "url", "EmailField": "email",
+        }.get(internal, "string")
+
+    d["required"] = bool(field.editable and not field.blank and not field.has_default())
+    d["editable"] = bool(field.editable)
+    if field.editable and admin_names is not None:
+        d["in_admin_form"] = field.name in admin_names
+    if field.has_default():
+        try:
+            default = field.get_default()
+            if isinstance(default, (datetime.date, datetime.datetime)):
+                d["default"] = "(current date/time when the page is created)"   # a "now" default would change on every run
+            elif default is not None and default != "":
+                d["default"] = default
+        except Exception:
+            pass
+    if getattr(field, "choices", None):
+        d["choices"] = flat_choices(field.choices)
+    if getattr(field, "max_length", None):
+        d["max_length"] = field.max_length
+    if field.help_text:
+        d["help_text"] = str(field.help_text)
+    d["verbose_name"] = str(field.verbose_name)
+
+    if d["kind"] in ("fk", "m2m"):
+        target = field.related_model
+        d["target"] = target.__name__
+        d["target_is_page"] = issubclass(target, Page)
+        limit = field.remote_field.limit_choices_to
+        if limit:
+            d["limit_choices_to"] = limit if isinstance(limit, dict) else str(limit)
+    return d
+
+
+def own_fields(model_cls):
+    for f in model_cls._meta.get_fields():
+        if f.auto_created or not hasattr(f, "get_internal_type") or isinstance(f, GenericRelation):
+            continue
+        if f.model is Page:
+            continue
+        if isinstance(f, OneToOneField) and f.remote_field.parent_link:
+            continue
+        yield f
+
+
+def admin_field_names(model_cls):
+    try:
+        return set(model_cls.get_edit_handler().get_form_class().base_fields.keys())
+    except Exception:
+        return None
+
+
+def inline_children(model_cls):
+    out = []
+    for rel in model_cls._meta.related_objects:
+        if isinstance(rel.field, ParentalKey) and not issubclass(rel.related_model, TaggedItemBase) \
+                and not rel.related_model._meta.app_label.startswith(("wagtail", "taggit")):
+            out.append({"accessor": rel.get_accessor_name(), "item_type": rel.related_model.__name__,
+                        "supported": False, "note": "Inline child items are not supported by the import."})
+    return out
+
+
+def describe_model(model_cls):
+    admin_names = admin_field_names(model_cls)
+    fields = [describe_field(f, admin_names) for f in own_fields(model_cls)]
+    parents = sorted(m.__name__ for m in model_cls.allowed_parent_page_models())
+    children = sorted(m.__name__ for m in model_cls.allowed_subpage_models())
+    doc = (model_cls.__doc__ or "").strip().split("\n")[0]
+    if doc.startswith(model_cls.__name__ + "("):
+        doc = ""
+    d = {
+        "model": model_cls.__name__,
+        "verbose_name": str(model_cls._meta.verbose_name),
+        "purpose": doc,
+        "parent_page_types": parents,
+        "subpage_types": children,
+        "fields": fields,
+        "inline_children": inline_children(model_cls),
+    }
+    if model_cls.max_count is not None:
+        d["max_count"] = model_cls.max_count
+    if model_cls.max_count_per_parent is not None:
+        d["max_count_per_parent"] = model_cls.max_count_per_parent
+    return d
+
+
+def core_fields():
+    out = []
+    for name in CORE_FIELDS:
+        d = describe_field(Page._meta.get_field(name))
+        if name == "slug":
+            d["note"] = "Unique among the pages with the same parent: lowercase letters, numbers and hyphens."
+        out.append(d)
+    return out
+
+
+# ---------------------------------------------------------------- rules (hand-written, drift-checked)
+
+def load_rules(models_by_name, common_names):
+    rules, problems = {}, []
+    if not os.path.exists(RULES_FILE):
+        return rules, [f"rules file not found: {RULES_FILE} (conditional requirements will be missing)"]
+    with open(RULES_FILE, encoding="utf-8") as f:
+        raw = json.load(f)
+    for model_name, items in raw.items():
+        if model_name.startswith("_"):
+            continue
+        model = models_by_name.get(model_name)
+        if model is None:
+            problems.append(f"rule for '{model_name}': no such importable page type any more")
+            continue
+        names = {fd["name"] for fd in model["fields"]} | common_names
+        for rule in items:
+            refs = [rule.get("field")] + [rule.get(k, {}).get("field") for k in ("required_when", "required_unless")]
+            for ref in refs:
+                if ref and ref not in names:
+                    problems.append(f"rule for {model_name}: field '{ref}' does not exist (rule: {rule.get('field')})")
+        rules[model_name] = items
+    return rules, problems
+
+
+def rule_text(rule):
+    cond = rule.get("required_when") or rule.get("required_unless")
+    word = "when" if rule.get("required_when") else "unless"
+    parts = []
+    for op, label in (("equals", "is"), ("not_equals", "is not"), ("in", "is one of"), ("not_in", "is not one of")):
+        if op in cond:
+            value = cond[op]
+            parts.append(f"{label} {json.dumps(value) if not isinstance(value, list) else ', '.join(map(str, value))}")
+    text = f"`{rule['field']}` is required {word} `{cond['field']}` " + " and ".join(parts)
+    return text + (f". {rule['note']}" if rule.get("note") else ".")
+
+
+# ---------------------------------------------------------------- markdown
+
+def type_text(d):
+    k = d["kind"]
+    if k in ("string", "text", "url", "email"):
+        base = {"string": "text", "text": "long text", "url": "URL", "email": "email address"}[k]
+        base = base + (f", max {d['max_length']} characters" if d.get("max_length") else "")
+    elif k == "richtext":
+        base = "rich text (HTML; plain text is wrapped in `<p>`)"
+    elif k == "boolean":
+        base = "`true` / `false`"
+    elif k in ("integer", "number", "decimal"):
+        base = "number" if k != "integer" else "whole number"
+    elif k in ("date", "datetime", "time"):
+        base = {"date": "date `YYYY-MM-DD`", "datetime": "ISO 8601 date-time", "time": "time `HH:MM`"}[k]
+    elif k == "json":
+        base = "JSON value (list or object)"
+    elif k == "fk":
+        base = f"id or `client_key` of a {d['target']}" if d.get("target_is_page") else f"id of an existing {d['target']}"
+    elif k == "m2m":
+        base = (f"list of ids / `client_key`s of {d['target']}" if d.get("target_is_page")
+                else f"list of ids of existing {d['target']}")
+    elif k == "stream":
+        base = "list of blocks (see block structure below)"
+    elif k == "tags":
+        base = "tags — not supported"
+    else:
+        base = k
+    if d.get("choices"):
+        base += ". One of: " + ", ".join(f"`{c}`" for c in d["choices"])
+    return base
+
+
+def field_note(d):
+    notes = []
+    if not d.get("editable", True):
+        notes.append("**automated** — do not supply")
+    elif d.get("in_admin_form") is False and not d.get("required"):
+        notes.append("**probably automated** — not in the admin form; leave it out unless you were told to set it")
+    if d.get("limit_choices_to"):
+        notes.append(f"target must match {json.dumps(d['limit_choices_to'], default=json_default)}")
+    if d.get("default") is not None:
+        notes.append(f"default: `{json.dumps(d['default'], default=json_default)}`")
+    if d.get("note"):
+        notes.append(d["note"])
+    if d.get("help_text"):
+        notes.append(d["help_text"].replace("\n", " ").replace("|", "/"))
+    return "; ".join(notes)
+
+
+def block_md(name, d, indent=0):
+    pad = "  " * indent
+    k = d["kind"]
+    bits = [f"`{name}` — {k}"]
+    if d.get("required") is False:
+        bits.append("optional")
+    if k == "choice":
+        bits.append("one of " + ", ".join(f"`{c}`" for c in d.get("choices") or []))
+    if k in ("page", "chooser"):
+        bits.append("id of an existing " + " / ".join(d.get("target") or ["page" if k == "page" else "record"]))
+    if k == "richtext":
+        bits.append("HTML")
+    if d.get("max_length"):
+        bits.append(f"max {d['max_length']} characters")
+    if d.get("help_text"):
+        bits.append(d["help_text"].replace("\n", " "))
+    lines = [f"{pad}- " + "; ".join(bits)]
+    if k == "stream":
+        lines += [l for n, c in d["blocks"].items() for l in block_md(n, c, indent + 1)]
+    elif k == "struct":
+        lines += [l for n, c in d["fields"].items() for l in block_md(n, c, indent + 1)]
+    elif k == "list":
+        lines += block_md("(each item)", d["item"], indent + 1)
+    return lines
+
+
+def field_table(fields):
+    rows = ["| field | required | type | notes |", "|---|---|---|---|"]
+    ordered = sorted(fields, key=lambda d: (not d.get("required", False), d["name"]))
+    for d in ordered:
+        req = "**yes**" if d.get("required") else "no"
+        rows.append(f"| `{d['name']}` | {req} | {type_text(d)} | {field_note(d)} |")
+    return rows
+
+
+def build_markdown(schema):
+    out = [f"# Import dictionary", "",
+           f"Generated from the code on {schema['generated_at']} — schema `{schema['fingerprint']}`. "
+           f"Do not edit by hand: regenerate it.", "", ENVELOPE_MD, "",
+           "## Fields every page type has", ""]
+    out += field_table(schema["common_fields"]) + [""]
+    out += ["## Page types", "", "| page type | what it is | can be created under |", "|---|---|---|"]
+    for m in schema["models"]:
+        out.append(f"| [{m['model']}](#{m['model'].lower()}) | {m['verbose_name']} | {', '.join(m['parent_page_types']) or '—'} |")
+    out.append("")
+    for m in schema["models"]:
+        out += [f"## {m['model']}", ""]
+        if m["purpose"]:
+            out += [m["purpose"], ""]
+        out += [f"- Label in the admin: {m['verbose_name']}",
+                f"- Can be created under: {', '.join(m['parent_page_types']) or 'nothing'}",
+                f"- Can contain: {', '.join(m['subpage_types']) or 'nothing (leaf)'}"]
+        if "max_count" in m:
+            out.append(f"- At most {m['max_count']} page(s) of this type on the whole site")
+        if "max_count_per_parent" in m:
+            out.append(f"- At most {m['max_count_per_parent']} page(s) of this type under one parent")
+        out.append("")
+        if m["fields"]:
+            out += field_table(m["fields"]) + [""]
+        for rule in m.get("rules", []):
+            out.append(f"- **Conditional requirement:** {rule_text(rule)}")
+        for ic in m["inline_children"]:
+            out.append(f"- **Not supported:** inline items `{ic['accessor']}` ({ic['item_type']}) cannot be set from the import file.")
+        if m.get("rules") or m["inline_children"]:
+            out.append("")
+        for f in m["fields"]:
+            if f["kind"] == "stream":
+                out += [f"**Block structure of `{f['name']}`**", ""] + block_md(f["name"], f["structure"]) + [""]
+    return "\n".join(out) + "\n"
+
+
+# ---------------------------------------------------------------- template, targets, diff
+
+def build_template(schema):
+    templates = {}
+    for m in schema["models"]:
+        fields = {"title": "<title>", "slug": "<slug>"}
+        def offered(fd):
+            return fd.get("editable", True) and fd["kind"] != "tags" and not (
+                fd.get("in_admin_form") is False and not fd.get("required"))
+
+        optional = [fd["name"] for fd in schema["common_fields"] if fd["name"] not in ("title", "slug") and offered(fd)]
+        for fd in m["fields"]:
+            if not offered(fd):
+                continue
+            if fd.get("required"):
+                if fd["kind"] == "stream":
+                    fields[fd["name"]] = sample_block(fd["structure"])
+                elif fd.get("choices"):
+                    fields[fd["name"]] = fd["choices"][0]
+                elif fd["kind"] == "m2m":
+                    fields[fd["name"]] = [f"<id or client_key of a {fd['target']}>"]
+                elif fd["kind"] == "fk":
+                    fields[fd["name"]] = f"<id or client_key of a {fd['target']}>"
+                elif fd["kind"] == "boolean":
+                    fields[fd["name"]] = False
+                else:
+                    fields[fd["name"]] = f"<{fd['kind']}>"
+            else:
+                optional.append(fd["name"])
+        parent = {"parent_id": f"<id of an existing page; allowed: {', '.join(m['parent_page_types'])}>"}
+        templates[m["model"]] = {
+            "client_key": f"<unique_key_for_{m['model']}>",
+            "model": m["model"],
+            "action": "create",
+            **parent,
+            "fields": fields,
+            "_optional_fields": sorted(optional),
+            "_conditional_requirements": [rule_text(r) for r in m.get("rules", [])],
+        }
+    return {
+        "_schema_fingerprint": schema["fingerprint"],
+        "_how_to": "Fill 'pages' with nodes copied from 'templates' (one per page). Keys starting with _ are help only. "
+                   "Read import_dictionary.md for every field.",
+        "pages": [],
+        "relationships": [],
+        "templates": templates,
+    }
+
+
+def build_targets():
+    pages = list(Page.objects.specific().order_by("path"))
+    id_by_path = {p.path: p.pk for p in pages}
+    out = []
+    for p in pages:
+        row = {
+            "id": p.pk, "type": type(p).__name__, "title": p.title, "slug": p.slug,
+            "parent_id": id_by_path.get(p.path[:-4]) if p.depth > 1 else None,
+            "depth": p.depth, "live": p.live,
+            "locale": p.locale.language_code if p.locale_id else None, "url_path": p.url_path,
+        }
+        for attr in TARGET_EXTRAS:
+            if hasattr(p, attr) and not callable(getattr(p, attr)):
+                value = getattr(p, attr)
+                if isinstance(value, (str, int, bool)) or value is None:
+                    row[attr] = value
+        out.append(row)
+    return {"generated_at": datetime.datetime.now().isoformat(timespec="seconds"),
+            "note": "Valid parent_id / reference targets in THIS environment. Ids differ between environments.",
+            "pages": out}
+
+
+def index_fields(schema):
+    idx = {("*", f["name"]): f for f in schema.get("common_fields", [])}
+    for m in schema.get("models", []):
+        for f in m["fields"]:
+            idx[(m["model"], f["name"])] = f
+    return idx
+
+
+def diff_schemas(old, new):
+    lines = []
+    old_models = {m["model"]: m for m in old.get("models", [])}
+    new_models = {m["model"]: m for m in new["models"]}
+    for name in sorted(set(new_models) - set(old_models)):
+        lines.append(f"+ page type added: {name}")
+    for name in sorted(set(old_models) - set(new_models)):
+        lines.append(f"- page type removed: {name}  (JSON nodes using it will fail)")
+    old_idx, new_idx = index_fields(old), index_fields(new)
+    for key in sorted(set(new_idx) - set(old_idx)):
+        if key[0] in old_models or key[0] == "*":
+            lines.append(f"+ field added: {key[0]}.{key[1]}" + (" (REQUIRED)" if new_idx[key].get("required") else ""))
+    for key in sorted(set(old_idx) - set(new_idx)):
+        if key[0] in new_models or key[0] == "*":
+            lines.append(f"- field removed: {key[0]}.{key[1]}  (remove it from the JSON)")
+    for key in sorted(set(old_idx) & set(new_idx)):
+        a, b = strip_shape(old_idx[key]), strip_shape(new_idx[key])
+        if a != b:
+            changed = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
+            lines.append(f"~ field changed: {key[0]}.{key[1]}  ({', '.join(changed)})")
+    for name in sorted(set(old_models) & set(new_models)):
+        for attr in ("parent_page_types", "subpage_types", "max_count", "max_count_per_parent"):
+            if old_models[name].get(attr) != new_models[name].get(attr):
+                lines.append(f"~ {name}.{attr}: {old_models[name].get(attr)} -> {new_models[name].get(attr)}")
+        if strip_shape(old_models[name].get("rules")) != strip_shape(new_models[name].get("rules")):
+            lines.append(f"~ {name}: conditional requirements changed")
+    return lines
+
+
+# ---------------------------------------------------------------- main
+
+def build_schema():
+    models = []
+    for m in page_models():
+        try:
+            models.append(describe_model(m))
+        except Exception as exc:
+            raise RuntimeError(f"could not describe page type {m.__name__}: {type(exc).__name__}: {exc}") from exc
+    core = core_fields()
+
+    # Fields identical on every page type (for example the SEO fields from BasePage) are listed once.
+    counts = {}
+    for m in models:
+        for fd in m["fields"]:
+            counts.setdefault(fd["name"], []).append(json.dumps(strip_shape(fd), sort_keys=True, default=json_default))
+    common_names = {n for n, defs in counts.items() if len(defs) == len(models) and len(set(defs)) == 1} if models else set()
+    common = core + [fd for fd in models[0]["fields"] if fd["name"] in common_names] if models else core
+    for m in models:
+        m["fields"] = [fd for fd in m["fields"] if fd["name"] not in common_names]
+
+    by_name = {m["model"]: m for m in models}
+    rules, problems = load_rules(by_name, {fd["name"] for fd in common})
+    for name, items in rules.items():
+        by_name[name]["rules"] = items
+
+    schema = {
+        "generated_at": datetime.datetime.now().isoformat(timespec="seconds"),
+        "app": APP_LABEL,
+        "common_fields": common,
+        "models": models,
+    }
+    schema["fingerprint"] = fingerprint(schema["common_fields"], schema["models"], ENVELOPE_MD)
+    return schema, problems
+
+
+def read_json(path):
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def write_file(name, content):
+    os.makedirs(OUT_DIR, exist_ok=True)
+    with open(os.path.join(OUT_DIR, name), "w", encoding="utf-8") as f:
+        f.write(content)
+
+
+def run():
+    schema, problems = build_schema()
+    old = read_json(os.path.join(OUT_DIR, "import_schema.json"))
+    changes = diff_schemas(old, schema) if old else ["(no previous schema — first generation)"]
+    changed = old is None or old.get("fingerprint") != schema["fingerprint"]
+
+    print(f"Page types: {len(schema['models'])} | shared fields: {len(schema['common_fields'])} | fingerprint {schema['fingerprint']}")
+    for p in problems:
+        print(f"  RULE DRIFT: {p}")
+    if CHECK:
+        if changed or problems:
+            print("CHECK FAILED — the committed schema no longer matches the code:" if changed else "CHECK FAILED — rules drift:")
+            for line in changes if changed else []:
+                print("  " + line)
+            sys.exit(1)
+        print("CHECK OK — the committed schema matches the code.")
+        return
+
+    write_file("import_schema.json", json.dumps(schema, indent=2, ensure_ascii=False, default=json_default) + "\n")
+    write_file("import_dictionary.md", build_markdown(schema))
+    write_file("import_template.json", json.dumps(build_template(schema), indent=2, ensure_ascii=False, default=json_default) + "\n")
+    if TARGETS:
+        targets = build_targets()
+        write_file("import_targets.json", json.dumps(targets, indent=2, ensure_ascii=False, default=json_default) + "\n")
+        print(f"Targets snapshot: {len(targets['pages'])} pages")
+    if changed:
+        stamp = f"{datetime.datetime.now():%Y-%m-%d %H:%M} — schema {old['fingerprint'] if old else '-'} -> {schema['fingerprint']}"
+        write_file("import_schema_changes.txt", stamp + "\n" + "\n".join(changes) + "\n")
+        print("Changes since the previous schema:")
+        for line in changes:
+            print("  " + line)
+    else:
+        print("No change in the import shape since the previous schema.")
+    print(f"Written to {OUT_DIR}/")
+
+
+run()
+
+
 # ===== scripts\tmp\export_import_schema_test.py =====
 # src/scripts/tmp/export_import_schema_test.py
 #
@@ -17958,7 +18774,7 @@ for r in report:
     else:
         print(f"  FAIL {r['key']:45s} {r['result']}: {r['error']}")
 
-# ===== scripts\tmp\import_pages.py =====
+# ===== scripts\tmp\import_pages.prev.py =====
 # Runs via: docker-compose exec -T python python manage.py shell < src/scripts/tmp/import_pages.py
 # Edit FILE_PATH / COMMIT / PUBLISH below, no CLI args (manage.py shell doesn't take them).
 
@@ -18222,6 +19038,480 @@ def run():
 
 
 run()
+
+# ===== scripts\tmp\import_pages.py =====
+# Bulk page importer: creates/updates Wagtail pages (and relation rows) from a JSON file.
+#
+# Run from the Django root (manage.py shell takes no script arguments, so settings come from env vars):
+#   [COMMIT=1] [PUBLISH=1] [IMPORT_FILE=path.json] [IMPORT_OUT=log.txt] python manage.py shell < scripts/import_pages.py
+#
+#   COMMIT=1      apply the changes. Without it the whole run is rolled back (dry run).
+#   PUBLISH=1     publish the created/updated pages. Without it they are saved as draft revisions only.
+#   IMPORT_FILE   JSON payload (default scripts/import.json, relative to the Django root).
+#   IMPORT_OUT    run log (default scripts/import_output.txt). The log is written on every run, also on failure.
+
+import json
+import os
+import traceback
+
+COMMIT = os.getenv("COMMIT", "0") == "1"
+PUBLISH = os.getenv("PUBLISH", "0") == "1"
+
+from django.apps import apps
+from django.core.exceptions import ValidationError
+from django.db import transaction
+from django.db.models import ForeignKey, ManyToManyField, OneToOneField
+from django.utils.html import escape
+from wagtail.fields import RichTextField, StreamField
+from wagtail.models import Page
+
+FILE_PATH = os.getenv("IMPORT_FILE", "scripts/import.json")
+OUTPUT_PATH = os.getenv("IMPORT_OUT", "scripts/import_output.txt")
+APP_LABEL = "main"
+
+_output_lines = []
+
+
+def log(msg):
+    print(msg)
+    _output_lines.append(msg)
+
+
+def write_output():
+    folder = os.path.dirname(OUTPUT_PATH)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+        f.write("\n".join(_output_lines) + "\n")
+
+
+class _DryRunRollback(Exception):
+    pass
+
+
+def describe(exc):
+    if isinstance(exc, ValidationError):
+        if hasattr(exc, "error_dict"):
+            return json.dumps(exc.message_dict, default=str)
+        return "; ".join(exc.messages)
+    return f"{type(exc).__name__}: {exc}"
+
+
+def to_richtext(value):
+    """RichTextField auto-wrap, generic to any model: plain text -> <p>...</p>, HTML passed through."""
+    if not isinstance(value, str) or not value.strip():
+        return value
+    stripped = value.strip()
+    return stripped if stripped.startswith("<") else f"<p>{escape(stripped)}</p>"
+
+
+def route_fields(model_cls, fields):
+    """Split a node's 'fields' dict into (plain_fields, relation_fields) via real field
+    introspection — works for any model, no per-model/per-field-name list needed."""
+    plain_fields, relation_fields = {}, {}
+    for field_name, value in fields.items():
+        field = model_cls._meta.get_field(field_name)
+        if isinstance(field, (ForeignKey, OneToOneField, ManyToManyField)):
+            relation_fields[field_name] = value
+        elif isinstance(field, RichTextField):
+            plain_fields[field_name] = to_richtext(value)
+        else:
+            plain_fields[field_name] = value
+    return plain_fields, relation_fields
+
+
+def sync_tree_fields(instance):
+    """Pages are held in memory while children are added under them, so their path/depth/numchild go
+    stale. Saving a stale copy (directly or through a revision) would overwrite the real tree values
+    and corrupt the page tree. Always refresh them from the database right before saving."""
+    row = Page.objects.filter(pk=instance.pk).values("path", "depth", "numchild").get()
+    instance.path, instance.depth, instance.numchild = row["path"], row["depth"], row["numchild"]
+
+
+def resolve_ref(value, client_key_map):
+    if isinstance(value, int):
+        return value
+    if isinstance(value, str):
+        if value not in client_key_map:
+            raise ValueError(f"'{value}' is not a known client_key and is not an int page id.")
+        return client_key_map[value]
+    raise ValueError(f"Relation value {value!r} must be an int page id or a client_key string.")
+
+
+# ---------------------------------------------------------------- validation
+
+def validate(payload):
+    errors = []
+    seen_keys = set()
+    key_model = {}          # client_key -> model class (None if the model name was invalid)
+    update_ids = set()
+    planned = {}            # pages this batch will create, for max_count checks
+
+    pages = payload.get("pages", [])
+    for i, node in enumerate(pages):
+        where = f"pages[{i}]"
+        model_cls = _validate_model(node, where, errors)
+
+        action = node.get("action")
+        if action not in ("create", "update"):
+            errors.append(f"{where}: 'action' must be 'create' or 'update' (got {action!r}).")
+        elif action == "create":
+            has_parent_id = "parent_id" in node
+            has_parent_ref = "parent_ref" in node
+            if has_parent_id == has_parent_ref:
+                errors.append(f"{where}: action='create' needs exactly one of 'parent_id' or 'parent_ref'.")
+            if has_parent_ref and node["parent_ref"] not in seen_keys:
+                errors.append(f"{where}: parent_ref '{node['parent_ref']}' does not refer to an earlier client_key.")
+            if has_parent_id != has_parent_ref:
+                _validate_placement(node, model_cls, key_model, planned, where, errors)
+        elif action == "update":
+            if "page_id" not in node:
+                errors.append(f"{where}: action='update' needs 'page_id'.")
+            else:
+                _validate_update_target(node, model_cls, update_ids, where, errors)
+            if "parent_id" in node or "parent_ref" in node:
+                errors.append(f"{where}: action='update' cannot move a page; remove parent_id/parent_ref.")
+
+        client_key = node.get("client_key")
+        if client_key:
+            if client_key in seen_keys:
+                errors.append(f"{where}: duplicate client_key '{client_key}'.")
+            seen_keys.add(client_key)
+            key_model[client_key] = model_cls
+
+        _validate_fields(node, model_cls, where, errors)
+
+    relationships = payload.get("relationships", [])
+    for i, node in enumerate(relationships):
+        where = f"relationships[{i}]"
+        model_cls = _validate_model(node, where, errors)
+        _validate_fields(node, model_cls, where, errors)
+
+    _validate_relation_values(payload, key_model, errors)
+    return errors
+
+
+def _validate_model(node, where, errors):
+    model_name = node.get("model")
+    if not model_name:
+        errors.append(f"{where}: missing 'model'.")
+        return None
+    try:
+        return apps.get_model(APP_LABEL, model_name)
+    except LookupError:
+        errors.append(f"{where}: model '{model_name}' not found in app '{APP_LABEL}'.")
+        return None
+
+
+def _validate_fields(node, model_cls, where, errors):
+    fields = node.get("fields", {})
+    if not isinstance(fields, dict):
+        errors.append(f"{where}: 'fields' must be an object.")
+        return
+    if model_cls is None:
+        return
+    for field_name, value in fields.items():
+        try:
+            field = model_cls._meta.get_field(field_name)
+        except Exception:
+            errors.append(f"{where}: model '{model_cls.__name__}' has no field '{field_name}'.")
+            continue
+        if isinstance(field, StreamField):
+            _validate_stream(field, value, f"{where}.fields.{field_name}", errors)
+
+
+def _validate_stream(field, raw, where, errors):
+    """Generic StreamField check driven by the field's own block definitions. Wagtail silently drops
+    blocks whose type it does not know, so unknown types are reported here instead."""
+    block = field.stream_block
+    if not isinstance(raw, list):
+        errors.append(f"{where}: must be a list of {{\"type\": ..., \"value\": ...}} blocks.")
+        return
+    ok = True
+    for j, item in enumerate(raw):
+        if not isinstance(item, dict) or "type" not in item or "value" not in item:
+            errors.append(f"{where}[{j}]: each block needs 'type' and 'value'.")
+            ok = False
+        elif item["type"] not in block.child_blocks:
+            allowed = ", ".join(sorted(block.child_blocks))
+            errors.append(f"{where}[{j}]: unknown block type {item['type']!r} (allowed: {allowed}).")
+            ok = False
+    if not ok:
+        return
+    try:
+        block.clean(block.to_python(raw))
+    except ValidationError as exc:      # StreamBlockValidationError is a ValidationError
+        data = exc.as_json_data() if hasattr(exc, "as_json_data") else str(exc)
+        errors.append(f"{where}: {json.dumps(data, default=str)}")
+    except Exception as exc:
+        errors.append(f"{where}: block validation raised {type(exc).__name__}: {exc}")
+
+
+def _validate_placement(node, model_cls, key_model, planned, where, errors):
+    """The page type must be allowed under its parent (both sides of parent_page_types / subpage_types)."""
+    if model_cls is None:
+        return
+    parent = None
+    if "parent_id" in node:
+        pid = node["parent_id"]
+        if isinstance(pid, bool) or not isinstance(pid, int):
+            errors.append(f"{where}: parent_id must be an integer page id.")
+            return
+        parent = Page.objects.filter(pk=pid).first()
+        if parent is None:
+            errors.append(f"{where}: parent_id {pid} does not exist.")
+            return
+        parent_cls = parent.specific_class
+        if parent_cls is None:
+            errors.append(f"{where}: parent page {pid} has a page type that no longer exists in the code.")
+            return
+    else:
+        parent_cls = key_model.get(node["parent_ref"])
+        if parent_cls is None:
+            return
+    child_ok = parent_cls in model_cls.allowed_parent_page_models()
+    parent_ok = model_cls in parent_cls.allowed_subpage_models()
+    if not (child_ok and parent_ok):
+        errors.append(
+            f"{where}: {model_cls.__name__} may not be created under {parent_cls.__name__} "
+            f"(parent_page_types of {model_cls.__name__} allow it: {child_ok}; "
+            f"subpage_types of {parent_cls.__name__} allow it: {parent_ok})."
+        )
+    else:
+        _check_counts(model_cls, parent, parent.pk if parent is not None else node["parent_ref"], planned, where, errors)
+
+
+def _check_counts(model_cls, parent, parent_key, planned, where, errors):
+    """max_count / max_count_per_parent, counting the pages this same batch already plans to create."""
+    n_model = planned.get(model_cls, 0)
+    n_parent = planned.get((model_cls, parent_key), 0)
+    if model_cls.max_count is not None and model_cls.objects.count() + n_model >= model_cls.max_count:
+        errors.append(f"{where}: {model_cls.__name__} allows at most {model_cls.max_count} page(s) on the whole site (max_count).")
+    if model_cls.max_count_per_parent is not None:
+        existing = model_cls.objects.child_of(parent).count() if parent is not None else 0
+        if existing + n_parent >= model_cls.max_count_per_parent:
+            errors.append(f"{where}: {model_cls.__name__} allows at most {model_cls.max_count_per_parent} page(s) "
+                          f"per parent (max_count_per_parent).")
+    planned[model_cls] = n_model + 1
+    planned[(model_cls, parent_key)] = n_parent + 1
+
+
+def _validate_update_target(node, model_cls, update_ids, where, errors):
+    page_id = node["page_id"]
+    if isinstance(page_id, bool) or not isinstance(page_id, int):
+        errors.append(f"{where}: page_id must be an integer page id.")
+        return
+    if page_id in update_ids:
+        errors.append(f"{where}: page_id {page_id} is updated more than once; merge the updates into one node.")
+    update_ids.add(page_id)
+    if model_cls is not None and not model_cls.objects.filter(pk=page_id).exists():
+        errors.append(f"{where}: no {model_cls.__name__} with page_id {page_id}.")
+
+
+def _validate_relation_values(payload, key_model, errors):
+    """Shape and existence of every FK / M2M value: ids must exist (and meet limit_choices_to when it is
+    a plain dict), client_keys must be defined in pages[] and be of the right page type."""
+    for section in ("pages", "relationships"):
+        for i, node in enumerate(payload.get(section, [])):
+            where = f"{section}[{i}]"
+            fields = node.get("fields")
+            try:
+                model_cls = apps.get_model(APP_LABEL, node.get("model"))
+            except Exception:
+                continue
+            if not isinstance(fields, dict):
+                continue
+            for field_name, value in fields.items():
+                try:
+                    field = model_cls._meta.get_field(field_name)
+                except Exception:
+                    continue
+                if not isinstance(field, (ForeignKey, OneToOneField, ManyToManyField)):
+                    continue
+                at = f"{where}.fields.{field_name}"
+                target = field.related_model
+                is_m2m = isinstance(field, ManyToManyField)
+                if is_m2m and not isinstance(value, list):
+                    errors.append(f"{at}: many-to-many needs a list of ids / client_keys.")
+                    continue
+                limit = field.remote_field.limit_choices_to
+                for item in (value if is_m2m else [value]):
+                    if isinstance(item, bool) or not isinstance(item, (int, str)):
+                        errors.append(f"{at}: {item!r} must be an integer id or a client_key string.")
+                    elif isinstance(item, str):
+                        if item not in key_model:
+                            errors.append(f"{at}: '{item}' is not a client_key defined in pages[].")
+                        elif key_model[item] is not None and not issubclass(key_model[item], target):
+                            errors.append(f"{at}: client_key '{item}' is a {key_model[item].__name__}, "
+                                          f"but this field needs a {target.__name__}.")
+                    else:
+                        qs = target.objects.filter(pk=item)
+                        if isinstance(limit, dict):
+                            qs = qs.filter(**limit)
+                        if not qs.exists():
+                            extra = f" meeting {limit}" if isinstance(limit, dict) else ""
+                            errors.append(f"{at}: no {target.__name__} with id {item}{extra}.")
+
+
+# ---------------------------------------------------------------- execution
+
+def process_pages(pages, client_key_map, log_rows, deferred_relations, instances, created_ids):
+    for i, node in enumerate(pages):
+        try:
+            _process_page(node, client_key_map, log_rows, deferred_relations, instances, created_ids)
+        except Exception as exc:
+            label = node.get("client_key") or node.get("model")
+            raise RuntimeError(f"pages[{i}] ({label}, {node.get('action')}): {describe(exc)}") from exc
+
+
+def _process_page(node, client_key_map, log_rows, deferred_relations, instances, created_ids):
+    model_cls = apps.get_model(APP_LABEL, node["model"])
+    plain_fields, relation_fields = route_fields(model_cls, node.get("fields", {}))
+
+    if node["action"] == "create":
+        parent_id = node["parent_id"] if "parent_id" in node else client_key_map[node["parent_ref"]]
+        parent = Page.objects.get(pk=parent_id)
+        plain_fields.setdefault("live", False)      # publishing happens after relations are linked
+        instance = model_cls(**plain_fields)
+        parent.add_child(instance=instance)
+        page_id = instance.pk
+        created_ids.add(page_id)
+    else:
+        page_id = node["page_id"]
+        page = model_cls.objects.get(pk=page_id)
+        instance = page.get_latest_revision_as_object()     # newest draft, so an editor's unpublished edits are kept
+        for k, v in plain_fields.items():           # not saved to the row: goes into a revision (finalize_pages)
+            setattr(instance, k, v)
+
+    instances[page_id] = instance
+    if node.get("client_key"):
+        client_key_map[node["client_key"]] = page_id
+
+    log_rows.append((node.get("client_key"), node["model"], node["action"], page_id))
+    for field_name, raw_value in relation_fields.items():
+        deferred_relations.append((page_id, model_cls, field_name, raw_value))
+
+
+def resolve_page_relations(deferred_relations, client_key_map, instances, created_ids):
+    touched = {}
+    for page_id, model_cls, field_name, raw_value in deferred_relations:
+        instance = instances[page_id]
+        touched[page_id] = instance
+        field = model_cls._meta.get_field(field_name)
+        if isinstance(field, ManyToManyField):
+            getattr(instance, field_name).set([resolve_ref(v, client_key_map) for v in raw_value])
+        else:
+            setattr(instance, f"{field_name}_id", resolve_ref(raw_value, client_key_map))
+    for page_id, instance in touched.items():
+        if page_id in created_ids:
+            sync_tree_fields(instance)
+            instance.save()     # Page.save() runs full_clean(); updated pages are saved via their revision
+
+
+def finalize_pages(instances, outcomes):
+    """Every created/updated page gets a revision, so the admin editor starts from what was imported.
+    With PUBLISH the revision is published (signals fire, numbering is allocated). In a dry run the
+    publish-time rules are checked without publishing, so no signals or webhooks fire."""
+    for page_id, instance in instances.items():
+        try:
+            sync_tree_fields(instance)
+            revision = instance.save_revision()
+            if not PUBLISH:
+                outcomes[page_id] = "draft revision"
+            elif COMMIT:
+                revision.publish()
+                outcomes[page_id] = "published"
+            else:
+                instance.live = True
+                instance.full_clean()
+                outcomes[page_id] = "publish checked (dry run)"
+        except Exception as exc:
+            raise RuntimeError(f"{type(instance).__name__} id {page_id} ({instance.title!r}), "
+                               f"{'publishing' if PUBLISH else 'saving revision'}: {describe(exc)}") from exc
+
+
+def process_relationships(relationships, client_key_map, log_rows):
+    for i, node in enumerate(relationships):
+        model_cls = apps.get_model(APP_LABEL, node["model"])
+        plain_fields, relation_fields = route_fields(model_cls, node.get("fields", {}))
+
+        kwargs = dict(plain_fields)
+        for field_name, raw_value in relation_fields.items():
+            kwargs[f"{field_name}_id"] = resolve_ref(raw_value, client_key_map)
+
+        instance, created = model_cls.objects.get_or_create(**kwargs)
+        try:
+            instance.clean()
+        except ValidationError as e:
+            raise RuntimeError(f"relationships[{i}] validation failed for {model_cls.__name__} id {instance.pk}: {describe(e)}")
+
+        log_rows.append((node["model"], kwargs, "created" if created else "already existed"))
+
+
+def report(prefix, page_rows, rel_rows, outcomes):
+    for client_key, model_name, action, page_id in page_rows:
+        what = f"{action} -> {outcomes.get(page_id, '')}"
+        log(f"  {what:36s} {model_name:20s} id={page_id}  key={client_key or '(none)'}")
+    for model_name, kwargs, status in rel_rows:
+        log(f"  relation {model_name:20s} {kwargs}  [{status}]")
+
+
+def run():
+    log(f"Mode: {'COMMIT' if COMMIT else 'DRY RUN'} | PUBLISH: {'on' if PUBLISH else 'off'} | file: {FILE_PATH}")
+    with open(FILE_PATH, "r", encoding="utf-8") as f:
+        payload = json.load(f)
+
+    errors = validate(payload)
+    if errors:
+        log(f"VALIDATION FAILED — {len(errors)} problem(s), nothing written:")
+        for e in errors:
+            log(f"  - {e}")
+        write_output()
+        return
+
+    log("Validation passed.")
+
+    client_key_map = {}
+    page_rows = []
+    rel_rows = []
+    deferred_relations = []
+    instances = {}
+    created_ids = set()
+    outcomes = {}
+
+    try:
+        with transaction.atomic():
+            process_pages(payload.get("pages", []), client_key_map, page_rows, deferred_relations, instances, created_ids)
+            resolve_page_relations(deferred_relations, client_key_map, instances, created_ids)
+            process_relationships(payload.get("relationships", []), client_key_map, rel_rows)
+            finalize_pages(instances, outcomes)
+
+            if not COMMIT:
+                raise _DryRunRollback()
+
+    except _DryRunRollback:
+        log("DRY RUN — nothing committed. Would have done:")
+        report("would", page_rows, rel_rows, outcomes)
+        log(f"{len(page_rows)} page(s), {len(deferred_relations)} relation field(s), {len(rel_rows)} relationship(s). Set COMMIT=1 to apply.")
+        write_output()
+        return
+
+    log(f"Committed {len(page_rows)} page(s), {len(rel_rows)} relationship(s):")
+    report("done", page_rows, rel_rows, outcomes)
+    write_output()
+
+
+def main():
+    try:
+        run()
+    except Exception as exc:
+        log(f"FAILED — the import transaction was rolled back, nothing committed. {describe(exc)}")
+        log(traceback.format_exc())
+        write_output()
+
+
+main()
+
 
 # ===== scripts\tmp\patch_wagtail_hooks.py =====
 import pathlib
@@ -19876,6 +21166,7 @@ class Command(BaseCommand):
                 "model": page_cls.__name__,
                 "app_path": f"{page_cls.__module__}.{page_cls.__name__}",
                 "serializer_path": serializer_path,
+                "page_kind": getattr(page_cls, "page_kind", None),
                 "fields": [
                     self.describe_field(page_cls, serializer_cls, declared, name, seen_blocks)
                     for name in tail_fields
@@ -19906,7 +21197,7 @@ class Command(BaseCommand):
             "or upload this file for that diff):"
         )
         for p in manifest["pages"]:
-            self.stdout.write(f"  - {p['model']}")
+            self.stdout.write(f"  - {p['model']}  [{p.get('page_kind')}]")
 
     # ------------------------------------------------------------------
     # Field description
@@ -20173,17 +21464,17 @@ class Command(BaseCommand):
                         hidden += 1
             evidence = ", ".join(tags) if tags else "-"
             extra = f"  [+{hidden} linked, not counted]" if hidden else ""
-            out(f"  {label:<12} {LABELS[assessment]:<12} {short(req.title, 40):<40} {evidence}{extra}")
+            out(f"  {label:<15} {LABELS[assessment]:<12} {short(req.title, 40):<40} {evidence}{extra}")
             if detail:
                 if req.statement:
-                    out(f"               statement: {short(req.statement, 100)}")
+                    out(f"                  statement: {short(req.statement, 100)}")
                 for kind, items in (("decision", req.decisions.all()),
                                     ("policy", req.policies.all()),
                                     ("initiative", req.initiatives.all())):
                     for page in items:
                         why = "" if self._counts(req, kind, page) else \
                             f"  <- not counted ({'unpublished' if not page.live else page.status})"
-                        out(f"               {kind:<10} {ref_of(page):<14} {page.status:<10} {short(page.title, 40)}{why}")
+                        out(f"                  {kind:<10} {ref_of(page):<14} {page.status:<10} {short(page.title, 40)}{why}")
 
         gaps = [r for r in reqs if r.assessment == "missing"]
         running = [r for r in reqs if r.assessment == "in_progress"]

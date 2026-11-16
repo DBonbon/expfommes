@@ -1,0 +1,64 @@
+{
+  "_comment": "Hand-written conditional requirements, one list per page type. Everything else in the import contract is generated from the code. The generator reports a rule as DRIFT if a model or field named here no longer exists. Shape: field + required_when|required_unless {field, equals|not_equals|in|not_in}.",
+  "DomainPage": [
+    {
+      "field": "legal_ref",
+      "required_unless": {
+        "field": "is_constitutional_level",
+        "equals": true
+      },
+      "note": "Must be Tier 1 policies. Checked in the admin form; the import does not check it."
+    }
+  ],
+  "PolicyPage": [
+    {
+      "field": "legal_ref",
+      "required_when": {
+        "field": "tier",
+        "equals": 1
+      },
+      "note": "Checked when the page is published, not when it is saved as a draft."
+    }
+  ],
+  "DecisionPage": [
+    {
+      "field": "explains_policy",
+      "required_when": {
+        "field": "decision_type",
+        "in": [
+          "guideline",
+          "procedure"
+        ]
+      },
+      "note": "Checked in the admin form and when the page is published."
+    }
+  ],
+  "MandatePage": [
+    {
+      "field": "person",
+      "required_when": {
+        "field": "record_type",
+        "equals": "appointment"
+      },
+      "note": "Checked in the admin form and when the page is published."
+    },
+    {
+      "field": "role_title",
+      "required_when": {
+        "field": "record_type",
+        "equals": "appointment"
+      },
+      "note": "Checked in the admin form and when the page is published."
+    }
+  ],
+  "GovUnitPage": [
+    {
+      "field": "legal_ref",
+      "required_unless": {
+        "field": "is_constitutional_level",
+        "equals": true
+      },
+      "note": "The Mandate that created the unit. Checked in the admin form; the page also requires it for any unit placed under another unit."
+    }
+  ]
+}
