@@ -50,7 +50,6 @@ The project backend, based on Wagtail and the CMS Wagtail is located in `/src`, 
 │   ├── urls.py                 # The entrypoint for all routing
 │   ├── wagtail_hooks.py        # Contains teki specific Wagtail overrides
 │   └── wsgi.py                 # Default Django wsgi configuration
-├── pytest.circleci.ini         # Custom Pytest configuration for Circle CI
 ├── pytest.ini                  # Pytest configuration
 ├── requirements                # Contains pip requirements
 │   ├── base.txt                # Put any mandatory requirements here (example wagtail)
