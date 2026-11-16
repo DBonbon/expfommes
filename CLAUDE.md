@@ -48,3 +48,4 @@ Production: Render (backend) + Vercel (frontend). No nginx in production.
 
 \- src/meta/decisions.md: read only the entries relevant to the task.
 
+- Other decisions.md files (content/, governance/, images/, src/documentation/) are separate per-domain logs: read only when working in that area.
