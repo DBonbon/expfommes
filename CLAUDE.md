@@ -46,5 +46,5 @@ Production: Render (backend) + Vercel (frontend). No nginx in production.
 
 \- Debugging: read docs/debug-log.md first. Write "suspect" unless the evidence is clear.
 
-\- decisions.md: read only the entries relevant to the task.
+\- src/meta/decisions.md: read only the entries relevant to the task.
 
