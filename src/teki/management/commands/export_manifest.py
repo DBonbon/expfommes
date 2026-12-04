@@ -8,30 +8,115 @@ the frontend already consumes. Diffing against LazyContainers.js /
 StreamField.js happens as a separate step, elsewhere.
 
 Usage:
-    manage.py export_manifest
-    manage.py export_manifest --out=meta/upload/backend-manifest.json
+    manage.py export_manifest           # write src/meta/upload/backend-manifest.json
+    manage.py export_manifest --check   # fail if that file no longer matches the code
+    manage.py export_manifest --out=PATH
+
+The file is only rewritten when its content changes (generated_at alone does
+not count), so re-running the sync does not create noise in git.
 """
 import inspect
 import json
-import os
 from datetime import datetime, timezone
 
-from django.core.management.base import BaseCommand
+from pathlib import Path
+
+from django.core.management.base import BaseCommand, CommandError
 from django.utils.module_loading import import_string
 from rest_framework import serializers as drf_serializers
 from wagtail.fields import StreamField
 from wagtail.models import Page, get_page_models
 
 BASE_SERIALIZER_PATH = "main.pages.base_serializer.BasePageSerializer"
+# src/ : commands -> management -> teki -> src
+SRC_DIR = Path(__file__).resolve().parents[3]
+DEFAULT_OUT = SRC_DIR / "meta" / "upload" / "backend-manifest.json"
 
 
 class Command(BaseCommand):
     help = "Export a JSON manifest of all page/block fields for the frontend-sync pipeline."
 
     def add_arguments(self, parser):
-        parser.add_argument("--out", default="meta/upload/backend-manifest.json")
+        parser.add_argument("--out", default=str(DEFAULT_OUT))
+        parser.add_argument(
+            "--check", action="store_true",
+            help="Write nothing; exit with an error if the saved manifest differs from the code.",
+        )
 
     def handle(self, *args, **options):
+        manifest = self.build_manifest()
+        out_path = Path(options["out"])
+        saved = self.read_saved(out_path)
+        unchanged = saved is not None and self.comparable(saved) == self.comparable(manifest)
+
+        if options["check"]:
+            if unchanged:
+                self.stdout.write(self.style.SUCCESS(f"Manifest up to date: {out_path}"))
+                return
+            raise CommandError(
+                f"Backend manifest is out of date ({out_path}). "
+                f"{self.describe_drift(saved, manifest)} "
+                "Run src/scripts/sync-backend-context.sh (WSL) or .ps1, then run "
+                "`npm run parity` in frontend/."
+            )
+
+        if unchanged:
+            self.stdout.write(self.style.SUCCESS(f"Manifest unchanged: {out_path}"))
+        else:
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            with open(out_path, "w", encoding="utf-8") as f:
+                json.dump(manifest, f, indent=2, default=str)
+                f.write("\n")
+            self.stdout.write(self.style.SUCCESS(
+                f"Wrote manifest: {len(manifest['pages'])} page types, "
+                f"{len(manifest['blocks'])} distinct blocks -> {out_path}"
+            ))
+
+    # ------------------------------------------------------------------
+    # Saved file comparison
+    # ------------------------------------------------------------------
+
+    @staticmethod
+    def read_saved(path):
+        if not path.exists():
+            return None
+        try:
+            with open(path, encoding="utf-8") as f:
+                return json.load(f)
+        except ValueError:
+            return None
+
+    @staticmethod
+    def comparable(manifest):
+        """The manifest without its timestamp, normalised through JSON."""
+        data = {k: v for k, v in manifest.items() if k != "generated_at"}
+        return json.loads(json.dumps(data, default=str))
+
+    def describe_drift(self, saved, manifest):
+        if saved is None:
+            return "No saved manifest found."
+        old = {p["model"]: p for p in self.comparable(saved).get("pages", [])}
+        new = {p["model"]: p for p in self.comparable(manifest)["pages"]}
+        parts = []
+        added, removed = sorted(new.keys() - old.keys()), sorted(old.keys() - new.keys())
+        changed = sorted(m for m in new.keys() & old.keys() if new[m] != old[m])
+        if added:
+            parts.append("New page types: " + ", ".join(added) + ".")
+        if removed:
+            parts.append("Removed page types: " + ", ".join(removed) + ".")
+        if changed:
+            parts.append("Changed page types: " + ", ".join(changed) + ".")
+        if self.comparable(saved).get("blocks") != self.comparable(manifest)["blocks"]:
+            parts.append("Blocks changed.")
+        if self.comparable(saved).get("base_fields") != self.comparable(manifest)["base_fields"]:
+            parts.append("Base fields changed.")
+        return " ".join(parts) or "Format changed."
+
+    # ------------------------------------------------------------------
+    # Manifest construction
+    # ------------------------------------------------------------------
+
+    def build_manifest(self):
         base_serializer_cls = import_string(BASE_SERIALIZER_PATH)
         base_fields = list(base_serializer_cls.Meta.fields)
 
@@ -60,6 +145,8 @@ class Command(BaseCommand):
 
             page_entry = {
                 "model": page_cls.__name__,
+                # D-071: set in code; "" means no kind (DirectoryPage, nav-only).
+                "page_kind": str(getattr(page_cls, "PAGE_KIND", "") or ""),
                 "app_path": f"{page_cls.__module__}.{page_cls.__name__}",
                 "serializer_path": serializer_path,
                 "fields": [
@@ -69,7 +156,7 @@ class Command(BaseCommand):
             }
             pages.append(page_entry)
 
-        manifest = {
+        return {
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "base_fields": base_fields,
             "pages": sorted(pages, key=lambda p: p["model"]),
@@ -78,21 +165,6 @@ class Command(BaseCommand):
                 for cls_name, instance in sorted(seen_blocks.items())
             ],
         }
-
-        out_path = options["out"]
-        os.makedirs(os.path.dirname(out_path), exist_ok=True)
-        with open(out_path, "w", encoding="utf-8") as f:
-            json.dump(manifest, f, indent=2, default=str)
-
-        self.stdout.write(self.style.SUCCESS(
-            f"Wrote manifest: {len(pages)} page types, {len(seen_blocks)} distinct blocks -> {out_path}"
-        ))
-        self.stdout.write(
-            "Page component names (compare against frontend LazyContainers.js keys yourself, "
-            "or upload this file for that diff):"
-        )
-        for p in manifest["pages"]:
-            self.stdout.write(f"  - {p['model']}")
 
     # ------------------------------------------------------------------
     # Field description
@@ -140,6 +212,10 @@ class Command(BaseCommand):
         if isinstance(model_field, StreamField):
             child_blocks = getattr(model_field.stream_block, "child_blocks", {})
             entry["blocks"] = list(child_blocks.keys())
+            # block name as sent in the API ("cta") -> block class ("CTABlock")
+            entry["block_classes"] = {
+                name: inst.__class__.__name__ for name, inst in child_blocks.items()
+            }
             for block_name, block_instance in child_blocks.items():
                 seen_blocks.setdefault(block_instance.__class__.__name__, block_instance)
         elif getattr(model_field, "related_model", None) is not None:

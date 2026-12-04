@@ -1,43 +1,42 @@
-﻿# scripts/sync-backend-context.ps1
+# src/scripts/sync-backend-context.ps1  (PowerShell)  -- frontend-sync pipeline, D-075
 #
-# Regenerates the backend manifest and a full backend source dump for Claude.
-# Self-locating: finds the repo root from its own location, so it works no
-# matter where you run it from or where your terminal happens to be.
+# Same as sync-backend-context.sh (the WSL version, preferred):
+#   1. regenerates src\meta\upload\backend-manifest.json (only rewritten when it changed)
+#   2. runs the frontend parity check against it (frontend\, if present)
 #
-# Right-click this file -> "Run with PowerShell" whenever the backend changes.
-# Or, from any location: & "C:\full\path\to\scripts\sync-backend-context.ps1"
+# Usage, from anywhere:
+#   & "...\src\scripts\sync-backend-context.ps1"                 # sync + parity
+#   & "...\src\scripts\sync-backend-context.ps1" -NoParity       # sync only
+#   add -Pause when started by right-click "Run with PowerShell", to keep the window open
+#
+# Exit code: 0 = in sync, 1 = parity problems, other = sync failed.
+param([switch]$NoParity, [switch]$Pause)
 
-$repoRoot = Split-Path $PSScriptRoot -Parent
-Set-Location $repoRoot
+$projectRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+$manifest = Join-Path $projectRoot "src\meta\upload\backend-manifest.json"
+Set-Location $projectRoot
+$code = 0
 
-Write-Host "Repo root: $repoRoot"
-Write-Host ""
+Write-Host "== Backend manifest"
+$running = docker-compose ps -q python
+if ($running) {
+    docker-compose exec -T python python manage.py export_manifest
+} else {
+    docker-compose run --rm --no-deps --entrypoint "" python python manage.py export_manifest
+}
+if ($LASTEXITCODE -ne 0) { $code = $LASTEXITCODE }
 
-docker-compose exec python python manage.py export_manifest
-
-$targets = Get-ChildItem -Path "." -Recurse -Filter *.py -File | Where-Object {
-    $_.FullName -notmatch '__pycache__' -and
-    $_.FullName -notmatch 'migrations' -and
-    $_.FullName -notmatch 'htmlcov' -and
-    $_.Name -notmatch '\.bak' -and
-    $_.FullName -notmatch '\\tests\\' -and
-    $_.Name -ne '__init__.py'
+if ($code -eq 0 -and -not $NoParity) {
+    $diff = Join-Path $projectRoot "frontend\scripts\diff-backend-frontend.js"
+    if (Test-Path $diff) {
+        Write-Host ""
+        Write-Host "== Frontend parity"
+        node $diff $manifest
+        $code = $LASTEXITCODE
+    } else {
+        Write-Host "frontend\ not found: run 'npm run parity' in the frontend repo."
+    }
 }
 
-$outFile = Join-Path $repoRoot "meta\upload\backend-source-export.txt"
-if (Test-Path $outFile) { Remove-Item $outFile }
-
-foreach ($f in $targets | Sort-Object FullName) {
-    $rel = $f.FullName.Substring($repoRoot.Length + 1)
-    Add-Content -Path $outFile -Value "# ===== $rel ====="
-    Get-Content $f.FullName -Raw | Add-Content -Path $outFile
-    Add-Content -Path $outFile -Value ""
-}
-
-Write-Host ""
-Write-Host "Manifest:    meta\upload\backend-manifest.json"
-Write-Host "Source dump: $outFile ($($targets.Count) files)"
-Write-Host ""
-Write-Host "Done. Upload both files to Claude."
-Write-Host ""
-Read-Host "Press Enter to close"
+if ($Pause) { Read-Host "Press Enter to close" }
+exit $code

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-30T09:46:33.939372+00:00",
+  "generated_at": "2026-12-04T20:13:55.561648+00:00",
   "base_fields": [
     "page_kind",
     "title",
@@ -17,9 +17,9 @@
   "pages": [
     {
       "model": "ArticlePage",
+      "page_kind": "content",
       "app_path": "main.pages.article.ArticlePage",
       "serializer_path": "main.pages.ArticlePageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "intro",
@@ -41,7 +41,19 @@
             "code",
             "manual_table",
             "spreadsheet"
-          ]
+          ],
+          "block_classes": {
+            "h1": "CharBlock",
+            "h2": "CharBlock",
+            "paragraph": "ConceptTaggedRichTextWithFootnotes",
+            "image_text": "ImageText",
+            "carousel_image": "CarouselBlock",
+            "thumbnail_gallery": "ListBlock",
+            "diagram": "DiagramBlock",
+            "code": "CodeBlock",
+            "manual_table": "ManualTableBlock",
+            "spreadsheet": "SpreadsheetBlock"
+          }
         },
         {
           "name": "children",
@@ -79,14 +91,19 @@
     },
     {
       "model": "DecisionPage",
+      "page_kind": "content",
       "app_path": "main.pages.gov.decision.DecisionPage",
       "serializer_path": "main.pages.gov.decision_serializer.DecisionPageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "decision_type",
           "kind": "stored",
           "type": "CharField"
+        },
+        {
+          "name": "decision_type_label",
+          "kind": "computed",
+          "note": "declared as CharField, no matching model field \u2014 likely a @property"
         },
         {
           "name": "issuing_body",
@@ -176,9 +193,9 @@
     },
     {
       "model": "DirectoryPage",
+      "page_kind": "",
       "app_path": "main.pages.directory.DirectoryPage",
       "serializer_path": "main.pages.DirectoryPageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "children",
@@ -189,9 +206,9 @@
     },
     {
       "model": "DomainPage",
+      "page_kind": "content",
       "app_path": "main.pages.gov.domain.DomainPage",
       "serializer_path": "main.pages.gov.domain_serializer.DomainPageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "intro",
@@ -242,16 +259,16 @@
     },
     {
       "model": "EmailVerificationPage",
+      "page_kind": "form",
       "app_path": "main.pages.auth.email_verification.EmailVerificationPage",
       "serializer_path": "main.pages.EmailVerificationPageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": []
     },
     {
       "model": "FendAppPage",
+      "page_kind": "detail",
       "app_path": "main.pages.fend_app.FendAppPage",
       "serializer_path": "main.pages.FendAppPageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "body",
@@ -259,7 +276,10 @@
           "type": "StreamField",
           "blocks": [
             "quiz"
-          ]
+          ],
+          "block_classes": {
+            "quiz": "QuizBlock"
+          }
         },
         {
           "name": "children",
@@ -275,9 +295,9 @@
     },
     {
       "model": "FictionaryIndexPage",
+      "page_kind": "listing",
       "app_path": "main.pages.fictionary_index.FictionaryIndexPage",
       "serializer_path": "main.pages.FictionaryIndexPageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "intro",
@@ -299,7 +319,19 @@
             "code",
             "manual_table",
             "spreadsheet"
-          ]
+          ],
+          "block_classes": {
+            "h1": "CharBlock",
+            "h2": "CharBlock",
+            "paragraph": "ConceptTaggedRichTextWithFootnotes",
+            "image_text": "ImageText",
+            "carousel_image": "CarouselBlock",
+            "thumbnail_gallery": "ListBlock",
+            "diagram": "DiagramBlock",
+            "code": "CodeBlock",
+            "manual_table": "ManualTableBlock",
+            "spreadsheet": "SpreadsheetBlock"
+          }
         },
         {
           "name": "children",
@@ -310,9 +342,9 @@
     },
     {
       "model": "FictionaryPage",
+      "page_kind": "detail",
       "app_path": "main.pages.fictionary.FictionaryPage",
       "serializer_path": "main.pages.FictionaryPageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "body",
@@ -320,7 +352,10 @@
           "type": "StreamField",
           "blocks": [
             "item"
-          ]
+          ],
+          "block_classes": {
+            "item": "FictionaryItemBlock"
+          }
         },
         {
           "name": "topics",
@@ -331,9 +366,9 @@
     },
     {
       "model": "GovLandingPage",
+      "page_kind": "home",
       "app_path": "main.pages.gov.gov_landing.GovLandingPage",
       "serializer_path": "main.pages.gov.gov_landing_serializer.GovLandingPageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "intro",
@@ -356,7 +391,20 @@
             "logos",
             "video",
             "embed"
-          ]
+          ],
+          "block_classes": {
+            "hero": "HeroBlock",
+            "headline": "HeadlineBlock",
+            "highlight": "HighlightBlock",
+            "teaser": "TeaserBlock",
+            "icon_bullets": "IconBulletsBlock",
+            "tools_showcase": "ToolsShowcaseBlock",
+            "FAQ": "FAQItemsBlock",
+            "standalone_cta": "StandaloneCTABlock",
+            "logos": "LogoGridBlock",
+            "video": "VideoBlock",
+            "embed": "EmbedBlock"
+          }
         },
         {
           "name": "children",
@@ -367,9 +415,9 @@
     },
     {
       "model": "GovUnitIndexPage",
+      "page_kind": "listing",
       "app_path": "main.pages.gov.gov_unit_index.GovUnitIndexPage",
       "serializer_path": "main.pages.gov.gov_unit_index_serializer.GovUnitIndexPageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "bodies",
@@ -380,9 +428,9 @@
     },
     {
       "model": "GovUnitPage",
+      "page_kind": "content",
       "app_path": "main.pages.gov.gov_unit.GovUnitPage",
       "serializer_path": "main.pages.gov.gov_unit_serializer.GovUnitPageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "code",
@@ -417,7 +465,21 @@
             "diagram",
             "manual_table",
             "spreadsheet"
-          ]
+          ],
+          "block_classes": {
+            "paragraph": "ConceptTaggedRichTextWithFootnotes",
+            "headline": "HeadlineBlock",
+            "highlight": "HighlightBlock",
+            "teaser": "TeaserBlock",
+            "icon_bullets": "IconBulletsBlock",
+            "FAQ": "FAQItemsBlock",
+            "cta": "CTABlock",
+            "standalone_cta": "StandaloneCTABlock",
+            "video": "VideoBlock",
+            "diagram": "DiagramBlock",
+            "manual_table": "ManualTableBlock",
+            "spreadsheet": "SpreadsheetBlock"
+          }
         },
         {
           "name": "draft",
@@ -428,9 +490,9 @@
     },
     {
       "model": "HomePage",
+      "page_kind": "home",
       "app_path": "main.pages.home.HomePage",
       "serializer_path": "main.pages.HomePageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "intro",
@@ -453,7 +515,20 @@
             "logos",
             "video",
             "embed"
-          ]
+          ],
+          "block_classes": {
+            "hero": "HeroBlock",
+            "headline": "HeadlineBlock",
+            "highlight": "HighlightBlock",
+            "teaser": "TeaserBlock",
+            "icon_bullets": "IconBulletsBlock",
+            "tools_showcase": "ToolsShowcaseBlock",
+            "FAQ": "FAQItemsBlock",
+            "standalone_cta": "StandaloneCTABlock",
+            "logos": "LogoGridBlock",
+            "video": "VideoBlock",
+            "embed": "EmbedBlock"
+          }
         },
         {
           "name": "children",
@@ -464,9 +539,9 @@
     },
     {
       "model": "InitiativePage",
+      "page_kind": "content",
       "app_path": "main.pages.gov.initiative.InitiativePage",
       "serializer_path": "main.pages.gov.initiative_serializer.InitiativePageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "summary",
@@ -507,16 +582,16 @@
     },
     {
       "model": "LoginPage",
+      "page_kind": "form",
       "app_path": "main.pages.auth.login.LoginPage",
       "serializer_path": "main.pages.LoginPageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": []
     },
     {
       "model": "MandatePage",
+      "page_kind": "content",
       "app_path": "main.pages.gov.mandate.MandatePage",
       "serializer_path": "main.pages.gov.mandate_serializer.MandatePageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "record_type",
@@ -572,14 +647,19 @@
           "name": "governing_policy",
           "kind": "method",
           "note": "return None"
+        },
+        {
+          "name": "mandate_text",
+          "kind": "stored",
+          "type": "RichTextField"
         }
       ]
     },
     {
       "model": "MemberPage",
+      "page_kind": "detail",
       "app_path": "main.pages.member.MemberPage",
       "serializer_path": "main.pages.MemberPageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "intro",
@@ -602,7 +682,20 @@
             "logos",
             "video",
             "embed"
-          ]
+          ],
+          "block_classes": {
+            "hero": "HeroBlock",
+            "headline": "HeadlineBlock",
+            "highlight": "HighlightBlock",
+            "teaser": "TeaserBlock",
+            "icon_bullets": "IconBulletsBlock",
+            "tools_showcase": "ToolsShowcaseBlock",
+            "FAQ": "FAQItemsBlock",
+            "standalone_cta": "StandaloneCTABlock",
+            "logos": "LogoGridBlock",
+            "video": "VideoBlock",
+            "embed": "EmbedBlock"
+          }
         },
         {
           "name": "children",
@@ -633,9 +726,9 @@
     },
     {
       "model": "MembersIndexPage",
+      "page_kind": "listing",
       "app_path": "main.pages.members_index.MembersIndexPage",
       "serializer_path": "main.pages.MembersIndexPageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "children",
@@ -651,23 +744,23 @@
     },
     {
       "model": "PasswordResetConfirmPage",
+      "page_kind": "form",
       "app_path": "main.pages.auth.password_reset_confirm.PasswordResetConfirmPage",
       "serializer_path": "main.pages.PasswordResetConfirmPageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": []
     },
     {
       "model": "PasswordResetPage",
+      "page_kind": "form",
       "app_path": "main.pages.auth.password_reset.PasswordResetPage",
       "serializer_path": "main.pages.PasswordResetPageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": []
     },
     {
       "model": "PolicyIndexPage",
+      "page_kind": "listing",
       "app_path": "main.pages.gov.policy_index.PolicyIndexPage",
       "serializer_path": "main.pages.gov.policy_index_serializer.PolicyIndexPageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "domains",
@@ -683,9 +776,9 @@
     },
     {
       "model": "PolicyPage",
+      "page_kind": "content",
       "app_path": "main.pages.gov.policy.PolicyPage",
       "serializer_path": "main.pages.gov.policy_serializer.PolicyPageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "tier",
@@ -743,7 +836,10 @@
           "type": "StreamField",
           "blocks": [
             "text"
-          ]
+          ],
+          "block_classes": {
+            "text": "RichTextBlockWithFootnotes"
+          }
         },
         {
           "name": "body_why",
@@ -751,7 +847,10 @@
           "type": "StreamField",
           "blocks": [
             "text"
-          ]
+          ],
+          "block_classes": {
+            "text": "RichTextBlockWithFootnotes"
+          }
         },
         {
           "name": "body_how",
@@ -759,7 +858,10 @@
           "type": "StreamField",
           "blocks": [
             "text"
-          ]
+          ],
+          "block_classes": {
+            "text": "RichTextBlockWithFootnotes"
+          }
         },
         {
           "name": "examples",
@@ -767,7 +869,10 @@
           "type": "StreamField",
           "blocks": [
             "example"
-          ]
+          ],
+          "block_classes": {
+            "example": "RuleExampleBlock"
+          }
         },
         {
           "name": "legal_ref",
@@ -793,16 +898,16 @@
     },
     {
       "model": "ProfilePage",
+      "page_kind": "form",
       "app_path": "main.pages.auth.profile.ProfilePage",
       "serializer_path": "main.pages.ProfilePageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": []
     },
     {
       "model": "ProjectPage",
+      "page_kind": "content",
       "app_path": "main.pages.project.ProjectPage",
       "serializer_path": "main.pages.ProjectPageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "intro",
@@ -824,7 +929,19 @@
             "logos",
             "video",
             "embed"
-          ]
+          ],
+          "block_classes": {
+            "hero": "HeroBlock",
+            "headline": "HeadlineBlock",
+            "highlight": "HighlightBlock",
+            "paragraph": "ConceptTaggedRichTextWithFootnotes",
+            "carousel_image": "CarouselBlock",
+            "icon_bullets": "IconBulletsBlock",
+            "tools_showcase": "ToolsShowcaseBlock",
+            "logos": "LogoGridBlock",
+            "video": "VideoBlock",
+            "embed": "EmbedBlock"
+          }
         },
         {
           "name": "meta",
@@ -832,7 +949,10 @@
           "type": "StreamField",
           "blocks": [
             "meta"
-          ]
+          ],
+          "block_classes": {
+            "meta": "AppMetaBlock"
+          }
         },
         {
           "name": "children",
@@ -848,16 +968,16 @@
     },
     {
       "model": "RegisterPage",
+      "page_kind": "form",
       "app_path": "main.pages.auth.register.RegisterPage",
       "serializer_path": "main.pages.RegisterPageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": []
     },
     {
       "model": "SectionContentPage",
+      "page_kind": "hub",
       "app_path": "main.pages.section.section_content.SectionContentPage",
       "serializer_path": "main.pages.SectionContentPageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "intro",
@@ -881,7 +1001,21 @@
             "diagram",
             "manual_table",
             "spreadsheet"
-          ]
+          ],
+          "block_classes": {
+            "paragraph": "ConceptTaggedRichTextWithFootnotes",
+            "headline": "HeadlineBlock",
+            "highlight": "HighlightBlock",
+            "teaser": "TeaserBlock",
+            "icon_bullets": "IconBulletsBlock",
+            "FAQ": "FAQItemsBlock",
+            "cta": "CTABlock",
+            "standalone_cta": "StandaloneCTABlock",
+            "video": "VideoBlock",
+            "diagram": "DiagramBlock",
+            "manual_table": "ManualTableBlock",
+            "spreadsheet": "SpreadsheetBlock"
+          }
         },
         {
           "name": "children",
@@ -902,9 +1036,9 @@
     },
     {
       "model": "SectionIndexPage",
+      "page_kind": "listing",
       "app_path": "main.pages.section.section_index.SectionIndexPage",
       "serializer_path": "main.pages.SectionIndexPageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "intro",
@@ -931,9 +1065,9 @@
     },
     {
       "model": "SectionLandingPage",
+      "page_kind": "home",
       "app_path": "main.pages.section.section_landing.SectionLandingPage",
       "serializer_path": "main.pages.SectionLandingPageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "intro",
@@ -956,7 +1090,20 @@
             "logos",
             "video",
             "embed"
-          ]
+          ],
+          "block_classes": {
+            "hero": "HeroBlock",
+            "headline": "HeadlineBlock",
+            "highlight": "HighlightBlock",
+            "teaser": "TeaserBlock",
+            "icon_bullets": "IconBulletsBlock",
+            "tools_showcase": "ToolsShowcaseBlock",
+            "FAQ": "FAQItemsBlock",
+            "standalone_cta": "StandaloneCTABlock",
+            "logos": "LogoGridBlock",
+            "video": "VideoBlock",
+            "embed": "EmbedBlock"
+          }
         },
         {
           "name": "children",
@@ -972,16 +1119,16 @@
     },
     {
       "model": "SpecificationIndexPage",
+      "page_kind": "listing",
       "app_path": "main.pages.gov.specification_index.SpecificationIndexPage",
       "serializer_path": "main.pages.gov.specification_index_serializer.SpecificationIndexPageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": []
     },
     {
       "model": "SpecificationPage",
+      "page_kind": "content",
       "app_path": "main.pages.gov.specification.SpecificationPage",
       "serializer_path": "main.pages.gov.specification_serializer.SpecificationPageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "summary",
@@ -1042,9 +1189,9 @@
     },
     {
       "model": "ToolPage",
+      "page_kind": "content",
       "app_path": "main.pages.tool.ToolPage",
       "serializer_path": "main.pages.ToolPageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "topics",
@@ -1060,9 +1207,9 @@
     },
     {
       "model": "TopicPage",
+      "page_kind": "content",
       "app_path": "main.pages.topic.TopicPage",
       "serializer_path": "main.pages.TopicPageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "summary",
@@ -1086,7 +1233,21 @@
             "diagram",
             "manual_table",
             "spreadsheet"
-          ]
+          ],
+          "block_classes": {
+            "paragraph": "ConceptTaggedRichTextWithFootnotes",
+            "headline": "HeadlineBlock",
+            "highlight": "HighlightBlock",
+            "teaser": "TeaserBlock",
+            "icon_bullets": "IconBulletsBlock",
+            "FAQ": "FAQItemsBlock",
+            "cta": "CTABlock",
+            "standalone_cta": "StandaloneCTABlock",
+            "video": "VideoBlock",
+            "diagram": "DiagramBlock",
+            "manual_table": "ManualTableBlock",
+            "spreadsheet": "SpreadsheetBlock"
+          }
         },
         {
           "name": "diagram",
@@ -1112,9 +1273,9 @@
     },
     {
       "model": "VerificationSentPage",
+      "page_kind": "form",
       "app_path": "main.pages.auth.verification_sent.VerificationSentPage",
       "serializer_path": "main.pages.VerificationSentPageSerializer",
-      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": []
     }
   ],
