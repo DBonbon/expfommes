@@ -20,6 +20,7 @@ class MandatePageSerializer(BasePageSerializer):
             "record_type", "status", "number", "reference",
             "created_gov_unit", "legal_ref",
             "person", "role_title", "start_date", "end_date", "governing_policy",
+            "mandate_text",
         ]
 
     def get_reference(self, page):
