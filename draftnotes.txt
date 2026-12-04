@@ -1,4 +1,4 @@
-./.githooks/deploy-release.sh "migration fix in man date page" "migration fix in man date page"
+./.githooks/deploy-release.sh "migration fix in decision page" "migration fix in decision page"
 and if from the frontend :
     ../.githooks/deploy-release.sh "footnotes comp and css rulss,, paragraph comp and styling for articlepage and sectioncontentpage""" "footnotes comp and css rulss,, paragraph comp and styling for articlepage and sectioncontentpage"""
 
