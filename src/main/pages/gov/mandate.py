@@ -4,6 +4,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 from wagtail.admin.forms import WagtailAdminPageForm
 from wagtail.admin.panels import FieldPanel
+from wagtail.fields import RichTextField
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtailautocomplete.edit_handlers import AutocompletePanel
@@ -62,6 +63,15 @@ class MandatePage(NumberedPageMixin, HeadlessPreviewMixin, BasePage):
         help_text=_("Optional — the Policy/Procedure governing this appointment, if any."),
     )
 
+    # --- Content ---
+    mandate_text = RichTextField(
+        blank=True,
+        help_text=_(
+            "The substance of the mandate: purpose, responsibilities, delegated authority, "
+            "limitations and foundational standards."
+        ),
+    )
+
     content_panels = BasePage.content_panels + [
         FieldPanel("record_type"),
         FieldPanel("status"),
@@ -71,6 +81,7 @@ class MandatePage(NumberedPageMixin, HeadlessPreviewMixin, BasePage):
         FieldPanel("start_date"),
         FieldPanel("end_date"),
         AutocompletePanel("governing_policy", target_model="main.PolicyPage"),
+        FieldPanel("mandate_text"),
     ]
 
     extra_panels = BasePage.extra_panels
