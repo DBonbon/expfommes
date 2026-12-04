@@ -2080,3 +2080,35 @@ One file holds the whole cascade (GovUnit → Domain → Policy/Decision/Mandate
 - Local DB already migrated on a feature branch → the same column added again on `develop` fails locally with "already exists"; fix with `migrate main <name> --fake` (local only).
 - Footnotes on `update` are only added, never removed — re-importing a page duplicates them.
 - The importer ignores `_schema_fingerprint`; a file written against an older schema is caught only when a field or choice no longer exists.
+
+---
+
+### D-075 — Frontend-Sync Pipeline: Backend Manifest → Frontend Parity Check
+
+- **Date**: 2026-12-04
+- **Status**: ✅ Active (local). Backend: `feature/frontend-sync-pipeline`; frontend repo: `feature/frontend-sync-pipeline`.
+- **Completes**: D-071's "not yet done" items (drift check for page models without `PAGE_KIND`).
+
+**Decision**: Every page type and StreamField block the backend can send must have a working frontend renderer, and a script (not a manual review) proves it. The backend only describes itself (manifest); the frontend repo owns the comparison and every fix.
+
+**Pipeline**:
+1. `manage.py export_manifest` writes `src/meta/upload/backend-manifest.json` (tracked): per page type its API fields (`kind`: stored / method / computed), `page_kind` (from `PAGE_KIND`, `""` = none), and per StreamField the block names plus `block_classes` (API name → block class, e.g. `cta` → `CTABlock`). Rewritten only when content changes (`generated_at` alone does not count).
+2. `export_manifest --check` fails when the saved manifest no longer matches the code. `teki/tests/test_export_manifest.py` runs it, so any model/serializer/StreamField change without a re-sync fails the backend tests. This is the automatic trigger.
+3. `src/scripts/sync-backend-context.sh` (WSL; `.ps1` equivalent) regenerates the manifest, then runs the frontend parity check. `--no-parity`, `--source-dump` (the old full `.py` dump, now opt-in; the parity check no longer needs it).
+4. Frontend: `npm run parity` (= `node scripts/diff-backend-frontend.js`, default manifest `../src/meta/upload/backend-manifest.json`). Must end `PARITY: clean.` / exit 0.
+
+**Failing checks**: MISSING_REGISTRATION, MISSING_FILE, STUB, STALE_REGISTRATION, KIND_NOT_IN_DICT, KIND_MISMATCH, DICT_UNKNOWN_TYPE, DICT_INVALID, CSS_KIND_MISSING, BACKEND_KIND_MISSING (page type without `PAGE_KIND`), UNHANDLED_BLOCK (block a page can send that `StreamField.js` has no `case` for; fields a container renders itself are allow-listed in `CONTAINER_RENDERED_FIELDS`: PolicyPage content/body_why/body_how/examples, ProjectPage meta).
+**Warnings only**: UNUSED_FIELD (API field a container never references; silence per field in `IGNORED_FIELDS`), UNUSED_BLOCK_CASE.
+
+**Conventions confirmed**:
+- DirectoryPage is navigation-only (D-071): no container, no page kind, reported as NAVIGATION_ONLY, never a problem.
+- All API props arrive camelCase (`api/wagtail.js` converts snake_case); the field check matches either form. `page_kind` therefore arrives as `pageKind`, but the frontend does not use it: `utils/pageKinds.json` owns the kind (frontend AI-RULES); the backend `PAGE_KIND` is only compared against it (KIND_MISMATCH).
+
+**Workflow**: change backend → backend tests fail until `src/scripts/sync-backend-context.sh` is run → commit the new manifest with the change → fix the frontend until `npm run parity` is clean.
+
+**Found and fixed while finishing it**:
+- The manifest was stale (generated 2026-10-30; missing e.g. `MandatePage.mandate_text`, `DecisionPage.decision_type_label`).
+- `cta` blocks (CTABlock: `{text, url}`) in GovUnitPage, SectionContentPage and TopicPage bodies were dropped silently: `StreamField.js` had no case. Added, rendered with the `CTA` atom.
+- The backend repo still tracked 137 files under `frontend/` (including `frontend/.env`) despite `frontend/` in `.gitignore`. Every backend checkout (e.g. the `release/v0.3.107` → `main` switch on 2026-12-04 01:08) wrote those old copies over the frontend repo's working tree, which looked like uncommitted frontend changes. Untracked with `git rm -r --cached frontend` (files stay on disk). The overwritten frontend state was stashed in the frontend repo, not discarded. `frontend/.env` remains in backend git history.
+
+**Open**: the UNUSED_FIELD list (18 page types) needs a per-field decision: render it or add it to `IGNORED_FIELDS`.
