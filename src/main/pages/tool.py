@@ -8,6 +8,7 @@ from main.blocks.blocks import AppMetaBlock
 from main.blocks.page_blocks import DevBlock
 from django.db import models
 from django.conf import settings
+from main.pages.base import PageKind
 from .base import BasePage
 from main.mixins import ToolItemMixin, NotUnderMemberTreeMixin
 from wagtail.fields import RichTextField
@@ -16,6 +17,7 @@ from django.forms import CheckboxSelectMultiple
 
 
 class ToolPage(NotUnderMemberTreeMixin, ToolItemMixin, HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.CONTENT
     intro = models.CharField(max_length=255, blank=True, null=True)
     body = StreamField(DevBlock(), use_json_field=True, default=list, blank=True)
     meta = StreamField(

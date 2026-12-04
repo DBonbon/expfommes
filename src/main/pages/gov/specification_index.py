@@ -4,9 +4,11 @@ from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 
 from main.pages.base import BasePage
+from main.pages.base import PageKind
 
 
 class SpecificationIndexPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.LISTING
     subpage_types = ["main.SpecificationPage"]
     parent_page_types = ["main.GovUnitPage"]
     max_count_per_parent = 1

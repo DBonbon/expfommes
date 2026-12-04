@@ -6,6 +6,7 @@ from django.forms import CheckboxSelectMultiple
 from wagtail.models import PageManager
 from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtail.admin.panels import FieldPanel, InlinePanel, MultiFieldPanel
+from main.pages.base import PageKind
 from .base import BasePage
 from wagtail.fields import RichTextField, StreamField
 import logging
@@ -16,6 +17,7 @@ from main.blocks.page_blocks import HomePageStoryBlock
 logger = logging.getLogger(__name__)
 
 class MemberPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.DETAIL
     parent_page_types = ['MembersIndexPage']
     subpage_types = [
         'main.GovLandingPage',

@@ -9,11 +9,13 @@ from wagtail.fields import RichTextField
 from main.blocks.page_blocks import DevBlock
 from django.db import models
 from django.conf import settings
+from main.pages.base import PageKind
 from .base import BasePage
 from modelcluster.fields import ParentalManyToManyField
 from django.forms import CheckboxSelectMultiple
 
 class ProjectPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.CONTENT
     intro = models.CharField(max_length=255, blank=True, null=True)
     body = StreamField(DevBlock(), use_json_field=True, default=list, blank=True)
     meta = StreamField(

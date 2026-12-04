@@ -4,9 +4,9 @@ import { StreamField } from '../../components/Utilities';
 import { CardGrid } from '../../components/Composite';
 import { DataCard } from '../../components/Molecules';
 
-const FictionaryIndexPage = ({ title, intro, body = [], children = [] }) => (
+const FictionaryIndexPage = ({ pageKind, title, intro, body = [], children = [] }) => (
   
-  <PageBody title={title} intro={intro}>
+  <PageBody kind={pageKind} title={title} intro={intro}>
     {body.length > 0 && (
       <StreamField streamField={body} />
     )}
@@ -31,6 +31,7 @@ const FictionaryIndexPage = ({ title, intro, body = [], children = [] }) => (
 );
 
 FictionaryIndexPage.propTypes = {
+  pageKind: PropTypes.string,
   title: PropTypes.string,
   intro: PropTypes.string,
   body: PropTypes.array,

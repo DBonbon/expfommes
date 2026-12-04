@@ -7,6 +7,7 @@ from wagtail.models import Page
 class ChildPageSerializer(serializers.ModelSerializer):
     class Meta:
         model = Page
+        fields = ['id', 'title', 'url', 'full_url']
 
 class ToolPageSerializer(BasePageSerializer):
     children = serializers.SerializerMethodField()
@@ -15,6 +16,8 @@ class ToolPageSerializer(BasePageSerializer):
     class Meta:
         model = ToolPage
         fields = [
+            "topics",
+            "children",
         ] + BasePageSerializer.Meta.fields
 
     def get_children(self, obj):

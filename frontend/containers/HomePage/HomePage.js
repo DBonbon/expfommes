@@ -2,9 +2,9 @@ import PropTypes from 'prop-types';
 import PageBody from '../../components/Templates/PageBody'
 import { StreamField } from '../../components/Utilities';
 
-const HomePage = ({ body = [], sections = [] }) => (
+const HomePage = ({ pageKind, body = [], sections = [] }) => (
   
-  <PageBody>
+  <PageBody kind={pageKind}>
     {sections.length > 0 && (
       <StreamField streamField={sections} pageType="homepage" />
     )}
@@ -16,6 +16,7 @@ const HomePage = ({ body = [], sections = [] }) => (
 );
 
 HomePage.propTypes = {
+  pageKind: PropTypes.string,
   body: PropTypes.array,
   sections: PropTypes.array,
 };

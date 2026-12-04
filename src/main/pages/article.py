@@ -7,6 +7,7 @@ from wagtail.fields import RichTextField, StreamField
 from wagtail.images import get_image_model
 from wagtail.images.models import Image
 from main.blocks.page_blocks import ArticleBlock
+from main.pages.base import PageKind
 from .base import BasePage
 from django.db import models
 from modelcluster.fields import ParentalManyToManyField, ParentalKey
@@ -25,6 +26,7 @@ from django.forms import CheckboxSelectMultiple
 
 
 class ArticlePage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.CONTENT
     parent_page_types = ['MemberPage', 'SectionLandingPage', 'SectionContentPage']  # NOTE: gov-unit-authored articles need GovUnit -> SectionLanding/Content -> Article path, not yet designed (see hierarchy log)
     subpage_types = []
     

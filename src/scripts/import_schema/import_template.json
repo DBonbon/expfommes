@@ -1,0 +1,792 @@
+{
+  "_schema_fingerprint": "8f62993e476258dc",
+  "_how_to": "Fill 'pages' with nodes copied from 'templates' (one per page). Keys starting with _ are help only. Read import_dictionary.md for every field.",
+  "pages": [],
+  "relationships": [],
+  "templates": {
+    "ArticlePage": {
+      "client_key": "<unique_key_for_ArticlePage>",
+      "model": "ArticlePage",
+      "action": "create",
+      "parent_id": "<id of an existing page; allowed: MemberPage, SectionContentPage, SectionLandingPage>",
+      "fields": {
+        "title": "<title>",
+        "slug": "<slug>"
+      },
+      "footnotes": [],
+      "_footnotes_help": "Optional. Each item: {\"key\": \"fn1\", \"text\": \"<p>Reference</p>\"}; cite it in a body block as <footnote id=\"fn1\"></footnote>. See rule 12 of the dictionary.",
+      "_optional_fields": [
+        "body",
+        "canonical_link",
+        "cover_image",
+        "draft",
+        "featured",
+        "intro",
+        "language",
+        "og_description",
+        "og_image",
+        "og_title",
+        "post_date",
+        "robot_nofollow",
+        "robot_noindex",
+        "search_description",
+        "seo_title",
+        "show_in_menus",
+        "topics",
+        "twitter_description",
+        "twitter_image",
+        "twitter_title"
+      ],
+      "_conditional_requirements": []
+    },
+    "DecisionPage": {
+      "client_key": "<unique_key_for_DecisionPage>",
+      "model": "DecisionPage",
+      "action": "create",
+      "parent_id": "<id of an existing page; allowed: DomainPage>",
+      "fields": {
+        "title": "<title>",
+        "slug": "<slug>",
+        "summary": "<string>",
+        "decision_text": "<richtext>"
+      },
+      "_optional_fields": [
+        "attachments",
+        "canonical_link",
+        "decision_type",
+        "effective_date",
+        "expiry_date",
+        "explains_policy",
+        "is_nav_group",
+        "og_description",
+        "og_image",
+        "og_title",
+        "public_notice",
+        "revoked_by",
+        "robot_nofollow",
+        "robot_noindex",
+        "search_description",
+        "seo_title",
+        "show_in_menus",
+        "source_url",
+        "status_note",
+        "superseded_by",
+        "twitter_description",
+        "twitter_image",
+        "twitter_title"
+      ],
+      "_conditional_requirements": [
+        "`explains_policy` is required when `decision_type` is one of guideline, procedure. Checked in the admin form and when the page is published."
+      ]
+    },
+    "DomainPage": {
+      "client_key": "<unique_key_for_DomainPage>",
+      "model": "DomainPage",
+      "action": "create",
+      "parent_id": "<id of an existing page; allowed: DomainPage, GovUnitPage, PolicyIndexPage>",
+      "fields": {
+        "title": "<title>",
+        "slug": "<slug>"
+      },
+      "_optional_fields": [
+        "canonical_link",
+        "display_order",
+        "intro",
+        "is_constitutional_level",
+        "is_nav_group",
+        "legal_ref",
+        "notes",
+        "og_description",
+        "og_image",
+        "og_title",
+        "robot_nofollow",
+        "robot_noindex",
+        "search_description",
+        "seo_title",
+        "show_in_frontend",
+        "show_in_menus",
+        "twitter_description",
+        "twitter_image",
+        "twitter_title"
+      ],
+      "_conditional_requirements": [
+        "`legal_ref` is required unless `is_constitutional_level` is true. Must be Tier 1 policies. Checked in the admin form; the import does not check it."
+      ]
+    },
+    "FendAppPage": {
+      "client_key": "<unique_key_for_FendAppPage>",
+      "model": "FendAppPage",
+      "action": "create",
+      "parent_id": "<id of an existing page; allowed: SectionLandingPage>",
+      "fields": {
+        "title": "<title>",
+        "slug": "<slug>"
+      },
+      "_optional_fields": [
+        "body",
+        "canonical_link",
+        "draft",
+        "is_nav_group",
+        "og_description",
+        "og_image",
+        "og_title",
+        "robot_nofollow",
+        "robot_noindex",
+        "search_description",
+        "seo_title",
+        "show_in_menus",
+        "topics",
+        "twitter_description",
+        "twitter_image",
+        "twitter_title"
+      ],
+      "_conditional_requirements": []
+    },
+    "FictionaryIndexPage": {
+      "client_key": "<unique_key_for_FictionaryIndexPage>",
+      "model": "FictionaryIndexPage",
+      "action": "create",
+      "parent_id": "<id of an existing page; allowed: SectionLandingPage>",
+      "fields": {
+        "title": "<title>",
+        "slug": "<slug>"
+      },
+      "footnotes": [],
+      "_footnotes_help": "Optional. Each item: {\"key\": \"fn1\", \"text\": \"<p>Reference</p>\"}; cite it in a body block as <footnote id=\"fn1\"></footnote>. See rule 12 of the dictionary.",
+      "_optional_fields": [
+        "body",
+        "canonical_link",
+        "draft",
+        "intro",
+        "is_nav_group",
+        "og_description",
+        "og_image",
+        "og_title",
+        "robot_nofollow",
+        "robot_noindex",
+        "search_description",
+        "seo_title",
+        "show_in_menus",
+        "twitter_description",
+        "twitter_image",
+        "twitter_title"
+      ],
+      "_conditional_requirements": []
+    },
+    "FictionaryPage": {
+      "client_key": "<unique_key_for_FictionaryPage>",
+      "model": "FictionaryPage",
+      "action": "create",
+      "parent_id": "<id of an existing page; allowed: FictionaryIndexPage, MemberPage>",
+      "fields": {
+        "title": "<title>",
+        "slug": "<slug>"
+      },
+      "_optional_fields": [
+        "body",
+        "canonical_link",
+        "draft",
+        "is_nav_group",
+        "og_description",
+        "og_image",
+        "og_title",
+        "robot_nofollow",
+        "robot_noindex",
+        "search_description",
+        "seo_title",
+        "show_in_menus",
+        "topics",
+        "twitter_description",
+        "twitter_image",
+        "twitter_title"
+      ],
+      "_conditional_requirements": []
+    },
+    "GovLandingPage": {
+      "client_key": "<unique_key_for_GovLandingPage>",
+      "model": "GovLandingPage",
+      "action": "create",
+      "parent_id": "<id of an existing page; allowed: HomePage, MemberPage>",
+      "fields": {
+        "title": "<title>",
+        "slug": "<slug>"
+      },
+      "_optional_fields": [
+        "body",
+        "canonical_link",
+        "draft",
+        "intro",
+        "is_nav_group",
+        "og_description",
+        "og_image",
+        "og_title",
+        "robot_nofollow",
+        "robot_noindex",
+        "search_description",
+        "seo_title",
+        "show_in_menus",
+        "twitter_description",
+        "twitter_image",
+        "twitter_title"
+      ],
+      "_conditional_requirements": []
+    },
+    "GovUnitIndexPage": {
+      "client_key": "<unique_key_for_GovUnitIndexPage>",
+      "model": "GovUnitIndexPage",
+      "action": "create",
+      "parent_id": "<id of an existing page; allowed: GovLandingPage>",
+      "fields": {
+        "title": "<title>",
+        "slug": "<slug>"
+      },
+      "_optional_fields": [
+        "canonical_link",
+        "is_nav_group",
+        "og_description",
+        "og_image",
+        "og_title",
+        "robot_nofollow",
+        "robot_noindex",
+        "search_description",
+        "seo_title",
+        "show_in_menus",
+        "twitter_description",
+        "twitter_image",
+        "twitter_title"
+      ],
+      "_conditional_requirements": []
+    },
+    "GovUnitPage": {
+      "client_key": "<unique_key_for_GovUnitPage>",
+      "model": "GovUnitPage",
+      "action": "create",
+      "parent_id": "<id of an existing page; allowed: GovUnitIndexPage, GovUnitPage>",
+      "fields": {
+        "title": "<title>",
+        "slug": "<slug>",
+        "code": "<string>"
+      },
+      "footnotes": [],
+      "_footnotes_help": "Optional. Each item: {\"key\": \"fn1\", \"text\": \"<p>Reference</p>\"}; cite it in a body block as <footnote id=\"fn1\"></footnote>. See rule 12 of the dictionary.",
+      "_optional_fields": [
+        "body",
+        "canonical_link",
+        "deactivated_by",
+        "draft",
+        "intro",
+        "is_active",
+        "is_constitutional_level",
+        "is_nav_group",
+        "legal_ref",
+        "og_description",
+        "og_image",
+        "og_title",
+        "robot_nofollow",
+        "robot_noindex",
+        "search_description",
+        "seo_title",
+        "show_in_menus",
+        "twitter_description",
+        "twitter_image",
+        "twitter_title"
+      ],
+      "_conditional_requirements": [
+        "`legal_ref` is required unless `is_constitutional_level` is true. The Mandate that created the unit. Checked in the admin form; the page also requires it for any unit placed under another unit."
+      ]
+    },
+    "HomePage": {
+      "client_key": "<unique_key_for_HomePage>",
+      "model": "HomePage",
+      "action": "create",
+      "parent_id": "<id of an existing page; allowed: BasePage, DirectoryPage, EmailVerificationPage, LoginPage, Page, PasswordResetConfirmPage, PasswordResetPage, ProfilePage, RegisterPage, VerificationSentPage>",
+      "fields": {
+        "title": "<title>",
+        "slug": "<slug>"
+      },
+      "_optional_fields": [
+        "canonical_link",
+        "draft",
+        "intro",
+        "is_nav_group",
+        "og_description",
+        "og_image",
+        "og_title",
+        "robot_nofollow",
+        "robot_noindex",
+        "search_description",
+        "sections",
+        "seo_title",
+        "show_in_menus",
+        "twitter_description",
+        "twitter_image",
+        "twitter_title"
+      ],
+      "_conditional_requirements": []
+    },
+    "InitiativePage": {
+      "client_key": "<unique_key_for_InitiativePage>",
+      "model": "InitiativePage",
+      "action": "create",
+      "parent_id": "<id of an existing page; allowed: SpecificationPage>",
+      "fields": {
+        "title": "<title>",
+        "slug": "<slug>",
+        "summary": "<string>"
+      },
+      "_optional_fields": [
+        "body",
+        "canonical_link",
+        "dependencies",
+        "is_nav_group",
+        "legal_refs",
+        "og_description",
+        "og_image",
+        "og_title",
+        "priority",
+        "robot_nofollow",
+        "robot_noindex",
+        "search_description",
+        "seo_title",
+        "sequence",
+        "show_in_menus",
+        "status",
+        "status_ref",
+        "supersedes",
+        "twitter_description",
+        "twitter_image",
+        "twitter_title"
+      ],
+      "_conditional_requirements": []
+    },
+    "MandatePage": {
+      "client_key": "<unique_key_for_MandatePage>",
+      "model": "MandatePage",
+      "action": "create",
+      "parent_id": "<id of an existing page; allowed: DomainPage, GovUnitPage>",
+      "fields": {
+        "title": "<title>",
+        "slug": "<slug>"
+      },
+      "_optional_fields": [
+        "canonical_link",
+        "end_date",
+        "governing_policy",
+        "is_nav_group",
+        "legal_ref",
+        "og_description",
+        "og_image",
+        "og_title",
+        "person",
+        "record_type",
+        "robot_nofollow",
+        "robot_noindex",
+        "role_title",
+        "search_description",
+        "seo_title",
+        "show_in_menus",
+        "start_date",
+        "status",
+        "twitter_description",
+        "twitter_image",
+        "twitter_title"
+      ],
+      "_conditional_requirements": [
+        "`person` is required when `record_type` is \"appointment\". Checked in the admin form and when the page is published.",
+        "`role_title` is required when `record_type` is \"appointment\". Checked in the admin form and when the page is published."
+      ]
+    },
+    "MemberPage": {
+      "client_key": "<unique_key_for_MemberPage>",
+      "model": "MemberPage",
+      "action": "create",
+      "parent_id": "<id of an existing page; allowed: MembersIndexPage>",
+      "fields": {
+        "title": "<title>",
+        "slug": "<slug>"
+      },
+      "_optional_fields": [
+        "body",
+        "brand_name",
+        "canonical_link",
+        "draft",
+        "governance_enabled",
+        "intro",
+        "is_nav_group",
+        "logo",
+        "og_description",
+        "og_image",
+        "og_title",
+        "robot_nofollow",
+        "robot_noindex",
+        "search_description",
+        "seo_title",
+        "show_in_menus",
+        "topics",
+        "twitter_description",
+        "twitter_image",
+        "twitter_title",
+        "user"
+      ],
+      "_conditional_requirements": []
+    },
+    "MembersIndexPage": {
+      "client_key": "<unique_key_for_MembersIndexPage>",
+      "model": "MembersIndexPage",
+      "action": "create",
+      "parent_id": "<id of an existing page; allowed: HomePage>",
+      "fields": {
+        "title": "<title>",
+        "slug": "<slug>"
+      },
+      "_optional_fields": [
+        "canonical_link",
+        "intro",
+        "is_nav_group",
+        "og_description",
+        "og_image",
+        "og_title",
+        "robot_nofollow",
+        "robot_noindex",
+        "search_description",
+        "seo_title",
+        "show_in_menus",
+        "twitter_description",
+        "twitter_image",
+        "twitter_title"
+      ],
+      "_conditional_requirements": []
+    },
+    "PolicyIndexPage": {
+      "client_key": "<unique_key_for_PolicyIndexPage>",
+      "model": "PolicyIndexPage",
+      "action": "create",
+      "parent_id": "<id of an existing page; allowed: GovLandingPage>",
+      "fields": {
+        "title": "<title>",
+        "slug": "<slug>"
+      },
+      "_optional_fields": [
+        "canonical_link",
+        "is_nav_group",
+        "og_description",
+        "og_image",
+        "og_title",
+        "robot_nofollow",
+        "robot_noindex",
+        "search_description",
+        "seo_title",
+        "show_in_menus",
+        "twitter_description",
+        "twitter_image",
+        "twitter_title"
+      ],
+      "_conditional_requirements": []
+    },
+    "PolicyPage": {
+      "client_key": "<unique_key_for_PolicyPage>",
+      "model": "PolicyPage",
+      "action": "create",
+      "parent_id": "<id of an existing page; allowed: DomainPage, PolicyIndexPage>",
+      "fields": {
+        "title": "<title>",
+        "slug": "<slug>"
+      },
+      "footnotes": [],
+      "_footnotes_help": "Optional. Each item: {\"key\": \"fn1\", \"text\": \"<p>Reference</p>\"}; cite it in a body block as <footnote id=\"fn1\"></footnote>. See rule 12 of the dictionary.",
+      "_optional_fields": [
+        "appealable",
+        "applies_to",
+        "audience_scope",
+        "auto_detectable",
+        "bindingness",
+        "body_how",
+        "body_why",
+        "canonical_link",
+        "content",
+        "cross_links",
+        "display_order",
+        "draft",
+        "enforcement_ref",
+        "examples",
+        "first_offense_action",
+        "is_nav_group",
+        "jurisdiction",
+        "legal_ref",
+        "next_review_date",
+        "og_description",
+        "og_image",
+        "og_title",
+        "public_comment_period",
+        "repeat_offense_action",
+        "review_cycle",
+        "robot_nofollow",
+        "robot_noindex",
+        "search_description",
+        "seo_title",
+        "severity_weight",
+        "show_in_menus",
+        "superseded_by",
+        "tier",
+        "twitter_description",
+        "twitter_image",
+        "twitter_title"
+      ],
+      "_conditional_requirements": [
+        "`legal_ref` is required when `tier` is 1. Checked when the page is published, not when it is saved as a draft."
+      ]
+    },
+    "ProjectPage": {
+      "client_key": "<unique_key_for_ProjectPage>",
+      "model": "ProjectPage",
+      "action": "create",
+      "parent_id": "<id of an existing page; allowed: SectionLandingPage>",
+      "fields": {
+        "title": "<title>",
+        "slug": "<slug>"
+      },
+      "footnotes": [],
+      "_footnotes_help": "Optional. Each item: {\"key\": \"fn1\", \"text\": \"<p>Reference</p>\"}; cite it in a body block as <footnote id=\"fn1\"></footnote>. See rule 12 of the dictionary.",
+      "_optional_fields": [
+        "author",
+        "body",
+        "canonical_link",
+        "draft",
+        "intro",
+        "is_nav_group",
+        "meta",
+        "og_description",
+        "og_image",
+        "og_title",
+        "robot_nofollow",
+        "robot_noindex",
+        "search_description",
+        "seo_title",
+        "show_in_menus",
+        "topics",
+        "twitter_description",
+        "twitter_image",
+        "twitter_title"
+      ],
+      "_conditional_requirements": []
+    },
+    "SectionContentPage": {
+      "client_key": "<unique_key_for_SectionContentPage>",
+      "model": "SectionContentPage",
+      "action": "create",
+      "parent_id": "<id of an existing page; allowed: GovUnitPage, MemberPage, MembersIndexPage, SectionContentPage, SectionLandingPage>",
+      "fields": {
+        "title": "<title>",
+        "slug": "<slug>"
+      },
+      "footnotes": [],
+      "_footnotes_help": "Optional. Each item: {\"key\": \"fn1\", \"text\": \"<p>Reference</p>\"}; cite it in a body block as <footnote id=\"fn1\"></footnote>. See rule 12 of the dictionary.",
+      "_optional_fields": [
+        "body",
+        "canonical_link",
+        "draft",
+        "intro",
+        "is_nav_group",
+        "og_description",
+        "og_image",
+        "og_title",
+        "robot_nofollow",
+        "robot_noindex",
+        "search_description",
+        "seo_title",
+        "show_in_menus",
+        "topics",
+        "twitter_description",
+        "twitter_image",
+        "twitter_title"
+      ],
+      "_conditional_requirements": []
+    },
+    "SectionIndexPage": {
+      "client_key": "<unique_key_for_SectionIndexPage>",
+      "model": "SectionIndexPage",
+      "action": "create",
+      "parent_id": "<id of an existing page; allowed: GovUnitPage, MemberPage, MembersIndexPage, SectionContentPage, SectionLandingPage>",
+      "fields": {
+        "title": "<title>",
+        "slug": "<slug>"
+      },
+      "_optional_fields": [
+        "canonical_link",
+        "draft",
+        "filter_topics",
+        "intro",
+        "is_nav_group",
+        "og_description",
+        "og_image",
+        "og_title",
+        "page_type",
+        "robot_nofollow",
+        "robot_noindex",
+        "search_description",
+        "seo_title",
+        "show_author_articles",
+        "show_in_menus",
+        "twitter_description",
+        "twitter_image",
+        "twitter_title"
+      ],
+      "_conditional_requirements": []
+    },
+    "SectionLandingPage": {
+      "client_key": "<unique_key_for_SectionLandingPage>",
+      "model": "SectionLandingPage",
+      "action": "create",
+      "parent_id": "<id of an existing page; allowed: HomePage, MemberPage, MembersIndexPage, SectionLandingPage>",
+      "fields": {
+        "title": "<title>",
+        "slug": "<slug>"
+      },
+      "_optional_fields": [
+        "body",
+        "canonical_link",
+        "draft",
+        "intro",
+        "is_nav_group",
+        "og_description",
+        "og_image",
+        "og_title",
+        "robot_nofollow",
+        "robot_noindex",
+        "search_description",
+        "seo_title",
+        "show_in_menus",
+        "topics",
+        "twitter_description",
+        "twitter_image",
+        "twitter_title"
+      ],
+      "_conditional_requirements": []
+    },
+    "SpecificationIndexPage": {
+      "client_key": "<unique_key_for_SpecificationIndexPage>",
+      "model": "SpecificationIndexPage",
+      "action": "create",
+      "parent_id": "<id of an existing page; allowed: GovUnitPage>",
+      "fields": {
+        "title": "<title>",
+        "slug": "<slug>"
+      },
+      "_optional_fields": [
+        "canonical_link",
+        "is_nav_group",
+        "og_description",
+        "og_image",
+        "og_title",
+        "robot_nofollow",
+        "robot_noindex",
+        "search_description",
+        "seo_title",
+        "show_in_menus",
+        "twitter_description",
+        "twitter_image",
+        "twitter_title"
+      ],
+      "_conditional_requirements": []
+    },
+    "SpecificationPage": {
+      "client_key": "<unique_key_for_SpecificationPage>",
+      "model": "SpecificationPage",
+      "action": "create",
+      "parent_id": "<id of an existing page; allowed: SpecificationIndexPage>",
+      "fields": {
+        "title": "<title>",
+        "slug": "<slug>",
+        "summary": "<string>"
+      },
+      "_optional_fields": [
+        "body",
+        "canonical_link",
+        "is_nav_group",
+        "legal_refs",
+        "og_description",
+        "og_image",
+        "og_title",
+        "priority",
+        "robot_nofollow",
+        "robot_noindex",
+        "search_description",
+        "seo_title",
+        "show_in_menus",
+        "status",
+        "status_ref",
+        "supersedes",
+        "twitter_description",
+        "twitter_image",
+        "twitter_title"
+      ],
+      "_conditional_requirements": []
+    },
+    "ToolPage": {
+      "client_key": "<unique_key_for_ToolPage>",
+      "model": "ToolPage",
+      "action": "create",
+      "parent_id": "<id of an existing page; allowed: SectionLandingPage>",
+      "fields": {
+        "title": "<title>",
+        "slug": "<slug>"
+      },
+      "footnotes": [],
+      "_footnotes_help": "Optional. Each item: {\"key\": \"fn1\", \"text\": \"<p>Reference</p>\"}; cite it in a body block as <footnote id=\"fn1\"></footnote>. See rule 12 of the dictionary.",
+      "_optional_fields": [
+        "author",
+        "body",
+        "canonical_link",
+        "draft",
+        "intro",
+        "is_nav_group",
+        "meta",
+        "og_description",
+        "og_image",
+        "og_title",
+        "robot_nofollow",
+        "robot_noindex",
+        "search_description",
+        "seo_title",
+        "show_in_menus",
+        "topics",
+        "twitter_description",
+        "twitter_image",
+        "twitter_title"
+      ],
+      "_conditional_requirements": []
+    },
+    "TopicPage": {
+      "client_key": "<unique_key_for_TopicPage>",
+      "model": "TopicPage",
+      "action": "create",
+      "parent_id": "<id of an existing page; allowed: MemberPage, SectionContentPage, SectionLandingPage>",
+      "fields": {
+        "title": "<title>",
+        "slug": "<slug>"
+      },
+      "footnotes": [],
+      "_footnotes_help": "Optional. Each item: {\"key\": \"fn1\", \"text\": \"<p>Reference</p>\"}; cite it in a body block as <footnote id=\"fn1\"></footnote>. See rule 12 of the dictionary.",
+      "_optional_fields": [
+        "body",
+        "canonical_link",
+        "diagram",
+        "is_nav_group",
+        "og_description",
+        "og_image",
+        "og_title",
+        "robot_nofollow",
+        "robot_noindex",
+        "search_description",
+        "seo_title",
+        "show_in_menus",
+        "summary",
+        "topic_type",
+        "twitter_description",
+        "twitter_image",
+        "twitter_title"
+      ],
+      "_conditional_requirements": []
+    }
+  }
+}

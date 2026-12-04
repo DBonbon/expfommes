@@ -6,11 +6,13 @@ from wagtail_headless_preview.models import HeadlessPreviewMixin
 from wagtail.fields import RichTextField
 from wagtail.admin.panels import FieldPanel
 from main.pages.base import BasePage
+from main.pages.base import PageKind
 from django.forms import CheckboxSelectMultiple
 from modelcluster.fields import ParentalManyToManyField
 
 
 class SectionIndexPage(HeadlessPreviewMixin, BasePage):
+    PAGE_KIND = PageKind.LISTING
 
     PAGE_TYPE_CHOICES = [
         ('article', 'Article'),

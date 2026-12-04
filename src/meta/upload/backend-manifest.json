@@ -1,6 +1,7 @@
 {
-  "generated_at": "2026-09-29T13:40:41.363626+00:00",
+  "generated_at": "2026-10-30T09:46:33.939372+00:00",
   "base_fields": [
+    "page_kind",
     "title",
     "last_published_at",
     "seo_title",
@@ -18,6 +19,7 @@
       "model": "ArticlePage",
       "app_path": "main.pages.article.ArticlePage",
       "serializer_path": "main.pages.ArticlePageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "intro",
@@ -79,6 +81,7 @@
       "model": "DecisionPage",
       "app_path": "main.pages.gov.decision.DecisionPage",
       "serializer_path": "main.pages.gov.decision_serializer.DecisionPageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "decision_type",
@@ -175,6 +178,7 @@
       "model": "DirectoryPage",
       "app_path": "main.pages.directory.DirectoryPage",
       "serializer_path": "main.pages.DirectoryPageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "children",
@@ -187,6 +191,7 @@
       "model": "DomainPage",
       "app_path": "main.pages.gov.domain.DomainPage",
       "serializer_path": "main.pages.gov.domain_serializer.DomainPageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "intro",
@@ -239,12 +244,14 @@
       "model": "EmailVerificationPage",
       "app_path": "main.pages.auth.email_verification.EmailVerificationPage",
       "serializer_path": "main.pages.EmailVerificationPageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": []
     },
     {
       "model": "FendAppPage",
       "app_path": "main.pages.fend_app.FendAppPage",
       "serializer_path": "main.pages.FendAppPageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "body",
@@ -270,6 +277,7 @@
       "model": "FictionaryIndexPage",
       "app_path": "main.pages.fictionary_index.FictionaryIndexPage",
       "serializer_path": "main.pages.FictionaryIndexPageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "intro",
@@ -304,6 +312,7 @@
       "model": "FictionaryPage",
       "app_path": "main.pages.fictionary.FictionaryPage",
       "serializer_path": "main.pages.FictionaryPageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "body",
@@ -312,6 +321,11 @@
           "blocks": [
             "item"
           ]
+        },
+        {
+          "name": "topics",
+          "kind": "method",
+          "note": "return ["
         }
       ]
     },
@@ -319,6 +333,7 @@
       "model": "GovLandingPage",
       "app_path": "main.pages.gov.gov_landing.GovLandingPage",
       "serializer_path": "main.pages.gov.gov_landing_serializer.GovLandingPageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "intro",
@@ -354,6 +369,7 @@
       "model": "GovUnitIndexPage",
       "app_path": "main.pages.gov.gov_unit_index.GovUnitIndexPage",
       "serializer_path": "main.pages.gov.gov_unit_index_serializer.GovUnitIndexPageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "bodies",
@@ -366,6 +382,7 @@
       "model": "GovUnitPage",
       "app_path": "main.pages.gov.gov_unit.GovUnitPage",
       "serializer_path": "main.pages.gov.gov_unit_serializer.GovUnitPageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "code",
@@ -413,6 +430,7 @@
       "model": "HomePage",
       "app_path": "main.pages.home.HomePage",
       "serializer_path": "main.pages.HomePageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "intro",
@@ -448,6 +466,7 @@
       "model": "InitiativePage",
       "app_path": "main.pages.gov.initiative.InitiativePage",
       "serializer_path": "main.pages.gov.initiative_serializer.InitiativePageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "summary",
@@ -490,12 +509,14 @@
       "model": "LoginPage",
       "app_path": "main.pages.auth.login.LoginPage",
       "serializer_path": "main.pages.LoginPageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": []
     },
     {
       "model": "MandatePage",
       "app_path": "main.pages.gov.mandate.MandatePage",
       "serializer_path": "main.pages.gov.mandate_serializer.MandatePageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "record_type",
@@ -558,6 +579,7 @@
       "model": "MemberPage",
       "app_path": "main.pages.member.MemberPage",
       "serializer_path": "main.pages.MemberPageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "intro",
@@ -613,6 +635,7 @@
       "model": "MembersIndexPage",
       "app_path": "main.pages.members_index.MembersIndexPage",
       "serializer_path": "main.pages.MembersIndexPageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "children",
@@ -630,18 +653,21 @@
       "model": "PasswordResetConfirmPage",
       "app_path": "main.pages.auth.password_reset_confirm.PasswordResetConfirmPage",
       "serializer_path": "main.pages.PasswordResetConfirmPageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": []
     },
     {
       "model": "PasswordResetPage",
       "app_path": "main.pages.auth.password_reset.PasswordResetPage",
       "serializer_path": "main.pages.PasswordResetPageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": []
     },
     {
       "model": "PolicyIndexPage",
       "app_path": "main.pages.gov.policy_index.PolicyIndexPage",
       "serializer_path": "main.pages.gov.policy_index_serializer.PolicyIndexPageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "domains",
@@ -659,6 +685,7 @@
       "model": "PolicyPage",
       "app_path": "main.pages.gov.policy.PolicyPage",
       "serializer_path": "main.pages.gov.policy_serializer.PolicyPageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "tier",
@@ -768,12 +795,14 @@
       "model": "ProfilePage",
       "app_path": "main.pages.auth.profile.ProfilePage",
       "serializer_path": "main.pages.ProfilePageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": []
     },
     {
       "model": "ProjectPage",
       "app_path": "main.pages.project.ProjectPage",
       "serializer_path": "main.pages.ProjectPageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "intro",
@@ -821,12 +850,14 @@
       "model": "RegisterPage",
       "app_path": "main.pages.auth.register.RegisterPage",
       "serializer_path": "main.pages.RegisterPageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": []
     },
     {
       "model": "SectionContentPage",
       "app_path": "main.pages.section.section_content.SectionContentPage",
       "serializer_path": "main.pages.SectionContentPageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "intro",
@@ -873,6 +904,7 @@
       "model": "SectionIndexPage",
       "app_path": "main.pages.section.section_index.SectionIndexPage",
       "serializer_path": "main.pages.SectionIndexPageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "intro",
@@ -901,6 +933,7 @@
       "model": "SectionLandingPage",
       "app_path": "main.pages.section.section_landing.SectionLandingPage",
       "serializer_path": "main.pages.SectionLandingPageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "intro",
@@ -941,12 +974,14 @@
       "model": "SpecificationIndexPage",
       "app_path": "main.pages.gov.specification_index.SpecificationIndexPage",
       "serializer_path": "main.pages.gov.specification_index_serializer.SpecificationIndexPageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": []
     },
     {
       "model": "SpecificationPage",
       "app_path": "main.pages.gov.specification.SpecificationPage",
       "serializer_path": "main.pages.gov.specification_serializer.SpecificationPageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "summary",
@@ -977,6 +1012,31 @@
           "name": "reference",
           "kind": "method",
           "note": "return build_reference(obj)"
+        },
+        {
+          "name": "requirements",
+          "kind": "method",
+          "note": "return ["
+        },
+        {
+          "name": "progress",
+          "kind": "method",
+          "note": "return {"
+        },
+        {
+          "name": "version",
+          "kind": "method",
+          "note": "return [p.pk for p in version_chain(obj)].index(obj.pk) + 1"
+        },
+        {
+          "name": "is_current",
+          "kind": "method",
+          "note": "return not obj.superseded_by_spec.filter(live=True).exists()"
+        },
+        {
+          "name": "versions",
+          "kind": "method",
+          "note": "return ["
         }
       ]
     },
@@ -984,12 +1044,25 @@
       "model": "ToolPage",
       "app_path": "main.pages.tool.ToolPage",
       "serializer_path": "main.pages.ToolPageSerializer",
-      "fields": []
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
+      "fields": [
+        {
+          "name": "topics",
+          "kind": "method",
+          "note": "return ["
+        },
+        {
+          "name": "children",
+          "kind": "method",
+          "note": "return ChildPageSerializer(children, many=True).data"
+        }
+      ]
     },
     {
       "model": "TopicPage",
       "app_path": "main.pages.topic.TopicPage",
       "serializer_path": "main.pages.TopicPageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": [
         {
           "name": "summary",
@@ -1041,6 +1114,7 @@
       "model": "VerificationSentPage",
       "app_path": "main.pages.auth.verification_sent.VerificationSentPage",
       "serializer_path": "main.pages.VerificationSentPageSerializer",
+      "page_kind": "<django.db.models.query_utils.DeferredAttribute object at 0x7af275e29c90>",
       "fields": []
     }
   ],

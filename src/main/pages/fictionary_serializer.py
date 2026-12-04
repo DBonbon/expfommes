@@ -9,7 +9,7 @@ class FictionaryPageSerializer(BasePageSerializer):
     topics = serializers.SerializerMethodField()
     class Meta:
         model = FictionaryPage
-        fields = BasePageSerializer.Meta.fields + ['body',]
+        fields = BasePageSerializer.Meta.fields + ['body', 'topics']
 
     def get_topics(self, obj):
         return [
