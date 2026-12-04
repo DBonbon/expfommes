@@ -2086,7 +2086,7 @@ One file holds the whole cascade (GovUnit → Domain → Policy/Decision/Mandate
 ### D-075 — Frontend-Sync Pipeline: Backend Manifest → Frontend Parity Check
 
 - **Date**: 2026-12-04
-- **Status**: ✅ Active (local). Backend: `feature/frontend-sync-pipeline`; frontend repo: `feature/frontend-sync-pipeline`.
+- **Status**: ✅ Active, released 2026-12-04: backend v0.3.110, frontend v0.5.91. Frontend counterpart: Log 013 in `frontend/meta/decisions/decisions.md`.
 - **Completes**: D-071's "not yet done" items (drift check for page models without `PAGE_KIND`).
 
 **Decision**: Every page type and StreamField block the backend can send must have a working frontend renderer, and a script (not a manual review) proves it. The backend only describes itself (manifest); the frontend repo owns the comparison and every fix.
@@ -2108,6 +2108,22 @@ One file holds the whole cascade (GovUnit → Domain → Policy/Decision/Mandate
 - All API props arrive camelCase (`api/wagtail.js` converts snake_case); the field check matches either form. `page_kind` therefore arrives as `pageKind`, but the frontend does not use it: `utils/pageKinds.json` owns the kind (frontend AI-RULES); the backend `PAGE_KIND` is only compared against it (KIND_MISMATCH).
 
 **Workflow**: change backend → backend tests fail until `src/scripts/sync-backend-context.sh` is run → commit the new manifest with the change → fix the frontend until `npm run parity` is clean.
+
+**What is automatic and what is manual**:
+- Automatic, and only this: `teki/tests/test_export_manifest.py` fails when a page model, serializer or StreamField changed and `backend-manifest.json` was not regenerated. It does not run by itself: it runs with the backend tests.
+- Manual: regenerating the manifest, running the parity check, fixing the frontend, committing both repos. No script edits frontend code.
+
+**How to sync (manual steps)**:
+1. After the backend change, in WSL from the project root: `src/scripts/sync-backend-context.sh` (PowerShell: `src\scripts\sync-backend-context.ps1`, add `-Pause` for right-click runs; `--no-parity` / `-NoParity` to only regenerate the manifest). The Docker `python` container must be running; if it is not, the script starts a one-off one.
+2. Commit `src/meta/upload/backend-manifest.json` with the backend change.
+3. If the script does not end `PARITY: clean.`, fix the frontend: each report heading names the fix (table in frontend Log 013). In `frontend/`: `npm run parity` until clean.
+4. Release each repo as usual (`deploy-release.sh`, backend from the root, frontend from `frontend/`).
+
+**How to adjust it**:
+- What the manifest describes: `src/teki/management/commands/export_manifest.py` (page fields from each page's `serializer_class`, `page_kind` from `PAGE_KIND`, StreamField block names and classes). A page type without `serializer_class` is skipped with a message.
+- What the frontend checks, and its exceptions: the lists at the top of `frontend/scripts/diff-backend-frontend.js` (`NOT_READ_BY_CONTAINER` with a reason per field, `CONTAINER_RENDERED_FIELDS`, `NAV_ONLY_PAGE_TYPES`, `NON_MODEL_CONTAINERS`). See frontend Log 013.
+- Limits: the field check reads code, it does not render pages, so look at a changed page in the browser. Sub-fields inside a block (e.g. a new field of `HeroBlock`) are not checked; after a block change, check its component by hand.
+- `src/scripts/content_io/` (D-074) is a separate pipeline (content import), not part of this sync.
 
 **Found and fixed while finishing it**:
 - The manifest was stale (generated 2026-10-30; missing e.g. `MandatePage.mandate_text`, `DecisionPage.decision_type_label`).
