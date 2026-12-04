@@ -1,5 +1,5 @@
 {
-  "_schema_fingerprint": "8f62993e476258dc",
+  "_schema_fingerprint": "88952d5644a77f04",
   "_how_to": "Fill 'pages' with nodes copied from 'templates' (one per page). Keys starting with _ are help only. Read import_dictionary.md for every field.",
   "pages": [],
   "relationships": [],
@@ -374,6 +374,7 @@
         "governing_policy",
         "is_nav_group",
         "legal_ref",
+        "mandate_text",
         "og_description",
         "og_image",
         "og_title",

@@ -1,6 +1,6 @@
 # Extract the Content-tab fields of a page and all its descendants (live AND draft).
 # Run through the Django shell (see D-021 / D-031):
-#   python manage.py shell < extract_page_content.py
+#   [ROOT_IDS=3] [CONTENT_OUT=path] python manage.py shell < scripts/content_io/extract_page_content.py
 #
 # Output: JSON file, one entry per page, ordered by tree path.
 # - Draft state: if a page has unpublished changes, the LATEST REVISION is exported
@@ -13,8 +13,9 @@ from django.core.exceptions import FieldDoesNotExist
 from modelcluster.models import get_serializable_data_for_fields
 from wagtail.models import Page
 
-ROOT_IDS = [214]
-OUTPUT = "/tmp/page_214_content.json"
+import os
+ROOT_IDS = [int(x) for x in os.getenv("ROOT_IDS", "3").split(",")]
+OUTPUT = os.getenv("CONTENT_OUT", "/tmp/page_content.json")
 
 
 def panel_field_names(panels):
