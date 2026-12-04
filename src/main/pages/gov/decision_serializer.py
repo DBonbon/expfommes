@@ -44,6 +44,7 @@ class AttachmentSerializer(serializers.Serializer):
 
 
 class DecisionPageSerializer(BasePageSerializer):
+    decision_type_label = serializers.CharField(source="get_decision_type_display", read_only=True)
     issuing_body = serializers.SerializerMethodField()
     reference = serializers.SerializerMethodField()
     explains_policy = PolicyRefSerializer(read_only=True)
@@ -54,7 +55,7 @@ class DecisionPageSerializer(BasePageSerializer):
     class Meta:
         model = DecisionPage
         fields = [
-            'decision_type', 'issuing_body', 'number', 'reference', 'decision_date',
+            'decision_type', 'decision_type_label', 'issuing_body', 'number', 'reference', 'decision_date',
             'summary', 'public_notice',
             'decision_text',
             'source_url', 'attachments',

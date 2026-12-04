@@ -16,10 +16,12 @@ from main.pages.gov.numbering import NumberedPageMixin
 
 DECISION_TYPES = [
     ("general", _("General")),
-    ("minutes", _("Minutes")),
     ("procedure", _("Procedure")),
-    ("architecture_note", _("Architecture Note")),
+    ("architecture", _("Architecture")),
     ("guideline", _("Guideline")),
+    ("strategy", _("Strategy")),
+    ("practice", _("Practice")),
+    ("determination", _("Determination")),
 ]
 
 # Automated — set in save(), not directly editable in the admin.
@@ -78,7 +80,7 @@ class DecisionPage(NumberedPageMixin, HeadlessPreviewMixin, BasePage):
         "main.PolicyPage", null=True, blank=True, on_delete=models.PROTECT, related_name="explained_by",
         help_text=_(
             "The Policy this record explains or applies. Required for Guideline and Procedure "
-            "records; not used for General, Minutes, or Architecture Note."
+            "records; not used for the other types."
         ),
     )
 
