@@ -66,7 +66,7 @@
 | D-054 | Governance | Governance Tree Rebuilt and Re-Validated Post-Rename | ✅ Confirmed |
 | D-055 | Governance | `Page.clean()` Does Not Block Publish-on-Create; Use Form-Level `clean()` | ✅ Resolved |
 | D-056 | Governance | SpecificationPage / InitiativePage / SpecificationIndexPage | ✅ Active |
-| D-057 | Scripting | General-Purpose JSON Page/Relationship Importer | 🔶 In progress |
+| D-057 | Scripting | General-Purpose JSON Page/Relationship Importer | ✅ Used in production — see D-074 |
 | D-058 | Scripting | PowerShell → Render: Quick Command Guide | ✅ Active |
 | D-059 | Governance | Stored Permanent Numbering: `BODY-TYPE-CHAIN` Codes for All Governance Records | 🔄 Pending production deploy |
 | D-060 | Documentation | Wagtail User Guide Forking Scope | ✅ Adopted |
@@ -76,6 +76,7 @@
 | D-064 | Auth | Members-only redirect to own MemberPage: `RedirectMembersToOwnPageMiddleware`, once per login session, `?dashboard=1` bypass | ✅ Verified locally (2026-10-16) |
 | D-065 | Auth | Per-member permission group (`member-own-<user.pk>`) replaces broad Members page permissions | 🔄 Pending implementation |
 | D-066 | Admin | Dashboard page count scoped to the member's own subtree | 🔍 Partly observed — not designed, not verified for a second member |
+| D-074 | Scripting | Production content round-trip: download, hand-off, import, publish | ✅ Active |
 
 ## Audit Log — 2026-09-14
 
@@ -2044,3 +2045,38 @@ Deliberately **not** changed: `MembersIndexPage` (articles still not allowed dir
 **Fix**: `'topics'` added to `FictionaryPageSerializer.Meta.fields`. `"topics"` and `"children"` added to `ToolPageSerializer.Meta.fields`. `ChildPageSerializer` given `fields = ['id', 'title', 'url', 'full_url']` (same list as the FictionaryIndexPage child serializer; chosen, not specified by the original code).
 
 **Commit**: keep separate from D-072.
+---
+
+### D-074 — Production Content Round-Trip: Download, Hand-Off, Import, Publish
+
+- **Date**: 2026-12-04
+- **Status**: ✅ Active — first full run on production (governance batch: 90 pages created, page 638 updated, all published)
+- **Supersedes**: D-057's "not yet run against production" status. Corrects D-058 step 4: the importer must run through `manage.py shell`, not `python scripts/import_pages.py`.
+
+**Package**: `src/scripts/content_io/` (tracked). One command, run in WSL from the project root; nothing writes without `--commit`:
+```bash
+src/scripts/content_io/content.sh handoff                        # agent package -> src/scripts/tmp/handoff/
+src/scripts/content_io/content.sh download [--root 3]            # prod page content -> src/scripts/tmp/prod_download/
+src/scripts/content_io/content.sh import FILE.json               # dry run on prod (FILE looked up in src/scripts/tmp/)
+src/scripts/content_io/content.sh import FILE.json --commit [--publish]
+src/scripts/content_io/content.sh publish --from ID [--extra ID,ID] [--commit]
+# add --local to import/publish to run against the local docker DB
+```
+Scripts and the JSON are streamed over the same ssh connection (tar via stdin), so nothing has to be deployed or copied to Render, deploys cannot wipe anything, and every step hits one instance. Package contents: `export_import_schema.py`, `extract_page_content.py`, `import_pages.py` (D-057), `publish_pages.py`, `content.sh`, `HANDOFF_README.md`.
+
+**Flow before each upload**:
+1. Any model change the content needs: on `develop`, migrate, release first. The importer validates against the code running on prod (this run: `MandatePage.mandate_text`, migration 0249; decision types `architecture`/`strategy`/`practice`/`determination`, migration 0250).
+2. `content.sh handoff` and give the agent the whole `src/scripts/tmp/handoff/` folder: README, dictionary, template, schema (from local code) and `import_targets.json` (from PROD — ids differ between environments).
+3. Put the agent's JSON in `src/scripts/tmp/` (one-off; clean when done).
+4. `content.sh import FILE.json` until the dry run ends `DRY RUN — nothing committed` with no `VALIDATION FAILED`; then `--commit` (drafts).
+5. `content.sh publish --from <first new id> [--extra <updated ids>] --commit`. Never re-run the import to publish (creates duplicates).
+
+One file holds the whole cascade (GovUnit → Domain → Policy/Decision/Mandate): parents before children via `parent_id`/`parent_ref`; cross-links by `client_key` may point forward — the importer creates all pages, then links them.
+
+**Removed (replaced by the package)**: `src/scripts/topic_import/` and `src/scripts/gov/` (per-type importers, superseded by D-057's general importer; `gov/conventions-gov-pages.md` was stale, pre-D-048), `src/scripts/extract_page_content.py`, and the untracked `tmp/` predecessors (`pull_prod.ps1`, `create_to_update.py`, old payloads, `import_pages.prev.py`, `governance_branch_run_v0.py`). Recoverable from git history where tracked. User guide: `src/scripts/content_io/README.md`.
+
+**Gotchas confirmed this run**:
+- Manual `scp` copies are wiped by every deploy (D-036), and an empty importer output meant the script was not on the instance (a real run always prints `Mode: …` first). `content.sh` avoids both by streaming.
+- Local DB already migrated on a feature branch → the same column added again on `develop` fails locally with "already exists"; fix with `migrate main <name> --fake` (local only).
+- Footnotes on `update` are only added, never removed — re-importing a page duplicates them.
+- The importer ignores `_schema_fingerprint`; a file written against an older schema is caught only when a field or choice no longer exists.

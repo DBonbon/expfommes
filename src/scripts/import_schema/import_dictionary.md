@@ -1,6 +1,6 @@
 # Import dictionary
 
-Generated from the code on 2026-10-30T11:42:43 — schema `8f62993e476258dc`. Do not edit by hand: regenerate it.
+Generated from the code on 2026-12-04T18:02:45 — schema `88952d5644a77f04`. Do not edit by hand: regenerate it.
 
 ## How the import file works
 
@@ -166,10 +166,10 @@ The file is one JSON object: `{"pages": [...], "relationships": [...]}`.
 | `summary` | **yes** | text, max 300 characters | Shown in listings/search to everyone permitted to read the record. |
 | `attachments` | no | list of ids of existing CustomDocument |  |
 | `decision_date` | no | date `YYYY-MM-DD` | **probably automated** — not in the admin form; leave it out unless you were told to set it; Automatically set to the date this record is first published. |
-| `decision_type` | no | text, max 30 characters. One of: `general`, `minutes`, `procedure`, `architecture_note`, `guideline` | default: `"general"` |
+| `decision_type` | no | text, max 30 characters. One of: `general`, `procedure`, `architecture`, `guideline`, `strategy`, `practice`, `determination` | default: `"general"` |
 | `effective_date` | no | date `YYYY-MM-DD` |  |
 | `expiry_date` | no | date `YYYY-MM-DD` |  |
-| `explains_policy` | no | id or `client_key` of a PolicyPage | The Policy this record explains or applies. Required for Guideline and Procedure records; not used for General, Minutes, or Architecture Note. |
+| `explains_policy` | no | id or `client_key` of a PolicyPage | The Policy this record explains or applies. Required for Guideline and Procedure records; not used for the other types. |
 | `is_nav_group` | no | `true` / `false` | default: `false`; ⚠️ If enabled, this page acts as a navigation grouping node only. You should not add content to it. The page redirects to its first live child. |
 | `number` | no | whole number | **automated** — do not supply; Permanent number among its siblings. Assigned automatically at first publish; never changes. |
 | `public_notice` | no | text, max 300 characters | Shown publicly only when the decision is restricted but its existence may be disclosed. |
@@ -776,6 +776,7 @@ The file is one JSON object: `{"pages": [...], "relationships": [...]}`.
 | `governing_policy` | no | id or `client_key` of a PolicyPage | Optional — the Policy/Procedure governing this appointment, if any. |
 | `is_nav_group` | no | `true` / `false` | default: `false`; ⚠️ If enabled, this page acts as a navigation grouping node only. You should not add content to it. The page redirects to its first live child. |
 | `legal_ref` | no | id or `client_key` of a DecisionPage | Optional — the Decision authorizing this Delegation. |
+| `mandate_text` | no | rich text (HTML; plain text is wrapped in `<p>`) | The substance of the mandate: purpose, responsibilities, delegated authority, limitations and foundational standards. |
 | `number` | no | whole number | **automated** — do not supply; Permanent number among its siblings. Assigned automatically at first publish; never changes. |
 | `person` | no | id of an existing User | Required for Appointment. |
 | `record_type` | no | text, max 20 characters. One of: `delegation`, `appointment` | default: `"delegation"` |
