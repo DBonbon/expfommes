@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-30T11:42:43",
+  "generated_at": "2026-12-04T18:02:45",
   "app": "main",
   "common_fields": [
     {
@@ -641,10 +641,12 @@
           "default": "general",
           "choices": [
             "general",
-            "minutes",
             "procedure",
-            "architecture_note",
-            "guideline"
+            "architecture",
+            "guideline",
+            "strategy",
+            "practice",
+            "determination"
           ],
           "max_length": 30,
           "verbose_name": "decision type"
@@ -707,7 +709,7 @@
           "required": false,
           "editable": true,
           "in_admin_form": true,
-          "help_text": "The Policy this record explains or applies. Required for Guideline and Procedure records; not used for General, Minutes, or Architecture Note.",
+          "help_text": "The Policy this record explains or applies. Required for Guideline and Procedure records; not used for the other types.",
           "verbose_name": "explains policy",
           "target": "PolicyPage",
           "target_is_page": true
@@ -4416,6 +4418,16 @@
           "verbose_name": "governing policy",
           "target": "PolicyPage",
           "target_is_page": true
+        },
+        {
+          "name": "mandate_text",
+          "django_type": "RichTextField",
+          "kind": "richtext",
+          "required": false,
+          "editable": true,
+          "in_admin_form": true,
+          "help_text": "The substance of the mandate: purpose, responsibilities, delegated authority, limitations and foundational standards.",
+          "verbose_name": "mandate text"
         }
       ],
       "inline_children": [],
@@ -10072,5 +10084,5 @@
       "inline_children": []
     }
   ],
-  "fingerprint": "8f62993e476258dc"
+  "fingerprint": "88952d5644a77f04"
 }

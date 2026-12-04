@@ -19,6 +19,7 @@ Production: Render (backend) + Vercel (frontend). No nginx in production.
 \## Commands
 
 \- Backend tests: docker-compose run --rm python test
+- Frontend sync (after any page model, serializer or StreamField change): src/scripts/sync-backend-context.sh (WSL), commit the manifest, then frontend parity must be clean (D-075)
 
 \- Frontend tests: cd frontend \&\& npm run test
 
